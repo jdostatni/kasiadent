@@ -1428,3 +1428,83 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT)
 - **Status:** Zatwierdzona
 
+### D-173 – Kontakt PL: treść i dane kontaktowe
+- **Data:** 2026-11-28
+- **Obszar:** treść / Kontakt
+- **Opis:** (1) **Korekty `content/kontakt_pl.md`** (wyłącznie cztery): „ok 8min.” → „ok. 8 min.”; „na[ Google Maps]” → „na [Google Maps]”; „przy ul. Osadnicza 3/B33” → „przy ul. Osadniczej 3/B33”; „Email:” → „E-mail:”. Pozostała treść, struktura, odnośniki i metadane (`metaTitle`, `metaDescription`) bez zmian. (2) Wiersz zastępczy logo pozostaje w Markdown, ale nie jest wyświetlany; bez dodatkowego logo w treści Kontaktu; logo w nagłówku i stopce – bez zmian. Nazwa „dr KASIA DENT” – pierwszy wiersz bloku adresowego. (3) Godziny przyjęć: poniedziałek 9:00–18:00, czwartek 13:00–19:00 (decyzja 53, D-038) – bez informacji o innych dniach, bez „nieczynne” i bez wskaźnika „otwarte teraz”. (4) Telefon: link `tel:` na urządzeniach mobilnych, zwykły tekst na komputerze (D-036, D-097, D-145); e-mail – standardowy link `mailto:` działający bez JavaScriptu, bez zaciemniania (doprecyzowanie D-084). (5) Zatwierdzone informacje o dojeździe, parkingach, leczeniu prywatnym i płatnościach – bez zmian; płatności tekstem, bez logotypów operatorów. (6) Pierwsza wersja PL bez fotografii gabinetu i wejścia, bez zdjęć stockowych i obrazów AI wnętrza, bez pustych miejsc na przyszłe fotografie (D-182 – TO DO LATER). Szczegóły: `docs/WZORZEC_KONTAKTU.md` pkt 1.
+- **Uzasadnienie:** Poprawność językowa i techniczna zatwierdzonej treści bez zmiany jej zakresu.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K1, K2
+- **Status:** Zatwierdzona
+
+### D-174 – Kontakt PL: kompozycja wizualna – wariant A
+- **Data:** 2026-11-28
+- **Obszar:** wygląd / Kontakt
+- **Opis:** (1) Ostateczna akceptacja jednego wariantu A – klasyczny układ inspirowany funkcjonalnie i kompozycyjnie stroną OWS Stomatologia (bez przejmowania jej kolorystyki, fontów i identyfikacji), spójny z prototypem D i stronami Usług; wariant B i inne koncepcje – odrzucone. (2) Kolejność: nagłówek i nawigacja z aktywną zakładką Kontakt → granatowy baner H1 „Kontakt” bez fotografii (wzorzec strony „Usługi”) → okruszki „Start › Kontakt” → sekcja kontaktowa: na komputerze dane kontaktowe i godziny przyjęć po lewej, formularz „Napisz do nas” po prawej (kolumny 5 : 7, odstęp 64 px, lewa kolumna bez mechanizmu sticky) → sekcja „Jak do nas dojechać?” (opis, kolumny „Komunikacją miejską” i „Samochodem”, przycisk „Wyznacz trasę” wyrównany do lewej, jasne tło) → mapa Google na pełną szerokość bezpośrednio nad stopką → stopka. Tablet: dane i godziny obok siebie, formularz poniżej na pełną szerokość kontenera; telefon: jedna kolumna. Przyciski „Umów wizytę” i „Umów się na wizytę” na stronie Kontakt prowadzą do bloku danych kontaktowych bez przeładowania. Wspólne komponenty (nagłówek, menu, stopka, dolny pasek, typografia, paleta, przyciski, okruszki, kontener) – bez zmian. (3) **Częściowo zastąpione:** D-115 – wyłącznie w zakresie kolejności i rozmieszczenia elementów (dotychczas: telefon i adres, godziny, mapa, formularz; obecnie: dane i godziny obok formularza, następnie dojazd, mapa na końcu strony nad stopką). W mocy pozostaje: telefon i adres przed godzinami przyjęć oraz dane kontaktowe i godziny przed mapą; treść i status D-115 bez zmian. Szczegóły: `docs/WZORZEC_KONTAKTU.md` pkt 2.
+- **Uzasadnienie:** Szybkie odnalezienie telefonu, adresu i godzin; formularz w zasięgu wzroku; mapa jako uzupełnienie dojazdu.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K2, K3
+- **Status:** Zatwierdzona
+
+### D-175 – Kontakt PL: parametry wizualne projektu K3
+- **Data:** 2026-11-28
+- **Obszar:** wygląd / Kontakt
+- **Opis:** Zaakceptowane parametry (komputer / tablet / telefon): nazwa gabinetu 28 / 26 / 24 px; numer telefonu 32 / 28 / 26 px (największy element danych, granat); nagłówek „Godziny przyjęć:” – semantyczny H2 w stylu H3 podstron usług, 20,8 px na komputerze i tablecie, 19 px na telefonie; pola jednowierszowe 50 px; pole wiadomości 140 px z powiększaniem w pionie; odstęp między polami 16 px; przycisk wysyłania na pełną szerokość na telefonie; gwiazdki przy polach obowiązkowych ze zdaniem wyjaśniającym; kolory błędów #B42318 i #FDECEA – wyłącznie w formularzu; ramka pola z błędem 2 px; mapa 500 / 420 / 360 px. Wiążący zestaw parametrów i stanów formularza: `docs/WZORZEC_KONTAKTU.md` pkt 3.
+- **Uzasadnienie:** Większe znaczenie danych kontaktowych i lepsze proporcje kolumn (K3).
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K2, K3
+- **Status:** Zatwierdzona
+
+### D-176 – Kontakt PL: formularz kontaktowy – teksty i działanie
+- **Data:** 2026-11-28
+- **Obszar:** formularz / Kontakt
+- **Opis:** (1) Zatwierdzone teksty formularza (K2, z dwiema korektami K3) – pełny wykaz w `docs/WZORZEC_KONTAKTU.md` pkt 4, w tym: nagłówek „Napisz do nas”; etykiety „Imię”, „Adres e-mail”, „Numer telefonu”, „Wiadomość”; ostrzeżenie „Prosimy nie podawać w wiadomości danych medycznych, np. informacji o stanie zdrowia czy wyników badań.”; pole „Zapoznałem się z polityką prywatności.” i komunikat „Potwierdź zapoznanie się z polityką prywatności.”; przycisk „Wyślij wiadomość”; komunikaty walidacji, wysyłania, sukcesu („Dziękujemy! Wiadomość została wysłana.”) i błędu wysyłki; teksty dla czytników ekranu. (2) Działanie: pola obowiązkowe; limit 2000 znaków i wyróżnienie licznika od 1800 znaków; obsługa krajowych i zagranicznych numerów telefonów; blokada przycisku w trakcie wysyłania; zachowanie wpisanych danych po błędzie; fokus na pierwszym błędnym polu i komunikaty dla czytników ekranu (`aria-invalid`, `aria-describedby`, `role="status"`); dekoracyjny znak „!” ukryty przed czytnikami ekranu; bez załączników. (3) Wcześniejsze decyzje dotyczące formularza obowiązują (m.in. D-003, D-018, D-039, D-050–D-055, D-057, D-071, D-077, D-080–D-082, D-095–D-099, D-116–D-118). (4) Akceptacja wyglądu i tekstów formularza demonstracyjnego nie zamyka weryfikacji prawnej (w tym D-051) ani nie zatwierdza produkcyjnego mechanizmu wysyłki. `docs/UI_LABELS_PL_EN.md` – aktualizacja przy przygotowaniu wersji EN.
+- **Uzasadnienie:** Czytelny i dostępny formularz zgodny z wcześniejszymi wymaganiami.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K2, K3
+- **Status:** Zatwierdzona
+
+### D-177 – Kontakt PL: mapa Google – wariant A
+- **Data:** 2026-11-28
+- **Obszar:** mapa / Kontakt
+- **Opis:** (1) Docelowo rzeczywista interaktywna mapa Google (inspiracja OWS Stomatologia): pełna szerokość strony, bezpośrednio nad stopką, wysokość 500 / 420 / 360 px, `loading="lazy"`, bez dodatkowego kliknięcia wymaganego do załadowania – pod warunkiem pozytywnej weryfikacji prawnej. Wariant z ładowaniem po kliknięciu – odrzucony. D-105, D-037 i D-119 obowiązują. (2) Przed publikacją obowiązkowo: potwierdzenie pinezki, danych Profilu Firmy, adresu osadzenia mapy, działania odnośnika „Wyznacz trasę” oraz zgodności sposobu ładowania mapy z wymaganiami prawnymi i prywatności. (3) Lazy loading nie rozstrzyga kwestii RODO; jeżeli konieczna będzie zgoda użytkownika przed załadowaniem mapy – rozwiązanie wymaga odrębnej akceptacji właściciela. (4) Do czasu wdrożenia – reprezentacja demonstracyjna w prototypie. Szczegóły: `docs/WZORZEC_KONTAKTU.md` pkt 5.
+- **Uzasadnienie:** Mapa jak w referencji, bez dodatkowej czynności użytkownika, przy zachowaniu warunku zgodności z prywatnością.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K1–K4
+- **Status:** Zatwierdzona
+
+### D-178 – Kontakt PL: architektura B+
+- **Data:** 2026-11-28
+- **Obszar:** architektura / Kontakt
+- **Opis:** (1) Kontakt budowany osobnym skryptem `buduj-kontakt.py`, który wykorzystuje funkcje istniejącego generatora Usług (nagłówek, nawigacja, stopka, dolny pasek, ścieżki, twarde spacje, metadane, blokady, zapis) bez zmiany jego kodu; osobny szablon treści `kontakt-main.html`; kontrola zgodności HTML z zatwierdzonym Markdown, tekstów formularza, metadanych, struktury i zasobów; osobny arkusz `kontakt.css`; rozdzielone skrypty `kontakt-formularz.js` i `kontakt-demo.js`; istniejące wspólne arkusze i skrypty. (2) Wynik – statyczny HTML, bez obowiązkowego build-stepu strony internetowej; architektura Usług bez zmian. (3) Lokalizacje: repozytorium Git – `content/kontakt_pl.md`, dokumentacja; lokalne środowisko prototypowe (poza repozytorium) – narzędzia w `kasiadent-podstrony-raport/narzedzia/` i strona z zasobami w `kasiadent-prototypy/podstrony/` (wykaz: `docs/WZORZEC_KONTAKTU.md` pkt 6). (4) B+ zatwierdzona dla Kontaktu; nie przesądza architektury Cennika, Bloga, O mnie ani Pierwszej wizyty; bez decyzji o migracji do Astro.
+- **Uzasadnienie:** Jedno źródło elementów wspólnych i kontrola treści bez ryzyka dla zablokowanych stron Usług.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K4.1, K4.2
+- **Status:** Zatwierdzona
+
+### D-179 – Kontakt PL: bezpieczeństwo formularza demonstracyjnego i kontrola przedpublikacyjna
+- **Data:** 2026-11-28
+- **Obszar:** bezpieczeństwo / formularz
+- **Opis:** (1) Logika formularza oddzielona od modułu wysyłki; zasada „bez modułu wysyłki nigdy sukces” – bez modułu formularz pokazuje komunikat błędu z telefonem i e-mailem i zachowuje dane. (2) Moduł demonstracyjny nie wysyła i nie zapisuje danych formularza; działa wyłącznie w środowisku prototypowym (łącznie: adres lokalny, pasek prototypu, oznaczenie skryptu). (3) Bez JavaScriptu formularz nie przesyła danych i nie umieszcza ich w adresie. (4) **Obowiązkowa automatyczna kontrola przedpublikacyjna** wykrywa co najmniej: `kontakt-demo.js` i odwołania do modułu demonstracyjnego, mechanizm demonstracyjnego sukcesu, parametry demonstracyjne, paski prototypowe, demonstracyjną mapę i jej komunikaty (pełna lista: `docs/WZORZEC_KONTAKTU.md` pkt 7). Sam brak paska prototypowego nie jest wystarczającym zabezpieczeniem. Kontrola – do wdrożenia przed publikacją PL.
+- **Uzasadnienie:** Wykluczenie publikacji formularza, który pozornie potwierdza wysłanie wiadomości.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K4.1, K4.2
+- **Status:** Zatwierdzona
+
+### D-180 – Kontakt PL: integracja (K5) i ochrona zaakceptowanej wersji
+- **Data:** 2026-11-28
+- **Obszar:** proces / prototypy
+- **Opis:** (1) Kontakt PL zintegrowany w `kasiadent-prototypy/podstrony/kontakt.html` z trzema nowymi zasobami (`kontakt.css`, `kontakt-formularz.js`, `kontakt-demo.js`). (2) Aktywowano 57 odnośników do Kontaktu – strona główna 9, „Usługi” 6, siedem usług 42 – wyłącznie przez usunięcie zapowiedzi etapu; wersja EN i pozostałe zapowiedzi etapów bez zmian. (3) Kandydaci 8 stron Usług z generatora i kandydat strony głównej – 9/9 zgodnych bajtowo z wersjami przewidzianymi w dry-run; blokada `kontakt.html` w `uslugi.json` aktywna; 8 stron Usług z nowymi sumami blokad (poprzednie wersje – kopie archiwalne P2.4); generator nadal obejmuje 7 usług i 8 stron Usług, blokady 9/9 zgodne. (4) Mechanizm kontrolowanego przenoszenia P2.5 (D-170) dostosowany do Kontaktu (`przenies-k5.py`): jeden proces z dry-run, manifestem, kopiami bezpieczeństwa, dziennikiem, kontrolą kandydatów i możliwością pełnego wycofania; próba wycofania na kopii – 4/4 scenariusze poprawne; manifest, archiwum, kopie i dziennik zachowane lokalnie. (5) Dalsze aktualizacje zaakceptowanego Kontaktu – wyłącznie kontrolowanym procesem zgodnym z D-154 i D-168.
+- **Uzasadnienie:** Bezpieczna integracja z pełną odwracalnością i ochroną zaakceptowanych stron.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K4.1, K5
+- **Status:** Zatwierdzona
+
+### D-181 – Kontakt PL: wyniki testów i formalne zamknięcie etapu prototypowego
+- **Data:** 2026-11-28
+- **Obszar:** testy / proces
+- **Opis:** (1) **K4.2 (poziom A):** 0 różnic pikselowych względem projektu K3 przy 390, 768 i 1440 px (Chromium, pełna strona, pasek prototypu ukryty w obu wersjach); 11/11 kontroli formularza i transmisji danych; 62/62 chronionych plików bez zmian. (2) **K5 (poziom B, D-168):** Chromium 11/11 (320 i 1024 px, stany formularza, zabezpieczenia, dostępność), Firefox 8/8 i WebKit 7/8 (390, 768, 1024, 1440 px; jedno ostrzeżenie – D-182); przebieg integracyjny Chromium 19/19; odnośniki i zasoby 10 stron PL – 603 aktywne, 149 zapowiedzi przyszłych etapów, 0 brakujących; axe-core – 0 automatycznie wykrytych naruszeń WCAG w badanym zakresie (nie jest to pełne potwierdzenie zgodności z WCAG 2.2 AA); walidator HTML – 0 błędów, 1 ostrzeżenie. (3) Wykorzystano aktualne wyniki K2, K3 i K4.2 zgodnie z D-168; pominięto Lighthouse, pełną regresję, wersję EN i urządzenia rzeczywiste. (4) **Formalna akceptacja K1–K5 przez właściciela; etap prototypowy Kontaktu PL zamknięty** – status „prototyp zaakceptowany i zintegrowany”. Zamknięcie etapu nie oznacza gotowości strony do publicznej publikacji (D-182).
+- **Uzasadnienie:** Potwierdzenie jakości integracji przy proporcjonalnym zakresie testów.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K4.2, K5, K6
+- **Status:** Zatwierdzona
+
+### D-182 – Kontakt PL: ostrzeżenia, obowiązkowe zadania przedpublikacyjne i zadania odłożone
+- **Data:** 2026-11-28
+- **Obszar:** proces / publikacja
+- **Opis:** (1) **Ostrzeżenie WebKit (390 px):** przy przewijaniu do fokusu WebKit nie uwzględnia odstępu dla dolnego paska (D-144) – pole „Wiadomość” zachodzi pod pasek na 91 px, pola jednowierszowe stykają się z paskiem (0–1 px). Minimalne wymaganie WCAG 2.4.11 jest spełnione, wymaganie projektu (D-114, D-144) – bardziej rygorystyczne. Obowiązkowa weryfikacja na rzeczywistym iPhonie z Safari przed publikacją; przy potwierdzeniu lub niespełnieniu wymagań – rozwiązanie do akceptacji właściciela; odłożenie nie stanowi trwałego odstępstwa. (2) **axe-core „region”** (pasek prototypu, dolny pasek; analogicznie na zaakceptowanej stronie Protetyki) – ocena semantyki wspólnego komponentu we wspólnym przeglądzie przedpublikacyjnym. (3) **Walidator HTML** – komentarz z „--bg-alt”: poprawka przy najbliższej kontrolowanej aktualizacji szablonu Kontaktu. (4) **Kontrast:** podpis demonstracyjnej mapy – kontrola nierozstrzygnięta (element prototypowy usuwany przed publikacją wraz z komunikatami demonstracji); obowiązkowa ręczna ocena kontrastu elementów docelowych przed publikacją. (5) **Obowiązkowe zadania przed publikacją PL – Kontakt** (18 pozycji: mapa Google, pinezka i Profil Firmy, „Wyznacz trasę”, weryfikacja prawna mapy, mechanizm wysyłki, RODO, polityka prywatności, pole polityki prywatności, formularz bez JavaScriptu, Turnstile z weryfikacją po stronie serwera, test doręczania, kontrola elementów demonstracyjnych, JSON-LD, iPhone/Safari, „region”, komentarz HTML, kontrast, pozostałe kontrole) – `docs/WZORZEC_KONTAKTU.md` pkt 9; dotychczasowe zadania pozostałych stron (m.in. D-156, D-161, D-167) – bez zmian. (6) **TO DO LATER – Galeria gabinetu** (rzeczywiste fotografie gabinetu i wejścia, przygotowanie i optymalizacja, galeria, ewentualne zdjęcie wejścia w Kontakcie, osobna akceptacja wyglądu i rozmieszczenia; bez zdjęć stockowych i AI) oraz **TO DO LATER – Rezerwacja online IQDental** (po osobnych decyzjach; bez pustego miejsca w Kontakcie) – nie blokują publikacji PL. (7) Harmonogram D-169 bez zmian: Cennik PL → Blog PL → O mnie PL → pozostałe wymagane elementy PL → przygotowanie do publikacji → hosting i publikacja PL → wersja EN; miejsce Pierwszej wizyty – bez nowej decyzji.
+- **Uzasadnienie:** Jawny zapis kwestii otwartych bez blokowania kolejnych etapów i bez trwałych odstępstw.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K1, K5, K6
+- **Status:** Zatwierdzona
+

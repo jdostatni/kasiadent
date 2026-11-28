@@ -15,7 +15,7 @@ ul. Osadnicza 3/B33
 
 Telefon: [505 518 718](tel:+48505518718)
 
-Email: [drkasiadent@gmail.com](mailto:drkasiadent@gmail.com)
+E-mail: [drkasiadent@gmail.com](mailto:drkasiadent@gmail.com)
 
 Godziny przyjęć:
 
@@ -24,12 +24,12 @@ Godziny przyjęć:
 
 ## Jak do nas dojechać?
 
-Gabinet znajduje się w Redzie przy ul. Osadnicza 3/B33 na parterze budynku. Do lokalu prowadzi łagodne dojście, dostępne dla rodziców z dziećmi na wózkach. Gabinet prowadzi wyłącznie leczenie prywatne (nie realizujemy świadczeń na NFZ). Akceptujemy płatności gotówką, kartą i BLIK-iem.
+Gabinet znajduje się w Redzie przy ul. Osadniczej 3/B33 na parterze budynku. Do lokalu prowadzi łagodne dojście, dostępne dla rodziców z dziećmi na wózkach. Gabinet prowadzi wyłącznie leczenie prywatne (nie realizujemy świadczeń na NFZ). Akceptujemy płatności gotówką, kartą i BLIK-iem.
 
 ### Komunikacją miejską
 
-Najbliższe przystanki autobusowe znajdują się w bezpośrednim sąsiedztwie. Stacja SKM Reda jest w zasięgu krótkiego spaceru ok 8min.
+Najbliższe przystanki autobusowe znajdują się w bezpośrednim sąsiedztwie. Stacja SKM Reda jest w zasięgu krótkiego spaceru ok. 8 min.
 
 ### Samochodem
 
-Przed gabinetem stomatologicznym dostępny jest duży bezpłatny parking. Dodatkowo w najbliższej okolicy dostępny jest jeszcze większy płatny parking. Lokalizację gabinetu sprawdzisz na[ Google Maps](https://maps.app.goo.gl/B5bpqWvXZUWoikfg8).
+Przed gabinetem stomatologicznym dostępny jest duży bezpłatny parking. Dodatkowo w najbliższej okolicy dostępny jest jeszcze większy płatny parking. Lokalizację gabinetu sprawdzisz na [Google Maps](https://maps.app.goo.gl/B5bpqWvXZUWoikfg8).
