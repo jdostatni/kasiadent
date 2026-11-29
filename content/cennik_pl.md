@@ -1,6 +1,11 @@
-# Cennik usług stomatologicznych
+---
+metaTitle: "Cennik stomatologiczny – dentysta Reda | dr KASIA DENT"
+metaDescription: "Orientacyjne ceny usług stomatologicznych w gabinecie dr KASIA DENT w Redzie: leczenie zachowawcze, kanałowe, protetyka, profilaktyka, estetyka i RTG."
+---
 
-[Stomatologia zachowawcza](#stomatologia-zachowawcza) · [Endodoncja mikroskopowa](#endodoncja-mikroskopowa) · [Protetyka](#protetyka) · [Stomatologia estetyczna](#stomatologia-estetyczna) · [Profilaktyka](#profilaktyka) · [Stomatologia dziecięca](#stomatologia-dziecięca) · [Diagnostyka RTG](#diagnostyka-rtg)
+# Cennik
+
+[Stomatologia zachowawcza](#stomatologia-zachowawcza) · [Endodoncja mikroskopowa](#endodoncja-mikroskopowa) · [Protetyka](#protetyka) · [Stomatologia estetyczna](#stomatologia-estetyczna) · [Profilaktyka](#profilaktyka) · [Stomatologia dziecięca](#stomatologia-dziecieca) · [Diagnostyka RTG](#diagnostyka-rtg)
 
 ## Stomatologia zachowawcza
 
@@ -48,7 +53,6 @@
 | Bonding (za punkt) | 890 zł |
 | Wybielanie nakładkowe (nocne) | 1 500 zł |
 | Wybielanie lampą i nakładkowe | 1 800 zł |
-| Wybielanie zęba martwego – pierwsza i ostatnia wizyta | 360 zł |
 | Polerowanie i odświeżenie bondingu wykonanego w gabinecie | 260 zł |
 
 ## Profilaktyka
@@ -57,7 +61,7 @@
 |---|---:|
 | Skaling i piaskowanie – stali pacjenci (wizyty co maks. 9 miesięcy) | 340 zł |
 | Skaling i piaskowanie – nowi pacjenci | 360–380 zł |
-| Lakierowanie zębów preparatem z chlorheksydyną lub fluorem | 150 zł |
+| Fluoryzacja lub lakierowanie zębów preparatem z chlorheksydyną | 150 zł |
 
 ## Stomatologia dziecięca
 
@@ -65,7 +69,7 @@
 |---|---:|
 | Wizyta adaptacyjna, przegląd i instruktaż higieny | 150 zł |
 | Wypełnienie zęba mlecznego | 250 zł |
-| Lakierowanie zębów preparatem Duraphat / Fluor Protector | 220 zł |
+| Fluoryzacja | 220 zł |
 | Lakowanie bruzd zęba stałego (za ząb) | 150 zł |
 | Usunięcie zęba mlecznego w znieczuleniu powierzchniowym | 220 zł |
 | Usunięcie zęba mlecznego w znieczuleniu nasiękowym | 260 zł |
@@ -79,4 +83,6 @@
 |---|---:|
 | Punktowe zdjęcie RTG zęba | 50 zł |
 
-*Wszystkie ceny mają charakter orientacyjny, a ostateczną kwotę dla każdego z przypadków ustala lekarz po zbadaniu pacjenta. [Umów konsultację](/kontakt) lub zadzwoń: [505 518 718](tel:+48505518718).
+Gabinet prowadzi wyłącznie leczenie prywatne (nie realizujemy świadczeń na NFZ). Akceptujemy płatności gotówką, kartą i BLIK-iem.
+
+*Wszystkie ceny mają charakter orientacyjny, a ostateczną kwotę dla każdego z przypadków ustala lekarz po zbadaniu pacjenta. [Umów konsultację](/kontakt) lub zadzwoń: [505 518 718](tel:+48505518718).*
