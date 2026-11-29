@@ -306,6 +306,7 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
 ### 7.4 Linkowanie wewnętrzne
 - Start linkuje do siedmiu usług (zatwierdzone kafelki), Pierwszej wizyty i Kontaktu. Strony usług linkują do Cennika (adres strony; odnośniki do kotwic kategorii – nie na tym etapie, D-184), Pierwszej wizyty i Kontaktu.
 - Powiązania merytoryczne z zatwierdzonych tekstów: Endodoncja z Protetyką (odbudowa po leczeniu kanałowym) i RTG; Zachowawcza z RTG; Estetyczna z Protetyką (licówki, punkt 8.6); Dziecięca z Pierwszą wizytą i Profilaktyką (fluoryzacja).
+- Pierwsza wizyta linkuje do Cennika, Diagnostyki RTG i Stomatologii dziecięcej (D-191); artykuły Bloga – do powiązanych usług i Kontaktu (zatwierdzone teksty); strona zbiorcza Bloga – do artykułów (karty, D-190).
 - Opisowe teksty odnośników, bez „Reda" w każdym. Linki absolutne tylko do `https://www.kasiadent.pl`. Bez odnośników do treści, których nie ma.
 
 ## 8. Strategia słów kluczowych i lokalne SEO
@@ -659,7 +660,7 @@ Adres, telefon i e-mail z `kontakt_pl.md` (e-mail `drkasiadent@gmail.com`, rozbi
 ### 10.1 Zasady Google
 **[POTWIERDZONE]** Treści o zdrowiu wymagają wysokiej dokładności i zgodności z konsensusem ekspertów. Czytelnik powinien łatwo zobaczyć, kto jest autorem. Wymyślanie autorów, zdjęć generowanych przez AI lub fałszywych kwalifikacji jest wprowadzaniem w błąd. Przy użyciu automatyzacji lub AI ujawniamy, jak powstała treść. Nie zmieniamy dat, by strona wyglądała na nowszą ([Google](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)).
 ### 10.2 Wymagania projektu
-Każdy tekst medyczny: autor lub osoba zatwierdzająca (DO ZATWIERDZENIA), data publikacji i rzeczywistej aktualizacji, źródła, informacja, że treść nie zastępuje konsultacji (sformułowanie DO ZATWIERDZENIA). Bez gwarancji skuteczności, porównań z innymi gabinetami, zdjęć „przed i po" bez zgody i podstawy prawnej, wymyślonych opinii i statystyk.
+Każdy tekst medyczny: autor lub osoba zatwierdzająca (DO ZATWIERDZENIA), data publikacji i rzeczywistej aktualizacji, źródła, informacja, że treść nie zastępuje konsultacji (sformułowanie DO ZATWIERDZENIA). Bez gwarancji skuteczności, porównań z innymi gabinetami, zdjęć „przed i po" bez zgody i podstawy prawnej, wymyślonych opinii i statystyk. **Ustalenia dla Bloga (D-190, D-192):** autor widoczny w artykule jako „dr KASIA DENT” (D-028); daty publikacji i aktualizacji niewidoczne (D-027) – wyłącznie w metadanych i BlogPosting, rzeczywiste daty ustalane przy publikacji (D-074 częściowo zastąpiona przez D-192); informacja o informacyjnym charakterze artykułów, które nie zastępują badania ani konsultacji – we wprowadzeniu Bloga (D-190); weryfikacja medyczna – przed publikacją (D-195).
 ### 10.3 Polskie wymagania prawne: wymagają osobnej weryfikacji
 Wskazuję **obszary do sprawdzenia**, a nie wnioski prawne: informowanie o świadczeniach i reklama działalności leczniczej (przepisy o działalności leczniczej, zasady etyki lekarskiej i dentystycznej), obowiązkowe informacje o podmiocie i lekarzu na stronie, tajemnica lekarska i RODO (opinie, wizerunek), usługi drogą elektroniczną, polityka prywatności i cookies, informowanie o cenach i promocjach, ocena użytych sformułowań na stronie głównej. **DO ZATWIERDZENIA:** osoba weryfikująca i termin przed publikacją treści.
 
@@ -857,7 +858,7 @@ Każdy etap to osobne zadanie z planem (`D-001`). Merge i publikacja zawsze wyma
 **Zatwierdzone treści i materiały**
 - `WYMAGANIA_DLA_CLAUDE.md` mówi o „projekcie strony w Astro", a `CLAUDE.md` o wersji początkowej w czystym HTML/CSS/JS z możliwością późniejszej migracji do Astro. **DO ZATWIERDZENIA**: wpływa na sposób generowania `sitemap.xml` i przekierowań.
 - Fraza „dentysta" nie występuje w zatwierdzonych treściach (punkt 8.2). Frazy z mapy są analizą, a zmiany tekstów wymagają osobnych zgód.
-- Rozbieżny e-mail (Kontakt a Pierwsza wizyta) i godziny bez dni tygodnia blokują kompletne dane `Dentist`.
+- Godziny bez dni tygodnia blokują kompletne dane `Dentist`. E-mail – ujednolicony: `drkasiadent@gmail.com` na stronach Kontakt i Pierwsza wizyta (D-173, D-191).
 - Adresy `/uslugi`, `/o-mnie` i `/blog` zostały zatwierdzone w `content/docs/URL_MAP_PL_EN.md` (15.11.2026). Pozycja „Usługi" w menu wymaga celu.
 - Wersje EN są roboczymi tłumaczeniami wymagającymi przeglądu gabinetu (README materiałów). Zdanie o konsultacjach po polsku i angielsku w zatwierdzonym tekście O mnie nie rozstrzyga `knowsLanguage`, które pozostaje do potwierdzenia.
 - Cennik ma charakter orientacyjny, więc bez `Offer` i cen w schema.
@@ -874,12 +875,12 @@ Zatwierdzone i niepowtarzane tutaj: domena główna, host kanoniczny, domena dod
 - [ ] Dostawca DNS i techniczny sposób konfiguracji przekierowań. **WYMAGA DZIAŁANIA WŁAŚCICIELA.**
 - [ ] Wariant obsługi nieistniejących ścieżek (A lub B), zależny od hostingu.
 - [ ] Konwencja adresów (bez `.html` i bez końcowego ukośnika) i obsługa wariantów, zależna od hostingu.
-- [ ] Adresy polskich stron bez zatwierdzonych ścieżek: O mnie, Blog. Formalne potwierdzenie `/pierwsza-wizyta`, `/kontakt` (`/cennik` – potwierdzony, D-183).
+- [ ] Adresy polskich stron bez zatwierdzonych ścieżek: O mnie. Formalne potwierdzenie `/kontakt` (`/cennik` – potwierdzony, D-183; `/blog`, `/blog/<slug>` i `/pierwsza-wizyta` – potwierdzone, D-190, D-191).
 - [x] Strona indeksu usług `/uslugi` oraz `/en/services` uwzględniona w zatwierdzonej mapie URL; szczegóły interakcji menu wynikają z decyzji projektowych.
 - [ ] Data wygaśnięcia, rejestrator i autoodnawianie obu domen oraz sprawdzenie, czy domeny miały wcześniej treści w indeksie. **WYMAGA DZIAŁANIA WŁAŚCICIELA.**
 
 **Treści i dane wyświetlane na stronie**
-- [ ] Rozbieżny e-mail i brak dni tygodnia przy godzinach otwarcia (NAP na stronie Kontakt i w stopce).
+- [ ] Brak dni tygodnia przy godzinach otwarcia (NAP na stronie Kontakt i w stopce); e-mail – ujednolicony (D-191).
 - [ ] **Ostateczne meta title i meta description** (zbiorczo, po zatwierdzeniu treści, adresów i mapy fraz).
 - [ ] Weryfikacja prawna (punkt 10.3) i polityka opinii.
 - [ ] Rozstrzygnięcie niezgodności: Astro (`WYMAGANIA_DLA_CLAUDE.md`) a czysty HTML/CSS/JS (`CLAUDE.md`).

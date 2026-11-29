@@ -1,9 +1,13 @@
 ---
 title: "Licówki porcelanowe czy kompozytowe? Jak wybrać sposób poprawy uśmiechu?"
 slug: "/blog/licowki-porcelanowe-czy-kompozytowe"
-meta_title: "Licówki porcelanowe czy kompozytowe?"
+metaTitle: "Licówki porcelanowe czy kompozytowe? | dr KASIA DENT"
+metaDescription: "Porównanie licówek porcelanowych i kompozytowych: materiał, sposób wykonania, trwałość, możliwość naprawy i koszt. Czy licówki wymagają szlifowania zębów?"
 focus_keyword: "licówki porcelanowe czy kompozytowe"
-author: "lek. dent. Katarzyna Dostatnia"
+author: "dr KASIA DENT"
+datePublished: ""
+kolejnosc: "1"
+zdjecie: "/uslugi/stomatologia-estetyczna"
 status: "zatwierdzony tekst — do weryfikacji medycznej przed publikacją"
 ---
 

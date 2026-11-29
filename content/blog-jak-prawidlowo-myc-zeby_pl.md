@@ -1,9 +1,13 @@
 ---
 title: "Mycie zębów to nie wszystko. Jak naprawdę zadbać o zdrowy uśmiech?"
 slug: "/blog/jak-prawidlowo-myc-zeby"
-meta_title: "Jak prawidłowo myć zęby? Porady dentysty"
+metaTitle: "Jak prawidłowo myć zęby? Porady dentysty | dr KASIA DENT"
+metaDescription: "Jak prawidłowo myć zęby? Technika szczotkowania, przestrzenie międzyzębowe, kwaśne napoje, płyn do płukania i kamień nazębny – porady dentysty."
 focus_keyword: "jak prawidłowo myć zęby"
-author: "lek. dent. Katarzyna Dostatnia"
+author: "dr KASIA DENT"
+datePublished: ""
+kolejnosc: "3"
+zdjecie: "/uslugi/profilaktyka"
 status: "zatwierdzony tekst — do weryfikacji medycznej przed publikacją"
 ---
 
