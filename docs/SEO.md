@@ -307,6 +307,7 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
 - Start linkuje do siedmiu usług (zatwierdzone kafelki), Pierwszej wizyty i Kontaktu. Strony usług linkują do Cennika (adres strony; odnośniki do kotwic kategorii – nie na tym etapie, D-184), Pierwszej wizyty i Kontaktu.
 - Powiązania merytoryczne z zatwierdzonych tekstów: Endodoncja z Protetyką (odbudowa po leczeniu kanałowym) i RTG; Zachowawcza z RTG; Estetyczna z Protetyką (licówki, punkt 8.6); Dziecięca z Pierwszą wizytą i Profilaktyką (fluoryzacja).
 - Pierwsza wizyta linkuje do Cennika, Diagnostyki RTG i Stomatologii dziecięcej (D-191); artykuły Bloga – do powiązanych usług i Kontaktu (zatwierdzone teksty); strona zbiorcza Bloga – do artykułów (karty, D-190).
+- O mnie linkuje do sześciu podstron usług z listy „Czym się zajmuję?” (D-196).
 - Opisowe teksty odnośników, bez „Reda" w każdym. Linki absolutne tylko do `https://www.kasiadent.pl`. Bez odnośników do treści, których nie ma.
 
 ## 8. Strategia słów kluczowych i lokalne SEO
@@ -372,7 +373,7 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
 | Cennik `/cennik` | koszt usług stomatologicznych | (+) dentysta Reda cennik; (+) cennik stomatologiczny Reda | 50/50 | P2 |
 | Kontakt `/kontakt` | adres, dojazd, kontakt z gabinetem | (+) dentysta Reda kontakt; gabinet stomatologiczny Reda adres | nie badano | P2 |
 | Pierwsza wizyta `/pierwsza-wizyta` | jak wygląda pierwsza wizyta | (+) pierwsza wizyta u dentysty; wizyta adaptacyjna dziecka | nie badano | P3 |
-| O mnie (adres DO ZATWIERDZENIA) | lekarz i marka | (+) Katarzyna Dostatnia dentysta Reda | nie badano | P3 |
+| O mnie `/o-mnie` | lekarz i marka | (+) Katarzyna Dostatnia dentysta Reda | nie badano | P3 |
 | Blog, strona przeglądu `/uslugi` | po zatwierdzeniu planu treści | tematy tylko z zatwierdzonych materiałów | – | P3 |
 
 Uwagi: Diagnostyka RTG nie rozszerza zatwierdzonego zakresu (tomografia CBCT to współpraca z zewnętrzną pracownią i nie jest celem fraz). Rekomendacja po dobadaniu: wybór frazy dominującej dla stomatologii dziecięcej („dentysta dziecięcy" czy „stomatolog dziecięcy"). Nie celujemy w frazy spoza zakresu (NFZ, nazwiska innych lekarzy, „endodonta", „protetyk", tomografia).
@@ -516,7 +517,7 @@ Wartości `[DO ZATWIERDZENIA …]`, `[DO POTWIERDZENIA …]` i `[zatwierdzona na
       "worksFor": { "@id": "https://www.kasiadent.pl/#gabinet" },
       "knowsLanguage": "[DO POTWIERDZENIA – języki konsultacji lekarza]",
       "alumniOf": "[DO ZATWIERDZENIA – wg opisu O mnie]",
-      "url": "[DO ZATWIERDZENIA – adres strony O mnie]"
+      "url": "[adres strony O mnie – /o-mnie, zatwierdzony (D-196); pełny adres przy wdrożeniu danych strukturalnych]"
     }
   ]
 }
@@ -875,7 +876,7 @@ Zatwierdzone i niepowtarzane tutaj: domena główna, host kanoniczny, domena dod
 - [ ] Dostawca DNS i techniczny sposób konfiguracji przekierowań. **WYMAGA DZIAŁANIA WŁAŚCICIELA.**
 - [ ] Wariant obsługi nieistniejących ścieżek (A lub B), zależny od hostingu.
 - [ ] Konwencja adresów (bez `.html` i bez końcowego ukośnika) i obsługa wariantów, zależna od hostingu.
-- [ ] Adresy polskich stron bez zatwierdzonych ścieżek: O mnie. Formalne potwierdzenie `/kontakt` (`/cennik` – potwierdzony, D-183; `/blog`, `/blog/<slug>` i `/pierwsza-wizyta` – potwierdzone, D-190, D-191).
+- [ ] Formalne potwierdzenie `/kontakt` (`/cennik` – potwierdzony, D-183; `/blog`, `/blog/<slug>` i `/pierwsza-wizyta` – potwierdzone, D-190, D-191; `/o-mnie` – potwierdzony, D-196).
 - [x] Strona indeksu usług `/uslugi` oraz `/en/services` uwzględniona w zatwierdzonej mapie URL; szczegóły interakcji menu wynikają z decyzji projektowych.
 - [ ] Data wygaśnięcia, rejestrator i autoodnawianie obu domen oraz sprawdzenie, czy domeny miały wcześniej treści w indeksie. **WYMAGA DZIAŁANIA WŁAŚCICIELA.**
 
