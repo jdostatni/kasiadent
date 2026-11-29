@@ -1508,3 +1508,59 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K1, K5, K6
 - **Status:** Zatwierdzona
 
+### D-183 – Cennik PL: treść i metadane
+- **Data:** 2026-11-29
+- **Obszar:** treść / Cennik
+- **Opis:** (1) `content/cennik_pl.md`: H1 „Cennik”; „Lakierowanie zębów preparatem z chlorheksydyną lub fluorem” → „Fluoryzacja lub lakierowanie zębów preparatem z chlorheksydyną” – 150 zł (Profilaktyka); „Lakierowanie zębów preparatem Duraphat / Fluor Protector” → „Fluoryzacja” – 220 zł (Stomatologia dziecięca); usunięta pozycja „Wybielanie zęba martwego – pierwsza i ostatnia wizyta”; poprawione dwie usterki Markdown (zamknięcie kursywy uwagi końcowej, kotwica `#stomatologia-dziecieca`); dodane dwa zatwierdzone zdania z Kontaktu („Gabinet prowadzi wyłącznie leczenie prywatne (nie realizujemy świadczeń na NFZ). Akceptujemy płatności gotówką, kartą i BLIK-iem.”) przed uwagą o orientacyjnym charakterze cen. (2) Bez zmian: pozostałe nazwy, ceny i kolejność; ceny wizyty adaptacyjnej (100 i 150 zł) i fluoryzacji (150 i 220 zł); jednostka „za punkt”; bez mostów i protez elastycznych. Stan: 7 kategorii, 41 pozycji. (3) Metadane: metaTitle „Cennik stomatologiczny – dentysta Reda | dr KASIA DENT”; metaDescription „Orientacyjne ceny usług stomatologicznych w gabinecie dr KASIA DENT w Redzie: leczenie zachowawcze, kanałowe, protetyka, profilaktyka, estetyka i RTG.”. Adres `/cennik` (decyzja 2, D-142). (4) `content/cennik_en.md` – bez zmian; odpowiednie korekty przy przygotowaniu wersji EN (D-188). Szczegóły: `docs/WZORZEC_CENNIKA.md` pkt 1.
+- **Uzasadnienie:** Spójne nazewnictwo (fluoryzacja), usunięcie niejednoznacznej pozycji, poprawny Markdown i kompletne metadane.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – C1, C2
+- **Status:** Zatwierdzona
+
+### D-184 – Cennik PL: funkcjonalność
+- **Data:** 2026-11-29
+- **Obszar:** funkcjonalność / Cennik
+- **Opis:** Wszystkie ceny widoczne bez rozwijania; nawigacja kotwicowa do 7 kategorii; bez wyszukiwarki, zwijanych kategorii i przyklejonej nawigacji kategorii; nazwy kategorii jako odnośniki do podstron usług; bez dodatkowego bloku CTA (uwaga końcowa i wspólny dolny pasek kontaktowy wystarczają); bez daty obowiązywania cen, chyba że weryfikacja prawna wykaże taki wymóg; treść i nawigacja kategorii dostępne bez JavaScriptu. Odnośniki ze stron Usług prowadzą do strony Cennika bez kotwic kategorii – ewentualna zmiana (SEO.md pkt 7.4) wymaga osobnej decyzji i kontrolowanej aktualizacji stron Usług.
+- **Uzasadnienie:** Najprostsze rozwiązanie zapewniające szybkie odnalezienie ceny przy 41 pozycjach.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – C1
+- **Status:** Zatwierdzona
+
+### D-185 – Cennik PL: projekt wizualny C2
+- **Data:** 2026-11-29
+- **Obszar:** wygląd / Cennik
+- **Opis:** Ostateczna akceptacja jednego wariantu C2: granatowy baner H1 bez fotografii (wzorzec „Usługi” i Kontaktu); okruszki „Start › Cennik”; nawigacja kategorii (obszar dotyku ≥ 44 px; etykieta dla czytników „Kategorie cennika”); kategorie oddzielone linią, na komputerze nazwa kategorii po lewej i ceny po prawej (siatka podstron usług 30 : 70); nazwy kategorii z podkreśleniem; wiersze „zabieg – cena” (kwoty bez łamania, ceny opisowe zawijane w kolumnie ceny – obecna szerokość także na telefonie); nagłówki kolumn „Usługa” i „Cena” niewidoczne wizualnie, dostępne dla czytników ekranu; blok informacji końcowych (tło #DCE7F7, odnośniki w granacie – kontrast); kolejność informacji końcowych: leczenie prywatne i płatności, następnie uwaga o orientacyjnym charakterze cen; wspólne komponenty bez zmian; bez zdjęć, ilustracji, kart i ikon. Wiążący opis: `docs/WZORZEC_CENNIKA.md` pkt 2.
+- **Uzasadnienie:** Czytelność cen i spójność z zaakceptowanymi stronami.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – C2, C3
+- **Status:** Zatwierdzona
+
+### D-186 – Cennik PL: generowanie z Markdown i procedura aktualizacji cen
+- **Data:** 2026-11-29
+- **Obszar:** architektura / proces
+- **Opis:** (1) Rozwiązanie analogiczne do B+ (D-178): skrypt `buduj-cennik.py` (lokalnie, poza repozytorium) wykorzystuje funkcje generatora Usług bez zmiany jego kodu; **cała treść strony generowana z `content/cennik_pl.md`** (bez osobnego szablonu treści); odnośniki kategorii z `uslugi.json`; arkusz `cennik.css`; kontrola struktury źródła, zapisu cen, zgodności HTML ze źródłem, metadanych, kotwic i zasobów; zapis wyłącznie do katalogu roboczego; blokada przed nadpisaniem; brak build-stepu strony internetowej, CMS i bazy danych. (2) Jedno źródło cen: `content/cennik_pl.md` w repozytorium; lokalna kopia robocza – wyłącznie do czasu scalenia zmian treści. (3) **Procedura aktualizacji cen** (doprecyzowanie D-091): zmiana w źródle → zestawienie zmian i kontrola formatu (`buduj-cennik.py --zmiany --bez-zapisu`) → pull request w GitHub i akceptacja właściciela → kontrolowana aktualizacja zablokowanej strony (D-154) z kopią archiwalną poprzedniej wersji i możliwością wycofania. Szczegóły: `docs/WZORZEC_CENNIKA.md` pkt 3–4.
+- **Uzasadnienie:** Zmiana ceny bez ręcznej edycji HTML, z kontrolą różnic i akceptacją.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – C1, C3
+- **Status:** Zatwierdzona
+
+### D-187 – Cennik PL: integracja (C3), blokady i wycofanie
+- **Data:** 2026-11-29
+- **Obszar:** proces / prototypy
+- **Opis:** (1) Cennik PL w `kasiadent-prototypy/podstrony/cennik.html` z arkuszem `cennik.css`; aktywowano 31 odnośników – strona główna 4, „Usługi” 3, siedem usług 21, Kontakt 3 – wyłącznie przez usunięcie zapowiedzi etapu; pozostałe zapowiedzi i wersja EN bez zmian. (2) Mechanizm K5 (D-180) dostosowany do Cennika (`przenies-c3.py`): dry-run, manifest, kopie z sumami, dziennik, kandydaci (8 stron Usług z generatora, Kontakt ze skryptu budującego, strona główna) – 10/10 bajtowo zgodnych z przewidywanymi, jedna operacja z automatycznym wycofaniem całości; próba wycofania na kopii – 3/3 poprawne. (3) Blokady 10/10: nowa blokada `cennik.html` i nowe sumy 8 stron Usług oraz Kontaktu (poprzednie wersje – kopie archiwalne); generator – 7 usług, 8 stron Usług; skrypty budujące Kontakt i Cennik zgodne z blokadami. (4) Komentarz HTML Kontaktu „(pas --bg-alt)” zastąpiony komentarzem bez „--” – realizacja D-182 pkt 3. (5) **Pierwsza próba wykonania przerwana** błędem skryptu integracji (zapis szablonu Kontaktu czyścił plik przed odczytem) – automatyczne wycofanie przywróciło cały stan początkowy (potwierdzone sumami); poprawka kolejności odczytu i zapisu wraz z kontrolą zapisu; druga próba – poprawna. Kopie i pliki nieudanej próby zachowane. (6) Dalsze aktualizacje Cennika – wyłącznie procedurą D-186 pkt 3 i D-154.
+- **Uzasadnienie:** Bezpieczna integracja z pełną odwracalnością; zapis zdarzenia i poprawki dla przejrzystości procesu.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – C3
+- **Status:** Zatwierdzona
+
+### D-188 – Cennik PL: wyniki testów, zamknięcie etapu prototypowego i zadania odłożone
+- **Data:** 2026-11-29
+- **Obszar:** testy / proces
+- **Opis:** (1) **Testy poziomu B (D-168):** Chromium 17/17 (320–1440 px; treść 41/41 i metadane; 7 kotwic i 7 odnośników kategorii; „Umów konsultację”; klawiatura i fokus; axe-core – 0 automatycznie wykrytych naruszeń WCAG w badanym zakresie; działanie bez JavaScriptu; 0 różnic pikselowych względem projektu C2 przy 390, 768 i 1440 px); Firefox 9/9 i WebKit 9/9 (390, 768, 1024, 1440 px); walidator HTML – 0 błędów i 0 ostrzeżeń; po integracji: odnośniki i zasoby 11 stron PL – 0 braków, przejścia do Cennika w Chromium 14/14. Wykorzystano wyniki C2; pominięto Lighthouse, pełną regresję, wersję EN i urządzenia rzeczywiste. (2) **Formalna akceptacja C1–C4; etap prototypowy Cennika PL zamknięty** – „prototyp zaakceptowany i zintegrowany”; strona nie jest gotowa do publikacji. (3) **Przed publikacją PL:** weryfikacja prawna Cennika (`docs/WZORZEC_CENNIKA.md` pkt 6); Cennik w końcowych testach poziomu C; pozostałe obowiązkowe zadania przedpublikacyjne bez zmian (m.in. D-156, D-161, D-167, D-182). (4) **Wersja EN:** korekty treści i metadanych `content/cennik_en.md` odpowiadające D-183; zgodność kwot PL i EN. (5) **TO DO LATER** (nie blokuje publikacji): przenośność lokalnych narzędzi – ograniczenie zależności od bezwzględnych ścieżek, aby umożliwić pełniejsze testowanie integracji na kopiach.
+- **Uzasadnienie:** Proporcjonalne testy z wykorzystaniem wcześniejszych wyników i jawne zadania przed publikacją.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – C3, C4
+- **Status:** Zatwierdzona
+
+### D-189 – Harmonogram: Cennik w czterech etapach, wspólny cykl Bloga i Pierwszej wizyty
+- **Data:** 2026-11-29
+- **Obszar:** proces
+- **Opis:** (1) Cennik PL zrealizowano w czterech etapach: C1 – analiza; C2 – projekt wizualny i korekty; C3 – analiza techniczna, implementacja, testy i integracja; C4 – dokumentacja i PR. (2) Dalsza kolejność: 1. Blog PL i Pierwsza wizyta PL – równolegle, w jednym wspólnym cyklu prac (wspólne testy, integracja, dokumentacja i jeden PR); 2. O mnie PL; 3. pozostałe wymagane elementy PL; 4. przygotowanie kompletnej strony PL do publikacji; 5. hosting i publikacja PL; 6. dopiero po publikacji PL – wersja EN. (3) Ograniczenie liczby etapów, raportów i poleceń; obowiązek akceptacji istotnych decyzji oraz wymagania jakościowe i bezpieczeństwa – bez zmian. (4) **Częściowo zastąpione:** D-169 pkt 2 – wyłącznie w zakresie kolejności prac po Cenniku (dotychczas: Blog → O mnie → pozostałe elementy, w tym Pierwsza wizyta z miejscem do akceptacji; obecnie: Blog i Pierwsza wizyta razem, następnie O mnie) i D-169 pkt 3 – miejsce Pierwszej wizyty rozstrzygnięte. Pozostałe postanowienia D-169 (najpierw publikacja PL, potem EN; przełącznik języka; zadania przed publikacją) obowiązują; treść i status D-169 bez zmian.
+- **Uzasadnienie:** Szybsze ukończenie strony PL przy zachowaniu kontroli jakości.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – C2, C4
+- **Status:** Zatwierdzona
+

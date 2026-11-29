@@ -304,7 +304,7 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
 - Widoczne okruszki to element interfejsu niewymieniony w `DESIGN.md`, więc ich wygląd wymaga osobnej decyzji. **Znacznik i widoczna nawigacja muszą być zgodne.** Wybór wariantu następuje podczas zatwierdzania struktury i projektu strony. Do czasu decyzji stosujemy wariant 3. Przykłady JSON-LD: punkt 9.5.
 
 ### 7.4 Linkowanie wewnętrzne
-- Start linkuje do siedmiu usług (zatwierdzone kafelki), Pierwszej wizyty i Kontaktu. Strony usług linkują do Cennika (kotwice kategorii), Pierwszej wizyty i Kontaktu.
+- Start linkuje do siedmiu usług (zatwierdzone kafelki), Pierwszej wizyty i Kontaktu. Strony usług linkują do Cennika (adres strony; odnośniki do kotwic kategorii – nie na tym etapie, D-184), Pierwszej wizyty i Kontaktu.
 - Powiązania merytoryczne z zatwierdzonych tekstów: Endodoncja z Protetyką (odbudowa po leczeniu kanałowym) i RTG; Zachowawcza z RTG; Estetyczna z Protetyką (licówki, punkt 8.6); Dziecięca z Pierwszą wizytą i Profilaktyką (fluoryzacja).
 - Opisowe teksty odnośników, bez „Reda" w każdym. Linki absolutne tylko do `https://www.kasiadent.pl`. Bez odnośników do treści, których nie ma.
 
@@ -874,7 +874,7 @@ Zatwierdzone i niepowtarzane tutaj: domena główna, host kanoniczny, domena dod
 - [ ] Dostawca DNS i techniczny sposób konfiguracji przekierowań. **WYMAGA DZIAŁANIA WŁAŚCICIELA.**
 - [ ] Wariant obsługi nieistniejących ścieżek (A lub B), zależny od hostingu.
 - [ ] Konwencja adresów (bez `.html` i bez końcowego ukośnika) i obsługa wariantów, zależna od hostingu.
-- [ ] Adresy polskich stron bez zatwierdzonych ścieżek: O mnie, Blog. Formalne potwierdzenie `/cennik`, `/pierwsza-wizyta`, `/kontakt`.
+- [ ] Adresy polskich stron bez zatwierdzonych ścieżek: O mnie, Blog. Formalne potwierdzenie `/pierwsza-wizyta`, `/kontakt` (`/cennik` – potwierdzony, D-183).
 - [x] Strona indeksu usług `/uslugi` oraz `/en/services` uwzględniona w zatwierdzonej mapie URL; szczegóły interakcji menu wynikają z decyzji projektowych.
 - [ ] Data wygaśnięcia, rejestrator i autoodnawianie obu domen oraz sprawdzenie, czy domeny miały wcześniej treści w indeksie. **WYMAGA DZIAŁANIA WŁAŚCICIELA.**
 
