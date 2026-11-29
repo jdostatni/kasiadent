@@ -1612,3 +1612,51 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – BP2, BP3
 - **Status:** Zatwierdzona
 
+### D-196 – O mnie PL: treść, metadane, odnośniki i kompozycja
+- **Data:** 2026-11-29
+- **Obszar:** treść / wygląd / O mnie
+- **Opis:** (1) `content/o-mnie_pl.md` – treść w pierwszej osobie bez zmian, z wyjątkiem zatwierdzonych korekt: nagłówki `###` → `##` (poziomy nagłówków po H1); „Przyjmuje pacjentów anglojęzycznych” → „Przyjmuję pacjentów anglojęzycznych”; odnośniki z 6 pozycji listy „Czym się zajmuję?” do podstron usług (tekst pozycji bez zmian); zdjęcia w treści i sekcja „Galeria” zapisane w Markdown (D-199). (2) Metadane bez zmian: „Katarzyna Dostatnia – dentysta Reda | dr KASIA DENT” / „Poznaj lek. dent. Katarzynę Dostatnią. Stomatologia zachowawcza, leczenie kanałowe pod mikroskopem, protetyka i stomatologia dziecięca w Redzie.”. Adres `/o-mnie` (EN `/en/about`) potwierdzony. (3) Kompozycja (projekt O1): granatowy baner H1 „O mnie”, okruszki „Start › O mnie”; blok 1 – imię i nazwisko, wprowadzenie (akapit wiodący), „Czym się zajmuję?” z listą, portret po prawej (komputer); blok 2 – zdjęcie przy mikroskopie po lewej, akapity o leczeniu i podejściu do pacjenta, „Przyjmuję pacjentów anglojęzycznych” (wyśrodkowane w pionie); na telefonie i tablecie jedna kolumna: imię, zdjęcie, tekst; tekst do 600 px; na końcu minigaleria (D-198); bez dodatkowych CTA (D-145), animacji dekoracyjnych i karuzeli. Sekcja O mnie na stronie głównej – nadal odłożona (decyzja 43). Wzorzec: `docs/WZORZEC_O_MNIE.md`.
+- **Uzasadnienie:** Zatwierdzona treść w czytelnej, indywidualnej kompozycji spójnej z pozostałymi podstronami.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O1, O2
+- **Status:** Zatwierdzona
+
+### D-197 – O mnie PL: fotografie i kadrowanie
+- **Data:** 2026-11-29
+- **Obszar:** materiały graficzne / O mnie
+- **Opis:** (1) Cztery autentyczne fotografie w `kasiadent-prototypy/o-mnie-zdjecia/` (poza repozytorium): 15114 – portret, wprowadzenie, po prawej; 15125 – przy mikroskopie, treść o leczeniu, po lewej (oba bez powiększania); 15121 i 15123 – minigaleria. Kopie WebP w `zoptymalizowane/` (szerokości do szerokości oryginału); oryginały bez retuszu i zmian; bez nowych ani generowanych fotografii. (2) Zdjęcia w treści w kadrze 4 : 5 (ustawienia kadru – modyfikatory `.o-mnie-zdjecie--<nazwa pliku>` w `o-mnie.css`, jak D-148): **15114 – ostateczny kadr: skala 1,08, położenie 50% 36%** (bez czerwonego paska i listwy szafek przy górnej krawędzi, naturalny margines nad głową; wielkość elementu bez zmian); 15125 – położenie 55% 30%. (3) Teksty alternatywne: 15114 – „Lek. dent. Katarzyna Dostatnia w gabinecie dr KASIA DENT”; 15125 – „Lek. dent. Katarzyna Dostatnia podczas leczenia z użyciem mikroskopu stomatologicznego”; 15121 – „Lek. dent. Katarzyna Dostatnia na tle logo gabinetu dr KASIA DENT”; 15123 – „Leczenie pod mikroskopem w gabinecie dr KASIA DENT”. (4) Fotografie pozostają poza repozytorium do czasu potwierdzenia praw i zgód (D-201, CLAUDE.md pkt 6).
+- **Uzasadnienie:** Autentyczne zdjęcia lekarza budują zaufanie (decyzja 26); kadr dopasowany do układu bez ingerencji w oryginał.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O1, O2
+- **Status:** Zatwierdzona
+
+### D-198 – O mnie PL: minigaleria i lightbox
+- **Data:** 2026-11-29
+- **Obszar:** wygląd / funkcjonalność / dostępność
+- **Opis:** (1) Minigaleria: nagłówek „Galeria”; 1 kolumna (telefon), 2 (tablet), 3 (komputer); niepełny ostatni rząd wyśrodkowany (przy dwóch zdjęciach – dwie środkowe kolumny); miniatury 3 : 2; subtelna ikona powiększenia, kursor powiększenia, widoczny fokus; nazwa odnośnika – tekst alternatywny z dopiskiem dla czytników „– powiększ zdjęcie”; bez karuzeli i automatycznego przewijania. Powiększanie wyłącznie zdjęć galerii (15114 i 15125 – nieklikalne). (2) Lightbox (`galeria.js`, bez bibliotek): natywny `<dialog>`; zdjęcie **maksymalnie 200% szerokości i wysokości wyświetlanej miniatury**, dodatkowo ograniczone do ekranu z przyciskami, podpisem i marginesami, proporcje fotografii; wyśrodkowanie na przyciemnionym tle; bez trybu pełnoekranowego i dodatkowego powiększania; zamknięcie – X, Escape, kliknięcie poza oknem; przyciski „Zamknij”, „Poprzednie zdjęcie”, „Następne zdjęcie”, strzałki ←/→, Home/End, gest przesunięcia w oknie, licznik „Zdjęcie n z m”, podpis i nazwa okna – tekst alternatywny; po zamknięciu fokus na miniaturze bieżącego zdjęcia; etykiety z atrybutów HTML (wersja EN – inne etykiety). (3) Bez JavaScriptu (lub bez obsługi `<dialog>`) – odnośnik do wariantu 960 px (nie do oryginału ani wersji 1600 px). (4) **Ostrzeżenia (akceptowane):** Tab po ostatnim przycisku okna przechodzi do interfejsu przeglądarki (zachowanie natywnego `<dialog>`), nigdy do treści strony; przy otwartym lightboxie przewijanie strony jest zablokowane – na komputerach z klasycznym paskiem przewijania treść za przyciemnionym tłem przesuwa się o szerokość paska; walidator – ostrzeżenie o zbędnej roli „list” (jak na zatwierdzonych stronach).
+- **Uzasadnienie:** Prosta, dostępna galeria bez nadmiernego powiększania zdjęć o ograniczonej rozdzielczości.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O1, O2
+- **Status:** Zatwierdzona
+
+### D-199 – O mnie PL: generowanie z Markdown, dodawanie zdjęć, WebP i poprawka generatora Bloga
+- **Data:** 2026-11-29
+- **Obszar:** architektura / proces
+- **Opis:** (1) `buduj-o-mnie.py` (lokalnie, poza repozytorium): funkcje `buduj-blog-pw.py` i generatora usług (D-193, D-186) bez zmiany ich zasad; cała treść z `content/o-mnie_pl.md` – akapity przed pierwszym zdjęciem: podpis wprowadzenia; akapit `![tekst alternatywny](plik.jpg)`: blok „zdjęcie + tekst” (na zmianę po prawej i po lewej); `## Galeria` z wierszami zdjęć – minigaleria na końcu; kontrole: metadane, tekst 1:1, teksty alternatywne i wymiary, kopie WebP, struktura, zasoby; zapis wyłącznie do katalogu roboczego; blokada (D-154). Źródło: repozytorium, gdy zawiera zdjęcia (format O2), w przeciwnym razie kopia robocza – do archiwizacji po scaleniu i potwierdzeniu zgodności z blokadą. (2) Dodanie zdjęcia do galerii: oryginał do `kasiadent-prototypy/o-mnie-zdjecia/` → kopie WebP (`webp-hero.cjs --katalog o-mnie-zdjecia --rozszerzenie jpg --szerokosci 640,960,1280,1600 <nazwa>`) → wiersz `![tekst alternatywny](<nazwa>.jpg)` pod `## Galeria` → kontrola skryptem bez zapisu → pull request i akceptacja → kontrolowana aktualizacja (D-154); przed publikacją – prawa i zgody (D-201). (3) `webp-hero.cjs` – uogólniony (opcje `--katalog`, `--rozszerzenie`, `--szerokosci`; bez powiększania ponad oryginał) z zachowaniem dotychczasowego działania (tryb domyślny – fotografie hero; istniejące kopie nie są generowane ponownie). (4) **Poprawka `buduj-blog-pw.py` (decyzja 11 O1):** komentarze HTML zawierają stałą logiczną ścieżkę `content/<plik>`, niezależną od fizycznego położenia źródła; treść i wygląd Bloga i Pierwszej wizyty bez zmian; nowe wersje 5 stron wprowadzone w integracji O2 (D-200).
+- **Uzasadnienie:** Łatwe dodawanie zdjęć przez Markdown, wynik niezależny od położenia źródła i zgodny z blokadami.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O1, O2
+- **Status:** Zatwierdzona
+
+### D-200 – O mnie PL: testy (O2) i kontrolowana integracja
+- **Data:** 2026-11-29
+- **Obszar:** testy / proces / prototypy
+- **Opis:** (1) **Testy poziomu B (D-168):** Chromium 10/10 (układ 320–1440 px, metadane, odnośniki i zasoby, klawiatura, zgodność z O1 – 0 różnych pikseli poza zaakceptowanymi korektami, lightbox 1440×900, 1024×600 i 390×844 z dotykiem, bez JavaScriptu, axe-core – 0 naruszeń, także z otwartym lightboxem); Firefox 5/5 i WebKit 5/5 (390–1440 px, lightbox, axe-core); limit powiększenia – 2,000× (1440 px), przy mniejszych ekranach ograniczenie ekranem; walidator HTML – 0 błędów; skrypt na odseparowanych danych – 17/17 (kolejne zdjęcie galerii przez Markdown, 10 odmów, tryby `webp-hero.cjs`, wybór źródła po scaleniu – symulacja). (2) **Integracja** – jedna operacja (`przenies-o2.py`, mechanizm BP2): 3 nowe pliki w `podstrony/` (`o-mnie.html`, `o-mnie.css`, `galeria.js`); 48 odnośników do O mnie aktywowanych na 16 stronach; w 5 stronach Bloga i Pierwszej wizyty – stała ścieżka źródła w komentarzach (D-199 pkt 4); kandydaci zweryfikowani prawdziwymi skryptami przed zmianami (15/15) i przed podmianą (16/16); przejścia 9/9; 17 zintegrowanych stron PL, braki zasobów 0. (3) **Ochrona:** blokady 16 (1 nowa, 15 nowych sum; poprzednie wersje – kopie archiwalne), archiwum – 16 nowych kopii; kopie bezpieczeństwa i dziennik; wycofanie całości – `przenies-o2.py --przywroc`; próby wycofania na kopiach 3/3. Generator i 4 skrypty budujące – zgodne z blokadami.
+- **Uzasadnienie:** Jedna, odwracalna integracja nowej podstrony i poprawki generatora Bloga.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O2
+- **Status:** Zatwierdzona
+
+### D-201 – O mnie PL: zamknięcie etapu prototypowego i zadania przed publikacją
+- **Data:** 2026-11-29
+- **Obszar:** proces
+- **Opis:** (1) Formalna akceptacja O1–O3; etap prototypowy O mnie PL zamknięty – „prototyp zaakceptowany i zintegrowany”; strona nie jest gotowa do publikacji. (2) **Przed publikacją PL:** potwierdzenie praw do fotografii (licencja autora zdjęć); zgody na publikację wizerunku pacjenta na zdjęciach 15123 i 15125 (pacjent prawdopodobnie małoletni – zgoda opiekuna prawnego; RODO, tajemnica lekarska); do tego czasu fotografie poza repozytorium; galeria i lightbox w końcowych testach poziomu C – rzeczywiste Safari (w tym Option+Tab) i czytnik ekranu; `knowsLanguage` w danych strukturalnych – do potwierdzenia (SEO.md); pozostałe obowiązkowe zadania przedpublikacyjne i TO DO LATER bez zmian (m.in. D-156, D-161, D-167, D-182, D-188, D-195). (3) Wersja EN – po publikacji PL (D-189). (4) Następny etap: ustalenie pozostałych wymaganych elementów PL (D-189 pkt 2, krok 3).
+- **Uzasadnienie:** Jawne warunki publikacji zdjęć z wizerunkiem i ciągłość harmonogramu.
+- **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O2, O3
+- **Status:** Zatwierdzona
+
