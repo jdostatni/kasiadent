@@ -1,9 +1,13 @@
 ---
 title: "Leczenie kanałowe bez niepotrzebnego stresu. Co warto wiedzieć przed wizytą?"
 slug: "/blog/leczenie-kanalowe-czego-sie-spodziewac"
-meta_title: "Czy leczenie kanałowe boli? Przebieg zabiegu"
+metaTitle: "Czy leczenie kanałowe boli? Przebieg zabiegu | dr KASIA DENT"
+metaDescription: "Czy leczenie kanałowe boli i jak wygląda pod mikroskopem? Znieczulenie, przebieg zabiegu, dolegliwości po leczeniu i liczba wizyt."
 focus_keyword: "czy leczenie kanałowe boli"
-author: "lek. dent. Katarzyna Dostatnia"
+author: "dr KASIA DENT"
+datePublished: ""
+kolejnosc: "2"
+zdjecie: "/uslugi/leczenie-kanalowe-pod-mikroskopem"
 status: "zatwierdzony tekst — do weryfikacji medycznej przed publikacją"
 ---
 
