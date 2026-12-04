@@ -1650,7 +1650,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) **Testy poziomu B (D-168):** Chromium 10/10 (układ 320–1440 px, metadane, odnośniki i zasoby, klawiatura, zgodność z O1 – 0 różnych pikseli poza zaakceptowanymi korektami, lightbox 1440×900, 1024×600 i 390×844 z dotykiem, bez JavaScriptu, axe-core – 0 naruszeń, także z otwartym lightboxem); Firefox 5/5 i WebKit 5/5 (390–1440 px, lightbox, axe-core); limit powiększenia – 2,000× (1440 px), przy mniejszych ekranach ograniczenie ekranem; walidator HTML – 0 błędów; skrypt na odseparowanych danych – 17/17 (kolejne zdjęcie galerii przez Markdown, 10 odmów, tryby `webp-hero.cjs`, wybór źródła po scaleniu – symulacja). (2) **Integracja** – jedna operacja (`przenies-o2.py`, mechanizm BP2): 3 nowe pliki w `podstrony/` (`o-mnie.html`, `o-mnie.css`, `galeria.js`); 48 odnośników do O mnie aktywowanych na 16 stronach; w 5 stronach Bloga i Pierwszej wizyty – stała ścieżka źródła w komentarzach (D-199 pkt 4); kandydaci zweryfikowani prawdziwymi skryptami przed zmianami (15/15) i przed podmianą (16/16); przejścia 9/9; 17 zintegrowanych stron PL, braki zasobów 0. (3) **Ochrona:** blokady 16 (1 nowa, 15 nowych sum; poprzednie wersje – kopie archiwalne), archiwum – 16 nowych kopii; kopie bezpieczeństwa i dziennik; wycofanie całości – `przenies-o2.py --przywroc`; próby wycofania na kopiach 3/3. Generator i 4 skrypty budujące – zgodne z blokadami.
 - **Uzasadnienie:** Jedna, odwracalna integracja nowej podstrony i poprawki generatora Bloga.
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O2
-- **Status:** Zatwierdzona; częściowo zastąpiona przez D-241 w zakresie sumy SHA-256 wpisu podstony-test/o-mnie.html (pkt 3); pozostałe ustalenia bez zmian
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-241 w zakresie sumy SHA-256 wpisu podstrony-test/o-mnie.html (pkt 3); pozostałe ustalenia bez zmian
 
 ### D-201 – O mnie PL: zamknięcie etapu prototypowego i zadania przed publikacją
 - **Data:** 2026-11-29
@@ -1978,4 +1978,52 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) (R8) Blokada zaktualizowana po końcowej akceptacji (D-154): wpis `podstrony-test/o-mnie.html` w `narzedzia/uslugi.json` ma sumę SHA-256 `1c228f4f3a3b58481cf96ee5dfb192b16c36bb380859e6d0ee454a8c06cec325`; poprzednie wersje – O2 (`5b9949cd…`) i wersja wstępna wariantu B (`f37f3f2b…`) – są w polu „poprzednie” z kopiami archiwalnymi w `narzedzia/kopie-przed-o-mnie-b/`. Wszystkie 20 wpisów rejestru zgodne z plikami. Oficjalna podstrona `podstrony/o-mnie.html` jest bajt w bajt zgodna z wygenerowaną wersją testową; arkusz `o-mnie.css` (obie kopie) zastąpiony zaakceptowanym arkuszem wariantu B. Arkusz i `galeria.js` nie mają wpisów blokad (mechanizm obejmuje wygenerowany HTML). (2) (B5) Zdjęcia, wariant B i zmiany dokumentacji wdrażane jednym Pull Requestem; fotografie nie są dodawane do repozytorium. (3) `buduj-o-mnie.py` (poza repozytorium) odtwarza zaakceptowany wygląd: numer zdjęcia z nazwy pliku jako modyfikator kadru, tabela szerokości galerii, źródło miniatur, atrybuty `width`/`height` z wymiarów pliku źródłowego, klasa listy kafelków, cztery zdjęcia w galerii; zapis wyłącznie do `podstrony-test/`. Różnica wobec wariantu B: wyłącznie ścieżki zdjęć (folder `o-mnie-zdjecia/`); po wyrównaniu ścieżek wynik generatora jest zgodny z zaakceptowanym plikiem we wszystkich 268 wierszach, a zrzuty pełnej strony są bajt w bajt identyczne z wariantem B (1440 i 1024 px; 768, 390 i 360 px po dekodowaniu obrazów). (4) D-200 pkt 3 w zakresie sumy blokady zastąpiony przez pkt 1 niniejszego wpisu.
 - **Uzasadnienie:** Kontrolowana aktualizacja zaakceptowanej wersji z zachowaniem historii i kopii archiwalnej; jedna odwracalna zmiana.
 - **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „Finalizacja aktualizacji podstrony O mnie (PL)”; akceptacje R1–R8 i B1–B5)
+- **Status:** Zatwierdzona
+
+### D-242 – O mnie PL: blokady arkusza stylów strony (K1)
+- **Data:** 2026-12-04
+- **Obszar:** proces / blokady / O mnie
+- **Opis:** (K1) Obie oficjalne kopie arkusza `assets/css/o-mnie.css` – `podstrony-test/` i `podstrony/` – są objęte blokadami w `narzedzia/uslugi.json` (pozycje zablokowane, SHA-256 `c9a4355b727adb25fd9e8406ed204876053875293d1e31b21a29172f3f35885b`). Poprzednia wersja (`a753b845…`, zatwierdzony wariant B przed korektą komentarza) zapisana w polu „poprzednie” z kopią w `narzedzia/kopie-przed-k1-k6/`.
+- **Uzasadnienie:** Arkusz jest częścią zatwierdzonego wyglądu; blokada wykrywa każdą zmianę. Zastosowano istniejący mechanizm blokad (D-154).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „O mnie PL – końcowe uzupełnienie PR #32 przed merge”, decyzja K1)
+- **Status:** Zatwierdzona
+
+### D-243 – O mnie PL: blokady skryptu galerii (K2)
+- **Data:** 2026-12-04
+- **Obszar:** proces / blokady / O mnie
+- **Opis:** (K2) Zależności `assets/js/galeria.js` sprawdzone: skrypt wyszukuje wyłącznie `.galeria[data-lightbox]`; odwołują się do niego tylko podstrony O mnie (testowa i oficjalna) oraz kopie archiwalne (O2, zaakceptowany wariant B). Wspólne skrypty (`podstrony.js` i pozostałe) go nie ładują. Skrypt jest dedykowany podstronie O mnie: obie oficjalne kopie objęto blokadami (SHA-256 `2460ca8a…`, bez zmian kodu). Kopie w `podstrony-test-o2-dane-testowe/` i `o-mnie-wariant-b/` nie są oficjalne i nie są blokowane.
+- **Uzasadnienie:** Skrypt dedykowany – blokada oficjalnych kopii; brak wspólnych zależności, więc blokada nie została wstrzymana.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „O mnie PL – końcowe uzupełnienie PR #32 przed merge”, decyzja K2)
+- **Status:** Zatwierdzona
+
+### D-244 – O mnie PL: korekty techniczne – komentarz CSS i literówka w D-200 (K3)
+- **Data:** 2026-12-04
+- **Obszar:** techniczne / O mnie / dokumentacja
+- **Opis:** (1) Komentarz nad minigalerią w `o-mnie.css` (obie oficjalne kopie) wskazywał trzy kolumny na komputerze; zastąpiono go opisem zgodnym z regułami CSS: 1 kolumna (telefon), 2 od 640 px (tablet), 4 od 1024 px (komputer), cztery zdjęcia w galerii. Usunięto zdanie o wyśrodkowaniu niepełnego rzędu – takiej reguły nie ma w CSS, a przy czterech zdjęciach nie ma zastosowania. Zmieniono wyłącznie komentarz: CSS bez komentarzy jest identyczny z zaakceptowanym wariantem B. (2) W linii statusu D-200 poprawiono literówkę `podstony-test` na `podstrony-test`; treść decyzji bez zmian. (3) Korekta wykonana przed obliczeniem sum SHA-256 (D-242).
+- **Uzasadnienie:** Komentarz ma odpowiadać aktualnemu układowi; korekta nie zmienia wyglądu (zrzuty 1440, 768 i 390 px identyczne).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „O mnie PL – końcowe uzupełnienie PR #32 przed merge”, decyzja K3)
+- **Status:** Zatwierdzona
+
+### D-245 – O mnie PL: stare fotografie i ich pochodne pozostają na miejscu (K4)
+- **Data:** 2026-12-04
+- **Obszar:** fotografie / proces / O mnie
+- **Opis:** (K4) Stare fotografie (15114, 15121, 15123, 15125) i ich pochodne WebP pozostają w obecnych lokalizacjach; niczego nie usunięto ani nie przeniesiono. Do repozytorium nie dodano fotografii.
+- **Uzasadnienie:** Zachowanie materiału do ewentualnego przywrócenia i porównania; porządkowanie wymaga osobnej decyzji właściciela. Fotografie pozostają poza repozytorium (D-197 pkt 4).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „O mnie PL – końcowe uzupełnienie PR #32 przed merge”, decyzja K4)
+- **Status:** Zatwierdzona
+
+### D-246 – O mnie PL: przenośność generatora – naprawa odłożona do osobnego zadania (K5)
+- **Data:** 2026-12-04
+- **Obszar:** narzędzia lokalne / przenośność
+- **Opis:** (K5) Naprawa stałej `STRONA = r"D:/…"` (`generuj.py`, `generuj-p1.py`) oraz problemu `normcase()` (małe litery w nazwach plików) nie jest częścią PR #32. Odnotowano w istniejącym rejestrze zadań technicznych: `audyt-przedpublikacyjny-pl.md`, pozycja WP11 (opis rozszerzony). Skrypty generatorów nie zostały zmienione.
+- **Uzasadnienie:** Oddzielenie zmian narzędzi od zadania O mnie (CLAUDE.md pkt 7).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „O mnie PL – końcowe uzupełnienie PR #32 przed merge”, decyzja K5)
+- **Status:** Zatwierdzona
+
+### D-247 – O mnie PL: testy przedpublikacyjne do audytu; nieprzetestowane zamykanie lightboxa (K6)
+- **Data:** 2026-12-04
+- **Obszar:** testy / dostępność / O mnie
+- **Opis:** (K6) Nie oznaczono jako zaliczone i pozostawiono do audytu przedpublikacyjnego: testy w Chrome, Firefox, WebKit i Safari, urządzenia dotykowe, czytniki ekranu (VoiceOver, NVDA), walidator HTML i axe-core. Odnotowano w `audyt-przedpublikacyjny-pl.md` (TE1, TE3, TE4 i lista znanych ostrzeżeń). Lightbox: przetestowano otwieranie, strzałki, klawisz Escape i powrót fokusu; **nieprzetestowano** zamykania przyciskiem X i kliknięciem poza oknem.
+- **Uzasadnienie:** Testy niewykonane w PR #32 nie mogą być traktowane jako zaliczone.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „O mnie PL – końcowe uzupełnienie PR #32 przed merge”, decyzja K6)
 - **Status:** Zatwierdzona

@@ -35,13 +35,16 @@ Baner „O mnie” → okruszki → blok 1 (imię i nazwisko, wprowadzenie, „C
 - Modyfikator kadru: numer z nazwy pliku (funkcja `numer()` w `buduj-o-mnie.py`).
 - Nowe zdjęcie galerii: oryginał JPG → kopie WebP (jakość 80 %) → wiersz `![tekst alternatywny](<nazwa>.jpg)` pod `## Galeria` → w razie potrzeby wpis w tabeli `GAL_SIZES` → `python -I buduj-o-mnie.py --bez-zapisu` → pull request i akceptacja → kontrolowana aktualizacja (D-154). Przed publikacją – prawa i zgody (pkt 6).
 
-## 5. Integracja i ochrona (D-200, D-241)
-Strona: `kasiadent-prototypy/podstrony/o-mnie.html` (+ `assets/css/o-mnie.css`, `assets/js/galeria.js`); od 4.12.2026 – wariant B. Wpis `podstrony-test/o-mnie.html` w `narzedzia/uslugi.json`: suma SHA-256 zaktualizowana, poprzednia wersja w polu „poprzednie” z kopią w `narzedzia/kopie-przed-o-mnie-b/` (D-241). Odnośniki do O mnie z innych stron bez zmian (D-200). Wycofanie całości integracji – `przenies-o2.py --przywroc`; przywrócenie wersji sprzed wariantu B – z kopii archiwalnej w `narzedzia/kopie-przed-o-mnie-b/`.
+## 5. Integracja i ochrona (D-200, D-241, D-242–D-244)
+Strona: `kasiadent-prototypy/podstrony/o-mnie.html` (+ `assets/css/o-mnie.css`, `assets/js/galeria.js`); od 4.12.2026 – wariant B. Blokady w `narzedzia/uslugi.json` (stan 2026-12-04: 24 wpisy zgodne z plikami): `podstrony-test/o-mnie.html` – suma zaktualizowana, poprzednia wersja w polu „poprzednie” z kopią w `narzedzia/kopie-przed-o-mnie-b/` (D-241); `podstrony-test/` i `podstrony/` – `assets/css/o-mnie.css` (D-242; korekta komentarza D-244) oraz `assets/js/galeria.js` (D-243, skrypt dedykowany O mnie). Kopie archiwalne poprzednich wersji: `narzedzia/kopie-przed-o-mnie-b/` i `narzedzia/kopie-przed-k1-k6/`. Uwaga: pliku `podstrony/o-mnie.html` nie ma w rejestrze blokad (rejestr obejmuje kopię testową) – do decyzji właściciela. Odnośniki do O mnie z innych stron bez zmian (D-200). Wycofanie całości integracji – `przenies-o2.py --przywroc`; przywrócenie wersji sprzed wariantu B – z kopii archiwalnej w `narzedzia/kopie-przed-o-mnie-b/`.
 
-## 6. Przed publikacją PL (D-201, D-236)
+## 6. Przed publikacją PL (D-201, D-236, D-246, D-247)
 - Prawa do fotografii (licencja autora zdjęć) – do potwierdzenia.
 - **Zgody na wizerunek:** zasada zaakceptowana (D-236); dokumentacja zgód dla wszystkich osób widocznych na zdjęciach **nie została formalnie potwierdzona – to warunek publikacji** (przy osobie małoletniej – zgoda opiekuna prawnego; RODO, tajemnica lekarska).
 - Fotografie poza repozytorium do czasu potwierdzenia praw i zgód.
 - Galeria i lightbox w testach poziomu C – rzeczywiste Safari (Option+Tab) i czytnik ekranu; w testach wdrożeniowych użyto Edge (Chromium); Chrome nie został wykryty w standardowej lokalizacji.
 - `knowsLanguage` do potwierdzenia; pozostałe zadania przedpublikacyjne bez zmian.
 - Ostrzeżenia akceptowane (D-198 pkt 4) bez zmian.
+- **Testy niewykonane (D-247)** – do audytu przedpublikacyjnego (TE1, TE3, TE4 w `audyt-przedpublikacyjny-pl.md`): Chrome, Firefox, WebKit, Safari; urządzenia dotykowe; czytniki ekranu (VoiceOver, NVDA); walidator HTML; axe-core. Nie oznaczać jako zaliczone.
+- **Lightbox – nieprzetestowane sposoby zamknięcia (D-247):** przycisk X i kliknięcie poza oknem. Zamknięcie klawiszem Escape przetestowano w Edge.
+- **Przenośność generatora (D-246):** stała ścieżka `D:` i `normcase()` – osobne zadanie, pozycja WP11 w audycie.
