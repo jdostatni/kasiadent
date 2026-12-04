@@ -1,7 +1,7 @@
 ---
 title: "Porcelain or composite veneers? How to choose an approach to improving your smile"
 slug: "/en/blog/porcelain-vs-composite-veneers"
-meta_title: "Porcelain or composite veneers? A comparison"
+metaTitle: "Porcelain or composite veneers? A comparison"
 focus_keyword: "porcelain vs composite veneers"
 author: "Katarzyna Dostatnia, dentist"
 status: "English translation approved by practice owner; medical review before publication remains pending"

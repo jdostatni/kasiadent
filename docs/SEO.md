@@ -1,6 +1,6 @@
 # docs/SEO.md – SEO i widoczność w wyszukiwarkach AI: dr KASIA DENT
 
-**Status dokumentu:** specyfikacja SEO zatwierdzona przez właściciela do zapisu w repozytorium (13.11.2026). Dokument nie zastępuje `docs/DECISIONS.md`. Wpisy decyzji powstaną w osobnym zadaniu (`CLAUDE.md`, punkt 5).
+**Status dokumentu:** specyfikacja SEO zapisana w repozytorium (PR #4, 13.11.2026); status poszczególnych pozycji wynika z punktu 1 i rejestru `docs/DECISIONS.md`. Dokument nie zastępuje `docs/DECISIONS.md`. Wpisy decyzji powstaną w osobnym zadaniu (`CLAUDE.md`, punkt 5).
 **Data weryfikacji źródeł:** 13.11.2026. Dokumentacja dostawców zmienia się szybko, więc źródła i terminy weryfikujemy co kwartał (punkt 12.4).
 **Domena kanoniczna:** `https://www.kasiadent.pl/`
 
@@ -8,7 +8,7 @@
 - **Adresy PL/EN:** zatwierdzona mapa `content/docs/URL_MAP_PL_EN.md` (tabela w 4.2) zastępuje wcześniejsze propozycje i sformułowania „DO ZATWIERDZENIA” dotyczące tras. Historyczne przykłady URL w JSON-LD i opisach nie mogą nadpisywać zatwierdzonej mapy; przed implementacją należy używać aktualnych adresów (np. protetyka EN: `/en/services/prosthodontics`).
 - **Siedem usług — równa ekspozycja:** decyzja 182 B / `D-128` wymaga równego priorytetu prezentacji wszystkich siedmiu usług w interfejsie. P1/P2/P3 z rozdziału 8 to **wyłącznie robocze priorytety analizy fraz, pomiaru i kolejności weryfikacji SEO**, a nie ranking usług, kolejność kart, większe kafelki, wyróżnienie wizualne ani ograniczenie jakości optymalizacji innych usług. Wszystkie siedem stron otrzymuje pełne podstawowe SEO.
 - **Profil Firmy w Google:** decyzja 184 B / `D-130` — uruchomienie strony przed pracami nad Profilem Firmy; wcześniejsze wymagania „przed startem” w tym dokumencie są nieaktualne.
-- **Wybór hostingu i poczta:** decyzje 192–198 zatwierdzone w rozmowie, jeszcze niezapisane w rejestrze; Hostido lub porównywalny dostawca do wyboru, publiczny adres `drkasiadent@gmail.com`. Nie oznacza to wyboru konkretnego hostingu.
+- **Wybór hostingu i poczta:** „192–198” to numery decyzji z rozmowy projektowej, a nie identyfikatory rejestru. Ich łączny zakres jest udokumentowany w `D-139` (Hostido lub porównywalny dostawca do wyboru, publiczny adres `drkasiadent@gmail.com`), a `D-140` potwierdza, że hosting nie jest na razie kupowany. Identyfikatory `D-192`–`D-198` w `docs/DECISIONS.md` oznaczają inne decyzje (Blog, Pierwsza wizyta, O mnie). Brzmienie decyzji 192–198 nie jest odtworzone w repozytorium; nie oznacza to wyboru konkretnego hostingu.
 - Pozostałe historyczne wzmianki „DO ZATWIERDZENIA” należy interpretować zgodnie z późniejszymi zatwierdzonymi decyzjami w `docs/DECISIONS.md`, nie jako ponowne otwarcie decyzji.
 
 ## 0. Zasady nadrzędne i oznaczenia
@@ -23,7 +23,7 @@
 - SEO, AEO i GEO **nie gwarantują** pozycji, cytowania ani rekomendacji gabinetu przez wyszukiwarki lub asystentów AI. `robots.txt` **nie jest gwarancją**, że treść nie zostanie wykorzystana do treningu modeli.
 - Dokument nie zmienia zatwierdzonych polskich tekstów strony, nagłówków H1–H6, wyglądu ani funkcjonalności i nie upoważnia do implementacji strony, publikacji, instalacji narzędzi ani konfiguracji kont.
 
-## 1. Decyzje zatwierdzone przez właściciela (wiążące)
+## 1. Ustalenia SEO i ich status wobec rejestru
 | Obszar | Decyzja |
 |---|---|
 | Domena główna | `kasiadent.pl` |
@@ -32,28 +32,31 @@
 | Adresy absolutne | Canonical, hreflang, `sitemap.xml`, JSON-LD, Open Graph i odnośniki absolutne używają wyłącznie `https://www.kasiadent.pl` |
 | Języki | Wariant A: PL w katalogu głównym `/`, EN pod `/en/`. Polskie adresy bez zmian. Slugi EN są tłumaczone i czytelne. **Pełna mapa slugów EN została zatwierdzona 15.11.2026 w `content/docs/URL_MAP_PL_EN.md`.** Adres `/en/services/prosthetics` jest wyłącznie przykładem ilustracyjnym i nie zatwierdza pozostałej mapy |
 | Wybór języka | Bez automatycznego przekierowania według lokalizacji lub języka przeglądarki jako jedynego sposobu dostępu do wersji językowej |
-| hreflang i canonical | `pl` i `en`; metoda: znaczniki w `<head>`; każda istniejąca para ma wzajemne odnośniki (z odnośnikiem do siebie); każda wersja wskazuje własny canonical (EN nie wskazuje PL); bez hreflang do nieistniejących lub nieopublikowanych tłumaczeń; strona bez odpowiednika nie ma hreflang; `x-default` niewymagany |
+| hreflang i canonical | **Zatwierdzone:** adresy kanoniczne i wersje językowe według mapy URL (D-142, D-070); kontrola canonical i hreflang przed publikacją (D-048). **Propozycja (SEO-D6-B, bez potwierdzonej akceptacji):** kody `pl` i `en`; metoda: znaczniki w `<head>`; każda istniejąca para ma wzajemne odnośniki (z odnośnikiem do siebie); każda wersja wskazuje własny canonical (EN nie wskazuje PL); bez hreflang do nieistniejących lub nieopublikowanych tłumaczeń; strona bez odpowiednika nie ma hreflang; `x-default` niewymagany |
 | Przekierowania domen | 301, jednym skokiem, bez łańcuchów i pętli, z zachowaniem odpowiadających sobie ścieżek. Obsługa nieistniejących ścieżek zależna od możliwości hostingu (punkt 3.2) |
-| Crawlery AI | Zezwalamy na indeksowanie i wyszukiwanie, ograniczamy wykorzystanie treści do treningu tam, gdzie można te mechanizmy rozdzielić. `robots.txt` ma pięć grup (punkt 5.2) |
-| Google-Extended | **Dopuszczony** jako świadomie zatwierdzony wyjątek od polityki ograniczania treningu. Obejmuje zastosowania treningowe i uziemianie odpowiedzi Gemini (punkt 11.2a). Bez obietnic cytowania |
-| AIPREF | **Odroczony.** Token `__usage_ai-training` nie jest częścią produkcyjnego `robots.txt`. Mechanizm do ponownej weryfikacji po ustabilizowaniu specyfikacji i polityk dostawców (punkt 11.5) |
-| IndexNow | Odłożony na późniejszy etap. Bez pliku klucza, skryptów i integracji |
-| Metadane | Końcowe meta title i meta description powstaną zbiorczo w osobnym etapie. Metadane z nagłówków plików treści są robocze i niezatwierdzone |
-| Keyword Planner | Eksporty poza publicznym repozytorium. Obszar lokalny: Reda, województwo pomorskie, Polska (deklarowany, niepotwierdzony w plikach CSV). Dalsze badania są rekomendacją, a nie warunkiem etapu metadanych |
-| Mapa fraz | Mapa intencji, priorytety P1/P2/P3 (RTG na P2) i główne przypisanie „licówki Reda" do Stomatologii estetycznej są zatwierdzone. Osobnej zgody wymagają dopiero konkretne zmiany treści, nagłówków lub metadanych |
-| Schema.org | Jeden `WebSite` dla całego serwisu i odrębne `WebPage` dla wersji językowych. Placeholdery tylko w dokumentacji, a w implementacji niezatwierdzone właściwości pomijamy |
-| Okruszki | Trzy warianty: ze stroną `/uslugi`, bez niej i bez znacznika BreadcrumbList. Wybór przy zatwierdzaniu struktury i projektu strony |
-| Audyt AI | Zestaw pełny: 45 pytań. Zestaw podstawowy: 13 pytań. Bez automatyzacji płatnymi API |
+| Crawlery AI | **Propozycja (SEO-D6-B):** zezwalamy na indeksowanie i wyszukiwanie, ograniczamy wykorzystanie treści do treningu tam, gdzie można te mechanizmy rozdzielić. `robots.txt` ma pięć grup (punkt 5.2). **Otwarte:** ostateczna forma `robots.txt` wymaga decyzji właściciela (punkt 17.1) |
+| Google-Extended | **Propozycja (SEO-D6-B):** dopuszczenie jako świadomy wyjątek od polityki ograniczania treningu. Obejmuje zastosowania treningowe i uziemianie odpowiedzi Gemini (punkt 11.2a). Bez obietnic cytowania. **Otwarte:** decyzja właściciela |
+| AIPREF | **Propozycja (SEO-D6-B): odroczony.** Token `__usage_ai-training` nie jest częścią produkcyjnego `robots.txt`. Mechanizm do ponownej weryfikacji po ustabilizowaniu specyfikacji i polityk dostawców (punkt 11.5). **Otwarte:** decyzja właściciela |
+| IndexNow | **Propozycja (SEO-D6-B):** odłożony na późniejszy etap. Bez pliku klucza, skryptów i integracji. **Otwarte:** decyzja właściciela |
+| Metadane | Metadane PL wszystkich 17 stron są zatwierdzone w rejestrze (punkt 7.2); końcowa weryfikacja wdrożenia przed publikacją. Metadane EN – na etapie wersji angielskiej |
+| Keyword Planner | Eksporty poza publicznym repozytorium. Obszar lokalny: Reda, województwo pomorskie, Polska (deklarowany, niepotwierdzony w plikach CSV). Dalsze badania są rekomendacją, a nie warunkiem etapu metadanych. **Rekomendacja (SEO-D6-B, bez wpisu w rejestrze)** |
+| Mapa fraz | **Zatwierdzone (D-128):** wszystkie siedem usług z równym priorytetem; P1/P2/P3 nie są rankingiem usług (zob. aktualizację spójności na początku dokumentu). **Propozycja (SEO-D6-B, bez potwierdzonej akceptacji):** mapa intencji, roboczy podział P1/P2/P3 (RTG na P2) i główne przypisanie „licówki Reda" do Stomatologii estetycznej. Osobnej zgody wymagają konkretne zmiany treści, nagłówków lub metadanych |
+| Schema.org | **Zatwierdzone:** typ `WebSite` (`content/docs/DECISIONS_1-55.md`, pkt 11). **Propozycja (SEO-D6-B):** jeden `WebSite` dla całego serwisu i odrębne `WebPage` dla wersji językowych. Placeholdery tylko w dokumentacji, a w implementacji niezatwierdzone właściwości pomijamy |
+| Okruszki | Zatwierdzone (D-205): „Start › Usługi › Nazwa usługi”, „Start › Nazwa strony”, „Start › Blog › Tytuł artykułu”. Znacznik BreadcrumbList zgodny z widoczną nawigacją (punkt 7.3) |
+| Audyt AI | **Propozycja (SEO-D6-B):** zestaw pełny: 45 pytań; zestaw podstawowy: 13 pytań. Bez automatyzacji płatnymi API. **Otwarte:** zakres i harmonogram audytu wymagają decyzji właściciela (punkt 17.3) |
 
-Wpisy w `docs/DECISIONS.md` (kolejne identyfikatory) powstaną po zatwierdzeniu tego dokumentu, w osobnym zadaniu.
+**Stan wobec rejestru (aktualizacja SEO-3, 2026-12-04):** wpisy SEO-3 zapisano jako D-202–D-206 w `docs/DECISIONS.md`. Pozycje SEO-D6-B mają trzy różne statusy (SEO-D6-B, bez nowych wpisów):
+- **Zatwierdzone, z podstawą w obowiązujących decyzjach:** typ `WebSite` (1-55, pkt 11); adresy kanoniczne i wersje językowe według mapy URL (D-142, D-070); kontrola canonical i hreflang przed publikacją (D-048); równa ekspozycja siedmiu usług, bez rankingu z P1–P3 (D-128); okruszki (D-205); metadane PL (punkt 7.2).
+- **Propozycje bez potwierdzonej akceptacji właściciela:** polityka crawlerów i pięć grup `robots.txt`; metoda hreflang, kody `pl`/`en`, `x-default`; model `WebPage`; Keyword Planner jako rekomendacja; mapa intencji i roboczy podział P1–P3; przypisanie „licówki Reda”; audyt AI (45 i 13 pytań); `llms.txt` (domyślnie nie tworzymy).
+- **Otwarte kwestie wymagające decyzji właściciela:** ostateczna forma `robots.txt`; Google-Extended; odroczenie AIPREF; odroczenie IndexNow; zakres i harmonogram audytu AI.
 
 ## 2. Dane podmiotu (NAP) i Profil Firmy w Google
-- **Źródło NAP:** zatwierdzony plik `kontakt_pl.md` (nazwa, adres, telefon, e-mail, godziny). Dane w identycznej formie w stopce, na stronie Kontakt, w JSON-LD, w Profilu Firmy i w katalogach. Pliki treści są dziś poza repozytorium (punkt 16).
+- **Źródło NAP:** zatwierdzony plik `kontakt_pl.md` (nazwa, adres, telefon, e-mail, godziny). Dane w identycznej formie w stopce, na stronie Kontakt, w JSON-LD, w Profilu Firmy i w katalogach. Zatwierdzone pliki treści znajdują się w repozytorium (`content/*_pl.md`, `content/*_en.md`); generatory korzystają z nich zgodnie z D-186 i D-193, a ich hierarchia źródeł pozostaje bez zmian (punkt 16).
 - **Rozbieżności do rozstrzygnięcia przed publikacją:** (a) e-mail — **rozstrzygnięte (aktualizacja 2026-11-22):** obowiązuje `drkasiadent@gmail.com` (decyzja 54); adres jest identyczny w `kontakt_pl.md`, `kontakt_en.md`, `pierwsza-wizyta_pl.md` i `pierwsza-wizyta_en.md`; (b) jednolity zapis nazwy i adresu.
 - **Profil Firmy [POTWIERDZONE]:** nazwa odzwierciedla rzeczywistą nazwę używaną w lokalu i na stronie, bez dodatków (hasła, godziny, telefon, adres www, opis usług); adres rzeczywisty; kategorie: jak najmniej, jak najbardziej szczegółowe i opisujące czym firma *jest*; opis bez linków, promocji i cen; jedna firma w jednej lokalizacji ma jeden profil; lekarz może mieć własny profil, jeśli jest osobą publicznie dostępną w zweryfikowanej lokalizacji w podanych godzinach, a przy kilku praktykach w jednym miejscu profil lekarza używa wyłącznie jego imienia i nazwiska ([wytyczne](https://support.google.com/business/answer/3038177)).
 - **DO ZATWIERDZENIA:** czy Profil Firmy istnieje i kto go prowadzi; czy jeden profil, czy także profil lekarza; kategorie; zdjęcia (bez wizerunku pacjentów, `CLAUDE.md` punkt 6).
 - **[PRAKTYKA]** Opinii nie kupujemy ani nie selekcjonujemy, a odpowiedzi na opinie nie ujawniają, że ktoś jest pacjentem (tajemnica lekarska, punkt 10.3). Zasady Google dotyczące opinii: do sprawdzenia w aktualnej polityce (nie weryfikowano).
-- **Mapa:** zatwierdzony link do Map Google w `kontakt_pl.md` jako odnośnik. Osadzenie mapy to zewnętrzna integracja (`DESIGN.md`), więc wymaga decyzji. Telefon jako odnośnik `tel:`, dane kontaktowe jako tekst HTML.
+- **Mapa:** zatwierdzony link do Map Google w `kontakt_pl.md` jako odnośnik. Osadzenie interaktywnej mapy Google na stronie Kontakt jest zatwierdzone (D-105; wariant A z D-177: bez dodatkowego kliknięcia, `loading="lazy"`) pod warunkiem pozytywnej weryfikacji prawnej (D-177 pkt 2–3, D-182 pkt 5). Lazy loading nie rozstrzyga kwestii RODO; jeżeli weryfikacja wykaże potrzebę zgody przed załadowaniem mapy, wymaga to odrębnej akceptacji właściciela. Przycisk „Wyznacz trasę” (D-119) to odrębny element: otwiera Google Maps w nowej karcie. Osadzenia nie implementujemy w tym dokumencie. Telefon jako odnośnik `tel:`, dane kontaktowe jako tekst HTML.
 
 ## 3. Domena, hosting i przekierowania
 
@@ -161,7 +164,7 @@ Poniższa tabela odzwierciedla **zatwierdzony** plik `content/docs/URL_MAP_PL_EN
 User-agent: *
 Allow: /
 
-# Google-Extended: DOPUSZCZONY celowo (decyzja właściciela; wyjątek od polityki
+# Google-Extended: propozycja dopuszczenia (decyzja właściciela otwarta; wyjątek od polityki
 # ograniczania treningu; obejmuje trening Gemini i uziemianie w Gemini Apps).
 User-agent: Google-Extended
 Allow: /
@@ -176,13 +179,13 @@ Disallow: /
 User-agent: meta-externalagent
 Disallow: /
 
-# Sygnał AIPREF: odroczony (docs/SEO.md, punkt 11.5)
+# Sygnał AIPREF: propozycja odroczenia (docs/SEO.md, punkt 11.5)
 
 Sitemap: https://www.kasiadent.pl/sitemap.xml
 ```
 **Objaśnienia:**
 - Wyszukiwarki (`Googlebot`, `Bingbot`), roboty wyszukiwania AI (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `meta-webindexer`) i roboty działające na żądanie użytkownika korzystają z grupy `*`. Osobne grupy `Allow: /` są zbędne.
-- **Jawna grupa `Google-Extended` zostaje**, bo dokumentuje świadomą decyzję i chroni ją przed przyszłymi zmianami ogólnych reguł. **[POTWIERDZONE]** Google planuje po wdrożeniu wspólnego sygnału AIPREF traktować brak jawnej reguły `Google-Extended` przy zakazie treningu jak zablokowany `Google-Extended` ([blog Google, 30.10.2026](https://developers.google.com/search/blog/2026/10/ai-training-control)).
+- **Jawna grupa `Google-Extended` zostaje (propozycja, decyzja właściciela otwarta)**, bo dokumentowałaby proponowaną decyzję i chroniłaby ją przed przyszłymi zmianami ogólnych reguł. **[POTWIERDZONE]** Google planuje po wdrożeniu wspólnego sygnału AIPREF traktować brak jawnej reguły `Google-Extended` przy zakazie treningu jak zablokowany `Google-Extended` ([blog Google, 30.10.2026](https://developers.google.com/search/blog/2026/10/ai-training-control)).
 - Nazwy robotów i ich role **[POTWIERDZONE]**: `OAI-SearchBot` (wyszukiwanie ChatGPT), `GPTBot` (trening; „wyłączenie oznacza, że treść nie powinna być używana do treningu"), `ChatGPT-User` (na żądanie użytkownika, `robots.txt` może nie obowiązywać) ([OpenAI](https://developers.openai.com/api/docs/bots)); `PerplexityBot` (wyniki, nie trening), `Perplexity-User` (zasadniczo ignoruje `robots.txt`) ([Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)); `Claude-SearchBot`, `Claude-User`, `ClaudeBot` (trening) ([Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)); `Meta-WebIndexer` (wyszukiwanie Meta AI), `Meta-ExternalAgent`, `Meta-ExternalFetcher` ([Meta](https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers)); `Google-Extended` ([Google](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers)); `Bingbot` (nazwa wynika z komunikatów Microsoftu o preferencjach AI).
 - **Meta-ExternalAgent:** Meta opisuje go jako crawler treningowy i indeksujący na potrzeby produktów. Wyszukiwanie Meta AI obsługuje `Meta-WebIndexer`. Skutek blokady `Meta-ExternalAgent` dla innych produktów Meta nie jest opisany, więc nie zakładamy, że nie ma wpływu na wyszukiwanie.
 - Nie ujęto robotów, których nie weryfikowano w tej analizie (m.in. Common Crawl, Applebot-Extended, ByteDance). Czy je dodać: punkt 17.3.
@@ -191,7 +194,7 @@ Sitemap: https://www.kasiadent.pl/sitemap.xml
 
 ### 5.3 `sitemap.xml`
 - **[POTWIERDZONE]** Format XML, UTF-8, adresy bezwzględne, do 50 000 adresów i 50 MB na plik; tylko adresy kanoniczne; Google ignoruje `<priority>` i `<changefreq>`, a `<lastmod>` uwzględnia, gdy jest konsekwentnie i wiarygodnie prawdziwy; sitemapa w katalogu głównym, zgłoszona w Search Console i linią `Sitemap:`; zgłoszenie to wskazówka, a nie gwarancja ([Google](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)). **[POTWIERDZONE]** Bing: sitemapy to fundamentalny sygnał pokrycia, `lastmod` ma odzwierciedlać rzeczywistą zmianę treści (ISO 8601 z godziną) ([Bing](https://blogs.bing.com/webmaster/2025/7/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search/)).
-- **Projekt:** jedna sitemapa `https://www.kasiadent.pl/sitemap.xml` dla opublikowanych stron PL i EN. Adnotacje hreflang są w `<head>`, a nie w sitemapie (zatwierdzona metoda). **Domena dodatkowa i nieopublikowane tłumaczenia nie występują w sitemapie.** Strony `noindex` i przekierowane nie trafiają do sitemapy.
+- **Projekt:** jedna sitemapa `https://www.kasiadent.pl/sitemap.xml` dla opublikowanych stron PL i EN. Adnotacje hreflang są w `<head>`, a nie w sitemapie (metoda hreflang otwarta, punkt 1). **Domena dodatkowa i nieopublikowane tłumaczenia nie występują w sitemapie.** Strony `noindex` i przekierowane nie trafiają do sitemapy.
 - **Placeholderów nie publikujemy w XML.** Poniżej rozróżniamy szablon dokumentacyjny od poprawnego pliku produkcyjnego.
 
 **Szablon dokumentacyjny (NIE do publikacji; wartości w nawiasach kwadratowych są objaśnieniem):**
@@ -222,7 +225,7 @@ Sitemap: https://www.kasiadent.pl/sitemap.xml
 </urlset>
 ```
 Lista adresów w pliku produkcyjnym obejmuje wyłącznie opublikowane strony (adresy z zatwierdzonej mapy). Przykładowa data w powyższym opisie nie jest wartością do skopiowania. Brak `<lastmod>` jest poprawny, a niewiarygodny `lastmod` jest gorszy niż jego brak.
-- `lastmod` zmieniamy przy istotnej zmianie treści, a nie przy zmianie roku w stopce. Sposób utrzymania pliku bez kroku budowania (ręcznie lub prostym skryptem, który jest narzędziem wymagającym zgody, `CLAUDE.md` punkt 3): DO ZATWIERDZENIA (punkt 17.2).
+- `lastmod` zmieniamy przy istotnej zmianie treści, a nie przy zmianie roku w stopce. Sposób utrzymania pliku bez kroku budowania: zgodnie z D-045, D-056 i D-206 osobny skrypt Python uruchamiany przy przygotowaniu strony do publikacji i przy aktualizacjach; brak obowiązkowego kroku budowania (`CLAUDE.md` punkt 3). Realizacja techniczna na późniejszym etapie (punkt 17.4).
 
 ### 5.4 Canonical
 - **[POTWIERDZONE]** Metody od najsilniejszej: przekierowanie 301, `rel="canonical"`, sitemapa. Strona kanoniczna ma canonical do siebie. Adresy bezwzględne. Nie używać `robots.txt` ani `noindex` do wyboru wersji kanonicznej. Nie podawać różnych adresów kanonicznych różnymi metodami ([Google](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)).
@@ -241,7 +244,7 @@ Lista adresów w pliku produkcyjnym obejmuje wyłącznie opublikowane strony (ad
 
 ### 6.1 Zasady
 - **[POTWIERDZONE]** Adnotacje hreflang można podać w `<head>`, w nagłówku HTTP lub w sitemapie. Google traktuje metody równoważnie. Każda wersja wymienia siebie i pozostałe, a zestaw jest identyczny na każdej wersji. Adresy w pełni kwalifikowane. Wymagane są linki zwrotne. Kody: ISO 639-1 języka, opcjonalnie region. `x-default` to strona zapasowa dla języków spoza zestawu (np. strona wyboru języka). Google nie używa atrybutu `lang` do wyboru języka. Wersje z nieprzetłumaczoną treścią główną są duplikatami ([Google](https://developers.google.com/search/docs/specialty/international/localized-versions)).
-- **Zatwierdzone zasady:** kody `pl` i `en`; metoda: `<head>`; każda istniejąca para ma wzajemne odnośniki (z odnośnikiem do siebie); canonical własny; brak hreflang do nieopublikowanych tłumaczeń; strona bez odpowiednika nie ma hreflang; `x-default` niewymagany.
+- **Propozycje (SEO-D6-B, bez potwierdzonej akceptacji właściciela):** kody `pl` i `en`; metoda: `<head>`; każda istniejąca para ma wzajemne odnośniki (z odnośnikiem do siebie); canonical własny; brak hreflang do nieopublikowanych tłumaczeń; strona bez odpowiednika nie ma hreflang; `x-default` niewymagany. Podstawę zatwierdzoną stanowią adresy kanoniczne (D-142) i kontrola przed publikacją (D-048).
 - Wybór języka przez użytkownika: widoczny przełącznik języka (element interfejsu, punkt 16) i brak automatycznego przekierowania według lokalizacji lub języka przeglądarki jako jedynej drogi.
 
 ### 6.2 Przykłady (adres `/en/services/prosthetics` jest przykładem ilustracyjnym i nie zatwierdza mapy slugów EN)
@@ -283,10 +286,23 @@ Nie dodajemy `x-default`. Strona bez odpowiednika (np. Blog bez tłumaczenia) ni
 Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przeskoków. Nagłówki opisują treść i nie służą do stylowania (`DESIGN.md`). Zatwierdzonych nagłówków nie zmieniamy pod kątem fraz (punkt 8.2).
 
 ### 7.2 Meta title i meta description
-- **Końcowe meta title i meta description nie zostały zatwierdzone** i powstaną zbiorczo w osobnym etapie, po zatwierdzeniu wszystkich treści usług, struktury URL i docelowej mapy fraz. **Nie tworzymy ich w tym dokumencie.** Metadane z nagłówków plików treści są robocze (punkt 8.2).
+- **Stan metadanych PL (wg rejestru, 2026-12-04):** zatwierdzone są `metaTitle` i `metaDescription` wszystkich 17 stron PL:
+  - Start: D-141 (klucze ujednolicone do `metaTitle`/`metaDescription` decyzją D-202);
+  - Usługi (strona zbiorcza): D-164;
+  - Endodoncja mikroskopowa: D-151 (akceptacja P2.0), D-154 pkt 2;
+  - Stomatologia zachowawcza i Protetyka: D-152, D-154 pkt 2;
+  - Stomatologia estetyczna i Profilaktyka: D-157, D-158;
+  - Stomatologia dziecięca i Diagnostyka RTG: D-160, D-162;
+  - Kontakt: D-173, D-178;
+  - Cennik: D-183;
+  - Blog (strona zbiorcza) i Pierwsza wizyta: D-192;
+  - O mnie: D-196;
+  - trzy artykuły blogowe: D-192 pkt 1 (opisy zatwierdzone w BP1).
+- **Metadane oczekujące na potwierdzenie (PL):** brak. **Metadane brakujące (PL):** brak. **Strony PL istniejące w repozytorium:** 17, wszystkie z zatwierdzonymi metadanymi (zestawienie powyżej). **Strony PL jeszcze do opracowania:** polityka prywatności i cookies (D-004: projekt do weryfikacji prawnej) oraz strona 404 (D-044). Ich treści ani metadanych ten dokument nie tworzy. Wersje EN są poza tym zestawieniem i czekają na etap wersji angielskiej (D-169).
+- Zmiana wartości metadanych wymaga osobnej zgody. Końcowa weryfikacja poprawności wdrożenia metadanych przed publikacją pozostaje obowiązkowa (punkt 12.2, punkt 17.1).
 - **[POTWIERDZONE]** Tytuł jest opisowy, unikalny, zwięzły, bez powtarzania słów i upychania fraz; Google może go przepisać ([title link](https://developers.google.com/search/docs/appearance/title-link)). Opis to krótkie, dokładne streszczenie, unikalne dla strony, bez list słów kluczowych ([snippet](https://developers.google.com/search/docs/appearance/snippet)). Limitu długości nie ma, a wynik jest skracany do szerokości urządzenia.
 - **[PRAKTYKA]** „Reda" w tytule jeden raz; nazwa gabinetu na końcu; opis streszcza zatwierdzony zakres, bez ocen jakości, obietnic skuteczności i cen. Orientacyjna długość 50–60 znaków pochodzi z praktyki SEO, a nie z wymagań Google (**[HIPOTEZA]**).
-- Proces: propozycja w układzie „obecne robocze, propozycja, uzasadnienie danymi", zatwierdzenie zbiorcze. Dotychczasowe dane Keyword Plannera wystarczają do przygotowania pierwszej propozycji.
+- **Proces (wzorzec dla przyszłych stron PL i wersji EN):** propozycja w układzie „obecne robocze, propozycja, uzasadnienie danymi”, a następnie akceptacja właściciela. Zgodnie z D-073 każda podstrona ma osobną akceptację. **Etap pierwszej propozycji metadanych dla 17 istniejących stron PL został zakończony** (zatwierdzenia w zestawieniu powyżej). Dane Keyword Plannera z 13.11.2026 pozostają dostępnym materiałem do przyszłych propozycji.
 
 ### 7.3 Okruszki nawigacyjne, `/uslugi` i BreadcrumbList
 `/uslugi` nie ma zatwierdzonego pliku treści i nie zakładamy go jako gotowej strony. **Nowej podstrony nie tworzymy bez zatwierdzenia.**
@@ -301,7 +317,7 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
 | Wymaga | zatwierdzonej strony `/uslugi` i `/en/services` oraz zatwierdzonego wyglądu okruszków | zatwierdzonego wyglądu okruszków; „Usługi" w menu musi mieć cel | – |
 | Ryzyko | nowa podstrona wymaga zatwierdzonej treści | segment `/uslugi` w adresie bez strony nadrzędnej | brak (znacznik nie jest wymagany) |
 
-- Widoczne okruszki to element interfejsu niewymieniony w `DESIGN.md`, więc ich wygląd wymaga osobnej decyzji. **Znacznik i widoczna nawigacja muszą być zgodne.** Wybór wariantu następuje podczas zatwierdzania struktury i projektu strony. Do czasu decyzji stosujemy wariant 3. Przykłady JSON-LD: punkt 9.5.
+- Widoczne okruszki nie są wymienione w `DESIGN.md`; ich wygląd został zatwierdzony w projektach podstron (np. D-145, D-164, D-191) i nie jest zmieniany przez D-205. **Znacznik i widoczna nawigacja muszą być zgodne.** Zasady okruszków są zatwierdzone (D-205): „Start › Usługi › Nazwa usługi” dla podstron usług, „Start › Nazwa strony” dla pozostałych zatwierdzonych stron drugiego poziomu i „Start › Blog › Tytuł artykułu” dla artykułów. Znacznik BreadcrumbList musi odpowiadać tej widocznej nawigacji. Wzorca nie rozszerzamy na strony bez zatwierdzonych okruszków. Przykłady JSON-LD: punkt 9.5.
 
 ### 7.4 Linkowanie wewnętrzne
 - Start linkuje do siedmiu usług (zatwierdzone kafelki), Pierwszej wizyty i Kontaktu. Strony usług linkują do Cennika (adres strony; odnośniki do kotwic kategorii – nie na tym etapie, D-184), Pierwszej wizyty i Kontaktu.
@@ -320,10 +336,10 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
 
 ### 8.2 Zatwierdzone teksty i nagłówki a robocze metadane
 - **Zatwierdzone** są teksty stron oraz ich nagłówki (H1–H6) z zatwierdzonych plików treści. Pozostają bez zmian (`CLAUDE.md`, punkt 1).
-- **Robocze (niezatwierdzone) są metadane** `metaTitle` i `metaDescription` z nagłówków plików treści (pochodzą z dokumentu źródłowego). Służą wyłącznie jako materiał porównawczy. **Końcowe meta title i meta description nie zostały jeszcze zatwierdzone** i powstaną zbiorczo w późniejszym etapie (punkt 7.2).
+- **Metadane PL są zatwierdzone** (punkt 7.2; wartości ustalone w D-141–D-196). Metadane EN pozostają do uzupełnienia na etapie wersji angielskiej. Mapa słów kluczowych nie zmienia zatwierdzonych metadanych.
 - **Mapa słów kluczowych jest dokumentem analitycznym.** Nie jest zatwierdzonym tekstem, nagłówkiem, meta title ani meta description i **nie upoważnia do automatycznej zmiany żadnej treści.** Propozycje zmian zgłaszamy pojedynczo jako rekomendacje w `docs/REVIEW.md` (strona, element, obecne brzmienie, propozycja, uzasadnienie, status). Każda wymaga osobnego zatwierdzenia właściciela.
-- **Stan fraz w zatwierdzonych tekstach** (obserwacja, bez propozycji zmian): „dentysta" jako rzeczownik nie występuje w treści żadnej podstrony. Nie występują także „plomba", „protezy zębowe", „korony zębowe", „dentysta dziecięcy", „stomatolog dziecięcy", „dentysta dla dzieci", „koło Redy". H1 Startu: „Gabinet stomatologiczny dr KASIA DENT w Redzie". Występują m.in. „w Redzie" na stronach usług, „leczenie kanałowe pod mikroskopem", „licówki", „bonding", „wybielanie zębów", „mosty protetyczne", „skaling", „piaskowanie", „higienizacja", „rentgen" (tylko Diagnostyka RTG).
-- **Robocze meta title a fraza „dentysta Reda":** fraza „dentysta Reda" występuje obecnie tylko w roboczych meta title O mnie i Kontakt. Stomatologia dziecięca ma w roboczym meta title „Dentysta dla dzieci Reda", czyli inną frazę.
+- **Stan fraz w zatwierdzonych tekstach** (obserwacja, bez propozycji zmian): „dentysta” występuje w treści artykułu „Leczenie kanałowe – czego się spodziewać?” (`blog-leczenie-kanalowe-czego-sie-spodziewac_pl.md`, l. 34: „Dentysta może wtedy…”) oraz w metadanych kilku stron (punkt 8.2 poniżej). Nie występują także „plomba", „protezy zębowe", „korony zębowe", „dentysta dziecięcy", „stomatolog dziecięcy", „koło Redy”. Fraza „dentysta dla dzieci” występuje wyłącznie w metaTitle Stomatologii dziecięcej. H1 Startu: „Gabinet stomatologiczny dr KASIA DENT w Redzie". Występują m.in. „w Redzie" na stronach usług, „leczenie kanałowe pod mikroskopem", „licówki", „bonding", „wybielanie zębów", „mosty protetyczne", „skaling", „piaskowanie", „higienizacja", „rentgen" (tylko Diagnostyka RTG).
+- **Metadane a fraza „dentysta Reda”:** fraza „dentysta Reda” występuje w metadanych (metaTitle lub metaDescription) stron Cennik, Kontakt, O mnie oraz Start (`strona-glowna_pl.md`). Stomatologia dziecięca ma w zatwierdzonym metaTitle „Dentysta dla dzieci Reda”, czyli inną frazę. Stan treści i metadanych nie zmienia się bez osobnej zgody.
 - Brak frazy w tekście nie oznacza zmiany. Dwie drogi: pozostawić tekst i polegać na synonimach oraz sygnałach lokalnych albo zgłosić osobną propozycję zmiany do zatwierdzenia.
 
 ### 8.3 Wyniki badania Google Keyword Planner z 13.11.2026 (podsumowanie)
@@ -357,7 +373,7 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
 
 **Wnioski (ostrożne):** tylko ogólne frazy z „Reda" mają mierzalny wolumen. Frazy usługowe z „Reda" są rzadkie lub bez danych. Krajowe zainteresowanie tematami usług jest duże i nie jest popytem na gabinet w Redzie. Rozdzielczość danych lokalnych jest zbyt niska, by różnicować strony usług. Frazy o NFZ (gabinet jest wyłącznie prywatny), nazwiska innych lekarzy oraz ulice i sklepy z okolicy są poza strategią.
 
-### 8.4 Mapa intencji i fraz (zatwierdzona; zmiany treści, nagłówków i metadanych tylko za osobną zgodą)
+### 8.4 Mapa intencji i fraz (propozycja, bez potwierdzonej akceptacji; zmiany treści, nagłówków i metadanych tylko za osobną zgodą)
 „(+)" oznacza frazy dodane w analizie.
 
 | Podstrona (adres PL) | Główna intencja wyszukiwania | Powiązane frazy | KP (Polska / lokalny) | P |
@@ -389,7 +405,7 @@ Priorytet P1/P2/P3 określa wyłącznie kolejność analiz i weryfikacji SEO, ni
 - **P3 Pierwsza wizyta, O mnie, Blog, `/uslugi`:** treści informacyjne lub marki, bez danych. Rewizja po danych z Search Console.
 
 ### 8.6 Licówki
-- **„Licówki Reda" przypisujemy przede wszystkim do Stomatologii estetycznej.** Nie usuwamy ani nie zmieniamy zatwierdzonych opisów licówek, także w Protetyce, która może wspierać frazę jako strona drugorzędna.
+- **Propozycja (SEO-D6-B, bez potwierdzonej akceptacji): „Licówki Reda" przypisać przede wszystkim do Stomatologii estetycznej.** Nie usuwamy ani nie zmieniamy zatwierdzonych opisów licówek, także w Protetyce, która może wspierać frazę jako strona drugorzędna.
 - Linkowanie: Protetyka linkuje do Stomatologii estetycznej w kontekście licówek (opisowy odnośnik), a Stomatologia estetyczna do Protetyki w kontekście koron i mostów. Identyczny akapit o licówkach na obu stronach pozostaje bez zmian. W Cenniku licówka porcelanowa jest w kategorii Protetyka i nie zmieniamy tego.
 
 ### 8.7 SEO lokalne i AI Search
@@ -422,7 +438,7 @@ Przy przyszłych eksportach zapis zasięgu, języka i sieci robimy w rejestrze w
 ### 9.1 Zasady
 - Poprawność znaczników oceniamy według Schema.org, wymagania Google dla wyników rozszerzonych osobno, a wpływ na wyszukiwarki AI jako hipotezę (punkt 9.2). **Poprawny znacznik nie gwarantuje specjalnego wyglądu wyniku.** **[POTWIERDZONE]** Google nie gwarantuje wyświetlenia funkcji opartych na danych strukturalnych, a znaczniki łamiące zasady mogą skutkować działaniem ręcznym ([Organization](https://developers.google.com/search/docs/appearance/structured-data/organization)).
 - **Wszystkie dane muszą odpowiadać zatwierdzonym treściom gabinetu.** Nie dodajemy niepotwierdzonych kwalifikacji, specjalizacji, opinii, godzin, cen, współrzędnych ani usług.
-- Reprezentacja **serwisu** (`WebSite`, `Dentist`, `Person`) jest jedna dla wszystkich wersji językowych, a reprezentacja **stron** (`WebPage`) jest odrębna dla każdej wersji językowej. JSON-LD zapisany statycznie w HTML, ze stabilnymi identyfikatorami `@id` opartymi na `https://www.kasiadent.pl`.
+- Reprezentacja **serwisu** (`WebSite`, `Dentist`, `Person`) jest jedna dla wszystkich wersji językowych, a reprezentacja **stron** (`WebPage`) jest odrębna dla każdej wersji językowej (model: propozycja, SEO-D6-B). JSON-LD zapisany statycznie w HTML, ze stabilnymi identyfikatorami `@id` opartymi na `https://www.kasiadent.pl`.
 - **Zasada dotycząca placeholderów.** Placeholdery typu `[DO ZATWIERDZENIA …]` i `[DO POTWIERDZENIA …]` służą **wyłącznie dokumentacji**. **Podczas implementacji niezatwierdzone właściwości należy pominąć w całości**, a nie publikować w produkcyjnym JSON-LD tekstów zastępczych ani pustych wartości. Węzeł lub właściwość pojawia się w znaczniku dopiero po zatwierdzeniu danych i musi zgadzać się z widoczną treścią. **Niezatwierdzone pola opcjonalne pomijamy.**
 - **`WebPage.name`** może pochodzić z zatwierdzonej nazwy strony (np. zatwierdzony nagłówek lub nazwa usługi) i nie zależy od końcowego meta title. W przykładach 9.5 zapis `[zatwierdzona nazwa strony]` oznacza miejsce na taką nazwę. Jeśli zatwierdzonej nazwy brak, właściwość `name` pomijamy.
 - Dane źródłowe: NAP z `kontakt_pl.md`, fakty o lekarzu z `o-mnie_pl.md`. Użycie każdego pola: DO ZATWIERDZENIA (punkt 9.6).
@@ -445,7 +461,7 @@ Schema.org: wersja robocza 30.1 (odczyt 13.11.2026).
 - `aggregateRating` i `review` dla własnego gabinetu (**[POTWIERDZONE]** w dokumentacji Google zalecane dla serwisów oceniających *inne* firmy).
 - `FAQPage` jako sposób na wyniki rozszerzone (**[POTWIERDZONE]** nie występuje w galerii). Sekcje pytań i odpowiedzi mogą istnieć jako zwykła treść.
 - `inLanguage` w typie `Service` i `WebSite`, `availableService` w `Dentist`, `offers` i `priceRange` (ceny są orientacyjne), `medicalSpecialty` i `MedicalProcedure` bez zatwierdzenia, `potentialAction` rezerwacji (rezerwacja online IQDental jest planowana na przyszłość, `DESIGN.md`).
-- Znaczników opisujących treści, których nie ma na stronie. `BreadcrumbList` bez rzeczywistej nawigacji (punkt 7.3).
+- Znaczników opisujących treści, których nie ma na stronie. `BreadcrumbList` bez rzeczywistej nawigacji (punkt 7.3). Dane BreadcrumbList odpowiadają zatwierdzonej widocznej ścieżce (D-205).
 
 ### 9.4 Identyfikatory `@id`
 Typy: `Dentist`, `Person`, `Service`, `BreadcrumbList` (po decyzji z punktu 7.3), `WebSite` i ewentualnie `Organization` (nadmiarowy, gdy `Dentist` jest podmiotem gabinetu), `BlogPosting` na późniejszym etapie.
@@ -547,7 +563,6 @@ Wartości `[DO ZATWIERDZENIA …]`, `[DO POTWIERDZENIA …]` i `[zatwierdzona na
       "@type": "Dentist",
       "@id": "https://www.kasiadent.pl/#gabinet",
       "name": "dr KASIA DENT",
-      "url": "https://www.kasiadent.pl/en/",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "[DO ZATWIERDZENIA – z kontakt_pl.md]",
@@ -567,7 +582,7 @@ Wartości `[DO ZATWIERDZENIA …]`, `[DO POTWIERDZENIA …]` i `[zatwierdzona na
   ]
 }
 ```
-(Adres w węźle `Dentist` na stronie EN pochodzi z tego samego zatwierdzonego źródła co na stronie PL. Właściwość `url` w `Dentist` na stronie EN wskazuje wersję EN strony głównej tylko wtedy, gdy właściciel tak zdecyduje; w przeciwnym razie pozostaje `https://www.kasiadent.pl/`, co jest DO ZATWIERDZENIA.)
+(Adres w węźle `Dentist` na stronie EN pochodzi z tego samego zatwierdzonego źródła co na stronie PL. Właściwość `url` została pominięta w węźle `Dentist` na stronie EN, ponieważ jej wartość nie jest zatwierdzona (punkt 9.1); wybór wartości pozostaje otwartą kwestią wersji angielskiej (punkt 17.2).)
 
 **Podstrona usługi PL (Protetyka):**
 ```json
@@ -672,19 +687,19 @@ Wskazuję **obszary do sprawdzenia**, a nie wnioski prawne: informowanie o świa
 - **Rozdzielamy cztery role:** (1) indeksowanie przez tradycyjne wyszukiwarki, (2) crawlery wyszukiwania asystentów AI, (3) crawlery treningowe, (4) pobieranie treści na żądanie użytkownika. **Nie zakładamy**, że blokada treningu blokuje wyszukiwanie. **Wyjątek `Google-Extended`**, który obejmuje trening i uziemianie w Gemini Apps (dopuszczony decyzją właściciela, punkt 11.2a). Nie przypisujemy platformie mechanizmu, którego dostawca oficjalnie nie opisał.
 - Google AI Overviews i AI Mode oraz Gemini są osobnymi powierzchniami. Treść tworzymy dla pacjentów, nie „dla AI". Bez osobnych wersji pod AI i bez dzielenia treści.
 
-### 11.2 Role mechanizmów i polityka (zatwierdzona zasada)
+### 11.2 Role mechanizmów i polityka (propozycja, bez potwierdzonej akceptacji; SEO-D6-B)
 | Rola | Roboty | Polityka |
 |---|---|---|
 | 1. Tradycyjne wyszukiwarki | `Googlebot`, `Bingbot` | dopuszczone (grupa `*`) |
 | 2. Wyszukiwanie asystentów AI | `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Meta-WebIndexer` | dopuszczone (grupa `*`) |
 | 3. Trening | `GPTBot`, `ClaudeBot`, `Meta-ExternalAgent` | ograniczone (`Disallow: /`) |
-| 3a. Trening i uziemianie (Google) | `Google-Extended` | **dopuszczony** (jawna grupa; świadomy wyjątek) |
+| 3a. Trening i uziemianie (Google) | `Google-Extended` | **propozycja: dopuszczony** (jawna grupa; świadomy wyjątek; decyzja właściciela otwarta) |
 | 4. Na żądanie użytkownika | `ChatGPT-User`, `Perplexity-User`, `Claude-User`, `Meta-ExternalFetcher`, `Google-Agent`, `Google-GeminiNotebook` | dopuszczone (grupa `*`); część ignoruje `robots.txt` |
 
 ### 11.2a Wyjątek: Google-Extended
 - **[POTWIERDZONE]** Token `Google-Extended` dotyczy łącznie: (1) zastosowań **treningowych** (trenowanie przyszłych generacji modeli Gemini w Gemini Apps i Vertex AI) oraz (2) **uziemiania** odpowiedzi (dostarczania modelowi treści indeksu Google Search w momencie zapytania w Gemini Apps i Grounding with Google Search w Vertex AI). Nie ma własnego user-agenta i nie wpływa na Google Search ([Google](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers)).
 - **Sam `Google-Extended` nie rozdziela treningu i uziemiania.** Nie można więc dopuścić uziemiania w Gemini Apps i jednocześnie zabronić treningu tym tokenem.
-- **Dopuszczenie jest świadomie zatwierdzonym wyjątkiem** od zasady „ograniczamy trening tam, gdzie można te mechanizmy rozdzielić". Celem jest zwiększenie widoczności gabinetu w Gemini Apps.
+- **Dopuszczenie jest proponowanym, świadomym wyjątkiem** (decyzja właściciela otwarta) od zasady „ograniczamy trening tam, gdzie można te mechanizmy rozdzielić". Celem jest zwiększenie widoczności gabinetu w Gemini Apps.
 - **[POTWIERDZONE]** Google informuje, że witryny jawnie dopuszczające `Google-Extended` kwalifikują się do pojawiania się w odpowiedziach i otrzymywania kliknięć przez uziemianie w Gemini Apps ([blog Google, 30.10.2026](https://developers.google.com/search/blog/2026/10/ai-training-control)). **Dopuszczenie nie gwarantuje cytowania ani rekomendowania gabinetu.**
 
 ### 11.3 Platformy (stan na 13.11.2026)
@@ -704,7 +719,7 @@ Google: Search z niego nie korzysta. Dla pozostałych platform (OpenAI, Microsof
 - **Microsoft (blog z 30.10.2026, [źródło](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/)) [POTWIERDZONE]:** preferencje „AI Training" (`robots.txt`: `User-Agent: __usage_ai-training`; na poziomie strony także `<meta name="Bingbot" content="ai-training:disallow">` lub nagłówek `X-Robots-Tag: Bingbot: ai-training:disallow`, z pierwszeństwem przed `robots.txt`) i „AI Grounding" (tylko na poziomie strony: `<meta name="Bingbot" content="ai-grounding:disallow">` lub nagłówek `X-Robots-Tag: Bingbot: ai-grounding:disallow`; wartości `allow` (domyślna), `disallowextended`, `disallow`; brak ustawienia grounding w `robots.txt`). Terminy: **15.12.2026** (tymczasowe preferencje w Bing Webmaster Tools dla witryn używających NoArchive/NoCache), **1.02.2027** (Microsoft uwzględnia nowe preferencje podczas crawlowania), **1.03.2027** (po tej dacie NoArchive i NoCache nie są czytane jako preferencje), **30.09.2027** (wygasają tymczasowe preferencje). Ustawienia nie zmieniają kwalifikacji do wyników Bing, a „Allow" nie zastępuje blokady Bingbota w `robots.txt`. Trening i uziemianie mają domyślnie wartość Allow. Dla nowej strony bez tagów NoArchive/NoCache nie ma preferencji do migracji. Nie odczytano bezpośrednio powiązanego szkicu IETF z tego wpisu ani FAQ Bing Webmaster Tools.
 - **Anthropic [POTWIERDZONE]:** od 30.10.2026 rozpoznaje maszynowo czytelny sygnał „no AI training", oparty na szkicu IETF, wdrażany „stopniowo i globalnie" (bez opisu składni na stronie pomocy; nazwana reguła `ClaudeBot` ma pierwszeństwo) ([Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)).
 - **Google [POTWIERDZONE jako zamiar, nie jako data wdrożenia]:** zamierza obsługiwać wspólny sygnał (token `__usage_ai-training`) w 2027; **blog Google podaje „w 2027", a strona crawlerów Google „early 2027"**. Istniejące kontrole działają obok niego. Termin traktujemy jako zamiar, a nie datę. Blog nie podaje składni tokenu (podaje ją strona crawlerów). OpenAI, Perplexity i Meta nie wspominają o AIPREF w odczytanej dokumentacji.
-- **AIPREF: wdrożenie odroczone.** Zatwierdzona decyzja: token `__usage_ai-training` nie jest częścią produkcyjnego `robots.txt`, ze względu na niejednoznaczną relację z jawnym `Allow` dla `Google-Extended`. Stan dokumentów **[POTWIERDZONE]** (odczyt 13.11.2026): grupa robocza IETF `aipref` jest aktywna, a jej dokumenty są szkicami: słownik (`draft-ietf-aipref-vocab-08`, z ostrzeżeniem „contents DO NOT REFLECT CONSENSUS"; kategorie `train-ai`, `ai-use`, `search`) i dokument o przekazywaniu preferencji (`draft-ietf-aipref-attach-05`, dyrektywa `Content-Usage` w `robots.txt` i nagłówek HTTP). Osobny szkic indywidualny (`draft-kelley-aipref-training-preference-signal-00`, 30.10.2026, „not endorsed by the IETF") definiuje pseudo-token `__usage_ai-training`, który opisują Microsoft i Google. Szkice odsyłają do siebie w różnych wersjach (np. `attach-05` cytuje `vocab-07`), co potwierdza ich nieustabilizowany stan. Blog Google z 30.10.2026 mówi o celu wdrożenia w 2027 i o tym, że istniejące kontrole firmowe działają obok nowego sygnału oraz że przy zakazie treningu i niejawnym `Google-Extended` Google planuje traktować go jak zablokowany. Nie opisuje wprost przypadku „jawny Allow dla `Google-Extended` i zakaz w sygnale". Do tego czasu jedynym ograniczeniem treningu są nazwane crawlery (`GPTBot`, `ClaudeBot`, `meta-externalagent`). Bez tokenu preferencja Microsoftu „AI Training" pozostaje domyślnie Allow.
+- **AIPREF: wdrożenie odroczone (propozycja, decyzja właściciela otwarta).** Token `__usage_ai-training` nie jest częścią produkcyjnego `robots.txt`, ze względu na niejednoznaczną relację z jawnym `Allow` dla `Google-Extended`. Stan dokumentów **[POTWIERDZONE]** (odczyt 13.11.2026): grupa robocza IETF `aipref` jest aktywna, a jej dokumenty są szkicami: słownik (`draft-ietf-aipref-vocab-08`, z ostrzeżeniem „contents DO NOT REFLECT CONSENSUS"; kategorie `train-ai`, `ai-use`, `search`) i dokument o przekazywaniu preferencji (`draft-ietf-aipref-attach-05`, dyrektywa `Content-Usage` w `robots.txt` i nagłówek HTTP). Osobny szkic indywidualny (`draft-kelley-aipref-training-preference-signal-00`, 30.10.2026, „not endorsed by the IETF") definiuje pseudo-token `__usage_ai-training`, który opisują Microsoft i Google. Szkice odsyłają do siebie w różnych wersjach (np. `attach-05` cytuje `vocab-07`), co potwierdza ich nieustabilizowany stan. Blog Google z 30.10.2026 mówi o celu wdrożenia w 2027 i o tym, że istniejące kontrole firmowe działają obok nowego sygnału oraz że przy zakazie treningu i niejawnym `Google-Extended` Google planuje traktować go jak zablokowany. Nie opisuje wprost przypadku „jawny Allow dla `Google-Extended` i zakaz w sygnale". Do tego czasu jedynym ograniczeniem treningu są nazwane crawlery (`GPTBot`, `ClaudeBot`, `meta-externalagent`). Bez tokenu preferencja Microsoftu „AI Training" pozostaje domyślnie Allow.
 - **Ponowna weryfikacja AIPREF** po ustabilizowaniu specyfikacji i polityk dostawców (przegląd kwartalny, punkt 12.4). Kryteria: status dokumentów IETF, opublikowanie przez Google składni i relacji z `Google-Extended`, wdrożenie przez Microsoft (1.02.2027) i inne platformy.
 - Terminy i nazwy crawlerów weryfikujemy przy każdym kwartalnym przeglądzie. Strony pomocy Bing Webmaster Tools nie dały się odczytać automatycznie, więc składnię przyjęto z bloga Microsoftu.
 
@@ -716,7 +731,7 @@ Google: Search z niego nie korzysta. Dla pozostałych platform (OpenAI, Microsof
 Google AI Overviews, Google AI Mode, Gemini, ChatGPT Search, Claude, Perplexity, Microsoft Copilot. Opcjonalnie Meta AI i Grok.
 
 ### 11.8 Metodologia audytu (bez automatyzacji płatnymi API)
-- Lista pytań (11.9) zatwierdzona przez właściciela i stała. **Punkt odniesienia przed publikacją.** Każde pytanie **3–5 razy** na platformę, w osobnych sesjach. Tryb z wyszukiwaniem sieciowym, wyłączona personalizacja, udokumentowana lokalizacja i język. Zakładanie kont lub płatne plany wymagają zgody. Bez danych pacjentów w pytaniach. **Nie przeprowadzamy audytu teraz.**
+- Lista pytań (11.9) jest propozycją bez potwierdzonej akceptacji właściciela; po jej zatwierdzeniu będzie stała. **Punkt odniesienia przed publikacją.** Każde pytanie **3–5 razy** na platformę, w osobnych sesjach. Tryb z wyszukiwaniem sieciowym, wyłączona personalizacja, udokumentowana lokalizacja i język. Zakładanie kont lub płatne plany wymagają zgody. Bez danych pacjentów w pytaniach. **Nie przeprowadzamy audytu teraz.**
 - **Zapisujemy:** datę, platformę, tryb i wersję modelu (jeśli widoczna), pytanie, numer próby; czy wymieniono gabinet i lekarza; czy zacytowano adres strony; inne cytowane źródła; zgodność podanych danych z zatwierdzonym NAP i zakresem usług; obietnice skuteczności lub nieprawdziwe informacje.
 - **Wynik:** odsetek wystąpień z liczbą prób (np. „3 z 5, n=5"), osobno dla pytań z nazwą gabinetu i bez niej. Nie jest gwarancją. Błędne informacje: najpierw sprawdzamy spójność danych w źródłach, a zgłoszenia do platform wymagają zgody.
 - **Logi serwera** (jeśli hosting je udostępnia): obecność żądań `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `meta-webindexer`, `Bingbot`, `Googlebot`, weryfikowana po opublikowanych zakresach IP (OpenAI, Perplexity, Anthropic). Obecność crawlera nie oznacza cytowania.
@@ -744,7 +759,7 @@ Pytania o ceny i godziny (6, 31, 36) wykonujemy po zatwierdzeniu cennika i godzi
 ### 12.2 Audyt przed publikacją
 - **Domeny i przekierowania:** wszystkie przekierowania z punktu 3.2 działają jednym skokiem (301) i zachowują ścieżkę; certyfikaty poprawne dla czterech nazw; domena dodatkowa nie serwuje treści.
 - **Środowisko i indeksowanie:** środowisko testowe chronione; `robots.txt` bez `Disallow: /`; canonical, hreflang i sitemapa wskazują `https://www.kasiadent.pl`; strona 404 zwraca 404; brak `noindex` z testów.
-- **Treść i metadane:** treści i nagłówki identyczne z zatwierdzonymi; **ostateczne meta title i meta description zatwierdzone**, unikalne; jeden H1; dane NAP identyczne we wszystkich miejscach, rozbieżności z materiałów rozstrzygnięte; weryfikacja prawna zakończona.
+- **Treść i metadane:** treści i nagłówki identyczne z zatwierdzonymi; **metaTitle i metaDescription zatwierdzone w rejestrze (punkt 7.2); ostateczna weryfikacja wdrożenia przed publikacją**, unikalne; jeden H1; dane NAP identyczne we wszystkich miejscach, rozbieżności z materiałów rozstrzygnięte; weryfikacja prawna zakończona.
 - **Dane strukturalne i języki:** JSON-LD zgodny z widoczną treścią, **bez placeholderów i niezatwierdzonych właściwości**, walidacja; hreflang tylko dla opublikowanych par; tłumaczenia EN zatwierdzone przez gabinet (jeśli wersja EN jest publikowana).
 - **Jakość:** WCAG 2.2 AA i klawiatura (`DESIGN.md`); Core Web Vitals; brak zewnętrznych fontów i skryptów; analityka i cookies zgodnie z decyzją (RODO), jeśli są używane.
 - **Narzędzia bez instalacji:** inspekcja ręczna, Lighthouse w przeglądarce, PageSpeed Insights, Rich Results Test, Schema Markup Validator, zwykły klient HTTP do statusów i nagłówków (np. `curl -I`). Programy do crawlowania wymagają zgody.
@@ -795,7 +810,7 @@ Każdy etap to osobne zadanie z planem (`D-001`). Merge i publikacja zawsze wyma
 | 1 | Mapa fraz i architektura SEO (ten dokument, rozdziały 4 i 8) | Claude Code (propozycje), ChatGPT (przegląd), właściciel (decyzje) | zatwierdzone treści usług | – |
 | 2 | Google Ads i Keyword Planner | właściciel | etap 1 | **wykonany** (badanie z 13.11.2026); dobadanie rekomendowane, nie warunek |
 | 3 | Analiza danych i zatwierdzenie docelowych fraz | Claude Code, ChatGPT, właściciel | dane z 13.11.2026 wystarczają | – |
-| 4 | Końcowe meta title i meta description (zbiorczo) | Claude Code (propozycja), właściciel | zatwierdzone treści, adresy i mapa fraz; weryfikacja prawna | – |
+| 4 | Końcowa weryfikacja wdrożenia metadanych PL (wartości zatwierdzone w rejestrze, punkt 7.2); metadane EN na etapie wersji angielskiej | Claude Code (weryfikacja), właściciel | zatwierdzone metadane PL; weryfikacja prawna | – |
 | 5 | Implementacja technicznego SEO (adresy, canonical, hreflang, `robots.txt`, `sitemap.xml`, JSON-LD) | Claude Code | etapy 1–4, hosting i DNS, decyzja o rozpoczęciu implementacji strony | – |
 | 6 | Publikacja i konfiguracja Google Search Console oraz Bing Webmaster Tools; przekierowania domen | właściciel | zatwierdzona publikacja, kontrole 12.3 | **WYMAGA DZIAŁANIA WŁAŚCICIELA** |
 | 7 | Monitorowanie Google i wyszukiwarek AI | właściciel (dostęp), Claude Code i ChatGPT (analiza) | etap 6 | – |
@@ -848,17 +863,17 @@ Każdy etap to osobne zadanie z planem (`D-001`). Merge i publikacja zawsze wyma
 - Punkt 3 (bez kroku budowania i bez nowych narzędzi bez zgody): utrzymanie `sitemap.xml` skryptem, narzędzia do crawlowania i walidacji, konfiguracja przekierowań po stronie hostingu i DNS wymagają zgody jako narzędzia lub operacje zewnętrzne. W samym HTML mieszczą się: `canonical`, `hreflang`, JSON-LD, Open Graph.
 - Punkt 1 i 7: SEO nie upoważnia do zmiany zatwierdzonych treści, H1 ani metadanych. Opisy w JSON-LD i Open Graph muszą pochodzić z zatwierdzonych tekstów.
 - Punkt 5: publikacja, merge, konfiguracja domen i DNS zawsze wymagają osobnej zgody.
-- Punkt 6: repozytorium jest publiczne. Eksporty Keyword Planner i dane konta poza nim. Pliki treści z danymi kontaktowymi (w tym adresem e-mail) są dziś poza repozytorium, więc ich dodanie wymaga decyzji o ujawnieniu.
+- Punkt 6: repozytorium jest publiczne. Eksporty Keyword Planner i dane konta poza nim. Pliki treści z danymi kontaktowymi (w tym adresem e-mail) są w repozytorium. Publiczny e-mail gabinetu został zatwierdzony (D-084, D-052); dane niepubliczne (np. konta, eksporty) pozostają poza repozytorium.
 **`DESIGN.md`**
 - „Bez nieuzgodnionych zewnętrznych fontów, skryptów, zdjęć i integracji": osadzona mapa Google, analityka, obrazy Open Graph i zewnętrzne narzędzia wymagają decyzji. Weryfikacja Search Console przez DNS nie dodaje skryptów.
 - Przełącznik języka PL/EN i widoczne okruszki nie są wymienione w liście komponentów `DESIGN.md`, więc wymagają decyzji o wyglądzie. BreadcrumbList stosujemy tylko wtedy, gdy odpowiada rzeczywistej nawigacji (widoczny komponent nie jest wymogiem Google).
 - Rezerwacja online IQDental: nie implementować, więc bez `potentialAction` w schema.
 - Zakaz fikcyjnych zdjęć lekarza, personelu i gabinetu: schema `image`, `logo` i Open Graph tylko z zatwierdzonych plików.
 **`docs/DECISIONS.md`**
-- Zawiera tylko `D-001`. Decyzje z punktu 1 (domena, host, język, crawlery, Google-Extended, AIPREF, IndexNow, metadane, schema, okruszki) wymagają zapisu jako kolejne wpisy po zatwierdzeniu dokumentu.
+- Rejestr (`docs/DECISIONS.md`) zawiera wpisy D-001 i kolejne; nie podajemy ich liczby, bo się zmienia. Ustalenia SEO zapisane w rejestrze: standard kluczy metadanych (D-202), `.gitignore` (D-203), statusy D-009 i D-042 (D-204), okruszki (D-205), sitemap (D-206). Pozostałe pozycje punktu 1 bez wpisu mają status propozycji lub kwestii otwartej (punkt 1).
 **Zatwierdzone treści i materiały**
 - `WYMAGANIA_DLA_CLAUDE.md` mówi o „projekcie strony w Astro", a `CLAUDE.md` o wersji początkowej w czystym HTML/CSS/JS z możliwością późniejszej migracji do Astro. **DO ZATWIERDZENIA**: wpływa na sposób generowania `sitemap.xml` i przekierowań.
-- Fraza „dentysta" nie występuje w zatwierdzonych treściach (punkt 8.2). Frazy z mapy są analizą, a zmiany tekstów wymagają osobnych zgód.
+- Fraza „dentysta” występuje w treści jednego artykułu blogowego i w metadanych kilku stron (punkt 8.2). Frazy z mapy są analizą, a zmiany tekstów wymagają osobnych zgód.
 - Godziny bez dni tygodnia blokują kompletne dane `Dentist`. E-mail – ujednolicony: `drkasiadent@gmail.com` na stronach Kontakt i Pierwsza wizyta (D-173, D-191).
 - Adresy `/uslugi`, `/o-mnie` i `/blog` zostały zatwierdzone w `content/docs/URL_MAP_PL_EN.md` (15.11.2026). Pozycja „Usługi" w menu wymaga celu.
 - Wersje EN są roboczymi tłumaczeniami wymagającymi przeglądu gabinetu (README materiałów). Zdanie o konsultacjach po polsku i angielsku w zatwierdzonym tekście O mnie nie rozstrzyga `knowsLanguage`, które pozostaje do potwierdzenia.
@@ -866,7 +881,7 @@ Każdy etap to osobne zadanie z planem (`D-001`). Merge i publikacja zawsze wyma
 - Sformułowania marketingowe na stronie głównej (np. o doświadczeniu i nowoczesnych metodach) podlegają weryfikacji prawnej (punkt 10.3).
 
 ## 17. Lista decyzji DO ZATWIERDZENIA
-Zatwierdzone i niepowtarzane tutaj: domena główna, host kanoniczny, domena dodatkowa, wariant A (architektura PL `/` i EN `/en/`), polityka crawlerów (pięć grup), Google-Extended, odroczenie AIPREF i IndexNow, mapa intencji i priorytety P1/P2/P3, przypisanie „licówki Reda", model `WebSite`/`WebPage`, 45 i 13 pytań audytu, Keyword Planner jako rekomendacja, brak zmian zatwierdzonych treści.
+Ustalenia niepowtarzane tutaj (status wobec rejestru: punkt 1; pozycje SEO-D6-B są propozycjami lub kwestiami otwartymi, zgodnie z grupami w punkcie 1): domena główna, host kanoniczny, domena dodatkowa, wariant A (architektura PL `/` i EN `/en/`), polityka crawlerów (pięć grup), Google-Extended, odroczenie AIPREF i IndexNow, mapa intencji i priorytety P1/P2/P3, przypisanie „licówki Reda", model `WebSite`/`WebPage`, 45 i 13 pytań audytu, Keyword Planner jako rekomendacja, brak zmian zatwierdzonych treści.
 
 **Opcjonalne właściwości Schema.org, analityka i Open Graph nie są warunkiem uruchomienia strony.** Strona może zostać uruchomiona bez nich, a niezatwierdzone właściwości pomijamy (punkt 9.1).
 
@@ -882,7 +897,7 @@ Zatwierdzone i niepowtarzane tutaj: domena główna, host kanoniczny, domena dod
 
 **Treści i dane wyświetlane na stronie**
 - [ ] Brak dni tygodnia przy godzinach otwarcia (NAP na stronie Kontakt i w stopce); e-mail – ujednolicony (D-191).
-- [ ] **Ostateczne meta title i meta description** (zbiorczo, po zatwierdzeniu treści, adresów i mapy fraz).
+- [ ] **Końcowa weryfikacja wdrożenia metadanych PL** przed publikacją (wartości zatwierdzone, punkt 7.2). Metadane EN – na etapie wersji angielskiej.
 - [ ] Weryfikacja prawna (punkt 10.3) i polityka opinii.
 - [ ] Rozstrzygnięcie niezgodności: Astro (`WYMAGANIA_DLA_CLAUDE.md`) a czysty HTML/CSS/JS (`CLAUDE.md`).
 - [ ] Zatwierdzenie `robots.txt` w ostatecznej formie przy wdrożeniu oraz kontrola, czy środowisko testowe nie przenosi `Disallow: /` na produkcję.
@@ -898,22 +913,22 @@ Zatwierdzone i niepowtarzane tutaj: domena główna, host kanoniczny, domena dod
 - [ ] Zatwierdzone angielskie nazwy usług (jeśli mają trafić do JSON-LD).
 
 **Okruszki (przed wdrożeniem okruszków)**
-- [ ] Wariant okruszków (1, 2 lub 3) i wygląd komponentu, przy zatwierdzaniu struktury i projektu. Do tego czasu obowiązuje wariant 3.
+- [x] Zasady okruszków zatwierdzone (D-205). Wdrożenie zgodne z punktem 7.3; wzorca nie rozszerzać na strony bez zatwierdzonych okruszków.
 - [x] Adresy `/uslugi` i `/en/services` zatwierdzone w mapie URL; wykonanie stron pozostaje zadaniem wdrożeniowym.
 
 **Dane w znacznikach JSON-LD (przed użyciem danego pola; niezatwierdzone pomijamy)**
 - [ ] Dane z punktu 9.6, w tym `knowsLanguage`, współrzędne, logo, zdjęcia, `sameAs`, honorific, stanowisko i `alumniOf` lekarza, opisy usług, `areaServed`, `paymentAccepted`.
 - [ ] Pełna nazwa prawna, profile społecznościowe, adres Profilu Firmy.
-- [ ] Wartość `url` w węźle `Dentist` na stronie EN.
+- [ ] Wartość `url` w węźle `Dentist` na stronie EN (pominięta w przykładzie punktu 9.5 do czasu zatwierdzenia).
 
 **Integracje i narzędzia (przed wdrożeniem danej funkcji)**
 - [ ] Analityka i polityka cookies (RODO), jeśli analityka ma być użyta.
-- [ ] Osadzenie mapy Google (domyślnie odnośnik).
+- [ ] Osadzenie mapy Google: zatwierdzone (D-105, D-177) pod warunkiem weryfikacji prawnej przed publikacją (D-182 pkt 5); ewentualna zgoda przed załadowaniem mapy wymaga odrębnej akceptacji właściciela.
 - [ ] Open Graph (obrazy i teksty), jeśli używany.
-- [ ] Metoda utrzymania `sitemap.xml` bez kroku budowania (ręcznie czy skrypt).
+- [x] Metoda utrzymania `sitemap.xml`: osobny skrypt Python przy publikacji i aktualizacjach, bez kroku budowania (D-206); realizacja techniczna na późniejszym etapie.
 - [ ] Konto Bing Webmaster Tools i użytkownicy Search Console. **WYMAGA DZIAŁANIA WŁAŚCICIELA.**
 - [ ] Profil Firmy Google: czy istnieje, kto go prowadzi, kategorie, zdjęcia.
-- [ ] Wpisy w `docs/DECISIONS.md` dla zatwierdzonych decyzji SEO (osobne zadanie).
+- [x] Wpisy w `docs/DECISIONS.md` dla decyzji SEO-3: D-202–D-206. SEO-D6-B bez nowych wpisów; pozycje bez potwierdzonej akceptacji pozostają otwarte (punkt 1).
 
 ### 17.3 Opcjonalne ulepszenia i decyzje, które można podjąć później
 - [ ] Czy `Organization` jest potrzebny obok `Dentist`.
@@ -931,3 +946,5 @@ Zatwierdzone i niepowtarzane tutaj: domena główna, host kanoniczny, domena dod
 - Ponowna weryfikacja AIPREF po ustabilizowaniu specyfikacji i polityk dostawców (przegląd kwartalny).
 - Bezpośredni odczyt źródeł pośrednich: FAQ OpenAI dla wydawców, strony pomocy Bing, FAQ Bing Webmaster Tools, konsumencki Copilot.
 - `llms.txt`: domyślnie nie tworzymy. IndexNow: odłożony.
+- **Zadania odłożone (SEO-3, 2026-12-04; otwarte lub zaplanowane, nie wykonane):** wybór i zakup hostingu; polityka prywatności i cookies PL/EN; strona 404; tłumaczenia i metadane EN; wybór `Dentist.url` dla EN; prawna weryfikacja osadzenia mapy Google; mechanizm zgód; CI (D-049, nie zaimplementowane); generator `sitemap.xml` (D-206); utworzenie `robots.txt`; JSON-LD, canonical i hreflang w kodzie; konfiguracja Search Console i Bing Webmaster Tools; testy Lighthouse i Core Web Vitals; zewnętrzny research SEO/AEO/GEO.
+- **Terminy Microsoft (punkt 11.5):** 15.12.2026 i 1.02.2027. Zasady wymagają ponownej weryfikacji przed 15.12.2026; w SEO-3 nie zostały ponownie zweryfikowane i nie są przedstawiane jako zweryfikowane.

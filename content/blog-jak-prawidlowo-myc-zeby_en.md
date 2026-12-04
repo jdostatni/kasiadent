@@ -1,7 +1,7 @@
 ---
 title: "Brushing is not enough. How can you really look after a healthy smile?"
 slug: "/en/blog/how-to-brush-your-teeth-properly"
-meta_title: "How to brush your teeth properly | Dentist's advice"
+metaTitle: "How to brush your teeth properly | Dentist's advice"
 focus_keyword: "how to brush your teeth properly"
 author: "Katarzyna Dostatnia, dentist"
 status: "English translation approved by practice owner; medical review before publication remains pending"

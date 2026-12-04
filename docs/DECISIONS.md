@@ -111,7 +111,7 @@ Poniższe zatwierdzenia właściciela przeniesiono z rozmowy projektowej. Numery
 - **Opis:** Wizytówka Google gabinetu jeszcze nie istnieje; utworzyć i zweryfikować przed publikacją.
 - **Uzasadnienie:** wybór właściciela po przedstawieniu wariantów.
 - **Źródło:** własna decyzja właściciela, rozmowa projektowa nr 63
-- **Status:** Zatwierdzona
+- **Status:** Zastąpiona przez D-130
 
 ### D-010 – decyzja 64: Obrazy
 - **Data rejestracji:** 2026-11-15 (data decyzji nieustalona osobno)
@@ -375,7 +375,7 @@ Poniższe zatwierdzenia właściciela przeniesiono z rozmowy projektowej. Numery
 - **Opis:** Bez osobnego linku Przejdź do treści; zachować pozostałe wymagania WCAG i obsługę klawiaturą. Ryzyko niespełnienia kryterium 2.4.1 WCAG wymaga weryfikacji i rozstrzygnięcia przed deklarowaniem zgodności.
 - **Uzasadnienie:** wybór właściciela po przedstawieniu wariantów.
 - **Źródło:** własna decyzja właściciela, rozmowa projektowa nr 96
-- **Status:** Zatwierdzona
+- **Status:** Zastąpiona przez D-127
 
 ### D-043 – decyzja 97: Nawigacja
 - **Data rejestracji:** 2026-11-15 (data decyzji nieustalona osobno)
@@ -1658,5 +1658,45 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) Formalna akceptacja O1–O3; etap prototypowy O mnie PL zamknięty – „prototyp zaakceptowany i zintegrowany”; strona nie jest gotowa do publikacji. (2) **Przed publikacją PL:** potwierdzenie praw do fotografii (licencja autora zdjęć); zgody na publikację wizerunku pacjenta na zdjęciach 15123 i 15125 (pacjent prawdopodobnie małoletni – zgoda opiekuna prawnego; RODO, tajemnica lekarska); do tego czasu fotografie poza repozytorium; galeria i lightbox w końcowych testach poziomu C – rzeczywiste Safari (w tym Option+Tab) i czytnik ekranu; `knowsLanguage` w danych strukturalnych – do potwierdzenia (SEO.md); pozostałe obowiązkowe zadania przedpublikacyjne i TO DO LATER bez zmian (m.in. D-156, D-161, D-167, D-182, D-188, D-195). (3) Wersja EN – po publikacji PL (D-189). (4) Następny etap: ustalenie pozostałych wymaganych elementów PL (D-189 pkt 2, krok 3).
 - **Uzasadnienie:** Jawne warunki publikacji zdjęć z wizerunkiem i ciągłość harmonogramu.
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O2, O3
+- **Status:** Zatwierdzona
+
+### D-202 – Ujednolicenie kluczy metadanych: metaTitle i metaDescription
+- **Data:** 2026-12-04
+- **Obszar:** treść / proces
+- **Opis:** (1) Zatwierdzony standard nazw kluczy metadanych w plikach Markdown: `metaTitle` i `metaDescription`. (2) Klucze `meta_title` i `meta_description` ujednolicono do tego standardu w pięciu plikach: `content/strona-glowna_pl.md`, `content/strona-glowna_en.md`, `content/blog-jak-prawidlowo-myc-zeby_en.md`, `content/blog-leczenie-kanalowe-czego-sie-spodziewac_en.md`, `content/blog-licowki-porcelanowe-czy-kompozytowe_en.md`. (3) Zmieniono wyłącznie nazwy kluczy; wartości metadanych, treść stron, pozostałe pola YAML, struktura plików i formatowanie pozostają bez zmian. (4) Nie dodano brakujących metadanych do plików EN (w plikach blogowych EN nie ma `metaDescription`; uzupełnienie wymaga osobnej decyzji na etapie wersji angielskiej). (5) Generatory bez zmian.
+- **Uzasadnienie:** Ujednolicenie techniczne: funkcja `metadane()` i walidacje generatorów odczytują `metaTitle` i `metaDescription` (D-154, D-192). Zatwierdzone wartości metadanych nie zmieniają się; pozostają ustalone w D-141 (strona główna) i D-192 (artykuły blogowe).
+- **Źródło:** własna decyzja właściciela (zadanie SEO-3, SEO-D1-A); odniesienia: D-141, D-154, D-192
+- **Status:** Zatwierdzona
+
+### D-203 – Projektowy plik .gitignore
+- **Data:** 2026-12-04
+- **Obszar:** proces / repozytorium
+- **Opis:** (1) Utworzono plik `.gitignore` w katalogu głównym repozytorium z regułami: `.claude/settings.local.json`, `__pycache__/`, `*.pyc`, `.env`, `.env.*`, `.DS_Store`, `Thumbs.db`. (2) Lista nie została rozszerzona; pliki z historii Git nie zostały usunięte; globalne ustawienia Git nie zostały zmienione. (3) Poprawność reguł sprawdzono poleceniem `git check-ignore`.
+- **Uzasadnienie:** Zabezpieczenie plików lokalnych i danych wrażliwych przed przypadkowym dodaniem do publicznego repozytorium (`CLAUDE.md`, punkt 6; D-140, pkt 3).
+- **Źródło:** własna decyzja właściciela (zadanie SEO-3, SEO-D2-A)
+- **Status:** Zatwierdzona
+
+### D-204 – Statusy zastąpionych decyzji D-009 i D-042
+- **Data:** 2026-12-04
+- **Obszar:** proces / rejestr
+- **Opis:** (1) Status D-009 (decyzja 63, wizytówka Google) zmieniono na „Zastąpiona przez D-130”. (2) Status D-042 (decyzja 96, dostępność) zmieniono na „Zastąpiona przez D-127”. (3) Treść, daty i identyfikatory obu wpisów pozostają bez zmian. (4) Statusy pozostałych decyzji nie zostały zmienione; częściowe zastąpienia nie są podstawą do zmiany statusu.
+- **Uzasadnienie:** Zgodność rejestru z wpisami D-130 i D-127, które zastępują wcześniejsze wymagania (D-130 – utworzenie wizytówki przed startem; D-127 – zakaz linku „Przejdź do treści”).
+- **Źródło:** własna decyzja właściciela (zadanie SEO-3, SEO-D3-A)
+- **Status:** Zatwierdzona
+
+### D-205 – Formalizacja okruszków nawigacyjnych
+- **Data:** 2026-12-04
+- **Obszar:** nawigacja / SEO
+- **Opis:** (1) Zatwierdzony wzorzec okruszków: (a) strony główne sekcji i pozostałe zatwierdzone strony drugiego poziomu: „Start › Nazwa strony”; (b) podstrony usług: „Start › Usługi › Nazwa usługi”; (c) artykuły blogowe: „Start › Blog › Tytuł artykułu”. (2) Dane strukturalne BreadcrumbList muszą być zgodne z zatwierdzoną widoczną nawigacją. (3) Wygląd, etykiety, adresy URL, położenie na stronie i zasady dostępności bez zmian. (4) Wzorca nie rozszerza się automatycznie na strony, dla których okruszki nie zostały zatwierdzone.
+- **Uzasadnienie:** Formalizacja istniejącego, już zatwierdzonego wzorca (okruszki pod hero) oraz zgodność znaczników z widoczną nawigacją.
+- **Źródło:** własna decyzja właściciela (zadanie SEO-3, SEO-D4-A); odniesienia: D-145, D-154, D-164, D-174, D-185, D-187, D-190, D-191, D-196
+- **Status:** Zatwierdzona
+
+### D-206 – Automatyczna sitemap.xml (doprecyzowanie D-045 i D-056)
+- **Data:** 2026-12-04
+- **Obszar:** SEO / publikacja
+- **Opis:** (1) Realizacja D-045 (automatyczna sitemap.xml z PL/EN) przez osobny skrypt Python uruchamiany podczas przygotowywania strony do publikacji i przy aktualizacjach. (2) Bez obowiązkowego kroku build. (3) Wykluczenie tras testowych (D-056). (4) Sitemap zawiera wyłącznie właściwe, opublikowane i przeznaczone do indeksowania adresy kanoniczne; wersje PL i EN zgodnie z rzeczywistym stanem publikacji; w produkcyjnym pliku nie ma nieopublikowanych adresów EN. (5) Skrypt ani plik `sitemap.xml` nie zostały utworzone w zadaniu SEO-3; realizacja techniczna na późniejszym etapie.
+- **Uzasadnienie:** Doprecyzowanie metody utrzymania pliku bez zmiany decyzji D-045 i D-056 oraz zgodnie z zasadą braku obowiązkowego kroku budowania (`CLAUDE.md`, punkt 3).
+- **Źródło:** własna decyzja właściciela (zadanie SEO-3, SEO-D5-A); odniesienia: D-045, D-056
 - **Status:** Zatwierdzona
 

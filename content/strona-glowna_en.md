@@ -1,7 +1,7 @@
 ---
 slug: "/en/"
-meta_title: "Dentist in Reda – dental practice | dr KASIA DENT"
-meta_description: "Dental practice in Reda: general dentistry, microscope-assisted root canal treatment, prosthodontics, cosmetic and preventive dentistry, children's dentistry and dental X-rays."
+metaTitle: "Dentist in Reda – dental practice | dr KASIA DENT"
+metaDescription: "Dental practice in Reda: general dentistry, microscope-assisted root canal treatment, prosthodontics, cosmetic and preventive dentistry, children's dentistry and dental X-rays."
 ---
 
 # dr KASIA DENT Dental Practice in Reda
