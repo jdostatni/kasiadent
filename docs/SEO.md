@@ -8,7 +8,7 @@
 - **Adresy PL/EN:** zatwierdzona mapa `content/docs/URL_MAP_PL_EN.md` (tabela w 4.2) zastępuje wcześniejsze propozycje i sformułowania „DO ZATWIERDZENIA” dotyczące tras. Historyczne przykłady URL w JSON-LD i opisach nie mogą nadpisywać zatwierdzonej mapy; przed implementacją należy używać aktualnych adresów (np. protetyka EN: `/en/services/prosthodontics`).
 - **Siedem usług — równa ekspozycja:** decyzja 182 B / `D-128` wymaga równego priorytetu prezentacji wszystkich siedmiu usług w interfejsie. P1/P2/P3 z rozdziału 8 to **wyłącznie robocze priorytety analizy fraz, pomiaru i kolejności weryfikacji SEO**, a nie ranking usług, kolejność kart, większe kafelki, wyróżnienie wizualne ani ograniczenie jakości optymalizacji innych usług. Wszystkie siedem stron otrzymuje pełne podstawowe SEO.
 - **Profil Firmy w Google:** decyzja 184 B / `D-130` — uruchomienie strony przed pracami nad Profilem Firmy; wcześniejsze wymagania „przed startem” w tym dokumencie są nieaktualne.
-- **Wybór hostingu i poczta:** decyzje 192–198 zatwierdzone w rozmowie, jeszcze niezapisane w rejestrze; Hostido lub porównywalny dostawca do wyboru, publiczny adres `drkasiadent@gmail.com`. Nie oznacza to wyboru konkretnego hostingu.
+- **Wybór hostingu i poczta:** „192–198” to numery decyzji z rozmowy projektowej, a nie identyfikatory rejestru. Ich łączny zakres jest udokumentowany w `D-139` (Hostido lub porównywalny dostawca do wyboru, publiczny adres `drkasiadent@gmail.com`), a `D-140` potwierdza, że hosting nie jest na razie kupowany. Identyfikatory `D-192`–`D-198` w `docs/DECISIONS.md` oznaczają inne decyzje (Blog, Pierwsza wizyta, O mnie). Brzmienie decyzji 192–198 nie jest odtworzone w repozytorium; nie oznacza to wyboru konkretnego hostingu.
 - Pozostałe historyczne wzmianki „DO ZATWIERDZENIA” należy interpretować zgodnie z późniejszymi zatwierdzonymi decyzjami w `docs/DECISIONS.md`, nie jako ponowne otwarcie decyzji.
 
 ## 0. Zasady nadrzędne i oznaczenia
@@ -23,7 +23,7 @@
 - SEO, AEO i GEO **nie gwarantują** pozycji, cytowania ani rekomendacji gabinetu przez wyszukiwarki lub asystentów AI. `robots.txt` **nie jest gwarancją**, że treść nie zostanie wykorzystana do treningu modeli.
 - Dokument nie zmienia zatwierdzonych polskich tekstów strony, nagłówków H1–H6, wyglądu ani funkcjonalności i nie upoważnia do implementacji strony, publikacji, instalacji narzędzi ani konfiguracji kont.
 
-## 1. Decyzje zatwierdzone przez właściciela (wiążące)
+## 1. Ustalenia SEO i ich status wobec rejestru
 | Obszar | Decyzja |
 |---|---|
 | Domena główna | `kasiadent.pl` |
@@ -32,28 +32,28 @@
 | Adresy absolutne | Canonical, hreflang, `sitemap.xml`, JSON-LD, Open Graph i odnośniki absolutne używają wyłącznie `https://www.kasiadent.pl` |
 | Języki | Wariant A: PL w katalogu głównym `/`, EN pod `/en/`. Polskie adresy bez zmian. Slugi EN są tłumaczone i czytelne. **Pełna mapa slugów EN została zatwierdzona 15.11.2026 w `content/docs/URL_MAP_PL_EN.md`.** Adres `/en/services/prosthetics` jest wyłącznie przykładem ilustracyjnym i nie zatwierdza pozostałej mapy |
 | Wybór języka | Bez automatycznego przekierowania według lokalizacji lub języka przeglądarki jako jedynego sposobu dostępu do wersji językowej |
-| hreflang i canonical | `pl` i `en`; metoda: znaczniki w `<head>`; każda istniejąca para ma wzajemne odnośniki (z odnośnikiem do siebie); każda wersja wskazuje własny canonical (EN nie wskazuje PL); bez hreflang do nieistniejących lub nieopublikowanych tłumaczeń; strona bez odpowiednika nie ma hreflang; `x-default` niewymagany |
+| hreflang i canonical | `pl` i `en`; metoda: znaczniki w `<head>`; każda istniejąca para ma wzajemne odnośniki (z odnośnikiem do siebie); każda wersja wskazuje własny canonical (EN nie wskazuje PL); bez hreflang do nieistniejących lub nieopublikowanych tłumaczeń; strona bez odpowiednika nie ma hreflang; `x-default` niewymagany ⚠ *otwarte (SEO-D6-B); w rejestrze tylko kontrola hreflang przed publikacją (D-048)* |
 | Przekierowania domen | 301, jednym skokiem, bez łańcuchów i pętli, z zachowaniem odpowiadających sobie ścieżek. Obsługa nieistniejących ścieżek zależna od możliwości hostingu (punkt 3.2) |
-| Crawlery AI | Zezwalamy na indeksowanie i wyszukiwanie, ograniczamy wykorzystanie treści do treningu tam, gdzie można te mechanizmy rozdzielić. `robots.txt` ma pięć grup (punkt 5.2) |
-| Google-Extended | **Dopuszczony** jako świadomie zatwierdzony wyjątek od polityki ograniczania treningu. Obejmuje zastosowania treningowe i uziemianie odpowiedzi Gemini (punkt 11.2a). Bez obietnic cytowania |
-| AIPREF | **Odroczony.** Token `__usage_ai-training` nie jest częścią produkcyjnego `robots.txt`. Mechanizm do ponownej weryfikacji po ustabilizowaniu specyfikacji i polityk dostawców (punkt 11.5) |
-| IndexNow | Odłożony na późniejszy etap. Bez pliku klucza, skryptów i integracji |
-| Metadane | Końcowe meta title i meta description powstaną zbiorczo w osobnym etapie. Metadane z nagłówków plików treści są robocze i niezatwierdzone |
-| Keyword Planner | Eksporty poza publicznym repozytorium. Obszar lokalny: Reda, województwo pomorskie, Polska (deklarowany, niepotwierdzony w plikach CSV). Dalsze badania są rekomendacją, a nie warunkiem etapu metadanych |
-| Mapa fraz | Mapa intencji, priorytety P1/P2/P3 (RTG na P2) i główne przypisanie „licówki Reda" do Stomatologii estetycznej są zatwierdzone. Osobnej zgody wymagają dopiero konkretne zmiany treści, nagłówków lub metadanych |
-| Schema.org | Jeden `WebSite` dla całego serwisu i odrębne `WebPage` dla wersji językowych. Placeholdery tylko w dokumentacji, a w implementacji niezatwierdzone właściwości pomijamy |
-| Okruszki | Trzy warianty: ze stroną `/uslugi`, bez niej i bez znacznika BreadcrumbList. Wybór przy zatwierdzaniu struktury i projektu strony |
-| Audyt AI | Zestaw pełny: 45 pytań. Zestaw podstawowy: 13 pytań. Bez automatyzacji płatnymi API |
+| Crawlery AI | Zezwalamy na indeksowanie i wyszukiwanie, ograniczamy wykorzystanie treści do treningu tam, gdzie można te mechanizmy rozdzielić. `robots.txt` ma pięć grup (punkt 5.2) ⚠ *otwarte (SEO-D6-B)* |
+| Google-Extended | **Dopuszczony** jako świadomie zatwierdzony wyjątek od polityki ograniczania treningu. Obejmuje zastosowania treningowe i uziemianie odpowiedzi Gemini (punkt 11.2a). Bez obietnic cytowania ⚠ *otwarte (SEO-D6-B)* |
+| AIPREF | **Odroczony.** Token `__usage_ai-training` nie jest częścią produkcyjnego `robots.txt`. Mechanizm do ponownej weryfikacji po ustabilizowaniu specyfikacji i polityk dostawców (punkt 11.5) ⚠ *odroczenie otwarte (SEO-D6-B)* |
+| IndexNow | Odłożony na późniejszy etap. Bez pliku klucza, skryptów i integracji ⚠ *odroczenie otwarte (SEO-D6-B)* |
+| Metadane | Metadane PL wszystkich 17 stron są zatwierdzone w rejestrze (punkt 7.2); końcowa weryfikacja wdrożenia przed publikacją. Metadane EN – na etapie wersji angielskiej |
+| Keyword Planner | Eksporty poza publicznym repozytorium. Obszar lokalny: Reda, województwo pomorskie, Polska (deklarowany, niepotwierdzony w plikach CSV). Dalsze badania są rekomendacją, a nie warunkiem etapu metadanych ⚠ *rekomendacja, bez wpisu w rejestrze (SEO-D6-B)* |
+| Mapa fraz | Mapa intencji, priorytety P1/P2/P3 (RTG na P2) i główne przypisanie „licówki Reda" do Stomatologii estetycznej są oznaczone w dokumencie jako zatwierdzone, ale bez wpisu w rejestrze status jest otwarty (SEO-D6-B). Osobnej zgody wymagają konkretne zmiany treści, nagłówków lub metadanych |
+| Schema.org | Jeden `WebSite` dla całego serwisu i odrębne `WebPage` dla wersji językowych. Placeholdery tylko w dokumentacji, a w implementacji niezatwierdzone właściwości pomijamy. Typ `WebSite` zatwierdzony w `content/docs/DECISIONS_1-55.md` (pkt 11); model `WebSite`/`WebPage` ⚠ *otwarte (SEO-D6-B)* |
+| Okruszki | Zatwierdzone (D-205): „Start › Usługi › Nazwa usługi”, „Start › Nazwa strony”, „Start › Blog › Tytuł artykułu”. Znacznik BreadcrumbList zgodny z widoczną nawigacją (punkt 7.3) |
+| Audyt AI | Zestaw pełny: 45 pytań. Zestaw podstawowy: 13 pytań. Bez automatyzacji płatnymi API ⚠ *otwarte (SEO-D6-B)* |
 
-Wpisy w `docs/DECISIONS.md` (kolejne identyfikatory) powstaną po zatwierdzeniu tego dokumentu, w osobnym zadaniu.
+**Stan wobec rejestru (aktualizacja SEO-3, 2026-12-04):** wpisy SEO-3 zapisano jako D-202–D-206 w `docs/DECISIONS.md`. Pozycje oznaczone ⚠ nie mają wpisu w rejestrze; są otwarte lub rekomendowane i nie są wiążące, dopóki właściciel ich nie zatwierdzi (SEO-D6-B). Bez wpisu pozostają: polityka crawlerów i pięć grup `robots.txt`, Google-Extended, odroczenie AIPREF i IndexNow, model `WebPage`, metoda hreflang i `x-default`, Keyword Planner, mapa intencji i priorytety P1–P3, przypisanie „licówki Reda”, audyt AI (45 i 13 pytań) oraz `llms.txt`.
 
 ## 2. Dane podmiotu (NAP) i Profil Firmy w Google
-- **Źródło NAP:** zatwierdzony plik `kontakt_pl.md` (nazwa, adres, telefon, e-mail, godziny). Dane w identycznej formie w stopce, na stronie Kontakt, w JSON-LD, w Profilu Firmy i w katalogach. Pliki treści są dziś poza repozytorium (punkt 16).
+- **Źródło NAP:** zatwierdzony plik `kontakt_pl.md` (nazwa, adres, telefon, e-mail, godziny). Dane w identycznej formie w stopce, na stronie Kontakt, w JSON-LD, w Profilu Firmy i w katalogach. Zatwierdzone pliki treści znajdują się w repozytorium (`content/*_pl.md`, `content/*_en.md`); generatory korzystają z nich zgodnie z D-186 i D-193, a ich hierarchia źródeł pozostaje bez zmian (punkt 16).
 - **Rozbieżności do rozstrzygnięcia przed publikacją:** (a) e-mail — **rozstrzygnięte (aktualizacja 2026-11-22):** obowiązuje `drkasiadent@gmail.com` (decyzja 54); adres jest identyczny w `kontakt_pl.md`, `kontakt_en.md`, `pierwsza-wizyta_pl.md` i `pierwsza-wizyta_en.md`; (b) jednolity zapis nazwy i adresu.
 - **Profil Firmy [POTWIERDZONE]:** nazwa odzwierciedla rzeczywistą nazwę używaną w lokalu i na stronie, bez dodatków (hasła, godziny, telefon, adres www, opis usług); adres rzeczywisty; kategorie: jak najmniej, jak najbardziej szczegółowe i opisujące czym firma *jest*; opis bez linków, promocji i cen; jedna firma w jednej lokalizacji ma jeden profil; lekarz może mieć własny profil, jeśli jest osobą publicznie dostępną w zweryfikowanej lokalizacji w podanych godzinach, a przy kilku praktykach w jednym miejscu profil lekarza używa wyłącznie jego imienia i nazwiska ([wytyczne](https://support.google.com/business/answer/3038177)).
 - **DO ZATWIERDZENIA:** czy Profil Firmy istnieje i kto go prowadzi; czy jeden profil, czy także profil lekarza; kategorie; zdjęcia (bez wizerunku pacjentów, `CLAUDE.md` punkt 6).
 - **[PRAKTYKA]** Opinii nie kupujemy ani nie selekcjonujemy, a odpowiedzi na opinie nie ujawniają, że ktoś jest pacjentem (tajemnica lekarska, punkt 10.3). Zasady Google dotyczące opinii: do sprawdzenia w aktualnej polityce (nie weryfikowano).
-- **Mapa:** zatwierdzony link do Map Google w `kontakt_pl.md` jako odnośnik. Osadzenie mapy to zewnętrzna integracja (`DESIGN.md`), więc wymaga decyzji. Telefon jako odnośnik `tel:`, dane kontaktowe jako tekst HTML.
+- **Mapa:** zatwierdzony link do Map Google w `kontakt_pl.md` jako odnośnik. Osadzenie interaktywnej mapy Google na stronie Kontakt jest zatwierdzone (D-105; wariant A z D-177: bez dodatkowego kliknięcia, `loading="lazy"`) pod warunkiem pozytywnej weryfikacji prawnej (D-177 pkt 2–3, D-182 pkt 5). Lazy loading nie rozstrzyga kwestii RODO; jeżeli weryfikacja wykaże potrzebę zgody przed załadowaniem mapy, wymaga to odrębnej akceptacji właściciela. Przycisk „Wyznacz trasę” (D-119) to odrębny element: otwiera Google Maps w nowej karcie. Osadzenia nie implementujemy w tym dokumencie. Telefon jako odnośnik `tel:`, dane kontaktowe jako tekst HTML.
 
 ## 3. Domena, hosting i przekierowania
 
@@ -191,7 +191,7 @@ Sitemap: https://www.kasiadent.pl/sitemap.xml
 
 ### 5.3 `sitemap.xml`
 - **[POTWIERDZONE]** Format XML, UTF-8, adresy bezwzględne, do 50 000 adresów i 50 MB na plik; tylko adresy kanoniczne; Google ignoruje `<priority>` i `<changefreq>`, a `<lastmod>` uwzględnia, gdy jest konsekwentnie i wiarygodnie prawdziwy; sitemapa w katalogu głównym, zgłoszona w Search Console i linią `Sitemap:`; zgłoszenie to wskazówka, a nie gwarancja ([Google](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)). **[POTWIERDZONE]** Bing: sitemapy to fundamentalny sygnał pokrycia, `lastmod` ma odzwierciedlać rzeczywistą zmianę treści (ISO 8601 z godziną) ([Bing](https://blogs.bing.com/webmaster/2025/7/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search/)).
-- **Projekt:** jedna sitemapa `https://www.kasiadent.pl/sitemap.xml` dla opublikowanych stron PL i EN. Adnotacje hreflang są w `<head>`, a nie w sitemapie (zatwierdzona metoda). **Domena dodatkowa i nieopublikowane tłumaczenia nie występują w sitemapie.** Strony `noindex` i przekierowane nie trafiają do sitemapy.
+- **Projekt:** jedna sitemapa `https://www.kasiadent.pl/sitemap.xml` dla opublikowanych stron PL i EN. Adnotacje hreflang są w `<head>`, a nie w sitemapie (metoda hreflang otwarta, punkt 1). **Domena dodatkowa i nieopublikowane tłumaczenia nie występują w sitemapie.** Strony `noindex` i przekierowane nie trafiają do sitemapy.
 - **Placeholderów nie publikujemy w XML.** Poniżej rozróżniamy szablon dokumentacyjny od poprawnego pliku produkcyjnego.
 
 **Szablon dokumentacyjny (NIE do publikacji; wartości w nawiasach kwadratowych są objaśnieniem):**
@@ -222,7 +222,7 @@ Sitemap: https://www.kasiadent.pl/sitemap.xml
 </urlset>
 ```
 Lista adresów w pliku produkcyjnym obejmuje wyłącznie opublikowane strony (adresy z zatwierdzonej mapy). Przykładowa data w powyższym opisie nie jest wartością do skopiowania. Brak `<lastmod>` jest poprawny, a niewiarygodny `lastmod` jest gorszy niż jego brak.
-- `lastmod` zmieniamy przy istotnej zmianie treści, a nie przy zmianie roku w stopce. Sposób utrzymania pliku bez kroku budowania (ręcznie lub prostym skryptem, który jest narzędziem wymagającym zgody, `CLAUDE.md` punkt 3): DO ZATWIERDZENIA (punkt 17.2).
+- `lastmod` zmieniamy przy istotnej zmianie treści, a nie przy zmianie roku w stopce. Sposób utrzymania pliku bez kroku budowania: zgodnie z D-045, D-056 i D-206 osobny skrypt Python uruchamiany przy przygotowaniu strony do publikacji i przy aktualizacjach; brak obowiązkowego kroku budowania (`CLAUDE.md` punkt 3). Realizacja techniczna na późniejszym etapie (punkt 17.4).
 
 ### 5.4 Canonical
 - **[POTWIERDZONE]** Metody od najsilniejszej: przekierowanie 301, `rel="canonical"`, sitemapa. Strona kanoniczna ma canonical do siebie. Adresy bezwzględne. Nie używać `robots.txt` ani `noindex` do wyboru wersji kanonicznej. Nie podawać różnych adresów kanonicznych różnymi metodami ([Google](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)).
@@ -283,7 +283,20 @@ Nie dodajemy `x-default`. Strona bez odpowiednika (np. Blog bez tłumaczenia) ni
 Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przeskoków. Nagłówki opisują treść i nie służą do stylowania (`DESIGN.md`). Zatwierdzonych nagłówków nie zmieniamy pod kątem fraz (punkt 8.2).
 
 ### 7.2 Meta title i meta description
-- **Końcowe meta title i meta description nie zostały zatwierdzone** i powstaną zbiorczo w osobnym etapie, po zatwierdzeniu wszystkich treści usług, struktury URL i docelowej mapy fraz. **Nie tworzymy ich w tym dokumencie.** Metadane z nagłówków plików treści są robocze (punkt 8.2).
+- **Stan metadanych PL (wg rejestru, 2026-12-04):** zatwierdzone są `metaTitle` i `metaDescription` wszystkich 17 stron PL:
+  - Start: D-141 (klucze ujednolicone do `metaTitle`/`metaDescription` decyzją D-202);
+  - Usługi (strona zbiorcza): D-164;
+  - Endodoncja mikroskopowa: D-151 (akceptacja P2.0), D-154 pkt 2;
+  - Stomatologia zachowawcza i Protetyka: D-152, D-154 pkt 2;
+  - Stomatologia estetyczna i Profilaktyka: D-157, D-158;
+  - Stomatologia dziecięca i Diagnostyka RTG: D-160, D-162;
+  - Kontakt: D-173, D-178;
+  - Cennik: D-183;
+  - Blog (strona zbiorcza) i Pierwsza wizyta: D-192;
+  - O mnie: D-196;
+  - trzy artykuły blogowe: D-192 pkt 1 (opisy zatwierdzone w BP1).
+- **Metadane oczekujące na potwierdzenie (PL):** brak. **Metadane brakujące (PL):** brak. **Strony PL nieopracowane:** brak. Wersje EN są poza tym zestawieniem i czekają na etap wersji angielskiej (D-169).
+- Zmiana wartości metadanych wymaga osobnej zgody. Końcowa weryfikacja poprawności wdrożenia metadanych przed publikacją pozostaje obowiązkowa (punkt 12.2, punkt 17.1).
 - **[POTWIERDZONE]** Tytuł jest opisowy, unikalny, zwięzły, bez powtarzania słów i upychania fraz; Google może go przepisać ([title link](https://developers.google.com/search/docs/appearance/title-link)). Opis to krótkie, dokładne streszczenie, unikalne dla strony, bez list słów kluczowych ([snippet](https://developers.google.com/search/docs/appearance/snippet)). Limitu długości nie ma, a wynik jest skracany do szerokości urządzenia.
 - **[PRAKTYKA]** „Reda" w tytule jeden raz; nazwa gabinetu na końcu; opis streszcza zatwierdzony zakres, bez ocen jakości, obietnic skuteczności i cen. Orientacyjna długość 50–60 znaków pochodzi z praktyki SEO, a nie z wymagań Google (**[HIPOTEZA]**).
 - Proces: propozycja w układzie „obecne robocze, propozycja, uzasadnienie danymi", zatwierdzenie zbiorcze. Dotychczasowe dane Keyword Plannera wystarczają do przygotowania pierwszej propozycji.
@@ -301,7 +314,7 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
 | Wymaga | zatwierdzonej strony `/uslugi` i `/en/services` oraz zatwierdzonego wyglądu okruszków | zatwierdzonego wyglądu okruszków; „Usługi" w menu musi mieć cel | – |
 | Ryzyko | nowa podstrona wymaga zatwierdzonej treści | segment `/uslugi` w adresie bez strony nadrzędnej | brak (znacznik nie jest wymagany) |
 
-- Widoczne okruszki to element interfejsu niewymieniony w `DESIGN.md`, więc ich wygląd wymaga osobnej decyzji. **Znacznik i widoczna nawigacja muszą być zgodne.** Wybór wariantu następuje podczas zatwierdzania struktury i projektu strony. Do czasu decyzji stosujemy wariant 3. Przykłady JSON-LD: punkt 9.5.
+- Widoczne okruszki nie są wymienione w `DESIGN.md`; ich wygląd został zatwierdzony w projektach podstron (np. D-145, D-164, D-191) i nie jest zmieniany przez D-205. **Znacznik i widoczna nawigacja muszą być zgodne.** Zasady okruszków są zatwierdzone (D-205): „Start › Usługi › Nazwa usługi” dla podstron usług, „Start › Nazwa strony” dla pozostałych zatwierdzonych stron drugiego poziomu i „Start › Blog › Tytuł artykułu” dla artykułów. Znacznik BreadcrumbList musi odpowiadać tej widocznej nawigacji. Wzorca nie rozszerzamy na strony bez zatwierdzonych okruszków. Przykłady JSON-LD: punkt 9.5.
 
 ### 7.4 Linkowanie wewnętrzne
 - Start linkuje do siedmiu usług (zatwierdzone kafelki), Pierwszej wizyty i Kontaktu. Strony usług linkują do Cennika (adres strony; odnośniki do kotwic kategorii – nie na tym etapie, D-184), Pierwszej wizyty i Kontaktu.
@@ -320,10 +333,10 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
 
 ### 8.2 Zatwierdzone teksty i nagłówki a robocze metadane
 - **Zatwierdzone** są teksty stron oraz ich nagłówki (H1–H6) z zatwierdzonych plików treści. Pozostają bez zmian (`CLAUDE.md`, punkt 1).
-- **Robocze (niezatwierdzone) są metadane** `metaTitle` i `metaDescription` z nagłówków plików treści (pochodzą z dokumentu źródłowego). Służą wyłącznie jako materiał porównawczy. **Końcowe meta title i meta description nie zostały jeszcze zatwierdzone** i powstaną zbiorczo w późniejszym etapie (punkt 7.2).
+- **Metadane PL są zatwierdzone** (punkt 7.2; wartości ustalone w D-141–D-196). Metadane EN pozostają do uzupełnienia na etapie wersji angielskiej. Mapa słów kluczowych nie zmienia zatwierdzonych metadanych.
 - **Mapa słów kluczowych jest dokumentem analitycznym.** Nie jest zatwierdzonym tekstem, nagłówkiem, meta title ani meta description i **nie upoważnia do automatycznej zmiany żadnej treści.** Propozycje zmian zgłaszamy pojedynczo jako rekomendacje w `docs/REVIEW.md` (strona, element, obecne brzmienie, propozycja, uzasadnienie, status). Każda wymaga osobnego zatwierdzenia właściciela.
-- **Stan fraz w zatwierdzonych tekstach** (obserwacja, bez propozycji zmian): „dentysta" jako rzeczownik nie występuje w treści żadnej podstrony. Nie występują także „plomba", „protezy zębowe", „korony zębowe", „dentysta dziecięcy", „stomatolog dziecięcy", „dentysta dla dzieci", „koło Redy". H1 Startu: „Gabinet stomatologiczny dr KASIA DENT w Redzie". Występują m.in. „w Redzie" na stronach usług, „leczenie kanałowe pod mikroskopem", „licówki", „bonding", „wybielanie zębów", „mosty protetyczne", „skaling", „piaskowanie", „higienizacja", „rentgen" (tylko Diagnostyka RTG).
-- **Robocze meta title a fraza „dentysta Reda":** fraza „dentysta Reda" występuje obecnie tylko w roboczych meta title O mnie i Kontakt. Stomatologia dziecięca ma w roboczym meta title „Dentysta dla dzieci Reda", czyli inną frazę.
+- **Stan fraz w zatwierdzonych tekstach** (obserwacja, bez propozycji zmian): „dentysta” występuje w treści artykułu „Leczenie kanałowe – czego się spodziewać?” (`blog-leczenie-kanalowe-czego-sie-spodziewac_pl.md`, l. 34: „Dentysta może wtedy…”) oraz w metadanych kilku stron (punkt 8.2 poniżej). Nie występują także „plomba", „protezy zębowe", „korony zębowe", „dentysta dziecięcy", „stomatolog dziecięcy", „koło Redy”. Fraza „dentysta dla dzieci” występuje wyłącznie w metaTitle Stomatologii dziecięcej. H1 Startu: „Gabinet stomatologiczny dr KASIA DENT w Redzie". Występują m.in. „w Redzie" na stronach usług, „leczenie kanałowe pod mikroskopem", „licówki", „bonding", „wybielanie zębów", „mosty protetyczne", „skaling", „piaskowanie", „higienizacja", „rentgen" (tylko Diagnostyka RTG).
+- **Metadane a fraza „dentysta Reda”:** fraza „dentysta Reda” występuje w metadanych (metaTitle lub metaDescription) stron Cennik, Kontakt, O mnie oraz Start (`strona-glowna_pl.md`). Stomatologia dziecięca ma w zatwierdzonym metaTitle „Dentysta dla dzieci Reda”, czyli inną frazę. Stan treści i metadanych nie zmienia się bez osobnej zgody.
 - Brak frazy w tekście nie oznacza zmiany. Dwie drogi: pozostawić tekst i polegać na synonimach oraz sygnałach lokalnych albo zgłosić osobną propozycję zmiany do zatwierdzenia.
 
 ### 8.3 Wyniki badania Google Keyword Planner z 13.11.2026 (podsumowanie)
@@ -445,7 +458,7 @@ Schema.org: wersja robocza 30.1 (odczyt 13.11.2026).
 - `aggregateRating` i `review` dla własnego gabinetu (**[POTWIERDZONE]** w dokumentacji Google zalecane dla serwisów oceniających *inne* firmy).
 - `FAQPage` jako sposób na wyniki rozszerzone (**[POTWIERDZONE]** nie występuje w galerii). Sekcje pytań i odpowiedzi mogą istnieć jako zwykła treść.
 - `inLanguage` w typie `Service` i `WebSite`, `availableService` w `Dentist`, `offers` i `priceRange` (ceny są orientacyjne), `medicalSpecialty` i `MedicalProcedure` bez zatwierdzenia, `potentialAction` rezerwacji (rezerwacja online IQDental jest planowana na przyszłość, `DESIGN.md`).
-- Znaczników opisujących treści, których nie ma na stronie. `BreadcrumbList` bez rzeczywistej nawigacji (punkt 7.3).
+- Znaczników opisujących treści, których nie ma na stronie. `BreadcrumbList` bez rzeczywistej nawigacji (punkt 7.3). Dane BreadcrumbList odpowiadają zatwierdzonej widocznej ścieżce (D-205).
 
 ### 9.4 Identyfikatory `@id`
 Typy: `Dentist`, `Person`, `Service`, `BreadcrumbList` (po decyzji z punktu 7.3), `WebSite` i ewentualnie `Organization` (nadmiarowy, gdy `Dentist` jest podmiotem gabinetu), `BlogPosting` na późniejszym etapie.
@@ -547,7 +560,6 @@ Wartości `[DO ZATWIERDZENIA …]`, `[DO POTWIERDZENIA …]` i `[zatwierdzona na
       "@type": "Dentist",
       "@id": "https://www.kasiadent.pl/#gabinet",
       "name": "dr KASIA DENT",
-      "url": "https://www.kasiadent.pl/en/",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "[DO ZATWIERDZENIA – z kontakt_pl.md]",
@@ -567,7 +579,7 @@ Wartości `[DO ZATWIERDZENIA …]`, `[DO POTWIERDZENIA …]` i `[zatwierdzona na
   ]
 }
 ```
-(Adres w węźle `Dentist` na stronie EN pochodzi z tego samego zatwierdzonego źródła co na stronie PL. Właściwość `url` w `Dentist` na stronie EN wskazuje wersję EN strony głównej tylko wtedy, gdy właściciel tak zdecyduje; w przeciwnym razie pozostaje `https://www.kasiadent.pl/`, co jest DO ZATWIERDZENIA.)
+(Adres w węźle `Dentist` na stronie EN pochodzi z tego samego zatwierdzonego źródła co na stronie PL. Właściwość `url` została pominięta w węźle `Dentist` na stronie EN, ponieważ jej wartość nie jest zatwierdzona (punkt 9.1); wybór wartości pozostaje otwartą kwestią wersji angielskiej (punkt 17.2).)
 
 **Podstrona usługi PL (Protetyka):**
 ```json
@@ -744,7 +756,7 @@ Pytania o ceny i godziny (6, 31, 36) wykonujemy po zatwierdzeniu cennika i godzi
 ### 12.2 Audyt przed publikacją
 - **Domeny i przekierowania:** wszystkie przekierowania z punktu 3.2 działają jednym skokiem (301) i zachowują ścieżkę; certyfikaty poprawne dla czterech nazw; domena dodatkowa nie serwuje treści.
 - **Środowisko i indeksowanie:** środowisko testowe chronione; `robots.txt` bez `Disallow: /`; canonical, hreflang i sitemapa wskazują `https://www.kasiadent.pl`; strona 404 zwraca 404; brak `noindex` z testów.
-- **Treść i metadane:** treści i nagłówki identyczne z zatwierdzonymi; **ostateczne meta title i meta description zatwierdzone**, unikalne; jeden H1; dane NAP identyczne we wszystkich miejscach, rozbieżności z materiałów rozstrzygnięte; weryfikacja prawna zakończona.
+- **Treść i metadane:** treści i nagłówki identyczne z zatwierdzonymi; **metaTitle i metaDescription zatwierdzone w rejestrze (punkt 7.2); ostateczna weryfikacja wdrożenia przed publikacją**, unikalne; jeden H1; dane NAP identyczne we wszystkich miejscach, rozbieżności z materiałów rozstrzygnięte; weryfikacja prawna zakończona.
 - **Dane strukturalne i języki:** JSON-LD zgodny z widoczną treścią, **bez placeholderów i niezatwierdzonych właściwości**, walidacja; hreflang tylko dla opublikowanych par; tłumaczenia EN zatwierdzone przez gabinet (jeśli wersja EN jest publikowana).
 - **Jakość:** WCAG 2.2 AA i klawiatura (`DESIGN.md`); Core Web Vitals; brak zewnętrznych fontów i skryptów; analityka i cookies zgodnie z decyzją (RODO), jeśli są używane.
 - **Narzędzia bez instalacji:** inspekcja ręczna, Lighthouse w przeglądarce, PageSpeed Insights, Rich Results Test, Schema Markup Validator, zwykły klient HTTP do statusów i nagłówków (np. `curl -I`). Programy do crawlowania wymagają zgody.
@@ -848,17 +860,17 @@ Każdy etap to osobne zadanie z planem (`D-001`). Merge i publikacja zawsze wyma
 - Punkt 3 (bez kroku budowania i bez nowych narzędzi bez zgody): utrzymanie `sitemap.xml` skryptem, narzędzia do crawlowania i walidacji, konfiguracja przekierowań po stronie hostingu i DNS wymagają zgody jako narzędzia lub operacje zewnętrzne. W samym HTML mieszczą się: `canonical`, `hreflang`, JSON-LD, Open Graph.
 - Punkt 1 i 7: SEO nie upoważnia do zmiany zatwierdzonych treści, H1 ani metadanych. Opisy w JSON-LD i Open Graph muszą pochodzić z zatwierdzonych tekstów.
 - Punkt 5: publikacja, merge, konfiguracja domen i DNS zawsze wymagają osobnej zgody.
-- Punkt 6: repozytorium jest publiczne. Eksporty Keyword Planner i dane konta poza nim. Pliki treści z danymi kontaktowymi (w tym adresem e-mail) są dziś poza repozytorium, więc ich dodanie wymaga decyzji o ujawnieniu.
+- Punkt 6: repozytorium jest publiczne. Eksporty Keyword Planner i dane konta poza nim. Pliki treści z danymi kontaktowymi (w tym adresem e-mail) są w repozytorium. Publiczny e-mail gabinetu został zatwierdzony (D-084, D-052); dane niepubliczne (np. konta, eksporty) pozostają poza repozytorium.
 **`DESIGN.md`**
 - „Bez nieuzgodnionych zewnętrznych fontów, skryptów, zdjęć i integracji": osadzona mapa Google, analityka, obrazy Open Graph i zewnętrzne narzędzia wymagają decyzji. Weryfikacja Search Console przez DNS nie dodaje skryptów.
 - Przełącznik języka PL/EN i widoczne okruszki nie są wymienione w liście komponentów `DESIGN.md`, więc wymagają decyzji o wyglądzie. BreadcrumbList stosujemy tylko wtedy, gdy odpowiada rzeczywistej nawigacji (widoczny komponent nie jest wymogiem Google).
 - Rezerwacja online IQDental: nie implementować, więc bez `potentialAction` w schema.
 - Zakaz fikcyjnych zdjęć lekarza, personelu i gabinetu: schema `image`, `logo` i Open Graph tylko z zatwierdzonych plików.
 **`docs/DECISIONS.md`**
-- Zawiera tylko `D-001`. Decyzje z punktu 1 (domena, host, język, crawlery, Google-Extended, AIPREF, IndexNow, metadane, schema, okruszki) wymagają zapisu jako kolejne wpisy po zatwierdzeniu dokumentu.
+- Rejestr (`docs/DECISIONS.md`) zawiera wpisy D-001 i kolejne; nie podajemy ich liczby, bo się zmienia. Ustalenia SEO zapisane w rejestrze: standard kluczy metadanych (D-202), `.gitignore` (D-203), statusy D-009 i D-042 (D-204), okruszki (D-205), sitemap (D-206). Pozostałe pozycje punktu 1 bez wpisu są otwarte (punkt 1).
 **Zatwierdzone treści i materiały**
 - `WYMAGANIA_DLA_CLAUDE.md` mówi o „projekcie strony w Astro", a `CLAUDE.md` o wersji początkowej w czystym HTML/CSS/JS z możliwością późniejszej migracji do Astro. **DO ZATWIERDZENIA**: wpływa na sposób generowania `sitemap.xml` i przekierowań.
-- Fraza „dentysta" nie występuje w zatwierdzonych treściach (punkt 8.2). Frazy z mapy są analizą, a zmiany tekstów wymagają osobnych zgód.
+- Fraza „dentysta” występuje w treści jednego artykułu blogowego i w metadanych kilku stron (punkt 8.2). Frazy z mapy są analizą, a zmiany tekstów wymagają osobnych zgód.
 - Godziny bez dni tygodnia blokują kompletne dane `Dentist`. E-mail – ujednolicony: `drkasiadent@gmail.com` na stronach Kontakt i Pierwsza wizyta (D-173, D-191).
 - Adresy `/uslugi`, `/o-mnie` i `/blog` zostały zatwierdzone w `content/docs/URL_MAP_PL_EN.md` (15.11.2026). Pozycja „Usługi" w menu wymaga celu.
 - Wersje EN są roboczymi tłumaczeniami wymagającymi przeglądu gabinetu (README materiałów). Zdanie o konsultacjach po polsku i angielsku w zatwierdzonym tekście O mnie nie rozstrzyga `knowsLanguage`, które pozostaje do potwierdzenia.
@@ -866,7 +878,7 @@ Każdy etap to osobne zadanie z planem (`D-001`). Merge i publikacja zawsze wyma
 - Sformułowania marketingowe na stronie głównej (np. o doświadczeniu i nowoczesnych metodach) podlegają weryfikacji prawnej (punkt 10.3).
 
 ## 17. Lista decyzji DO ZATWIERDZENIA
-Zatwierdzone i niepowtarzane tutaj: domena główna, host kanoniczny, domena dodatkowa, wariant A (architektura PL `/` i EN `/en/`), polityka crawlerów (pięć grup), Google-Extended, odroczenie AIPREF i IndexNow, mapa intencji i priorytety P1/P2/P3, przypisanie „licówki Reda", model `WebSite`/`WebPage`, 45 i 13 pytań audytu, Keyword Planner jako rekomendacja, brak zmian zatwierdzonych treści.
+Ustalenia niepowtarzane tutaj (status wobec rejestru: punkt 1; pozycje bez wpisu w rejestrze są otwarte, SEO-D6-B): domena główna, host kanoniczny, domena dodatkowa, wariant A (architektura PL `/` i EN `/en/`), polityka crawlerów (pięć grup), Google-Extended, odroczenie AIPREF i IndexNow, mapa intencji i priorytety P1/P2/P3, przypisanie „licówki Reda", model `WebSite`/`WebPage`, 45 i 13 pytań audytu, Keyword Planner jako rekomendacja, brak zmian zatwierdzonych treści.
 
 **Opcjonalne właściwości Schema.org, analityka i Open Graph nie są warunkiem uruchomienia strony.** Strona może zostać uruchomiona bez nich, a niezatwierdzone właściwości pomijamy (punkt 9.1).
 
@@ -882,7 +894,7 @@ Zatwierdzone i niepowtarzane tutaj: domena główna, host kanoniczny, domena dod
 
 **Treści i dane wyświetlane na stronie**
 - [ ] Brak dni tygodnia przy godzinach otwarcia (NAP na stronie Kontakt i w stopce); e-mail – ujednolicony (D-191).
-- [ ] **Ostateczne meta title i meta description** (zbiorczo, po zatwierdzeniu treści, adresów i mapy fraz).
+- [ ] **Końcowa weryfikacja wdrożenia metadanych PL** przed publikacją (wartości zatwierdzone, punkt 7.2). Metadane EN – na etapie wersji angielskiej.
 - [ ] Weryfikacja prawna (punkt 10.3) i polityka opinii.
 - [ ] Rozstrzygnięcie niezgodności: Astro (`WYMAGANIA_DLA_CLAUDE.md`) a czysty HTML/CSS/JS (`CLAUDE.md`).
 - [ ] Zatwierdzenie `robots.txt` w ostatecznej formie przy wdrożeniu oraz kontrola, czy środowisko testowe nie przenosi `Disallow: /` na produkcję.
@@ -898,22 +910,22 @@ Zatwierdzone i niepowtarzane tutaj: domena główna, host kanoniczny, domena dod
 - [ ] Zatwierdzone angielskie nazwy usług (jeśli mają trafić do JSON-LD).
 
 **Okruszki (przed wdrożeniem okruszków)**
-- [ ] Wariant okruszków (1, 2 lub 3) i wygląd komponentu, przy zatwierdzaniu struktury i projektu. Do tego czasu obowiązuje wariant 3.
+- [x] Zasady okruszków zatwierdzone (D-205). Wdrożenie zgodne z punktem 7.3; wzorca nie rozszerzać na strony bez zatwierdzonych okruszków.
 - [x] Adresy `/uslugi` i `/en/services` zatwierdzone w mapie URL; wykonanie stron pozostaje zadaniem wdrożeniowym.
 
 **Dane w znacznikach JSON-LD (przed użyciem danego pola; niezatwierdzone pomijamy)**
 - [ ] Dane z punktu 9.6, w tym `knowsLanguage`, współrzędne, logo, zdjęcia, `sameAs`, honorific, stanowisko i `alumniOf` lekarza, opisy usług, `areaServed`, `paymentAccepted`.
 - [ ] Pełna nazwa prawna, profile społecznościowe, adres Profilu Firmy.
-- [ ] Wartość `url` w węźle `Dentist` na stronie EN.
+- [ ] Wartość `url` w węźle `Dentist` na stronie EN (pominięta w przykładzie punktu 9.5 do czasu zatwierdzenia).
 
 **Integracje i narzędzia (przed wdrożeniem danej funkcji)**
 - [ ] Analityka i polityka cookies (RODO), jeśli analityka ma być użyta.
-- [ ] Osadzenie mapy Google (domyślnie odnośnik).
+- [ ] Osadzenie mapy Google: zatwierdzone (D-105, D-177) pod warunkiem weryfikacji prawnej przed publikacją (D-182 pkt 5); ewentualna zgoda przed załadowaniem mapy wymaga odrębnej akceptacji właściciela.
 - [ ] Open Graph (obrazy i teksty), jeśli używany.
-- [ ] Metoda utrzymania `sitemap.xml` bez kroku budowania (ręcznie czy skrypt).
+- [x] Metoda utrzymania `sitemap.xml`: osobny skrypt Python przy publikacji i aktualizacjach, bez kroku budowania (D-206); realizacja techniczna na późniejszym etapie.
 - [ ] Konto Bing Webmaster Tools i użytkownicy Search Console. **WYMAGA DZIAŁANIA WŁAŚCICIELA.**
 - [ ] Profil Firmy Google: czy istnieje, kto go prowadzi, kategorie, zdjęcia.
-- [ ] Wpisy w `docs/DECISIONS.md` dla zatwierdzonych decyzji SEO (osobne zadanie).
+- [x] Wpisy w `docs/DECISIONS.md` dla decyzji SEO-3: D-202–D-206. SEO-D6-B bez nowych wpisów; pozycje bez potwierdzonej akceptacji pozostają otwarte (punkt 1).
 
 ### 17.3 Opcjonalne ulepszenia i decyzje, które można podjąć później
 - [ ] Czy `Organization` jest potrzebny obok `Dentist`.
@@ -931,3 +943,5 @@ Zatwierdzone i niepowtarzane tutaj: domena główna, host kanoniczny, domena dod
 - Ponowna weryfikacja AIPREF po ustabilizowaniu specyfikacji i polityk dostawców (przegląd kwartalny).
 - Bezpośredni odczyt źródeł pośrednich: FAQ OpenAI dla wydawców, strony pomocy Bing, FAQ Bing Webmaster Tools, konsumencki Copilot.
 - `llms.txt`: domyślnie nie tworzymy. IndexNow: odłożony.
+- **Zadania odłożone (SEO-3, 2026-12-04; otwarte lub zaplanowane, nie wykonane):** wybór i zakup hostingu; polityka prywatności i cookies PL/EN; strona 404; tłumaczenia i metadane EN; wybór `Dentist.url` dla EN; prawna weryfikacja osadzenia mapy Google; mechanizm zgód; CI (D-049, nie zaimplementowane); generator `sitemap.xml` (D-206); utworzenie `robots.txt`; JSON-LD, canonical i hreflang w kodzie; konfiguracja Search Console i Bing Webmaster Tools; testy Lighthouse i Core Web Vitals; zewnętrzny research SEO/AEO/GEO.
+- **Terminy Microsoft (punkt 11.5):** 15.12.2026 i 1.02.2027. Zasady wymagają ponownej weryfikacji przed 15.12.2026; w SEO-3 nie zostały ponownie zweryfikowane i nie są przedstawiane jako zweryfikowane.

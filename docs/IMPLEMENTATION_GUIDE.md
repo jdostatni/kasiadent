@@ -17,7 +17,7 @@
 - **Technologia:** początkowo statyczny HTML/CSS/JS, bez Astro i bez obowiązkowego kroku build (decyzja rozmowy 3; CLAUDE.md).
 - **PL/EN:** start jednoczesny; tłumaczenia EN zatwierdzone przez właściciela; weryfikacja medyczna pozostaje zadaniem przed publikacją. Stosować zatwierdzoną mapę URL.
 - **Hosting:** Hostido/ViperHost lub inny wybór dopiero przed publikacją (56 C).
-- **Testy:** prywatna wersja `https://www.kasiadent.pl/test/` z Basic Auth, wspólnym kontem, `noindex`, poza sitemap; wersja EN `/test/en/`; formularz oznaczony TEST (60 C, 65 A, 66 A, 110 A). **Decyzja 60 B (wyłącznie lokalnie) jest zastąpiona**.
+- **Testy:** prywatna wersja `https://www.kasiadent.pl/test/` z Basic Auth, wspólnym kontem, `noindex`, poza sitemap; wersja EN `/test/en/`; formularz oznaczony TEST (60 C, 65 A, 66 A, 110 A). **Wariant B decyzji 60 (wyłącznie lokalnie) został zastąpiony wariantem C w ramach tej samej decyzji D-006; status D-006 pozostaje bez zmian (Zatwierdzona).**
 - **Publikacja:** po zatwierdzonej checkliście, testach i osobnej zgodzie; kontrolowane przejście na domenę główną, rollback i 14 dni wzmożonej kontroli (74–78).
 - **Formularz:** obowiązkowe imię, e-mail, **telefon**, wiadomość oraz wymagane zaznaczenie pola dotyczącego polityki prywatności; bez załączników. Formspree po weryfikacji RODO, PHP jako rezerwa; odbiorca `drkasiadent@gmail.com`. Uwaga: decyzja 104 zastępuje opcjonalność telefonu z 72; treść checkboxa wymaga weryfikacji prawnej. Nie zbierać szczegółów leczenia. Potwierdzenie na tej samej stronie; błędy z możliwością ponownej próby.
 - **Wzorzec formularza:** nagłówek „Napisz do nas”, pola jedno pod drugim, checkbox z linkiem do polityki, przycisk „WYŚLIJ WIADOMOŚĆ”; użytkownik pokazał zrzut jako wzorzec układu. Nie przenosić jego kolorystyki ani stylu jako automatycznie zatwierdzonej identyfikacji wizualnej.
@@ -27,7 +27,7 @@
 - **SEO:** Reda, pobliskie miejscowości/wsie, Rumia i Wejherowo; bez dopisywania nazw na siłę. Wizytówka Google do utworzenia. Canonical, hreflang, sitemap.xml, 301, HTTPS, Open Graph, Search Console.
 - **Jakość:** WCAG 2.2 AA jako cel, testy wielu przeglądarek i urządzeń, Lighthouse >=90 w czterech kategoriach na mobile i desktop; Lighthouse nie dowodzi WCAG.
 - **Bezpieczeństwo:** Turnstile, honeypot, rate limiting, logi bez treści wiadomości, nagłówki CSP/HSTS, 2FA, backup hostingu i GitHub, monitoring HTTPS/uptime.
-- **Proces:** każda aktualizacja przez PR i zgodę przed merge; poprawki z testów w uporządkowanym rejestrze; CI kontroluje HTML i linki. Nie instalować narzędzi ani zależności bez odrębnej zgody.
+- **Proces:** każda aktualizacja przez PR i zgodę przed merge; poprawki z testów w uporządkowanym rejestrze; CI zostało zatwierdzone w D-049 (kontrola linków, podstawowej poprawności HTML oraz testów przy każdym PR), **ale nie zostało jeszcze zaimplementowane**; realizacja nastąpi na właściwym etapie technicznym. Nie instalować narzędzi ani zależności bez odrębnej zgody.
 
 ## Rzeczy niewykonane i blokery publikacji
 
