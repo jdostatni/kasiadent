@@ -2027,3 +2027,19 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Testy niewykonane w PR #32 nie mogą być traktowane jako zaliczone.
 - **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „O mnie PL – końcowe uzupełnienie PR #32 przed merge”, decyzja K6)
 - **Status:** Zatwierdzona
+
+### D-248 – O mnie PL: blokada oficjalnej strony O mnie (K7)
+- **Data:** 2026-12-04
+- **Obszar:** proces / blokady / O mnie
+- **Opis:** (K7) Oficjalna strona `podstrony/o-mnie.html` objęta blokadą w `narzedzia/uslugi.json` (25. wpis aktywny; SHA-256 `1c228f4f3a3b58481cf96ee5dfb192b16c36bb380859e6d0ee454a8c06cec325`, obliczony z aktualnego pliku). Wpis bez „poprzednie” – plik nie był wcześniej blokowany. Kopia `uslugi.json` sprzed zmiany: `narzedzia/kopie-przed-k7-k8/`. Pozostałe 24 wpisy bez zmian.
+- **Uzasadnienie:** Strona jest zatwierdzonym wyglądem; blokada obejmuje ją tak samo jak kopię testową (D-241). Rozstrzyga punkt otwarty z uzupełnienia PR #32 (K1 obejmował tylko CSS).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „O mnie PL – ostateczne zamknięcie PR #32”, decyzja K7)
+- **Status:** Zatwierdzona
+
+### D-249 – O mnie PL: komentarz CSS – usunięcie nieaktualnego zdania zaakceptowane (K8)
+- **Data:** 2026-12-04
+- **Obszar:** techniczne / O mnie
+- **Opis:** (K8) Zaakceptowano usunięcie zdania „niepełny ostatni rząd wyśrodkowany – przy dwóch zdjęciach dwie środkowe kolumny” z komentarza nad minigalerią w `o-mnie.css` (obie oficjalne kopie). Zmiana została wykonana w ramach D-244, przed akceptacją; w tym zadaniu komentarz pozostaje w obecnej postaci i nie zmieniano CSS. SHA-256 obu kopii CSS bez zmian: `c9a4355b727adb25fd9e8406ed204876053875293d1e31b21a29172f3f35885b`.
+- **Uzasadnienie:** Reguła nie jest zaimplementowana w CSS, a przy czterech zdjęciach nie ma zastosowania.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „O mnie PL – ostateczne zamknięcie PR #32”, decyzja K8)
+- **Status:** Zatwierdzona
