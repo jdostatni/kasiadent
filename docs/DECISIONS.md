@@ -55,7 +55,7 @@ Poniższe zatwierdzenia właściciela przeniesiono z rozmowy projektowej. Numery
 - **Opis:** Wybór hostingu Hostido/ViperHost odłożony do etapu przed publikacją.
 - **Uzasadnienie:** wybór właściciela po przedstawieniu wariantów.
 - **Źródło:** własna decyzja właściciela, rozmowa projektowa nr 56
-- **Status:** Zatwierdzona
+- **Status:** Zastąpiona przez D-218
 
 ### D-003 – decyzja 57: Formularz
 - **Data rejestracji:** 2026-11-15 (data decyzji nieustalona osobno)
@@ -63,7 +63,7 @@ Poniższe zatwierdzenia właściciela przeniesiono z rozmowy projektowej. Numery
 - **Opis:** Formspree po weryfikacji RODO; rezerwowo formularz PHP na własnym hostingu.
 - **Uzasadnienie:** wybór właściciela po przedstawieniu wariantów.
 - **Źródło:** własna decyzja właściciela, rozmowa projektowa nr 57
-- **Status:** Zatwierdzona
+- **Status:** Zastąpiona przez D-214
 
 ### D-004 – decyzja 58: Prywatność
 - **Data rejestracji:** 2026-11-15 (data decyzji nieustalona osobno)
@@ -447,7 +447,7 @@ Poniższe zatwierdzenia właściciela przeniesiono z rozmowy projektowej. Numery
 - **Opis:** Obowiązkowe zaznaczenie pola akceptacji polityki prywatności przed wysłaniem; bez zgody marketingowej. Ostateczne brzmienie i podstawa prawna wymagają kontroli prawnej.
 - **Uzasadnienie:** wybór właściciela po przedstawieniu wariantów.
 - **Źródło:** własna decyzja właściciela, rozmowa projektowa nr 105
-- **Status:** Zatwierdzona
+- **Status:** Zastąpiona przez D-212
 
 ### D-052 – decyzja 106: Formularz
 - **Data rejestracji:** 2026-11-15 (data decyzji nieustalona osobno)
@@ -479,7 +479,7 @@ Poniższe zatwierdzenia właściciela przeniesiono z rozmowy projektowej. Numery
 - **Opis:** Dyskretny Cloudflare Turnstile, bez widocznego wyzwania w typowych przypadkach.
 - **Uzasadnienie:** wybór właściciela po przedstawieniu wariantów.
 - **Źródło:** własna decyzja właściciela, rozmowa projektowa nr 109
-- **Status:** Zatwierdzona
+- **Status:** Zastąpiona przez D-215
 
 ### D-056 – decyzja 110: Testy
 - **Data rejestracji:** 2026-11-15 (data decyzji nieustalona osobno)
@@ -1458,7 +1458,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) Zatwierdzone teksty formularza (K2, z dwiema korektami K3) – pełny wykaz w `docs/WZORZEC_KONTAKTU.md` pkt 4, w tym: nagłówek „Napisz do nas”; etykiety „Imię”, „Adres e-mail”, „Numer telefonu”, „Wiadomość”; ostrzeżenie „Prosimy nie podawać w wiadomości danych medycznych, np. informacji o stanie zdrowia czy wyników badań.”; pole „Zapoznałem się z polityką prywatności.” i komunikat „Potwierdź zapoznanie się z polityką prywatności.”; przycisk „Wyślij wiadomość”; komunikaty walidacji, wysyłania, sukcesu („Dziękujemy! Wiadomość została wysłana.”) i błędu wysyłki; teksty dla czytników ekranu. (2) Działanie: pola obowiązkowe; limit 2000 znaków i wyróżnienie licznika od 1800 znaków; obsługa krajowych i zagranicznych numerów telefonów; blokada przycisku w trakcie wysyłania; zachowanie wpisanych danych po błędzie; fokus na pierwszym błędnym polu i komunikaty dla czytników ekranu (`aria-invalid`, `aria-describedby`, `role="status"`); dekoracyjny znak „!” ukryty przed czytnikami ekranu; bez załączników. (3) Wcześniejsze decyzje dotyczące formularza obowiązują (m.in. D-003, D-018, D-039, D-050–D-055, D-057, D-071, D-077, D-080–D-082, D-095–D-099, D-116–D-118). (4) Akceptacja wyglądu i tekstów formularza demonstracyjnego nie zamyka weryfikacji prawnej (w tym D-051) ani nie zatwierdza produkcyjnego mechanizmu wysyłki. `docs/UI_LABELS_PL_EN.md` – aktualizacja przy przygotowaniu wersji EN.
 - **Uzasadnienie:** Czytelny i dostępny formularz zgodny z wcześniejszymi wymaganiami.
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – K2, K3
-- **Status:** Zatwierdzona
+- **Status:** Zastąpiona przez D-213
 
 ### D-177 – Kontakt PL: mapa Google – wariant A
 - **Data:** 2026-11-28
@@ -1714,7 +1714,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) Pozostaje klasyczny formularz kontaktowy z polem treści wiadomości. (2) Adres odbiorcy wiadomości: drkasiadent@gmail.com. (3) Formularz nie umożliwia przesyłania załączników. (4) Nie tworzy się dodatkowej bazy danych przechowującej kopie wiadomości. (5) Zatwierdzony tekst ostrzeżenia: „Formularz służy wyłącznie do kontaktu organizacyjnego z gabinetem. Prosimy nie podawać informacji dotyczących stanu zdrowia ani danych zawartych w dokumentacji medycznej.” (6) Zatwierdzony tekst skróconej klauzuli informacyjnej: „Dane osobowe przetwarzane są w celu obsługi zapytania. Szczegółowe informacje dotyczące przetwarzania danych osobowych znajdują się w Polityce prywatności.” Słowa „Polityce prywatności” są aktywnym odnośnikiem do podstrony z D-207. (7) Nie wymaga się obowiązkowego checkboxa zgody RODO, jeżeli istnieje inna właściwa podstawa prawna przetwarzania danych.
 - **Uzasadnienie:** Zachowanie adresu nie oznacza zatwierdzenia bezpośredniego przesyłania danych pacjentów do Gmaila; kwestia pozostaje otwarta i wymaga rozstrzygnięcia przed uruchomieniem formularza. Podstawa prawna przetwarzania nie została ustalona. Konflikty do rozstrzygnięcia, bez zmiany statusów wpisów: (a) pkt 7 a obowiązkowe zaznaczenie pola w D-051 i D-176; (b) pkt 5 a tekst ostrzeżenia w D-176. Wdrożenie zatwierdzonych tekstów wymaga osobnego zadania.
 - **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie dokumentacyjne, FO1)
-- **Status:** Zatwierdzona
+- **Status:** Zastąpiona przez D-213 i D-214
 
 ### D-209 – Google Analytics 4: przygotowanie i zasady zgód
 - **Data:** 2026-12-04
@@ -1738,4 +1738,84 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) Integracja IQdental nie będzie dostępna podczas pierwszej publikacji strony. (2) Planowane wdrożenie nastąpi w ciągu miesiąca od pierwszej publikacji. (3) Przed uruchomieniem integracji należy zaktualizować politykę prywatności i zweryfikować wymagania dotyczące ochrony danych.
 - **Uzasadnienie:** Uszczegółowienie zapisu „IQ Dental później” (1-55, pkt 14 i To Do Later, pkt 2).
 - **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie dokumentacyjne, IQdental)
+- **Status:** Zatwierdzona
+
+### D-212 – Zgody w formularzu kontaktowym: zastąpienie D-051
+- **Data:** 2026-12-04
+- **Obszar:** Prywatność / formularz
+- **Opis:** (1) Zastępuje D-051 w całości. (2) Brak obowiązkowej zgody marketingowej. (3) Brak obowiązkowego checkboxa zgody RODO, jeżeli istnieje inna właściwa podstawa prawna przetwarzania danych. (4) Podstawa prawna przetwarzania danych z formularza wymaga potwierdzenia przed wdrożeniem formularza. (5) Ostateczne brzmienie i podstawa prawna podlegają kontroli prawnej.
+- **Uzasadnienie:** Korekta R1 po review PR #28, zaakceptowana przez właściciela. Pkt 2 i 5 zachowują treść D-051. Wpis nie rozstrzyga, czy checkbox jest obowiązkowy, gdy nie ma innej podstawy prawnej.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (korekta R1, PR #28)
+- **Status:** Zatwierdzona
+
+### D-213 – Formularz kontaktowy PL: kompletny wpis (zastępuje D-176 i D-208)
+- **Data:** 2026-12-04
+- **Obszar:** Formularz / Kontakt
+- **Opis:** (1) Teksty formularza: nagłówek „Napisz do nas”; etykiety „Imię”, „Adres e-mail”, „Numer telefonu”, „Wiadomość”; przycisk „Wyślij wiadomość”; komunikaty walidacji, wysyłania, sukcesu („Dziękujemy! Wiadomość została wysłana.”) i błędu wysyłki; teksty dla czytników ekranu. Pełny wykaz zatwierdzonych tekstów: `docs/WZORZEC_KONTAKTU.md` pkt 4, z zastrzeżeniami z pkt 5–7 niniejszego wpisu. (2) Działanie: klasyczny formularz z polem treści wiadomości; pola obowiązkowe zgodnie z D-050; limit 2000 znaków i wyróżnienie licznika od 1800 znaków; obsługa krajowych i zagranicznych numerów telefonów; blokada przycisku w trakcie wysyłania; zachowanie wpisanych danych po błędzie; fokus na pierwszym błędnym polu i komunikaty dla czytników ekranu (`aria-invalid`, `aria-describedby`, `role="status"`); dekoracyjny znak „!” ukryty przed czytnikami ekranu; bez załączników. (3) Wcześniejsze decyzje wymienione w D-176 pkt 3 (m.in. D-003, D-018, D-039, D-050–D-055, D-057, D-071, D-077, D-080–D-082, D-095–D-099, D-116–D-118) obowiązują z wyjątkami: D-003 zastąpiona przez D-214; D-051 zastąpiona przez D-212; D-052 w zakresie adresu odbiorcy zastąpiona przez D-214; D-055 zastąpiona przez D-215; D-018 zmieniona w zakresie treści ostrzeżenia przez pkt 5 (bez zmiany statusu, D-204 pkt 4). (4) Akceptacja wyglądu i tekstów formularza demonstracyjnego nie zamyka weryfikacji prawnej (w tym D-212) ani nie zatwierdza produkcyjnego mechanizmu wysyłki (D-214). Aktualizacja `docs/UI_LABELS_PL_EN.md` przy przygotowaniu wersji EN. (5) Zatwierdzony tekst ostrzeżenia, zastępujący ostrzeżenie z D-176 pkt 1: „Formularz służy wyłącznie do kontaktu organizacyjnego z gabinetem. Prosimy nie podawać informacji dotyczących stanu zdrowia ani danych zawartych w dokumentacji medycznej.” (6) Zatwierdzony tekst skróconej klauzuli informacyjnej: „Dane osobowe przetwarzane są w celu obsługi zapytania. Szczegółowe informacje dotyczące przetwarzania danych osobowych znajdują się w Polityce prywatności.” Słowa „Polityce prywatności” są aktywnym odnośnikiem do `/polityka-prywatnosci` (D-207). (7) Pole „Zapoznałem się z polityką prywatności.” jest warunkowe zgodnie z D-212; komunikat „Potwierdź zapoznanie się z polityką prywatności.” stosuje się tylko wtedy, gdy pole jest obowiązkowe.
+- **Uzasadnienie:** Korekta R2 po review PR #28: zastąpienie D-176 kompletnym wpisem. Zachowano wymagania D-176 (teksty, działanie, dostępność, zachowanie danych po błędzie). Uwzględniono nowe ostrzeżenie, klauzulę i warunkowy checkbox. Wpis zastępuje też D-208. Zmiana tekstów na stronie i we wzorcu wymaga osobnego zadania wdrożeniowego; zatwierdzonych tekstów nie zmienia się „dla spójności”.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (korekta R2, PR #28); zastąpiony wpis: D-176 (K2, K3)
+- **Status:** Zatwierdzona
+
+### D-214 – Technologia, odbiorca i poczta formularza (zastępuje D-003)
+- **Data:** 2026-12-04
+- **Obszar:** Formularz / poczta / hosting formularza
+- **Opis:** (1) Architektura: klasyczny formularz kontaktowy; PHP po stronie serwera; PHPMailer; uwierzytelniony SMTP Hostido z szyfrowaniem; HTTPS; walidacja po stronie serwera; brak dodatkowej bazy danych wiadomości; brak załączników; brak zewnętrznych płatnych usług obsługujących formularz. (2) Dane uwierzytelniające SMTP nie mogą znajdować się w publicznym repozytorium ani być dostępne z poziomu przeglądarki. (3) Odbiorcą wiadomości z formularza jest kontakt@kasiadent.pl; skrzynka jest utrzymywana na Hostido. (4) Wiadomości z formularza nie są automatycznie przekazywane do Gmaila. (5) Adres drkasiadent@gmail.com pozostaje dotychczasowym adresem kontaktowym gabinetu; nie jest odbiorcą wiadomości z formularza. Nie zmienia się automatycznie zatwierdzonych treści podstron ani widocznych danych kontaktowych. (6) Przed uruchomieniem formularza należy zweryfikować umowę powierzenia z Hostido, zakres obsługi poczty, kopie zapasowe, retencję i zabezpieczenia dostępu. (7) Szczegóły implementacyjne pozostają na właściwy etap techniczny.
+- **Uzasadnienie:** Korekty R4 i R5 po review PR #28. Zastępuje D-003 w całości (Formspree zastąpiony architekturą Hostido i PHP). Zastępuje też D-208 w zakresie adresu odbiorcy i wysyłki (razem z D-213). W zakresie adresu odbiorcy zmienia część D-052; pozostała część D-052 (Reply-To) obowiązuje bez zmian, a status D-052 nie zmienia się (D-204 pkt 4).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (korekty R4, R5, PR #28)
+- **Status:** Zatwierdzona
+
+### D-215 – Zabezpieczenia antyspamowe (zastępuje D-055)
+- **Data:** 2026-12-04
+- **Obszar:** Formularz / antyspam
+- **Opis:** (1) Zatwierdzono podstawowe zabezpieczenia: honeypot; kontrola minimalnego czasu wypełniania formularza; ograniczenie częstotliwości wysyłania; walidacja po stronie serwera; ochrona przed wstrzykiwaniem nagłówków pocztowych. (2) Na start nie stosuje się Google reCAPTCHA ani Cloudflare Turnstile. (3) Dodatkowe rozwiązania są rozważane tylko w przypadku rzeczywistej potrzeby. (4) Progi i algorytmy nie są ustalone w tym wpisie.
+- **Uzasadnienie:** Korekta FO1-R5 po review PR #28. Zastępuje D-055 (Cloudflare Turnstile) w całości. Wykrywanie duplikatów, zapisane w 1-55 pkt 17, nie zostało ujęte w tym wpisie; wymaga potwierdzenia właściciela.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (korekta FO1-R5, PR #28)
+- **Status:** Zatwierdzona
+
+### D-216 – Mechanizm zarządzania zgodami (uzupełnia D-210)
+- **Data:** 2026-12-04
+- **Obszar:** Prywatność / cookies
+- **Opis:** (1) Zatwierdzono własny, prosty mechanizm zarządzania zgodami, bez płatnego abonamentu. (2) Wymagania: zgodność z Google Consent Mode v2 Basic przy przyszłym wdrożeniu GA4 (D-209); faktyczne blokowanie opcjonalnych technologii przed uzyskaniem wymaganej zgody; równie łatwe zaakceptowanie i odrzucenie opcjonalnych zgód; możliwość wyboru kategorii; zapamiętanie wyboru; możliwość zmiany i wycofania zgody; dostęp do ustawień prywatności ze stopki (D-210). (3) Przy pierwszej publikacji mechanizm jest wymagany tylko wtedy, gdy rzeczywiste funkcje strony wymagają uzyskiwania zgód (D-217). (4) Wygląd i finalne teksty mechanizmu nie są ustalone w tym wpisie.
+- **Uzasadnienie:** Korekta FO1-R7 po review PR #28. Uzupełnia D-210 o konkretny mechanizm (D-210 pkt 2 był otwarty); status D-210 bez zmian (D-204 pkt 4). Własne rozwiązanie uzasadnia brak płatnego abonamentu i ograniczenie zależności od zewnętrznych dostawców (D-221).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (korekta FO1-R7, PR #28)
+- **Status:** Zatwierdzona
+
+### D-217 – Pierwsza publikacja: cookies, GA4 i usługi zewnętrzne
+- **Data:** 2026-12-04
+- **Obszar:** Publikacja / prywatność / analityka
+- **Opis:** (1) Pierwsza publikacja bez bannera cookies, pod warunkiem potwierdzenia przed publikacją, że rzeczywiste działanie strony nie wymaga uzyskiwania uprzednich zgód. Brak bannera nie jest bezwarunkową decyzją. (2) Zakres pierwszej publikacji: Google Search Console; GA4 nieaktywne; lokalne czcionki i biblioteki (D-219); formularz kontaktowy bez zbędnych usług zewnętrznych; lokalna grafika zastępcza mapy lub odnośnik do Google Maps, jeżeli interaktywna mapa wymaga zgody (D-220). (3) Przed publikacją należy zweryfikować cookies, pamięć przeglądarki, połączenia zewnętrzne oraz pozostałe technologie mogące wymagać zgody. (4) Jeżeli weryfikacja wykaże konieczność uzyskiwania zgód, mechanizm zgód (D-216) musi zostać wdrożony przed uruchomieniem odpowiednich funkcji. (5) GA4 pozostaje odłożone zgodnie z D-132. Wymagania przyszłej integracji określa D-209; nie nakładają obowiązku jej uruchomienia podczas pierwszej publikacji.
+- **Uzasadnienie:** Korekty R3 i R4 po review PR #28. Zakres pierwszej publikacji doprecyzowuje zasadę „bez bannera cookies, jeśli prawo na to pozwala” (1-55 pkt 20); dokument historyczny nie jest zmieniany. Wcześniejsze ograniczenia dotyczące GA4 (D-132, D-209) pozostają bez zmian.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (korekty R3, R4, PR #28)
+- **Status:** Zatwierdzona
+
+### D-218 – Hosting: Hostido (zastępuje D-002)
+- **Data:** 2026-12-04
+- **Obszar:** Hosting
+- **Opis:** (1) Wybrany dostawca hostingu: Hostido. (2) Wybór dostawcy nie oznacza potwierdzenia zakupu konkretnego pakietu ani zakończenia konfiguracji produkcyjnej. (3) Przed uruchomieniem należy zweryfikować parametry wybranego pakietu, pocztę, PHP, SMTP, zabezpieczenia i warunki powierzenia danych.
+- **Uzasadnienie:** Korekta HO1 po review PR #28. Zastępuje D-002 (wybór odłożony do etapu przed publikacją). Częściowo zmienia D-139 (w części „bez wyboru konkretnego hostingu”) i D-140 pkt 1 (w części dotyczącej wyboru); statusy tych wpisów bez zmian (D-204 pkt 4). Ten wpis nie potwierdza zakupu pakietu.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (korekta HO1, PR #28)
+- **Status:** Zatwierdzona
+
+### D-219 – Czcionki i biblioteki JavaScript: lokalne przechowywanie
+- **Data:** 2026-12-04
+- **Obszar:** Wydajność / licencje / architektura
+- **Opis:** (1) Zatwierdzono lokalne przechowywanie czcionek i bibliotek JavaScript zamiast pobierania przez przeglądarkę z zewnętrznych CDN. (2) Dotyczy również bibliotek GSAP, ScrollTrigger i Lenis. (3) Zachować obowiązujące licencje, wymagane informacje licencyjne, kontrolę wersji oraz wcześniej zatwierdzony wygląd i funkcjonalność. (4) Tym wpisem nie pobiera się bibliotek ani czcionek.
+- **Uzasadnienie:** Korekta FO1-R9 po review PR #28. W rejestrze nie znaleziono wcześniejszej decyzji dopuszczającej CDN ani wpisu zatwierdzającego GSAP, ScrollTrigger i Lenis. Wpis nie zastępuje żadnej decyzji. Podstawę zatwierdzenia tych bibliotek należy potwierdzić, bo nie jest zapisana w repozytorium.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (korekta FO1-R9, PR #28)
+- **Status:** Zatwierdzona
+
+### D-220 – Google Maps: zachowanie przed zgodą (uzupełnia D-177)
+- **Data:** 2026-12-04
+- **Obszar:** Mapa / Kontakt / prywatność
+- **Opis:** (1) Docelowo zachowuje się preferencję interaktywnej mapy Google na stronie Kontakt (zgodnie z D-105 i D-177). (2) Nie zatwierdzono ładowania zasobów Google przed wymaganą zgodą. (3) Jeżeli mapa wymaga zgody, przed jej uzyskaniem wyświetla się lokalny element zastępczy lub odnośnik do Google Maps. (4) Wybór konkretnego wyglądu i technicznego sposobu integracji nie jest rozstrzygnięty w tym wpisie.
+- **Uzasadnienie:** Korekta po review PR #28. Uzupełnia D-177 pkt 3 (rozwiązanie na wypadek wymaganej zgody). D-177 pkt 1 (bez dodatkowego kliknięcia) pozostaje w zakresie, w którym mapa nie wymaga zgody; status D-177 bez zmian (D-204 pkt 4). Do potwierdzenia przez właściciela: relacja pkt 3 do wariantu „z ładowaniem po kliknięciu”, odrzuconego w D-177.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (korekta, PR #28)
+- **Status:** Zatwierdzona
+
+### D-221 – Zasada projektowa: prostota, koszty i samodzielność
+- **Data:** 2026-12-04
+- **Obszar:** Zasady ogólne projektu
+- **Opis:** (1) Minimalizujemy złożoność techniczną i nakład pracy. (2) Ograniczamy koszty stałe i zależność od zewnętrznych dostawców. (3) Preferujemy samodzielność i proste rozwiązania. (4) Korzystamy ze sprawdzonych darmowych bibliotek i narzędzi, jeżeli pozwalają uniknąć zbędnej pracy. (5) Nie tworzymy własnych odpowiedników istniejących rozwiązań bez uzasadnienia. (6) Nie wprowadzamy płatnych usług, abonamentów ani dodatkowych zależności bez uzasadnienia i akceptacji właściciela. (7) Prostota i oszczędność nie mogą ograniczać bezpieczeństwa, dostępności, ochrony danych ani zgodności z prawem.
+- **Uzasadnienie:** Ogólny kierunek rozwoju zatwierdzony przez właściciela 2026-12-04. Nie zmienia ról ani zasad współpracy określonych w `CLAUDE.md` i w D-001.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (korekta PR #28, pkt 2)
 - **Status:** Zatwierdzona

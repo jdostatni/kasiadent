@@ -800,7 +800,7 @@ Konto i weryfikacja (WYMAGA DZIAŁANIA WŁAŚCICIELA), sitemapa, raport indeksow
 ### 13.3 Keyword Planner
 Rejestr badań i rekomendowane ponowne badania zgodnie z punktem 8.8. Oryginalne eksporty poza publicznym repozytorium.
 ### 13.4 Analityka i cookies
-Brak decyzji. Weryfikacja domeny w Search Console i Bing nie wymaga skryptów analitycznych na stronie. Narzędzie analityczne i zgody (RODO, polityka prywatności, `CLAUDE.md` punkt 6) wymagają decyzji właściciela i nie są warunkiem uruchomienia strony (punkt 17.2).
+Decyzje: D-132 (GA4 odłożone; GA4 nieaktywne przy pierwszej publikacji), D-209 (wymagania przyszłej integracji GA4: Consent Mode v2 Basic, bez Google Signals i personalizacji reklam), D-216 (mechanizm zgód), D-217 (pierwsza publikacja bez bannera cookies, pod warunkiem weryfikacji przed publikacją). Weryfikacja domeny w Search Console i Bing nie wymaga skryptów analitycznych na stronie. Jeżeli weryfikacja wykaże konieczność zgód, mechanizm zgód musi być wdrożony przed uruchomieniem odpowiednich funkcji (D-217).
 
 ## 14. Harmonogram i kolejność prac
 Każdy etap to osobne zadanie z planem (`D-001`). Merge i publikacja zawsze wymagają osobnej zgody.
@@ -946,5 +946,5 @@ Ustalenia niepowtarzane tutaj (status wobec rejestru: punkt 1; pozycje SEO-D6-B 
 - Ponowna weryfikacja AIPREF po ustabilizowaniu specyfikacji i polityk dostawców (przegląd kwartalny).
 - Bezpośredni odczyt źródeł pośrednich: FAQ OpenAI dla wydawców, strony pomocy Bing, FAQ Bing Webmaster Tools, konsumencki Copilot.
 - `llms.txt`: domyślnie nie tworzymy. IndexNow: odłożony.
-- **Zadania odłożone (SEO-3, 2026-12-04; otwarte lub zaplanowane, nie wykonane):** wybór i zakup hostingu; polityka prywatności i cookies PL/EN; strona 404; tłumaczenia i metadane EN; wybór `Dentist.url` dla EN; prawna weryfikacja osadzenia mapy Google; mechanizm zgód; CI (D-049, nie zaimplementowane); generator `sitemap.xml` (D-206); utworzenie `robots.txt`; JSON-LD, canonical i hreflang w kodzie; konfiguracja Search Console i Bing Webmaster Tools; testy Lighthouse i Core Web Vitals; zewnętrzny research SEO/AEO/GEO.
+- **Zadania odłożone (SEO-3, 2026-12-04; otwarte lub zaplanowane, nie wykonane):** zakup hostingu (wybór dostawcy: Hostido, D-218); polityka prywatności i cookies PL/EN; strona 404; tłumaczenia i metadane EN; wybór `Dentist.url` dla EN; prawna weryfikacja osadzenia mapy Google; wdrożenie mechanizmu zgód (D-216); CI (D-049, nie zaimplementowane); generator `sitemap.xml` (D-206); utworzenie `robots.txt`; JSON-LD, canonical i hreflang w kodzie; konfiguracja Search Console i Bing Webmaster Tools; testy Lighthouse i Core Web Vitals; zewnętrzny research SEO/AEO/GEO.
 - **Terminy Microsoft (punkt 11.5):** 15.12.2026 i 1.02.2027. Zasady wymagają ponownej weryfikacji przed 15.12.2026; w SEO-3 nie zostały ponownie zweryfikowane i nie są przedstawiane jako zweryfikowane.
