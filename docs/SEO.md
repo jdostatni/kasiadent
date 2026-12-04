@@ -298,7 +298,7 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
   - Blog (strona zbiorcza) i Pierwsza wizyta: D-192;
   - O mnie: D-196;
   - trzy artykuły blogowe: D-192 pkt 1 (opisy zatwierdzone w BP1).
-- **Metadane oczekujące na potwierdzenie (PL):** brak. **Metadane brakujące (PL):** brak. **Strony PL istniejące w repozytorium:** 17, wszystkie z zatwierdzonymi metadanymi (zestawienie powyżej). **Strony PL jeszcze do opracowania:** polityka prywatności i cookies (D-004: projekt do weryfikacji prawnej) oraz strona 404 (D-044). Ich treści ani metadanych ten dokument nie tworzy. Wersje EN są poza tym zestawieniem i czekają na etap wersji angielskiej (D-169).
+- **Metadane oczekujące na potwierdzenie (PL):** brak. **Metadane brakujące (PL):** brak. **Strony PL istniejące w repozytorium:** 17, wszystkie z zatwierdzonymi metadanymi (zestawienie powyżej). **Strony PL jeszcze do opracowania:** strona 404 (D-044). Polityka prywatności i cookies PL (`/polityka-prywatnosci`): treść przedpublikacyjna zatwierdzona (D-222), metaTitle i metaDescription zatwierdzone (D-223); plik treści `content/polityka-prywatnosci_pl.md` istnieje, a strona HTML nie została jeszcze wygenerowana. Weryfikacja prawna pozostaje otwarta (D-004). Poza zatwierdzonymi wartościami ten dokument nie tworzy treści ani metadanych. Wersje EN są poza tym zestawieniem i czekają na etap wersji angielskiej (D-169).
 - Zmiana wartości metadanych wymaga osobnej zgody. Końcowa weryfikacja poprawności wdrożenia metadanych przed publikacją pozostaje obowiązkowa (punkt 12.2, punkt 17.1).
 - **[POTWIERDZONE]** Tytuł jest opisowy, unikalny, zwięzły, bez powtarzania słów i upychania fraz; Google może go przepisać ([title link](https://developers.google.com/search/docs/appearance/title-link)). Opis to krótkie, dokładne streszczenie, unikalne dla strony, bez list słów kluczowych ([snippet](https://developers.google.com/search/docs/appearance/snippet)). Limitu długości nie ma, a wynik jest skracany do szerokości urządzenia.
 - **[PRAKTYKA]** „Reda" w tytule jeden raz; nazwa gabinetu na końcu; opis streszcza zatwierdzony zakres, bez ocen jakości, obietnic skuteczności i cen. Orientacyjna długość 50–60 znaków pochodzi z praktyki SEO, a nie z wymagań Google (**[HIPOTEZA]**).
@@ -432,6 +432,14 @@ Przy przyszłych eksportach zapis zasięgu, języka i sieci robimy w rejestrze w
 - **Rekomendowane (WYMAGA DZIAŁANIA WŁAŚCICIELA, jeśli właściciel zdecyduje):** dobadanie fraz z tabeli „nie badano" (w tym RTG zębów Reda i rentgen zębów Reda), uzupełnienie zasięgu lokalnego oraz frazy EN po zatwierdzeniu faktów.
 - **Ponowne badania (rekomendacja):** przy istotnej zmianie treści lub struktury (nowa podstrona, zmiana H1, nowa usługa), 3 miesiące po publikacji i raz w roku (okno 12 miesięcy). Każde badanie wpisujemy do rejestru.
 - Po publikacji dane z Search Console mają pierwszeństwo przed estymacjami z Keyword Plannera.
+
+### 8.9 Priorytet, konkurencja lokalna i linki rozszerzone (D-224)
+
+- **Priorytet projektu:** widoczność strony w Google, szczególnie na lokalne frazy związane z usługami stomatologicznymi, jest jednym z głównych priorytetów projektu (D-224). Nie zmienia to zasady równego priorytetu siedmiu usług (D-128).
+
+- **Konkurencja lokalna:** dotychczasowe dane (badanie z 13.11.2026) nie zawierają analizy konkurencji organicznej w Redzie, Rumi i Wejherowie. Taką analizę wykonuje się przed publikacją (D-224). Kolumna „Konkurencja” w Keyword Plannerze dotyczy konkurencji reklamowej, a nie trudności SEO.
+
+- **Linki rozszerzone (cel, bez gwarancji):** docelowo najważniejsze podstrony mają być wyświetlane jako linki rozszerzone (sitelinks), podobnie jak w OWS Stomatologia. Google decyduje o ich wyświetlaniu, liczbie i kolejności; dokument nie gwarantuje tych elementów (D-224).
 
 ## 9. Dane strukturalne (Schema.org / JSON-LD)
 
@@ -789,6 +797,10 @@ Pytania o ceny i godziny (6, 31, 36) wykonujemy po zatwierdzeniu cennika i godzi
 ### 12.4 Po publikacji
 Pierwsze dni (indeksowanie, błędy, adres kanoniczny wybrany przez Google, wersje językowe), po 2–4 tygodniach (pokrycie sitemapy, hreflang i schema w raportach, pierwsze zapytania, punkt odniesienia AI, logi), co miesiąc (Skuteczność, kanibalizacja, Core Web Vitals, aktualność treści i NAP), co kwartał (mapa fraz, ponowne badania Keyword Planner jako rekomendacja, audyt AI, **przegląd polityki crawlerów, terminów i dokumentacji dostawców, w tym ponowna weryfikacja AIPREF**, termin ważności domen). **Raport z audytu:** wykonane kontrole, wyniki, problemy i ryzyka, elementy do decyzji właściciela. Zmiany treści i metadanych wynikające z danych tylko przez rejestr propozycji (8.2) i zatwierdzenie. Merge i publikacja zawsze wymagają osobnej zgody (`CLAUDE.md`, punkt 5).
 
+### 12.5 Audyt SEO przed publikacją (D-224)
+
+- **Obowiązkowy etap przedpublikacyjny; nie wykonuje się go w zadaniu PR1.** Zakres: analiza słów kluczowych i intencji wyszukiwania; analiza konkurencji lokalnej w Redzie, Rumi i Wejherowie; weryfikacja przypisania fraz do podstron; kontrola meta title, meta description i H1; kontrola linkowania wewnętrznego; kontrola canonical, indeksowania, sitemap i robots.txt; weryfikacja danych strukturalnych; kontrola wydajności, wersji mobilnej i Core Web Vitals; przygotowanie Google Search Console; zapewnienie spójności danych gabinetu z Profilem Firmy w Google.
+
 ## 13. Pomiar i monitorowanie
 ### 13.1 Google Search Console (obowiązkowy)
 - **WYMAGA DZIAŁANIA WŁAŚCICIELA** (konto Google, DNS): weryfikacja własności domeny **[POTWIERDZONE]** rekordem TXT w DNS (wartość zaczyna się od `google-site-verification=`; rekord pozostaje po weryfikacji; propagacja do 2–3 dni; [pomoc](https://support.google.com/webmasters/answer/9008080)); dodanie użytkowników. Claude Code i ChatGPT nie otrzymują dostępu do konta, a pracują na wyeksportowanych danych. Opcjonalnie właściwość dla `drkasiadent.pl` wyłącznie do monitorowania (bez sitemapy).
@@ -946,5 +958,5 @@ Ustalenia niepowtarzane tutaj (status wobec rejestru: punkt 1; pozycje SEO-D6-B 
 - Ponowna weryfikacja AIPREF po ustabilizowaniu specyfikacji i polityk dostawców (przegląd kwartalny).
 - Bezpośredni odczyt źródeł pośrednich: FAQ OpenAI dla wydawców, strony pomocy Bing, FAQ Bing Webmaster Tools, konsumencki Copilot.
 - `llms.txt`: domyślnie nie tworzymy. IndexNow: odłożony.
-- **Zadania odłożone (SEO-3, 2026-12-04; otwarte lub zaplanowane, nie wykonane):** zakup hostingu (wybór dostawcy: Hostido, D-218); polityka prywatności i cookies PL/EN; strona 404; tłumaczenia i metadane EN; wybór `Dentist.url` dla EN; prawna weryfikacja osadzenia mapy Google; wdrożenie mechanizmu zgód (D-216); CI (D-049, nie zaimplementowane); generator `sitemap.xml` (D-206); utworzenie `robots.txt`; JSON-LD, canonical i hreflang w kodzie; konfiguracja Search Console i Bing Webmaster Tools; testy Lighthouse i Core Web Vitals; zewnętrzny research SEO/AEO/GEO.
+- **Zadania odłożone (SEO-3, 2026-12-04; otwarte lub zaplanowane, nie wykonane):** zakup hostingu (wybór dostawcy: Hostido, D-218); wersja EN polityki prywatności i cookies; wygenerowanie strony PL polityki prywatności (D-222, D-223); strona 404; tłumaczenia i metadane EN; wybór `Dentist.url` dla EN; prawna weryfikacja osadzenia mapy Google; wdrożenie mechanizmu zgód (D-216); CI (D-049, nie zaimplementowane); generator `sitemap.xml` (D-206); utworzenie `robots.txt`; JSON-LD, canonical i hreflang w kodzie; konfiguracja Search Console i Bing Webmaster Tools; testy Lighthouse i Core Web Vitals; zewnętrzny research SEO/AEO/GEO.
 - **Terminy Microsoft (punkt 11.5):** 15.12.2026 i 1.02.2027. Zasady wymagają ponownej weryfikacji przed 15.12.2026; w SEO-3 nie zostały ponownie zweryfikowane i nie są przedstawiane jako zweryfikowane.

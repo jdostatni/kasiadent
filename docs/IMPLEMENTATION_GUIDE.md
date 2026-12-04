@@ -48,6 +48,16 @@
 5. HTTPS, przekierowania 301, canonical, hreflang, robots.txt, sitemap.xml, schema.org, Open Graph, GSC.
 6. Backup/rollback, monitoring, ochrona /test/ hasłem, noindex i brak testowych URL w sitemap.
 7. Ostateczny przegląd właściciela i **osobna zgoda na merge oraz deployment**.
+8. Polityka prywatności PL (D-222–D-224): warunki przed publikacją, wszystkie nieodhaczone:
+   - [ ] potwierdzenie aktualizacji CEIDG o adres gabinetu w Redzie (wydruk z 2026-12-04 go nie zawiera; wydruku nie przechowujemy w repozytorium);
+   - [ ] umowa powierzenia z Hostido obejmująca hosting i pocztę, zawarta przed przetwarzaniem rzeczywistych danych osobowych;
+   - [ ] potwierdzenie lokalizacji serwerów, zasad retencji logów i kopii zapasowych (zdanie o serwerach w Polsce, sekcja 7 treści);
+   - [ ] warunki przetwarzania danych przez Gmail i podstawy transferu poza EOG (sekcja 7 treści);
+   - [ ] podstawy prawne i zasady postępowania w przypadku danych dotyczących zdrowia otrzymanych w wiadomościach (sekcja 4 treści);
+   - [ ] weryfikacja cookies, localStorage, połączeń zewnętrznych i logów na etapie testowania gotowej strony;
+   - [ ] zgodność treści polityki z konfiguracją produkcyjną;
+   - [ ] aktualizacja polityki przed uruchomieniem GA4 lub IQdental (zdanie w sekcji 9 treści o braku celów analitycznych);
+   - [ ] audyt SEO przed publikacją (SEO.md, punkt 12.5).
 
 ## Zasada postępowania przy rozbieżnościach
 
@@ -87,3 +97,9 @@ Nie edytuj historycznych decyzji ani zatwierdzonych tekstów „dla spójności�
   - Google Maps: techniczny sposób osadzenia; relacja D-220 pkt 3 do wariantu odrzuconego w D-177; weryfikacja prawna;
   - podstawa zatwierdzenia GSAP, ScrollTrigger i Lenis: brak wcześniejszego wpisu w rejestrze (D-219);
   - IQdental: aktualizacja polityki i weryfikacja ochrony danych przed integracją (D-211).
+
+## Aktualizacja 2026-12-04: polityka prywatności PL (D-222–D-224)
+
+- Treść PL zatwierdzona jako wersja przedpublikacyjna: `content/polityka-prywatnosci_pl.md` (D-222). Ustawienia SEO i metadane: D-223. Priorytet SEO i audyt przed publikacją: D-224.
+- Nadal otwarte: weryfikacja prawna (D-004); wersja EN; strona 404 (D-044); wygenerowanie i weryfikacja strony HTML polityki; warunki z pozycji 8 listy kontrolnej.
+- Wpis „Rzeczy niewykonane i blokery publikacji” o braku treści polityki prywatności PL jest nieaktualny w tym zakresie. Wersja EN i strona 404 pozostają otwarte.
