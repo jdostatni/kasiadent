@@ -1843,3 +1843,75 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Priorytet zatwierdzony przez właściciela w zadaniu PR1 z 2026-12-04. Nie zmienia zasady równego priorytetu siedmiu usług (D-128) ani zasad z D-206. Zakres audytu wynika z punktów 5, 7, 8, 9 i 12 dokumentu SEO.
 - **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie PR1, sekcja 6)
 - **Status:** Zatwierdzona
+
+### D-225 – Strona 404 PL: treść zatwierdzona
+- **Data:** 2026-12-04
+- **Obszar:** Strona 404 / treść
+- **Opis:** (1) Zatwierdzona treść strony 404 PL: oznaczenie błędu „404”; H1 „Nie znaleziono strony”; tekst „Strona, której szukasz, nie istnieje lub została przeniesiona.”; przycisk „Wróć na stronę główną”. (2) Treść zapisana w `content/strona-404_pl.md`; zatwierdzonego tekstu nie zmieniano. (3) Treść jest zatwierdzona; strona HTML nie została wygenerowana.
+- **Uzasadnienie:** Zatwierdzenie właściciela w zadaniu 404-PL z 2026-12-04. Uzupełnia D-044 (strona 404 PL/EN z linkiem do strony głównej i poprawnym kodem HTTP 404) bez zmiany jego zakresu.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie 404-PL, sekcja 2)
+- **Status:** Zatwierdzona
+
+### D-226 – Strona 404 PL: kierunek wizualny
+- **Data:** 2026-12-04
+- **Obszar:** Strona 404 / wygląd
+- **Opis:** (1) Zaakceptowany kierunek: prosty, elegancki wygląd zgodny z dotychczasowym projektem; zatwierdzone logo, nagłówek i stopka; jasne tło głównej części strony; wyśrodkowana kompozycja; duże oznaczenie 404; krótka niebieska kreska dekoracyjna; H1; jednozdaniowy komunikat; jeden przycisk; bez zdjęć, ilustracji, animacji i dodatkowych sekcji. (2) Wykorzystać istniejące komponenty, tokeny kolorystyczne, typografię i style przycisków; nie tworzyć nowego systemu wizualnego. (3) Końcowe zatwierdzenie wyglądu nastąpi po ocenie prototypu lokalnego; prototyp w tym zadaniu nie został wykonany.
+- **Uzasadnienie:** Akceptacja kierunku przez właściciela w zadaniu 404-PL. Zgodne z zasadą spójności nagłówka, stopki i przycisków (CLAUDE.md, pkt 4).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie 404-PL, sekcja 4)
+- **Status:** Zatwierdzona
+
+### D-227 – Strona 404 PL: jeden przycisk powrotu
+- **Data:** 2026-12-04
+- **Obszar:** Strona 404 / nawigacja
+- **Opis:** (1) Strona 404 ma jeden przycisk „Wróć na stronę główną” prowadzący do strony głównej PL. (2) Bez automatycznego przekierowania na stronę główną. (3) Sposób zapisu adresu odnośnika i ścieżek do zasobów przy nieistniejących adresach o dowolnej głębokości nie jest rozstrzygnięty tą decyzją; wymaga osobnej decyzji właściciela w związku z D-142 (względne ścieżki i środowisko `/test/`).
+- **Uzasadnienie:** Zadanie 404-PL, sekcje 3 i 5. Zgodne z D-044 (link do strony głównej) oraz z D-142 (reguły 404 i adresy kanoniczne).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie 404-PL, sekcje 3–5)
+- **Status:** Zatwierdzona
+
+### D-228 – Strona 404 PL: metadane i ustawienia SEO
+- **Data:** 2026-12-04
+- **Obszar:** SEO / strona 404
+- **Opis:** (1) metaTitle: „Nie znaleziono strony (404) | dr KASIA DENT”. (2) metaDescription: „Nie znaleziono strony. Wróć na stronę główną gabinetu dr KASIA DENT w Redzie.”. (3) Robots: noindex, follow. (4) Wykluczenie z `sitemap.xml`; robots.txt nie blokuje odczytu noindex. (5) Docelowy kod odpowiedzi HTTP 404; bez automatycznego przekierowania na stronę główną. (6) Wersja EN – patrz D-229. (7) Zmiana generatora ani jego walidacji wymaga osobnej zgody.
+- **Uzasadnienie:** Zatwierdzenie właściciela (zadanie 404-PL, sekcja 3). Zgodne z D-154 i D-202 (metaTitle i metaDescription z pliku treści), D-206 (sitemap tylko dla adresów przeznaczonych do indeksowania) oraz D-044 (kod 404).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie 404-PL, sekcja 3)
+- **Status:** Zatwierdzona
+
+### D-229 – Strona 404: wersja angielska na etapie tłumaczenia
+- **Data:** 2026-12-04
+- **Obszar:** Strona 404 / EN
+- **Opis:** Wersja angielska strony 404 (`/en/404`) zostanie przygotowana na etapie tłumaczenia całej strony; w zadaniu 404-PL nie jest tworzona ani zatwierdzana.
+- **Uzasadnienie:** Zatwierdzenie właściciela (zadanie 404-PL, sekcja 6); zgodne z D-169 (najpierw kompletna strona PL, następnie wersja EN).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie 404-PL, sekcja 6)
+- **Status:** Zatwierdzona
+
+### D-230 – Strona 404: wariant produkcyjny i testowy oraz ograniczony wyjątek od D-142
+- **Data:** 2026-12-04
+- **Obszar:** Strona 404 / adresy i zasoby
+- **Opis:** (1) Zatwierdzono wariant B: jeden szablon strony 404 (nagłówek, nawigacja, stopka i dolny pasek z zatwierdzonego prototypu D; treść z `content/strona-404_pl.md`) z parametrem prefiksu środowiska: produkcja `/`, środowisko testowe `/test/`. Warianty generowane z tego samego źródła; nie utrzymuje się dwóch niezależnych szablonów. (2) Ograniczony wyjątek od D-142 wyłącznie dla dokumentów obsługi błędu 404: odnośniki i zasoby są adresami absolutnymi z prefiksem środowiska, dzięki czemu działają niezależnie od głębokości adresu, który wywołał błąd; w środowisku testowym nie prowadzą do produkcji. Wyjątek nie zmienia D-142 dla pozostałych stron; D-142 pozostaje bez zmian. (3) Docelowe wskazanie błędu 404 na hostingu: `ErrorDocument 404 /404.html` w katalogu głównym oraz `ErrorDocument 404 /test/404.html` w katalogu `/test/` (lokalny dokument błędu, z zachowaniem kodu HTTP 404). Dyrektywy wymagają konfiguracji hostingu, która nie nastąpiła w tym zadaniu. (4) Kod HTTP 404 nie został zweryfikowany: w środowisku brak Apache, a lokalny serwer podglądu nie obsługuje stron błędu. Kontrola jest obowiązkowym testem przedpublikacyjnym.
+- **Uzasadnienie:** Rozstrzygnięcie właściciela (zadanie 404-PL, R1). Względne ścieżki z D-142 nie mogą zapewnić poprawnych zasobów i odnośników dla adresu o dowolnej głębokości. Zatwierdzone pliki (`d/style.css`, `shared/proto.js`, logo, fonty) są kopiowane bajt w bajt bez zmian.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie 404-PL, R1, R4)
+- **Status:** Zatwierdzona
+
+### D-231 – Strona 404: zmiana generatora (szablon S9, prefiks środowiska, rejestr)
+- **Data:** 2026-12-04
+- **Obszar:** Narzędzia / generator
+- **Opis:** (1) Zgoda na minimalną zmianę `narzedzia/generuj.py` w `kasiadent-podstrony-raport`: szablon S9 dla strony 404 (przełącznik `--strona-404`), obsługa prefiksu środowiska, kontrola wariantu i zapis wyłącznie do katalogu `podstrony-test-*`, z zachowaniem wielkości liter w nazwach plików (osobna funkcja `zapisz_404`). Zgoda obejmuje także aktualizację wpisu 404 w rejestrze `dane/strony.js` (plik prototypu, status „do-akceptacji”, EN „nie-rozpoczeta”). (2) Ogólna walidacja, pozostałe szablony i wygląd innych podstron nie zmieniły się. Wynik `--sprawdz` oraz wynik generowania stron usług i strony zbiorczej (PL, bez zapisu) są identyczne (sha256) przed i po zmianie. (3) Zabezpieczenie: `narzedzia/kopie-przed-404-pl/` (generuj.py, strony.js, URL_MAP_PL_EN.md, sumy SHA-256). Przywrócenie: skopiowanie plików z tego katalogu na miejsce oryginałów. (4) Stała `STRONA` w generatorze wskazuje `D:/Temp/Dokumenty/Kuguar/Strona`, a na tym komputerze tej ścieżki nie ma; generator nie uruchomi się bez zmiany ścieżek. Zmiana ścieżek nie była objęta zgodą i nie została wykonana; do decyzji właściciela. Lokalne kontrole wykonano, uruchamiając generator z podmienioną w pamięci stałą `STRONA` (plik generatora pozostał bez tej zmiany).
+- **Uzasadnienie:** Rozstrzygnięcie właściciela (zadanie 404-PL, R2). Generator nie miał szablonu S9, dlatego rejestr oznaczał stronę 404 jako „zablokowaną”.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie 404-PL, R2, R5)
+- **Status:** Zatwierdzona
+
+### D-232 – Mapa URL: dokument techniczny strona błędu 404
+- **Data:** 2026-12-04
+- **Obszar:** Mapa URL / SEO
+- **Opis:** (1) Dodano do `content/docs/URL_MAP_PL_EN.md` wiersz „Strona błędu 404 (dokument techniczny, nie podstrona indeksowana)”: PL `/404`, EN `/en/404` (planowana; bez implementacji na tym etapie). (2) Dokument oznaczono jako specjalny dokument techniczny. Obowiązują: odpowiedź HTTP 404 (rzeczywisty kod), `noindex, follow` i wykluczenie z `sitemap.xml`. (3) Istniejące adresy pozostałych stron bez zmian.
+- **Uzasadnienie:** Rozstrzygnięcie właściciela (zadanie 404-PL, R3); zgodne z D-044, D-206 i D-228.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie 404-PL, R3)
+- **Status:** Zatwierdzona
+
+### D-233 – Strona 404 PL: końcowa akceptacja wyglądu i blokada prototypu
+- **Data:** 2026-12-04
+- **Obszar:** Strona 404 / wygląd i kontrola zmian
+- **Opis:** (1) Właściciel zaakceptował końcowy wygląd prototypu strony 404 bez poprawek: `kasiadent-prototypy/podstrony-test-404-pl-2/404.html` (produkcja, prefiks `/`) oraz `test/404.html` (środowisko testowe, prefiks `/test/`). Uzupełnia D-226 (kierunek wizualny) o końcową akceptację. (2) Zaakceptowano usunięcie paska przeglądu prototypu z wariantów 404 oraz atrybutu `aria-current` z pozycji „Start” na stronie błędu. (3) Zatwierdzony prototyp objęto istniejącym mechanizmem blokady generatora (lista „zablokowane” w `narzedzia/uslugi.json`): oba pliki HTML oraz arkusze `assets/css/blad-404.css` obu wariantów są chronione sumami SHA-256. Każda zmiana wymaga nowej zgody i kontrolowanej aktualizacji zgodnie z D-154. (4) Nie zmieniono ścieżek generatora (stała `STRONA`, D-231 pkt 4) ani funkcji `zapisz()`, która przez `normcase()` zmienia nazwy plików na małe litery na Windows; obie kwestie zostaną rozstrzygnięte w następnym zbiorczym pakiecie. Pliki stron 404 zapisuje osobna funkcja `zapisz_404` (D-231).
+- **Uzasadnienie:** Akceptacja końcowa właściciela w zadaniu 404-PL. Blokada zgodna z mechanizmem kontrolowanej aktualizacji zaakceptowanych plików (D-154).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie 404-PL, zamknięcie)
+- **Status:** Zatwierdzona

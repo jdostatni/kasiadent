@@ -286,7 +286,7 @@ Nie dodajemy `x-default`. Strona bez odpowiednika (np. Blog bez tłumaczenia) ni
 Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przeskoków. Nagłówki opisują treść i nie służą do stylowania (`DESIGN.md`). Zatwierdzonych nagłówków nie zmieniamy pod kątem fraz (punkt 8.2).
 
 ### 7.2 Meta title i meta description
-- **Stan metadanych PL (wg rejestru, 2026-12-04):** zatwierdzone są `metaTitle` i `metaDescription` wszystkich 17 stron PL:
+- **Stan metadanych PL (wg rejestru, 2026-12-04):** zatwierdzone są `metaTitle` i `metaDescription` wszystkich 19 stron PL:
   - Start: D-141 (klucze ujednolicone do `metaTitle`/`metaDescription` decyzją D-202);
   - Usługi (strona zbiorcza): D-164;
   - Endodoncja mikroskopowa: D-151 (akceptacja P2.0), D-154 pkt 2;
@@ -298,7 +298,9 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
   - Blog (strona zbiorcza) i Pierwsza wizyta: D-192;
   - O mnie: D-196;
   - trzy artykuły blogowe: D-192 pkt 1 (opisy zatwierdzone w BP1).
-- **Metadane oczekujące na potwierdzenie (PL):** brak. **Metadane brakujące (PL):** brak. **Strony PL istniejące w repozytorium:** 17, wszystkie z zatwierdzonymi metadanymi (zestawienie powyżej). **Strony PL jeszcze do opracowania:** strona 404 (D-044). Polityka prywatności i cookies PL (`/polityka-prywatnosci`): treść przedpublikacyjna zatwierdzona (D-222), metaTitle i metaDescription zatwierdzone (D-223); plik treści `content/polityka-prywatnosci_pl.md` istnieje, a strona HTML nie została jeszcze wygenerowana. Weryfikacja prawna pozostaje otwarta (D-004). Poza zatwierdzonymi wartościami ten dokument nie tworzy treści ani metadanych. Wersje EN są poza tym zestawieniem i czekają na etap wersji angielskiej (D-169).
+  - polityka prywatności: treść D-222, metadane D-223;
+  - strona 404 PL: treść D-225, metadane D-228.
+- **Metadane oczekujące na potwierdzenie (PL):** brak. **Metadane brakujące (PL):** brak. **Strony PL istniejące w repozytorium:** 19 plików treści PL po zadaniu 404-PL (18 po PR #29), wszystkie z zatwierdzonymi metadanymi (zestawienie powyżej). **Strony PL jeszcze do opracowania:** strona 404 (D-044): treść, metadane i wygląd zatwierdzone (D-225–D-228, D-233); prototyp zablokowany w generatorze; kod HTTP 404 do sprawdzenia przed publikacją. Polityka prywatności i cookies PL (`/polityka-prywatnosci`): treść przedpublikacyjna zatwierdzona (D-222), metaTitle i metaDescription zatwierdzone (D-223); plik treści `content/polityka-prywatnosci_pl.md` istnieje, a strona HTML nie została jeszcze wygenerowana. Weryfikacja prawna pozostaje otwarta (D-004). Strona 404 PL (`/404`): treść (D-225), wygląd (D-226), przycisk (D-227) i metadane (D-228) zatwierdzone; plik `content/strona-404_pl.md` istnieje; wygląd zatwierdzony i zablokowany (D-233); test kodu HTTP 404 przed publikacją pozostaje otwarty. Poza zatwierdzonymi wartościami ten dokument nie tworzy treści ani metadanych. Wersje EN są poza tym zestawieniem i czekają na etap wersji angielskiej (D-169).
 - Zmiana wartości metadanych wymaga osobnej zgody. Końcowa weryfikacja poprawności wdrożenia metadanych przed publikacją pozostaje obowiązkowa (punkt 12.2, punkt 17.1).
 - **[POTWIERDZONE]** Tytuł jest opisowy, unikalny, zwięzły, bez powtarzania słów i upychania fraz; Google może go przepisać ([title link](https://developers.google.com/search/docs/appearance/title-link)). Opis to krótkie, dokładne streszczenie, unikalne dla strony, bez list słów kluczowych ([snippet](https://developers.google.com/search/docs/appearance/snippet)). Limitu długości nie ma, a wynik jest skracany do szerokości urządzenia.
 - **[PRAKTYKA]** „Reda" w tytule jeden raz; nazwa gabinetu na końcu; opis streszcza zatwierdzony zakres, bez ocen jakości, obietnic skuteczności i cen. Orientacyjna długość 50–60 znaków pochodzi z praktyki SEO, a nie z wymagań Google (**[HIPOTEZA]**).
