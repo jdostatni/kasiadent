@@ -1819,3 +1819,27 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Ogólny kierunek rozwoju zatwierdzony przez właściciela 2026-12-04. Nie zmienia ról ani zasad współpracy określonych w `CLAUDE.md` i w D-001.
 - **Źródło:** rozmowa właściciela z 2026-12-04 (korekta PR #28, pkt 2)
 - **Status:** Zatwierdzona
+
+### D-222 – Polityka prywatności PL: treść zatwierdzona jako wersja przedpublikacyjna
+- **Data:** 2026-12-04
+- **Obszar:** Prywatność / treści
+- **Opis:** (1) Zatwierdzono treść polityki prywatności PL jako wersję przedpublikacyjną: `content/polityka-prywatnosci_pl.md`, sekcje 1–11. Zmiany względem zatwierdzonego tekstu wyłącznie techniczne w formatowaniu, zgodnie z konwencją plików treści: usunięto końcowe spacje, a wiersze bloku adresowego zapisano jako osobne akapity. Słowa, interpunkcja i kolejność sekcji bez zmian. (2) Właściciel wyraził zgodę na umieszczenie w publicznej treści polityki oraz w repozytorium identyfikatorów działalności gospodarczej: NIP i REGON, wyłącznie danych zatwierdzonych w zadaniu PR1. Wydruk CEIDG i pozostałe dane z tego dokumentu nie są przechowywane w repozytorium. (3) Potwierdzenie lokalizacji serwerów Hostido pozostaje warunkiem publikacji; zdanie o serwerach w Polsce (sekcja 7) nie jest jeszcze potwierdzone. (4) Aktualizacja polityki przed uruchomieniem GA4 pozostaje obowiązkowa; zdanie o braku celów analitycznych (sekcja 9) dotyczy stanu przed uruchomieniem GA4. (5) Weryfikacja localStorage i innych technologii nastąpi na etapie testowania gotowej strony; treść nie jest w tym zakresie zmieniana. (6) Treść nie zawiera uwag roboczych ani list kontrolnych; warunki publikacji są w przewodniku wdrożenia (lista kontrolna, pozycja 8).
+- **Uzasadnienie:** Rozstrzygnięcia właściciela R2–R6 w zadaniu PR1 z 2026-12-04. Zgodne z D-207 (osobna podstrona, dane administratora, retencja 180 dni, IOD warunkowo), D-214 (poczta formularza, brak przekazywania do Gmaila) oraz D-216 i D-217 (mechanizm zgód i pierwsza publikacja). Nie jest to zakończenie weryfikacji prawnej (D-004) ani potwierdzenie zgodności z konfiguracją produkcyjną. Według oświadczenia właściciela wydruk CEIDG z 2026-12-04 potwierdza nazwę działalności, NIP i REGON, ale nie zawiera jeszcze adresu gabinetu w Redzie; aktualizacja CEIDG jest warunkiem publikacji.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie PR1, rozstrzygnięcia R2–R6)
+- **Status:** Zatwierdzona
+
+### D-223 – Polityka prywatności PL: ustawienia SEO i metadane
+- **Data:** 2026-12-04
+- **Obszar:** SEO / prywatność
+- **Opis:** (1) Adres PL: `/polityka-prywatnosci`; docelowy adres EN: `/en/privacy-policy` (wersja EN na późniejszym etapie). (2) H1: „Polityka prywatności”. (3) metaTitle: „Polityka prywatności | dr KASIA DENT”. (4) metaDescription: „Informacje dotyczące przetwarzania danych osobowych, formularza kontaktowego i plików cookies na stronie gabinetu dr KASIA DENT w Redzie.”. (5) Robots: noindex, follow. (6) Podstrona wykluczona z `sitemap.xml` i nieblokowana w `robots.txt`, aby robot mógł odczytać noindex. (7) Podstrona publicznie dostępna; odnośnik w stopce (D-210) oraz odnośnik przy formularzu kontaktowym (klauzula z D-213). (8) Zmiana zatwierdzonych wartości wymaga osobnej zgody.
+- **Uzasadnienie:** Rozstrzygnięcie R1 (opcja 1): zachowanie zgodności z D-154 (generator wymaga metaDescription) i D-202 (klucze metaTitle i metaDescription). Zgodne z D-206 (sitemap zawiera tylko adresy przeznaczone do indeksowania). Decyzja nie zmienia generatora, jego walidacji ani D-154 i D-202.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie PR1, rozstrzygnięcie R1)
+- **Status:** Zatwierdzona
+
+### D-224 – Priorytet SEO projektu i audyt przed publikacją
+- **Data:** 2026-12-04
+- **Obszar:** SEO / publikacja
+- **Opis:** (1) Widoczność strony w Google, szczególnie na lokalne frazy związane z usługami stomatologicznymi, jest jednym z głównych priorytetów projektu. (2) Przed publikacją strony wykonuje się obowiązkowy audyt SEO. Zakres: analiza słów kluczowych i intencji wyszukiwania; analiza konkurencji lokalnej w Redzie, Rumi i Wejherowie; weryfikacja przypisania fraz do podstron; kontrola meta title, meta description i H1; kontrola linkowania wewnętrznego; kontrola canonical, indeksowania, sitemap i robots.txt; weryfikacja danych strukturalnych; kontrola wydajności, wersji mobilnej i Core Web Vitals; przygotowanie Google Search Console; zapewnienie spójności danych gabinetu z Profilem Firmy w Google. (3) Cel: docelowo najważniejsze podstrony wyświetlane jako linki rozszerzone (sitelinks), podobnie jak w OWS Stomatologia. Nie gwarantuje się wyświetlania, liczby ani kolejności. (4) Audyt nie został wykonany w tym wpisie. (5) Metadane innych podstron nie zmieniają się; przyszłe rekomendacje zmian wymagają akceptacji właściciela.
+- **Uzasadnienie:** Priorytet zatwierdzony przez właściciela w zadaniu PR1 z 2026-12-04. Nie zmienia zasady równego priorytetu siedmiu usług (D-128) ani zasad z D-206. Zakres audytu wynika z punktów 5, 7, 8, 9 i 12 dokumentu SEO.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie PR1, sekcja 6)
+- **Status:** Zatwierdzona
