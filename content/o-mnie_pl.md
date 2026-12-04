@@ -7,7 +7,7 @@ metaDescription: "Poznaj lek. dent. Katarzynę Dostatnią. Stomatologia zachowaw
 
 **Lek. dent. Katarzyna Dostatnia**
 
-![Lek. dent. Katarzyna Dostatnia w gabinecie dr KASIA DENT](15114.jpg)
+![Lek. dent. Katarzyna Dostatnia – portret w gabinecie dr KASIA DENT](Kasia_28.11.2026-48.jpg)
 
 Jestem lekarzem dentystą i w swoim gabinecie stomatologicznym dr KASIA DENT w Redzie zajmuję się leczeniem zarówno dorosłych, jak i dzieci. W 2007 roku ukończyłam studia na kierunku lekarsko-dentystycznym na Akademii Medycznej w Gdańsku. Od początku swojej drogi zawodowej systematycznie rozwijam umiejętności, uczestnicząc w licznych szkoleniach i kursach, by oferować opiekę na możliwie najwyższym poziomie.
 
@@ -22,7 +22,7 @@ Na co dzień zajmuję się:
 - [Profilaktyką](/uslugi/profilaktyka)
 - [Stomatologią dziecięcą](/uslugi/stomatologia-dziecieca)
 
-![Lek. dent. Katarzyna Dostatnia podczas leczenia z użyciem mikroskopu stomatologicznego](15125.jpg)
+![Praca pod mikroskopem stomatologicznym w gabinecie dr KASIA DENT](Kasia_28.11.2026-29.jpg)
 
 Szczególnym obszarem moich zainteresowań jest endodoncja, w tym precyzyjne leczenie kanałowe oraz powtórne leczenie kanałowe, wykonywane z wykorzystaniem mikroskopu, co pozwala na precyzyjną pracę i dokładne przeprowadzenie leczenia, również w bardziej wymagających przypadkach.
 
@@ -34,5 +34,7 @@ Prowadzę konsultacje i leczenie w języku polskim oraz angielskim.
 
 ## Galeria
 
-![Lek. dent. Katarzyna Dostatnia na tle logo gabinetu dr KASIA DENT](15121.jpg)
-![Leczenie pod mikroskopem w gabinecie dr KASIA DENT](15123.jpg)
+![Zespół dr KASIA DENT na tle logo gabinetu](Kasia_28.11.2026-58.jpg)
+![Leczenie pod mikroskopem w gabinecie dr KASIA DENT](Kasia_28.11.2026-35.jpg)
+![Wnętrze gabinetu dr KASIA DENT](Kasia_28.11.2026-66.jpg)
+![Poczekalnia gabinetu dr KASIA DENT](Kasia_28.11.2026-67.jpg)
