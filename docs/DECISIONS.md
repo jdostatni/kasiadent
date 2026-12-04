@@ -1618,7 +1618,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) `content/o-mnie_pl.md` – treść w pierwszej osobie bez zmian, z wyjątkiem zatwierdzonych korekt: nagłówki `###` → `##` (poziomy nagłówków po H1); „Przyjmuje pacjentów anglojęzycznych” → „Przyjmuję pacjentów anglojęzycznych”; odnośniki z 6 pozycji listy „Czym się zajmuję?” do podstron usług (tekst pozycji bez zmian); zdjęcia w treści i sekcja „Galeria” zapisane w Markdown (D-199). (2) Metadane bez zmian: „Katarzyna Dostatnia – dentysta Reda | dr KASIA DENT” / „Poznaj lek. dent. Katarzynę Dostatnią. Stomatologia zachowawcza, leczenie kanałowe pod mikroskopem, protetyka i stomatologia dziecięca w Redzie.”. Adres `/o-mnie` (EN `/en/about`) potwierdzony. (3) Kompozycja (projekt O1): granatowy baner H1 „O mnie”, okruszki „Start › O mnie”; blok 1 – imię i nazwisko, wprowadzenie (akapit wiodący), „Czym się zajmuję?” z listą, portret po prawej (komputer); blok 2 – zdjęcie przy mikroskopie po lewej, akapity o leczeniu i podejściu do pacjenta, „Przyjmuję pacjentów anglojęzycznych” (wyśrodkowane w pionie); na telefonie i tablecie jedna kolumna: imię, zdjęcie, tekst; tekst do 600 px; na końcu minigaleria (D-198); bez dodatkowych CTA (D-145), animacji dekoracyjnych i karuzeli. Sekcja O mnie na stronie głównej – nadal odłożona (decyzja 43). Wzorzec: `docs/WZORZEC_O_MNIE.md`.
 - **Uzasadnienie:** Zatwierdzona treść w czytelnej, indywidualnej kompozycji spójnej z pozostałymi podstronami.
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O1, O2
-- **Status:** Zatwierdzona
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-238 (szerokość tekstu bloku 1) i D-239 (forma listy usług); pozostałe ustalenia bez zmian
 
 ### D-197 – O mnie PL: fotografie i kadrowanie
 - **Data:** 2026-11-29
@@ -1626,7 +1626,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) Cztery autentyczne fotografie w `kasiadent-prototypy/o-mnie-zdjecia/` (poza repozytorium): 15114 – portret, wprowadzenie, po prawej; 15125 – przy mikroskopie, treść o leczeniu, po lewej (oba bez powiększania); 15121 i 15123 – minigaleria. Kopie WebP w `zoptymalizowane/` (szerokości do szerokości oryginału); oryginały bez retuszu i zmian; bez nowych ani generowanych fotografii. (2) Zdjęcia w treści w kadrze 4 : 5 (ustawienia kadru – modyfikatory `.o-mnie-zdjecie--<nazwa pliku>` w `o-mnie.css`, jak D-148): **15114 – ostateczny kadr: skala 1,08, położenie 50% 36%** (bez czerwonego paska i listwy szafek przy górnej krawędzi, naturalny margines nad głową; wielkość elementu bez zmian); 15125 – położenie 55% 30%. (3) Teksty alternatywne: 15114 – „Lek. dent. Katarzyna Dostatnia w gabinecie dr KASIA DENT”; 15125 – „Lek. dent. Katarzyna Dostatnia podczas leczenia z użyciem mikroskopu stomatologicznego”; 15121 – „Lek. dent. Katarzyna Dostatnia na tle logo gabinetu dr KASIA DENT”; 15123 – „Leczenie pod mikroskopem w gabinecie dr KASIA DENT”. (4) Fotografie pozostają poza repozytorium do czasu potwierdzenia praw i zgód (D-201, CLAUDE.md pkt 6).
 - **Uzasadnienie:** Autentyczne zdjęcia lekarza budują zaufanie (decyzja 26); kadr dopasowany do układu bez ingerencji w oryginał.
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O1, O2
-- **Status:** Zatwierdzona
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-235 (pliki, WebP, teksty alternatywne, kadry); pkt 4 (fotografie poza repozytorium) obowiązuje dalej (D-236)
 
 ### D-198 – O mnie PL: minigaleria i lightbox
 - **Data:** 2026-11-29
@@ -1634,7 +1634,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) Minigaleria: nagłówek „Galeria”; 1 kolumna (telefon), 2 (tablet), 3 (komputer); niepełny ostatni rząd wyśrodkowany (przy dwóch zdjęciach – dwie środkowe kolumny); miniatury 3 : 2; subtelna ikona powiększenia, kursor powiększenia, widoczny fokus; nazwa odnośnika – tekst alternatywny z dopiskiem dla czytników „– powiększ zdjęcie”; bez karuzeli i automatycznego przewijania. Powiększanie wyłącznie zdjęć galerii (15114 i 15125 – nieklikalne). (2) Lightbox (`galeria.js`, bez bibliotek): natywny `<dialog>`; zdjęcie **maksymalnie 200% szerokości i wysokości wyświetlanej miniatury**, dodatkowo ograniczone do ekranu z przyciskami, podpisem i marginesami, proporcje fotografii; wyśrodkowanie na przyciemnionym tle; bez trybu pełnoekranowego i dodatkowego powiększania; zamknięcie – X, Escape, kliknięcie poza oknem; przyciski „Zamknij”, „Poprzednie zdjęcie”, „Następne zdjęcie”, strzałki ←/→, Home/End, gest przesunięcia w oknie, licznik „Zdjęcie n z m”, podpis i nazwa okna – tekst alternatywny; po zamknięciu fokus na miniaturze bieżącego zdjęcia; etykiety z atrybutów HTML (wersja EN – inne etykiety). (3) Bez JavaScriptu (lub bez obsługi `<dialog>`) – odnośnik do wariantu 960 px (nie do oryginału ani wersji 1600 px). (4) **Ostrzeżenia (akceptowane):** Tab po ostatnim przycisku okna przechodzi do interfejsu przeglądarki (zachowanie natywnego `<dialog>`), nigdy do treści strony; przy otwartym lightboxie przewijanie strony jest zablokowane – na komputerach z klasycznym paskiem przewijania treść za przyciemnionym tłem przesuwa się o szerokość paska; walidator – ostrzeżenie o zbędnej roli „list” (jak na zatwierdzonych stronach).
 - **Uzasadnienie:** Prosta, dostępna galeria bez nadmiernego powiększania zdjęć o ograniczonej rozdzielczości.
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O1, O2
-- **Status:** Zatwierdzona
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-237 w zakresie układu minigalerii (pkt 1); lightbox i pozostałe ustalenia bez zmian
 
 ### D-199 – O mnie PL: generowanie z Markdown, dodawanie zdjęć, WebP i poprawka generatora Bloga
 - **Data:** 2026-11-29
@@ -1642,7 +1642,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) `buduj-o-mnie.py` (lokalnie, poza repozytorium): funkcje `buduj-blog-pw.py` i generatora usług (D-193, D-186) bez zmiany ich zasad; cała treść z `content/o-mnie_pl.md` – akapity przed pierwszym zdjęciem: podpis wprowadzenia; akapit `![tekst alternatywny](plik.jpg)`: blok „zdjęcie + tekst” (na zmianę po prawej i po lewej); `## Galeria` z wierszami zdjęć – minigaleria na końcu; kontrole: metadane, tekst 1:1, teksty alternatywne i wymiary, kopie WebP, struktura, zasoby; zapis wyłącznie do katalogu roboczego; blokada (D-154). Źródło: repozytorium, gdy zawiera zdjęcia (format O2), w przeciwnym razie kopia robocza – do archiwizacji po scaleniu i potwierdzeniu zgodności z blokadą. (2) Dodanie zdjęcia do galerii: oryginał do `kasiadent-prototypy/o-mnie-zdjecia/` → kopie WebP (`webp-hero.cjs --katalog o-mnie-zdjecia --rozszerzenie jpg --szerokosci 640,960,1280,1600 <nazwa>`) → wiersz `![tekst alternatywny](<nazwa>.jpg)` pod `## Galeria` → kontrola skryptem bez zapisu → pull request i akceptacja → kontrolowana aktualizacja (D-154); przed publikacją – prawa i zgody (D-201). (3) `webp-hero.cjs` – uogólniony (opcje `--katalog`, `--rozszerzenie`, `--szerokosci`; bez powiększania ponad oryginał) z zachowaniem dotychczasowego działania (tryb domyślny – fotografie hero; istniejące kopie nie są generowane ponownie). (4) **Poprawka `buduj-blog-pw.py` (decyzja 11 O1):** komentarze HTML zawierają stałą logiczną ścieżkę `content/<plik>`, niezależną od fizycznego położenia źródła; treść i wygląd Bloga i Pierwszej wizyty bez zmian; nowe wersje 5 stron wprowadzone w integracji O2 (D-200).
 - **Uzasadnienie:** Łatwe dodawanie zdjęć przez Markdown, wynik niezależny od położenia źródła i zgodny z blokadami.
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O1, O2
-- **Status:** Zatwierdzona
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-235 w zakresie kodowania WebP (jakość 80 %) i D-241 w zakresie generatora; pozostałe ustalenia bez zmian
 
 ### D-200 – O mnie PL: testy (O2) i kontrolowana integracja
 - **Data:** 2026-11-29
@@ -1650,7 +1650,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) **Testy poziomu B (D-168):** Chromium 10/10 (układ 320–1440 px, metadane, odnośniki i zasoby, klawiatura, zgodność z O1 – 0 różnych pikseli poza zaakceptowanymi korektami, lightbox 1440×900, 1024×600 i 390×844 z dotykiem, bez JavaScriptu, axe-core – 0 naruszeń, także z otwartym lightboxem); Firefox 5/5 i WebKit 5/5 (390–1440 px, lightbox, axe-core); limit powiększenia – 2,000× (1440 px), przy mniejszych ekranach ograniczenie ekranem; walidator HTML – 0 błędów; skrypt na odseparowanych danych – 17/17 (kolejne zdjęcie galerii przez Markdown, 10 odmów, tryby `webp-hero.cjs`, wybór źródła po scaleniu – symulacja). (2) **Integracja** – jedna operacja (`przenies-o2.py`, mechanizm BP2): 3 nowe pliki w `podstrony/` (`o-mnie.html`, `o-mnie.css`, `galeria.js`); 48 odnośników do O mnie aktywowanych na 16 stronach; w 5 stronach Bloga i Pierwszej wizyty – stała ścieżka źródła w komentarzach (D-199 pkt 4); kandydaci zweryfikowani prawdziwymi skryptami przed zmianami (15/15) i przed podmianą (16/16); przejścia 9/9; 17 zintegrowanych stron PL, braki zasobów 0. (3) **Ochrona:** blokady 16 (1 nowa, 15 nowych sum; poprzednie wersje – kopie archiwalne), archiwum – 16 nowych kopii; kopie bezpieczeństwa i dziennik; wycofanie całości – `przenies-o2.py --przywroc`; próby wycofania na kopiach 3/3. Generator i 4 skrypty budujące – zgodne z blokadami.
 - **Uzasadnienie:** Jedna, odwracalna integracja nowej podstrony i poprawki generatora Bloga.
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O2
-- **Status:** Zatwierdzona
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-241 w zakresie sumy SHA-256 wpisu podstony-test/o-mnie.html (pkt 3); pozostałe ustalenia bez zmian
 
 ### D-201 – O mnie PL: zamknięcie etapu prototypowego i zadania przed publikacją
 - **Data:** 2026-11-29
@@ -1658,7 +1658,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) Formalna akceptacja O1–O3; etap prototypowy O mnie PL zamknięty – „prototyp zaakceptowany i zintegrowany”; strona nie jest gotowa do publikacji. (2) **Przed publikacją PL:** potwierdzenie praw do fotografii (licencja autora zdjęć); zgody na publikację wizerunku pacjenta na zdjęciach 15123 i 15125 (pacjent prawdopodobnie małoletni – zgoda opiekuna prawnego; RODO, tajemnica lekarska); do tego czasu fotografie poza repozytorium; galeria i lightbox w końcowych testach poziomu C – rzeczywiste Safari (w tym Option+Tab) i czytnik ekranu; `knowsLanguage` w danych strukturalnych – do potwierdzenia (SEO.md); pozostałe obowiązkowe zadania przedpublikacyjne i TO DO LATER bez zmian (m.in. D-156, D-161, D-167, D-182, D-188, D-195). (3) Wersja EN – po publikacji PL (D-189). (4) Następny etap: ustalenie pozostałych wymaganych elementów PL (D-189 pkt 2, krok 3).
 - **Uzasadnienie:** Jawne warunki publikacji zdjęć z wizerunkiem i ciągłość harmonogramu.
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT) – O2, O3
-- **Status:** Zatwierdzona
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-236 w zakresie zasady zgód na wizerunek (pkt 2); warunek publikacji pozostaje
 
 ### D-202 – Ujednolicenie kluczy metadanych: metaTitle i metaDescription
 - **Data:** 2026-12-04
@@ -1922,4 +1922,60 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) Zaakceptowano ostateczny wygląd hamburgera i krzyżyka z wariantu roboczego `kasiadent-prototypy/d-ikona-menu/` (po porównaniu z mobilną wersją OWS Stomatologia) oraz globalne zastosowanie na stronie głównej i wszystkich podstronach. (2) Specyfikacja: hamburger – trzy jednakowe poziome kreski, długość 28 px, grubość 1,5 px, odstęp 6 px (środki kresek na wysokości 9, 15 i 21 px w ikonie 30 px, wyśrodkowane względem przycisku), zaokrąglone zakończenia, kolor `#113269`; powierzchnia dotykowa 48 × 48 px; krzyżyk – dwie zewnętrzne kreski przesunięte o 6 px do środka i obrócone o ±45°, środkowa znika, ta sama grubość i długość; animacja 200 ms, ease-out, tylko `transform` i `opacity`. (3) Zastąpione w zakresie wyglądu hamburgera i krzyżyka: specyfikacja C7 z D-138 (kreski równej długości 2,5 / 2,0 / 2,5 px, kwadratowe zakończenia, animacja ease 200 ms). Pozostałe ustalenia C7 bez zmian: kolor granatowy, klawiatura, Escape, kliknięcie poza menu, `aria-expanded`, dostępna etykieta, `prefers-reduced-motion` wyłącza ruch, nie działanie menu. (4) Zakres techniczny: zmieniono wyłącznie blok hamburgera w zatwierdzonym arkuszu `kasiadent-prototypy/d/style.css` (wspólnym dla strony głównej i podstron) oraz w kopiach arkusza wariantów 404 (produkcja i test), wygenerowanych generatorem. Markup (trzy kreski w przycisku i w krzyżyku panelu) i JavaScript bez zmian. (5) Blokady (D-154): zmiana dotyczy wyłącznie arkusza CSS, który nie jest zablokowany; zablokowane pliki HTML nie zmieniły sum SHA-256 (20 wpisów sprawdzonych, `narzedzia/uslugi.json` bez zmian; kopia przed zmianą w `narzedzia/kopie-przed-d234/`). Generator `--sprawdz` zgodny z blokadami. Generator nie wymagał zmiany szablonu: kopiuje zatwierdzony arkusz przy generowaniu wariantów 404 i wszystkie podstrony linkują go wprost. (6) Zasięg: strona główna i 202 aktywne strony z hamburgerem. Strony wycofane (`wycofane-c3-*`), archiwalne (`archiwum`) i zaakceptowane wersje w `kasiadent-podstrony-raport/narzedzia/zaakceptowane-wersje/` pozostają bez zmian jako historia.
 - **Uzasadnienie:** Akceptacja ostatecznego wyglądu i zlecenie globalnego wdrożenia (2026-12-04). Zmiana wprowadzona kolejnym wpisem, bez edycji treści D-138; status D-138 zaktualizowano wyłącznie w zakresie zastąpionym.
 - **Źródło:** rozmowa właściciela z 2026-12-04 (akceptacja wariantu d-ikona-menu i zadanie wdrożenia)
+- **Status:** Zatwierdzona
+
+### D-235 – O mnie PL: fotografie wariantu B – pliki, WebP 80 %, teksty alternatywne i kadry (R1, R3, R5)
+- **Data:** 2026-12-04
+- **Obszar:** materiały graficzne / O mnie
+- **Opis:** (1) Zaakceptowano sześć fotografii: w treści 48 (portret, blok 1, po prawej) i 29 (przy mikroskopie, blok 2, po lewej); minigaleria 58, 35, 66, 67 (kolejność zgodna z `content/o-mnie_pl.md`). Oryginały JPG pozostają poza repozytorium w `kasiadent-prototypy/o-mnie-zdjecia/` pod nazwami `Kasia_28.11.2026-<numer>.jpg`. (2) (R1) Kopie WebP: jakość 80 %; szerokości 48, 29, 58, 67 – 480, 720, 960, 1280 px; 35, 66 – 640, 960, 1280, 1600 px. Oryginały nie są zmieniane; sumy SHA-256 w raporcie wdrożenia. (3) (R3) Teksty alternatywne: 48 – „Lek. dent. Katarzyna Dostatnia – portret w gabinecie dr KASIA DENT”; 29 – „Praca pod mikroskopem stomatologicznym w gabinecie dr KASIA DENT”; 58 – „Zespół dr KASIA DENT na tle logo gabinetu”; 35 – „Leczenie pod mikroskopem w gabinecie dr KASIA DENT”; 66 – „Wnętrze gabinetu dr KASIA DENT”; 67 – „Poczekalnia gabinetu dr KASIA DENT”. (4) (R5) Zdjęcia w treści w kadrze 4 : 5, bez powiększania; 48 – położenie 50 % 30 % (bez przybliżenia); 29 – 55 % 30 %; miniatury galerii bez kadrowania. Modyfikatory kadru według numeru z nazwy pliku. (5) Fotografie 15114, 15121, 15123 i 15125 pozostają w katalogu bez zmian, nie są usuwane ani przenoszone; ich identyfikatory nie występują w aktywnych plikach strony (zob. D-241).
+- **Uzasadnienie:** Zaakceptowany wygląd fotografii, kadrów i tekstów alternatywnych; WebP 80 % zgodnie z zaakceptowanymi kopiami.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „Finalizacja aktualizacji podstrony O mnie (PL)”; akceptacje R1–R8 i B1–B5)
+- **Status:** Zatwierdzona
+
+### D-236 – O mnie PL: zgody na wizerunek – zasada akceptacji i warunek publikacji (R2)
+- **Data:** 2026-12-04
+- **Obszar:** prawo / dane osobowe / O mnie
+- **Opis:** (1) Właściciel zaakceptował zasadę: zgody na wizerunek na zdjęciach strony O mnie dotyczą wszystkich osób widocznych na fotografiach. (2) Akceptacja nie zastępuje dokumentacji zgód na publikację wizerunku (RODO, tajemnica lekarska; zgoda opiekuna prawnego, gdy osoba jest małoletnia). **Dokumentacja zgód nie została formalnie potwierdzona – jest warunkiem publikacji strony PL** (zob. D-201 pkt 2). (3) Do czasu potwierdzenia fotografie pozostają poza repozytorium (D-197 pkt 4, D-201 pkt 2).
+- **Uzasadnienie:** Zasada zaakceptowana przez właściciela; formalne potwierdzenie zgód wymaga osobnego działania przed publikacją.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „Finalizacja aktualizacji podstrony O mnie (PL)”; akceptacje R1–R8 i B1–B5)
+- **Status:** Zatwierdzona
+
+### D-237 – O mnie PL: minigaleria czterech zdjęć (R4)
+- **Data:** 2026-12-04
+- **Obszar:** wygląd / O mnie
+- **Opis:** (1) Zaakceptowano układ minigalerii: telefon – 1 kolumna; tablet (od 640 px) – 2 kolumny; komputer (od 1024 px) – jeden rząd czterech miniatur o szerokościach proporcjonalnych do proporcji zdjęć (58 : 35 : 66 : 67) i wspólnej wysokości. Miniatury bez stałego współczynnika proporcji i bez kadrowania. (2) Zastępuje w zakresie układu D-198 pkt 1 („1/2/3 kolumny”, „miniatury 3 : 2”). Lightbox, ikona powiększenia, fokus i odnośnik bez JavaScriptu (D-198 pkt 2–4) bez zmian.
+- **Uzasadnienie:** Zaakceptowany układ jednego rzędu odpowiadający proporcjom czterech zdjęć.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „Finalizacja aktualizacji podstrony O mnie (PL)”; akceptacje R1–R8 i B1–B5)
+- **Status:** Zatwierdzona
+
+### D-238 – O mnie PL: pierwsza sekcja – szerokość tekstu i proporcje (B1; B4 w zakresie sekcji 1)
+- **Data:** 2026-12-04
+- **Obszar:** wygląd / układ / O mnie
+- **Opis:** (1) Zaakceptowano pierwszą sekcję (blok 1) w wariancie B: od 1024 px – tekst i zdjęcie portretu 48 (kadr 4 : 5, po prawej) w kolumnach 1,52 fr : 1 fr z odstępem 52 px. (2) (B1) Tekst bloku 1 nie jest ograniczony do 600 px: od 768 px wypełnia dostępną szerokość (przy 768 px – 728 px), od 1024 px – kolumnę obok zdjęcia. Blok 2 (dalsza treść) zachowuje ograniczenie 600 px. (3) (B4) Akceptacja końcowa sekcji 1 w tym układzie przy 1440, 768 i 390 px. Zastępuje D-196 pkt 3 („tekst do 600 px”) wyłącznie dla bloku 1.
+- **Uzasadnienie:** Zaakceptowana proporcja tekstu i zdjęcia; pusta przestrzeń przy 768 px usunięta.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „Finalizacja aktualizacji podstrony O mnie (PL)”; akceptacje R1–R8 i B1–B5)
+- **Status:** Zatwierdzona
+
+### D-239 – O mnie PL: sześć kafelków usług i odnośniki lokalne (B2; B4 w zakresie kafelków)
+- **Data:** 2026-12-04
+- **Obszar:** wygląd / nawigacja / dostępność / O mnie
+- **Opis:** (1) (B4) Zaakceptowano listę „Na co dzień zajmuję się” w formie sześciu kafelków, w kolejności treści: Stomatologią zachowawczą; Endodoncją mikroskopową (leczeniem kanałowym); Protetyką; Stomatologią estetyczną; Profilaktyką; Stomatologią dziecięcą. Telefon – 1 kolumna; od 600 px – 2 kolumny; kolejność czytania rząd po rzędzie; wysokość kafelków w rzędzie wspólna; minimalna wysokość 52 px; odstęp 10 px (telefon) i 12 px (od 600 px); cała powierzchnia klikalna; tło `--bg-alt`, obramowanie 1 px `--line`, tekst `--navy`; bez podkreślenia, bez punktatorów, bez cieni i gradientów; mały szewron jako strzałka (dekoracyjny). Najechanie – tło z 6 % granatu, granatowe obramowanie, przesunięcie strzałki 3 px (wyłączone przy `prefers-reduced-motion`). Fokus – obrys 3 px w kolorze `--accent`, odstęp 3 px. (2) (B2) Odnośniki są względne (`uslugi/<nazwa>.html`) i prowadzą do sześciu podstron usług w strukturze lokalnej; sprawdzono ich otwarcie. Adresy i tekst pozycji bez zmian. Zastępuje D-196 pkt 1 w zakresie formy listy (zwykła lista → kafelki).
+- **Uzasadnienie:** Zaakceptowana czytelna forma nawigacji do usług, zgodna z dostępnością i spójna z podstronami.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „Finalizacja aktualizacji podstrony O mnie (PL)”; akceptacje R1–R8 i B1–B5)
+- **Status:** Zatwierdzona
+
+### D-240 – O mnie PL: odnośniki lokalne bez zmian; pasek CTA w zrzutach (R6, R7, B3)
+- **Data:** 2026-12-04
+- **Obszar:** proces / prototypy / O mnie
+- **Opis:** (1) (R6) Odnośniki lokalne (nawigacja, okruszki, stopka, odnośniki w treści) pozostają bez zmian – względne ścieżki prototypu; zmiana adresów wymagałaby osobnej decyzji. (2) (R7, B3) Stały pasek „UMÓW WIZYTĘ” przy dolnej krawędzi okna pojawia się w zrzutach pełnej strony w połowie wysokości; traktuje się go jako artefakt przechwytywania ekranu, pomijany przy ocenie wyglądu. Nie wymaga zmian w kodzie strony.
+- **Uzasadnienie:** Zaakceptowane zasady techniczne bez zmian zakresu; wyjaśnienie artefaktu zrzutu.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „Finalizacja aktualizacji podstrony O mnie (PL)”; akceptacje R1–R8 i B1–B5)
+- **Status:** Zatwierdzona
+
+### D-241 – O mnie PL: kontrolowana aktualizacja blokady, generator i jeden Pull Request wariantu B (R8, B5)
+- **Data:** 2026-12-04
+- **Obszar:** proces / blokady / architektura / O mnie
+- **Opis:** (1) (R8) Blokada zaktualizowana po końcowej akceptacji (D-154): wpis `podstrony-test/o-mnie.html` w `narzedzia/uslugi.json` ma sumę SHA-256 `1c228f4f3a3b58481cf96ee5dfb192b16c36bb380859e6d0ee454a8c06cec325`; poprzednie wersje – O2 (`5b9949cd…`) i wersja wstępna wariantu B (`f37f3f2b…`) – są w polu „poprzednie” z kopiami archiwalnymi w `narzedzia/kopie-przed-o-mnie-b/`. Wszystkie 20 wpisów rejestru zgodne z plikami. Oficjalna podstrona `podstrony/o-mnie.html` jest bajt w bajt zgodna z wygenerowaną wersją testową; arkusz `o-mnie.css` (obie kopie) zastąpiony zaakceptowanym arkuszem wariantu B. Arkusz i `galeria.js` nie mają wpisów blokad (mechanizm obejmuje wygenerowany HTML). (2) (B5) Zdjęcia, wariant B i zmiany dokumentacji wdrażane jednym Pull Requestem; fotografie nie są dodawane do repozytorium. (3) `buduj-o-mnie.py` (poza repozytorium) odtwarza zaakceptowany wygląd: numer zdjęcia z nazwy pliku jako modyfikator kadru, tabela szerokości galerii, źródło miniatur, atrybuty `width`/`height` z wymiarów pliku źródłowego, klasa listy kafelków, cztery zdjęcia w galerii; zapis wyłącznie do `podstrony-test/`. Różnica wobec wariantu B: wyłącznie ścieżki zdjęć (folder `o-mnie-zdjecia/`); po wyrównaniu ścieżek wynik generatora jest zgodny z zaakceptowanym plikiem we wszystkich 268 wierszach, a zrzuty pełnej strony są bajt w bajt identyczne z wariantem B (1440 i 1024 px; 768, 390 i 360 px po dekodowaniu obrazów). (4) D-200 pkt 3 w zakresie sumy blokady zastąpiony przez pkt 1 niniejszego wpisu.
+- **Uzasadnienie:** Kontrolowana aktualizacja zaakceptowanej wersji z zachowaniem historii i kopii archiwalnej; jedna odwracalna zmiana.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „Finalizacja aktualizacji podstrony O mnie (PL)”; akceptacje R1–R8 i B1–B5)
 - **Status:** Zatwierdzona
