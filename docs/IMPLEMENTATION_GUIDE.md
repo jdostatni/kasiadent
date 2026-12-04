@@ -33,7 +33,7 @@
 
 - Sama paczka `content/` zawiera Markdown, nie gotową witrynę HTML.
 - Brak gotowych indeksów `/uslugi` i `/blog`; budować z zatwierdzonych treści, bez tworzenia nowych opisów bez zgody.
-- Brak zatwierdzonej treści polityki prywatności/cookies PL/EN i strony 404; potrzebne opracowanie i akceptacja.
+- Brak wersji EN polityki prywatności/cookies i strony 404 (D-229); treści PL zatwierdzone (D-222, D-225); strona HTML polityki nie jest jeszcze wygenerowana; strona 404: wygląd zatwierdzony (D-233), test HTTP 404 przed publikacją (sekcja 404-PL).
 - Do potwierdzenia RODO: usługa formularza, zakres danych, podstawa przetwarzania i brzmienie checkboxa; mapa Google i ewentualne cookies.
 - Potrzebne: ostateczna grafika Hero, zaakceptowana grafika Open Graph, licencje fontów, konfiguracja hostingu, uwierzytelnienie /test/, konfiguracja DNS/HTTPS, monitoring i backup.
 - Zweryfikować możliwy konflikt 96 B z WCAG 2.2 AA; nie deklarować zgodności bez audytu.
@@ -101,5 +101,15 @@ Nie edytuj historycznych decyzji ani zatwierdzonych tekstów „dla spójności�
 ## Aktualizacja 2026-12-04: polityka prywatności PL (D-222–D-224)
 
 - Treść PL zatwierdzona jako wersja przedpublikacyjna: `content/polityka-prywatnosci_pl.md` (D-222). Ustawienia SEO i metadane: D-223. Priorytet SEO i audyt przed publikacją: D-224.
-- Nadal otwarte: weryfikacja prawna (D-004); wersja EN; strona 404 (D-044); wygenerowanie i weryfikacja strony HTML polityki; warunki z pozycji 8 listy kontrolnej.
+- Nadal otwarte: weryfikacja prawna (D-004); wersja EN; strona 404 (D-044; treść, metadane i wygląd zatwierdzone – D-233; test HTTP 404 przed publikacją – sekcja 404-PL poniżej); wygenerowanie i weryfikacja strony HTML polityki; warunki z pozycji 8 listy kontrolnej.
 - Wpis „Rzeczy niewykonane i blokery publikacji” o braku treści polityki prywatności PL jest nieaktualny w tym zakresie. Wersja EN i strona 404 pozostają otwarte.
+
+## Aktualizacja 2026-12-04: strona 404 PL (zadanie 404-PL, D-225–D-233)
+
+- Zatwierdzone: treść PL `content/strona-404_pl.md` (D-225), kierunek wizualny (D-226), jeden przycisk powrotu (D-227), metaTitle, metaDescription i SEO (D-228). Wersja EN na etapie tłumaczenia całej strony (D-229).
+- Warianty produkcyjny (`/`) i testowy (`/test/`) z jednego szablonu; ograniczony wyjątek od D-142 wyłącznie dla dokumentu 404; zmiana generatora i wpis w mapie URL: D-230–D-232.
+- Wykonano lokalnie: prototyp `kasiadent-prototypy/podstrony-test-404-pl-2/` (`404.html` i `test/404.html`); pomiar przy 390, 768 i 1440 px (bez poziomego przewijania; przycisk menu i przycisk powrotu działają); metadane zgodne z D-228; odnośniki i zasoby wyłącznie absolutne z prefiksem; wyniki stron usług i strony zbiorczej bez zmian (sha256).
+- Zatwierdzenie końcowego wyglądu: wykonane (D-233); prototyp zablokowany w `uslugi.json`. Nie wykonano: konfiguracja hostingu i `ErrorDocument`; ścieżki generatora i `normcase()` (następny zbiorczy pakiet).
+- Obowiązkowy test przedpublikacyjny, nie wykonany w tym zadaniu: kod HTTP 404 dla nieistniejącego adresu na hostingu (z `ErrorDocument`, bez przekierowania i bez kodu 200); działanie stylów, logo i odnośnika przy adresach o różnej głębokości; to samo w środowisku `/test/`.
+- Stary folder `kasiadent-prototypy/podstrony-test-404-pl/` (pierwsza próba) ma nazwy plików małymi literami przez normalizację ścieżek (`normcase`); nie używać, do ręcznego usunięcia przez właściciela. Poprawny wynik: `podstrony-test-404-pl-2/`.
+- Otwarte: stała `STRONA` w `generuj.py` wskazuje `D:/Temp/...` i nie istnieje na tym komputerze (D-231 pkt 4); decyzja właściciela przed kolejnymi generowaniami.

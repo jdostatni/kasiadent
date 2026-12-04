@@ -22,6 +22,13 @@
 | Artykuł — leczenie kanałowe | `/blog/leczenie-kanalowe-czego-sie-spodziewac` | `/en/blog/what-to-expect-from-root-canal-treatment` |
 | Artykuł — licówki | `/blog/licowki-porcelanowe-czy-kompozytowe` | `/en/blog/porcelain-vs-composite-veneers` |
 | Polityka prywatności i cookies | `/polityka-prywatnosci` | `/en/privacy-policy` |
+| Strona błędu 404 (dokument techniczny, nie podstrona indeksowana) | `/404` | `/en/404` |
+
+## Dokument techniczny: strona błędu 404
+
+- `/404` (PL) i `/en/404` (EN, planowana; wersja EN powstanie na etapie tłumaczenia całej strony – D-229). Dokument obsługi błędu, a nie zwykła podstrona indeksowana.
+- Odpowiedź HTTP 404 (rzeczywisty kod), `noindex, follow`, wykluczenie z `sitemap.xml` (D-228, D-232).
+- Adresy absolutne z prefiksem środowiska: produkcja `/`, środowisko testowe `/test/` (D-230).
 
 ## Zasady
 
