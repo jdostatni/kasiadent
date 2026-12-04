@@ -60,10 +60,11 @@
 - **Aktualizacja czwartego argumentu:** nagłówek `Przejrzyste ceny`, tekst `Poznaj nasz cennik i umów się na konsultację.` Słowo **`cennik` jest linkiem** do zatwierdzonej podstrony Cennik (polska trasa `/cennik`; zweryfikuj w mapie URL).
 - Zachowaj trzy pozostałe argumenty ze źródła C, poza korektą T2.
 
-## C7 — hamburger mobilny
+## C7 — hamburger mobilny (wygląd według D-234)
 
-- Trzy **równej długości** poziome kreski w granacie `#113269`; górna i dolna grubsze (~2.8 px), środkowa cieńsza (~1.2 px). Brak ozdobnej ramki.
-- Po otwarciu menu animacja w znak **×**, po zamknięciu odwrotna, około **200 ms**; parametry dostosuj do realnej wielkości w nagłówku.
+- Trzy **jednakowe** poziome kreski w granacie `#113269`: długość 28 px, grubość 1,5 px, odstęp 6 px, zaokrąglone zakończenia (D-234). Brak ozdobnej ramki.
+- Poprzednia specyfikacja wyglądu, zastąpiona przez D-234: kreski równej długości (w specyfikacji ~2,8 / 1,2 / 2,8 px; po poprawce D-138 2,5 / 2,0 / 2,5 px), kwadratowe zakończenia.
+- Po otwarciu menu animacja w znak **×** (dwie zewnętrzne kreski przesunięte do środka o 6 px i obrócone o 45°, środkowa znika), po zamknięciu odwrotna; **200 ms**, ease-out (D-234).
 - Obszar dotykowy co najmniej 44×44 px, klawiatura, Escape, kliknięcie poza menu, `aria-expanded` i dostępna etykieta; `prefers-reduced-motion` wyłącza ruch, nie działanie menu.
 
 ## Odbiór prototypu D
