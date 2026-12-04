@@ -1700,3 +1700,42 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** własna decyzja właściciela (zadanie SEO-3, SEO-D5-A); odniesienia: D-045, D-056
 - **Status:** Zatwierdzona
 
+### D-207 – Polityka prywatności: osobna podstrona, administrator i retencja korespondencji
+- **Data:** 2026-12-04
+- **Obszar:** Prywatność
+- **Opis:** (1) Polityka prywatności jest osobną podstroną zgodnie z zatwierdzoną mapą URL (PL: `/polityka-prywatnosci`; EN: `/en/privacy-policy`). (2) Dane administratora zostaną umieszczone w polityce prywatności. Zatwierdzony zapis: „Administratorem danych osobowych jest Katarzyna Dostatnia, prowadząca Indywidualną Praktykę Dentystyczną.” (3) Okres przechowywania zwykłej korespondencji organizacyjnej wynosi 180 dni od jej zakończenia. (4) Uwzględnić wyjątki wynikające z przepisów prawa, dokumentacji medycznej oraz uzasadnionej konieczności ochrony roszczeń. (5) Inspektor ochrony danych (IOD) nie jest wyznaczany, pod warunkiem potwierdzenia braku ustawowego obowiązku jego wyznaczenia.
+- **Uzasadnienie:** Decyzja właściciela (zadanie PR1). Pełna nazwa działalności w CEIDG, adres rejestrowy i REGON nie są tu zatwierdzone i wymagają potwierdzenia. Treść polityki oraz ostateczne brzmienie zapisu o retencji wymagają odrębnej akceptacji.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie dokumentacyjne, PR1)
+- **Status:** Zatwierdzona
+
+### D-208 – Formularz kontaktowy: zakres, odbiorca, ostrzeżenie i klauzula
+- **Data:** 2026-12-04
+- **Obszar:** Formularz
+- **Opis:** (1) Pozostaje klasyczny formularz kontaktowy z polem treści wiadomości. (2) Adres odbiorcy wiadomości: drkasiadent@gmail.com. (3) Formularz nie umożliwia przesyłania załączników. (4) Nie tworzy się dodatkowej bazy danych przechowującej kopie wiadomości. (5) Zatwierdzony tekst ostrzeżenia: „Formularz służy wyłącznie do kontaktu organizacyjnego z gabinetem. Prosimy nie podawać informacji dotyczących stanu zdrowia ani danych zawartych w dokumentacji medycznej.” (6) Zatwierdzony tekst skróconej klauzuli informacyjnej: „Dane osobowe przetwarzane są w celu obsługi zapytania. Szczegółowe informacje dotyczące przetwarzania danych osobowych znajdują się w Polityce prywatności.” Słowa „Polityce prywatności” są aktywnym odnośnikiem do podstrony z D-207. (7) Nie wymaga się obowiązkowego checkboxa zgody RODO, jeżeli istnieje inna właściwa podstawa prawna przetwarzania danych.
+- **Uzasadnienie:** Zachowanie adresu nie oznacza zatwierdzenia bezpośredniego przesyłania danych pacjentów do Gmaila; kwestia pozostaje otwarta i wymaga rozstrzygnięcia przed uruchomieniem formularza. Podstawa prawna przetwarzania nie została ustalona. Konflikty do rozstrzygnięcia, bez zmiany statusów wpisów: (a) pkt 7 a obowiązkowe zaznaczenie pola w D-051 i D-176; (b) pkt 5 a tekst ostrzeżenia w D-176. Wdrożenie zatwierdzonych tekstów wymaga osobnego zadania.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie dokumentacyjne, FO1)
+- **Status:** Zatwierdzona
+
+### D-209 – Google Analytics 4: przygotowanie i zasady zgód
+- **Data:** 2026-12-04
+- **Obszar:** Analityka / prywatność
+- **Opis:** (1) Strona jest przygotowywana do integracji Google Analytics 4. (2) Zatwierdzono Google Consent Mode v2 w wariancie Basic. (3) Nie włącza się Google Signals. (4) Nie włącza się personalizacji reklam. (5) Do analityki nie przekazuje się treści formularza ani danych identyfikujących pacjentów. (6) Przed wdrożeniem wymagana jest weryfikacja ryzyka ujawniania informacji dotyczących zdrowia przez adresy URL, zdarzenia i parametry analityczne.
+- **Uzasadnienie:** Termin uruchomienia GA4 nie jest tu ustalony; D-132 (GA4 odłożone na start) pozostaje bez zmian. Szczegółowa konfiguracja GA4 jest kwestią otwartą. Zgodność Consent Mode v2 Basic z zasadą „bez bannera cookies, jeśli prawo na to pozwala” (1-55, pkt 20) do rozstrzygnięcia razem z D-210.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie dokumentacyjne, GA4)
+- **Status:** Zatwierdzona
+
+### D-210 – Cookies i ustawienia prywatności: stały odnośnik w stopce
+- **Data:** 2026-12-04
+- **Obszar:** Prywatność / cookies
+- **Opis:** (1) W stopce strony będzie dostępny stały odnośnik umożliwiający zmianę i wycofanie zgód. (2) Konkretny mechanizm zarządzania zgodami nie został tą decyzją ustalony.
+- **Uzasadnienie:** Mechanizm (własny lub zewnętrzny, pozycja R7) jest kwestią otwartą. Zgodność z zasadą z 1-55, pkt 20 do rozstrzygnięcia.
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie dokumentacyjne, cookies)
+- **Status:** Zatwierdzona
+
+### D-211 – IQdental: integracja po pierwszej publikacji
+- **Data:** 2026-12-04
+- **Obszar:** Integracje / rezerwacje
+- **Opis:** (1) Integracja IQdental nie będzie dostępna podczas pierwszej publikacji strony. (2) Planowane wdrożenie nastąpi w ciągu miesiąca od pierwszej publikacji. (3) Przed uruchomieniem integracji należy zaktualizować politykę prywatności i zweryfikować wymagania dotyczące ochrony danych.
+- **Uzasadnienie:** Uszczegółowienie zapisu „IQ Dental później” (1-55, pkt 14 i To Do Later, pkt 2).
+- **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie dokumentacyjne, IQdental)
+- **Status:** Zatwierdzona

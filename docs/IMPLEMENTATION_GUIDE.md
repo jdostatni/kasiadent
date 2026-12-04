@@ -65,3 +65,26 @@ Nie edytuj historycznych decyzji ani zatwierdzonych tekstów „dla spójności�
 - **Operacje:** żadnych automatycznych deploymentów po merge, staging /test/ chroniony hasłem i oddzielnie zatwierdzany; testy realnego doręczenia formularza PL/EN na desktop/mobile; pełny odbiór i osobna zgoda na produkcję.
 
 **Uwaga do wcześniejszych akapitów tego przewodnika:** w razie sprzeczności z niniejszą aktualizacją stosować nowsze decyzje 119–191, bez przepisywania historycznych zapisów.
+
+## Aktualizacja 2026-12-04: decyzje D-207–D-211 i kwestie otwarte
+
+- **Nowe zatwierdzone decyzje:** `docs/DECISIONS.md`, D-207 (polityka prywatności), D-208 (formularz), D-209 (GA4 i Consent Mode v2 Basic), D-210 (stały odnośnik do ustawień prywatności w stopce), D-211 (IQdental po pierwszej publikacji). W zakresie formularza, cookies i analityki nowsze wpisy mają pierwszeństwo przed wcześniejszymi zapisami tego przewodnika.
+- **Preferencja właściciela (nie decyzja):** interaktywna mapa Google wyświetlana automatycznie na stronie Kontakt (zgodnie z D-105 i D-177). Nie jest zatwierdzeniem ładowania mapy przed wymaganą zgodą.
+- **Konflikty do rozstrzygnięcia (statusy wpisów bez zmian):**
+  - obowiązkowy checkbox RODO (D-051, D-176) a pkt 7 D-208;
+  - tekst ostrzeżenia w formularzu (D-176) a zatwierdzony tekst z D-208; wdrożenie w osobnym zadaniu;
+  - „bez bannera cookies, jeśli prawo na to pozwala” (1-55, pkt 20) a Consent Mode v2 Basic i mechanizm zgód (D-209, D-210);
+  - D-132 (GA4 odłożone): potwierdzić, czy pozostaje aktualne po D-209.
+- **Kwestie otwarte (bez decyzji):**
+  - potwierdzenie w CEIDG: pełna nazwa działalności, adres rejestrowy, REGON (nieustalony);
+  - potwierdzenie braku ustawowego obowiązku IOD (warunek D-207);
+  - finalna treść polityki prywatności i cookies PL/EN, po weryfikacji i osobnej akceptacji;
+  - finalne brzmienie zapisu o retencji (decyzja: 180 dni; brzmienie otwarte);
+  - podstawa prawna przetwarzania danych z formularza;
+  - bezpośrednie przesyłanie danych z formularza na Gmail (zgodność z RODO);
+  - R4 (technologia formularza: PHP, PHPMailer, SMTP), R5 (zabezpieczenia antyspamowe), R7 (mechanizm cookies), R9 (lokalne biblioteki i czcionki zamiast CDN);
+  - HO1: wybór i zakup hostingu;
+  - szczegółowy zakres pól obowiązkowych formularza;
+  - szczegółowa konfiguracja GA4 oraz weryfikacja ryzyka ujawniania informacji o zdrowiu przez URL, zdarzenia i parametry;
+  - techniczny sposób osadzenia Google Maps oraz moment ładowania mapy względem zgód;
+  - IQdental: aktualizacja polityki i weryfikacja ochrony danych przed uruchomieniem integracji.
