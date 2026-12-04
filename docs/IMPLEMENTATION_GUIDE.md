@@ -65,3 +65,25 @@ Nie edytuj historycznych decyzji ani zatwierdzonych tekstów „dla spójności�
 - **Operacje:** żadnych automatycznych deploymentów po merge, staging /test/ chroniony hasłem i oddzielnie zatwierdzany; testy realnego doręczenia formularza PL/EN na desktop/mobile; pełny odbiór i osobna zgoda na produkcję.
 
 **Uwaga do wcześniejszych akapitów tego przewodnika:** w razie sprzeczności z niniejszą aktualizacją stosować nowsze decyzje 119–191, bez przepisywania historycznych zapisów.
+
+## Aktualizacja 2026-12-04 (korekty po review PR #28): decyzje D-212–D-221
+
+- **Zastąpione wpisy (status „Zastąpiona przez”):** D-002 → D-218 (hosting); D-003 → D-214 (technologia i odbiorca formularza); D-051 → D-212 (zgody); D-055 → D-215 (antyspam); D-176 → D-213 (formularz PL); D-208 (wpis z PR #28) → D-213 i D-214.
+- **Częściowe zmiany bez zmiany statusu (D-204, pkt 4):** D-052 (adres odbiorcy, D-214; Reply-To bez zmian); D-018 (treść ostrzeżenia, D-213); D-139 i D-140 pkt 1 (wybór hostingu, D-218); D-177 pkt 1 i 3 (mapa, D-220); D-210 (mechanizm zgód, D-216). Wpisy z 1-55 (pkt 17, 18, 20) są historyczne i nie są zmieniane.
+- **Nadal obowiązuje bez zmian:** D-132 (GA4 odłożone), D-050 (telefon obowiązkowy), D-057 (przesyłanie po weryfikacji RODO), D-077 (test dostarczenia), D-207, D-209, D-211.
+- **Punkty wcześniejsze tego przewodnika:** „Hosting”, „Formularz”, „Bezpieczeństwo” (Turnstile) w sekcji „Najważniejsze wiążące decyzje” oraz „Kontakt i prywatność” w sekcji „Aktualizacja 119–191” są historyczne w zakresie opisanym powyżej; obowiązują nowsze wpisy.
+- **Zatwierdzone teksty nieaktualizowane:** wzorzec formularza (`docs/WZORZEC_KONTAKTU.md` pkt 4) i zatwierdzone treści podstron nadal zawierają poprzednie ostrzeżenie. Zmiana wymaga osobnego zadania wdrożeniowego; zatwierdzonych tekstów nie zmienia się „dla spójności”.
+- **Kwestie otwarte (bez decyzji):**
+  - podstawa prawna przetwarzania danych z formularza; zachowanie checkboxa, jeżeli nie ma innej podstawy (D-212);
+  - potwierdzenie w CEIDG: pełna nazwa działalności, adres rejestrowy, REGON (nieustalony);
+  - IOD: potwierdzenie braku ustawowego obowiązku (warunek D-207);
+  - finalna treść polityki prywatności i cookies PL/EN; finalne brzmienie retencji;
+  - weryfikacja Hostido przed uruchomieniem: pakiet, poczta, PHP, SMTP, zabezpieczenia, umowa powierzenia (D-214, D-218);
+  - wykrywanie duplikatów zgłoszeń (1-55, pkt 17) nie zostało ujęte w D-215;
+  - progi i algorytmy zabezpieczeń antyspamowych (D-215);
+  - zakres pól obowiązkowych poza D-050;
+  - mechanizm zgód: wygląd i teksty (D-216); weryfikacja cookies, pamięci przeglądarki i połączeń zewnętrznych przed publikacją (D-217);
+  - GA4: szczegółowa konfiguracja i weryfikacja ryzyka ujawniania informacji o zdrowiu przez URL i zdarzenia (D-209);
+  - Google Maps: techniczny sposób osadzenia; relacja D-220 pkt 3 do wariantu odrzuconego w D-177; weryfikacja prawna;
+  - podstawa zatwierdzenia GSAP, ScrollTrigger i Lenis: brak wcześniejszego wpisu w rejestrze (D-219);
+  - IQdental: aktualizacja polityki i weryfikacja ochrony danych przed integracją (D-211).
