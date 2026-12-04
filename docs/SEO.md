@@ -1,6 +1,6 @@
 # docs/SEO.md – SEO i widoczność w wyszukiwarkach AI: dr KASIA DENT
 
-**Status dokumentu:** specyfikacja SEO zatwierdzona przez właściciela do zapisu w repozytorium (13.11.2026). Dokument nie zastępuje `docs/DECISIONS.md`. Wpisy decyzji powstaną w osobnym zadaniu (`CLAUDE.md`, punkt 5).
+**Status dokumentu:** specyfikacja SEO zapisana w repozytorium (PR #4, 13.11.2026); status poszczególnych pozycji wynika z punktu 1 i rejestru `docs/DECISIONS.md`. Dokument nie zastępuje `docs/DECISIONS.md`. Wpisy decyzji powstaną w osobnym zadaniu (`CLAUDE.md`, punkt 5).
 **Data weryfikacji źródeł:** 13.11.2026. Dokumentacja dostawców zmienia się szybko, więc źródła i terminy weryfikujemy co kwartał (punkt 12.4).
 **Domena kanoniczna:** `https://www.kasiadent.pl/`
 
@@ -32,20 +32,23 @@
 | Adresy absolutne | Canonical, hreflang, `sitemap.xml`, JSON-LD, Open Graph i odnośniki absolutne używają wyłącznie `https://www.kasiadent.pl` |
 | Języki | Wariant A: PL w katalogu głównym `/`, EN pod `/en/`. Polskie adresy bez zmian. Slugi EN są tłumaczone i czytelne. **Pełna mapa slugów EN została zatwierdzona 15.11.2026 w `content/docs/URL_MAP_PL_EN.md`.** Adres `/en/services/prosthetics` jest wyłącznie przykładem ilustracyjnym i nie zatwierdza pozostałej mapy |
 | Wybór języka | Bez automatycznego przekierowania według lokalizacji lub języka przeglądarki jako jedynego sposobu dostępu do wersji językowej |
-| hreflang i canonical | `pl` i `en`; metoda: znaczniki w `<head>`; każda istniejąca para ma wzajemne odnośniki (z odnośnikiem do siebie); każda wersja wskazuje własny canonical (EN nie wskazuje PL); bez hreflang do nieistniejących lub nieopublikowanych tłumaczeń; strona bez odpowiednika nie ma hreflang; `x-default` niewymagany ⚠ *otwarte (SEO-D6-B); w rejestrze tylko kontrola hreflang przed publikacją (D-048)* |
+| hreflang i canonical | **Zatwierdzone:** adresy kanoniczne i wersje językowe według mapy URL (D-142, D-070); kontrola canonical i hreflang przed publikacją (D-048). **Propozycja (SEO-D6-B, bez potwierdzonej akceptacji):** kody `pl` i `en`; metoda: znaczniki w `<head>`; każda istniejąca para ma wzajemne odnośniki (z odnośnikiem do siebie); każda wersja wskazuje własny canonical (EN nie wskazuje PL); bez hreflang do nieistniejących lub nieopublikowanych tłumaczeń; strona bez odpowiednika nie ma hreflang; `x-default` niewymagany |
 | Przekierowania domen | 301, jednym skokiem, bez łańcuchów i pętli, z zachowaniem odpowiadających sobie ścieżek. Obsługa nieistniejących ścieżek zależna od możliwości hostingu (punkt 3.2) |
-| Crawlery AI | Zezwalamy na indeksowanie i wyszukiwanie, ograniczamy wykorzystanie treści do treningu tam, gdzie można te mechanizmy rozdzielić. `robots.txt` ma pięć grup (punkt 5.2) ⚠ *otwarte (SEO-D6-B)* |
-| Google-Extended | **Dopuszczony** jako świadomie zatwierdzony wyjątek od polityki ograniczania treningu. Obejmuje zastosowania treningowe i uziemianie odpowiedzi Gemini (punkt 11.2a). Bez obietnic cytowania ⚠ *otwarte (SEO-D6-B)* |
-| AIPREF | **Odroczony.** Token `__usage_ai-training` nie jest częścią produkcyjnego `robots.txt`. Mechanizm do ponownej weryfikacji po ustabilizowaniu specyfikacji i polityk dostawców (punkt 11.5) ⚠ *odroczenie otwarte (SEO-D6-B)* |
-| IndexNow | Odłożony na późniejszy etap. Bez pliku klucza, skryptów i integracji ⚠ *odroczenie otwarte (SEO-D6-B)* |
+| Crawlery AI | **Propozycja (SEO-D6-B):** zezwalamy na indeksowanie i wyszukiwanie, ograniczamy wykorzystanie treści do treningu tam, gdzie można te mechanizmy rozdzielić. `robots.txt` ma pięć grup (punkt 5.2). **Otwarte:** ostateczna forma `robots.txt` wymaga decyzji właściciela (punkt 17.1) |
+| Google-Extended | **Propozycja (SEO-D6-B):** dopuszczenie jako świadomy wyjątek od polityki ograniczania treningu. Obejmuje zastosowania treningowe i uziemianie odpowiedzi Gemini (punkt 11.2a). Bez obietnic cytowania. **Otwarte:** decyzja właściciela |
+| AIPREF | **Propozycja (SEO-D6-B): odroczony.** Token `__usage_ai-training` nie jest częścią produkcyjnego `robots.txt`. Mechanizm do ponownej weryfikacji po ustabilizowaniu specyfikacji i polityk dostawców (punkt 11.5). **Otwarte:** decyzja właściciela |
+| IndexNow | **Propozycja (SEO-D6-B):** odłożony na późniejszy etap. Bez pliku klucza, skryptów i integracji. **Otwarte:** decyzja właściciela |
 | Metadane | Metadane PL wszystkich 17 stron są zatwierdzone w rejestrze (punkt 7.2); końcowa weryfikacja wdrożenia przed publikacją. Metadane EN – na etapie wersji angielskiej |
-| Keyword Planner | Eksporty poza publicznym repozytorium. Obszar lokalny: Reda, województwo pomorskie, Polska (deklarowany, niepotwierdzony w plikach CSV). Dalsze badania są rekomendacją, a nie warunkiem etapu metadanych ⚠ *rekomendacja, bez wpisu w rejestrze (SEO-D6-B)* |
-| Mapa fraz | Mapa intencji, priorytety P1/P2/P3 (RTG na P2) i główne przypisanie „licówki Reda" do Stomatologii estetycznej są oznaczone w dokumencie jako zatwierdzone, ale bez wpisu w rejestrze status jest otwarty (SEO-D6-B). Osobnej zgody wymagają konkretne zmiany treści, nagłówków lub metadanych |
-| Schema.org | Jeden `WebSite` dla całego serwisu i odrębne `WebPage` dla wersji językowych. Placeholdery tylko w dokumentacji, a w implementacji niezatwierdzone właściwości pomijamy. Typ `WebSite` zatwierdzony w `content/docs/DECISIONS_1-55.md` (pkt 11); model `WebSite`/`WebPage` ⚠ *otwarte (SEO-D6-B)* |
+| Keyword Planner | Eksporty poza publicznym repozytorium. Obszar lokalny: Reda, województwo pomorskie, Polska (deklarowany, niepotwierdzony w plikach CSV). Dalsze badania są rekomendacją, a nie warunkiem etapu metadanych. **Rekomendacja (SEO-D6-B, bez wpisu w rejestrze)** |
+| Mapa fraz | **Zatwierdzone (D-128):** wszystkie siedem usług z równym priorytetem; P1/P2/P3 nie są rankingiem usług (zob. aktualizację spójności na początku dokumentu). **Propozycja (SEO-D6-B, bez potwierdzonej akceptacji):** mapa intencji, roboczy podział P1/P2/P3 (RTG na P2) i główne przypisanie „licówki Reda" do Stomatologii estetycznej. Osobnej zgody wymagają konkretne zmiany treści, nagłówków lub metadanych |
+| Schema.org | **Zatwierdzone:** typ `WebSite` (`content/docs/DECISIONS_1-55.md`, pkt 11). **Propozycja (SEO-D6-B):** jeden `WebSite` dla całego serwisu i odrębne `WebPage` dla wersji językowych. Placeholdery tylko w dokumentacji, a w implementacji niezatwierdzone właściwości pomijamy |
 | Okruszki | Zatwierdzone (D-205): „Start › Usługi › Nazwa usługi”, „Start › Nazwa strony”, „Start › Blog › Tytuł artykułu”. Znacznik BreadcrumbList zgodny z widoczną nawigacją (punkt 7.3) |
-| Audyt AI | Zestaw pełny: 45 pytań. Zestaw podstawowy: 13 pytań. Bez automatyzacji płatnymi API ⚠ *otwarte (SEO-D6-B)* |
+| Audyt AI | **Propozycja (SEO-D6-B):** zestaw pełny: 45 pytań; zestaw podstawowy: 13 pytań. Bez automatyzacji płatnymi API. **Otwarte:** zakres i harmonogram audytu wymagają decyzji właściciela (punkt 17.3) |
 
-**Stan wobec rejestru (aktualizacja SEO-3, 2026-12-04):** wpisy SEO-3 zapisano jako D-202–D-206 w `docs/DECISIONS.md`. Pozycje oznaczone ⚠ nie mają wpisu w rejestrze; są otwarte lub rekomendowane i nie są wiążące, dopóki właściciel ich nie zatwierdzi (SEO-D6-B). Bez wpisu pozostają: polityka crawlerów i pięć grup `robots.txt`, Google-Extended, odroczenie AIPREF i IndexNow, model `WebPage`, metoda hreflang i `x-default`, Keyword Planner, mapa intencji i priorytety P1–P3, przypisanie „licówki Reda”, audyt AI (45 i 13 pytań) oraz `llms.txt`.
+**Stan wobec rejestru (aktualizacja SEO-3, 2026-12-04):** wpisy SEO-3 zapisano jako D-202–D-206 w `docs/DECISIONS.md`. Pozycje SEO-D6-B mają trzy różne statusy (SEO-D6-B, bez nowych wpisów):
+- **Zatwierdzone, z podstawą w obowiązujących decyzjach:** typ `WebSite` (1-55, pkt 11); adresy kanoniczne i wersje językowe według mapy URL (D-142, D-070); kontrola canonical i hreflang przed publikacją (D-048); równa ekspozycja siedmiu usług, bez rankingu z P1–P3 (D-128); okruszki (D-205); metadane PL (punkt 7.2).
+- **Propozycje bez potwierdzonej akceptacji właściciela:** polityka crawlerów i pięć grup `robots.txt`; metoda hreflang, kody `pl`/`en`, `x-default`; model `WebPage`; Keyword Planner jako rekomendacja; mapa intencji i roboczy podział P1–P3; przypisanie „licówki Reda”; audyt AI (45 i 13 pytań); `llms.txt` (domyślnie nie tworzymy).
+- **Otwarte kwestie wymagające decyzji właściciela:** ostateczna forma `robots.txt`; Google-Extended; odroczenie AIPREF; odroczenie IndexNow; zakres i harmonogram audytu AI.
 
 ## 2. Dane podmiotu (NAP) i Profil Firmy w Google
 - **Źródło NAP:** zatwierdzony plik `kontakt_pl.md` (nazwa, adres, telefon, e-mail, godziny). Dane w identycznej formie w stopce, na stronie Kontakt, w JSON-LD, w Profilu Firmy i w katalogach. Zatwierdzone pliki treści znajdują się w repozytorium (`content/*_pl.md`, `content/*_en.md`); generatory korzystają z nich zgodnie z D-186 i D-193, a ich hierarchia źródeł pozostaje bez zmian (punkt 16).
@@ -161,7 +164,7 @@ Poniższa tabela odzwierciedla **zatwierdzony** plik `content/docs/URL_MAP_PL_EN
 User-agent: *
 Allow: /
 
-# Google-Extended: DOPUSZCZONY celowo (decyzja właściciela; wyjątek od polityki
+# Google-Extended: propozycja dopuszczenia (decyzja właściciela otwarta; wyjątek od polityki
 # ograniczania treningu; obejmuje trening Gemini i uziemianie w Gemini Apps).
 User-agent: Google-Extended
 Allow: /
@@ -176,13 +179,13 @@ Disallow: /
 User-agent: meta-externalagent
 Disallow: /
 
-# Sygnał AIPREF: odroczony (docs/SEO.md, punkt 11.5)
+# Sygnał AIPREF: propozycja odroczenia (docs/SEO.md, punkt 11.5)
 
 Sitemap: https://www.kasiadent.pl/sitemap.xml
 ```
 **Objaśnienia:**
 - Wyszukiwarki (`Googlebot`, `Bingbot`), roboty wyszukiwania AI (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `meta-webindexer`) i roboty działające na żądanie użytkownika korzystają z grupy `*`. Osobne grupy `Allow: /` są zbędne.
-- **Jawna grupa `Google-Extended` zostaje**, bo dokumentuje świadomą decyzję i chroni ją przed przyszłymi zmianami ogólnych reguł. **[POTWIERDZONE]** Google planuje po wdrożeniu wspólnego sygnału AIPREF traktować brak jawnej reguły `Google-Extended` przy zakazie treningu jak zablokowany `Google-Extended` ([blog Google, 30.10.2026](https://developers.google.com/search/blog/2026/10/ai-training-control)).
+- **Jawna grupa `Google-Extended` zostaje (propozycja, decyzja właściciela otwarta)**, bo dokumentowałaby proponowaną decyzję i chroniłaby ją przed przyszłymi zmianami ogólnych reguł. **[POTWIERDZONE]** Google planuje po wdrożeniu wspólnego sygnału AIPREF traktować brak jawnej reguły `Google-Extended` przy zakazie treningu jak zablokowany `Google-Extended` ([blog Google, 30.10.2026](https://developers.google.com/search/blog/2026/10/ai-training-control)).
 - Nazwy robotów i ich role **[POTWIERDZONE]**: `OAI-SearchBot` (wyszukiwanie ChatGPT), `GPTBot` (trening; „wyłączenie oznacza, że treść nie powinna być używana do treningu"), `ChatGPT-User` (na żądanie użytkownika, `robots.txt` może nie obowiązywać) ([OpenAI](https://developers.openai.com/api/docs/bots)); `PerplexityBot` (wyniki, nie trening), `Perplexity-User` (zasadniczo ignoruje `robots.txt`) ([Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)); `Claude-SearchBot`, `Claude-User`, `ClaudeBot` (trening) ([Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)); `Meta-WebIndexer` (wyszukiwanie Meta AI), `Meta-ExternalAgent`, `Meta-ExternalFetcher` ([Meta](https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers)); `Google-Extended` ([Google](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers)); `Bingbot` (nazwa wynika z komunikatów Microsoftu o preferencjach AI).
 - **Meta-ExternalAgent:** Meta opisuje go jako crawler treningowy i indeksujący na potrzeby produktów. Wyszukiwanie Meta AI obsługuje `Meta-WebIndexer`. Skutek blokady `Meta-ExternalAgent` dla innych produktów Meta nie jest opisany, więc nie zakładamy, że nie ma wpływu na wyszukiwanie.
 - Nie ujęto robotów, których nie weryfikowano w tej analizie (m.in. Common Crawl, Applebot-Extended, ByteDance). Czy je dodać: punkt 17.3.
@@ -241,7 +244,7 @@ Lista adresów w pliku produkcyjnym obejmuje wyłącznie opublikowane strony (ad
 
 ### 6.1 Zasady
 - **[POTWIERDZONE]** Adnotacje hreflang można podać w `<head>`, w nagłówku HTTP lub w sitemapie. Google traktuje metody równoważnie. Każda wersja wymienia siebie i pozostałe, a zestaw jest identyczny na każdej wersji. Adresy w pełni kwalifikowane. Wymagane są linki zwrotne. Kody: ISO 639-1 języka, opcjonalnie region. `x-default` to strona zapasowa dla języków spoza zestawu (np. strona wyboru języka). Google nie używa atrybutu `lang` do wyboru języka. Wersje z nieprzetłumaczoną treścią główną są duplikatami ([Google](https://developers.google.com/search/docs/specialty/international/localized-versions)).
-- **Zatwierdzone zasady:** kody `pl` i `en`; metoda: `<head>`; każda istniejąca para ma wzajemne odnośniki (z odnośnikiem do siebie); canonical własny; brak hreflang do nieopublikowanych tłumaczeń; strona bez odpowiednika nie ma hreflang; `x-default` niewymagany.
+- **Propozycje (SEO-D6-B, bez potwierdzonej akceptacji właściciela):** kody `pl` i `en`; metoda: `<head>`; każda istniejąca para ma wzajemne odnośniki (z odnośnikiem do siebie); canonical własny; brak hreflang do nieopublikowanych tłumaczeń; strona bez odpowiednika nie ma hreflang; `x-default` niewymagany. Podstawę zatwierdzoną stanowią adresy kanoniczne (D-142) i kontrola przed publikacją (D-048).
 - Wybór języka przez użytkownika: widoczny przełącznik języka (element interfejsu, punkt 16) i brak automatycznego przekierowania według lokalizacji lub języka przeglądarki jako jedynej drogi.
 
 ### 6.2 Przykłady (adres `/en/services/prosthetics` jest przykładem ilustracyjnym i nie zatwierdza mapy slugów EN)
@@ -295,11 +298,11 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
   - Blog (strona zbiorcza) i Pierwsza wizyta: D-192;
   - O mnie: D-196;
   - trzy artykuły blogowe: D-192 pkt 1 (opisy zatwierdzone w BP1).
-- **Metadane oczekujące na potwierdzenie (PL):** brak. **Metadane brakujące (PL):** brak. **Strony PL nieopracowane:** brak. Wersje EN są poza tym zestawieniem i czekają na etap wersji angielskiej (D-169).
+- **Metadane oczekujące na potwierdzenie (PL):** brak. **Metadane brakujące (PL):** brak. **Strony PL istniejące w repozytorium:** 17, wszystkie z zatwierdzonymi metadanymi (zestawienie powyżej). **Strony PL jeszcze do opracowania:** polityka prywatności i cookies (D-004: projekt do weryfikacji prawnej) oraz strona 404 (D-044). Ich treści ani metadanych ten dokument nie tworzy. Wersje EN są poza tym zestawieniem i czekają na etap wersji angielskiej (D-169).
 - Zmiana wartości metadanych wymaga osobnej zgody. Końcowa weryfikacja poprawności wdrożenia metadanych przed publikacją pozostaje obowiązkowa (punkt 12.2, punkt 17.1).
 - **[POTWIERDZONE]** Tytuł jest opisowy, unikalny, zwięzły, bez powtarzania słów i upychania fraz; Google może go przepisać ([title link](https://developers.google.com/search/docs/appearance/title-link)). Opis to krótkie, dokładne streszczenie, unikalne dla strony, bez list słów kluczowych ([snippet](https://developers.google.com/search/docs/appearance/snippet)). Limitu długości nie ma, a wynik jest skracany do szerokości urządzenia.
 - **[PRAKTYKA]** „Reda" w tytule jeden raz; nazwa gabinetu na końcu; opis streszcza zatwierdzony zakres, bez ocen jakości, obietnic skuteczności i cen. Orientacyjna długość 50–60 znaków pochodzi z praktyki SEO, a nie z wymagań Google (**[HIPOTEZA]**).
-- Proces: propozycja w układzie „obecne robocze, propozycja, uzasadnienie danymi", zatwierdzenie zbiorcze. Dotychczasowe dane Keyword Plannera wystarczają do przygotowania pierwszej propozycji.
+- **Proces (wzorzec dla przyszłych stron PL i wersji EN):** propozycja w układzie „obecne robocze, propozycja, uzasadnienie danymi”, a następnie akceptacja właściciela. Zgodnie z D-073 każda podstrona ma osobną akceptację. **Etap pierwszej propozycji metadanych dla 17 istniejących stron PL został zakończony** (zatwierdzenia w zestawieniu powyżej). Dane Keyword Plannera z 13.11.2026 pozostają dostępnym materiałem do przyszłych propozycji.
 
 ### 7.3 Okruszki nawigacyjne, `/uslugi` i BreadcrumbList
 `/uslugi` nie ma zatwierdzonego pliku treści i nie zakładamy go jako gotowej strony. **Nowej podstrony nie tworzymy bez zatwierdzenia.**
@@ -370,7 +373,7 @@ Jeden H1 na stronie, pochodzący z zatwierdzonej treści. Hierarchia bez przesko
 
 **Wnioski (ostrożne):** tylko ogólne frazy z „Reda" mają mierzalny wolumen. Frazy usługowe z „Reda" są rzadkie lub bez danych. Krajowe zainteresowanie tematami usług jest duże i nie jest popytem na gabinet w Redzie. Rozdzielczość danych lokalnych jest zbyt niska, by różnicować strony usług. Frazy o NFZ (gabinet jest wyłącznie prywatny), nazwiska innych lekarzy oraz ulice i sklepy z okolicy są poza strategią.
 
-### 8.4 Mapa intencji i fraz (zatwierdzona; zmiany treści, nagłówków i metadanych tylko za osobną zgodą)
+### 8.4 Mapa intencji i fraz (propozycja, bez potwierdzonej akceptacji; zmiany treści, nagłówków i metadanych tylko za osobną zgodą)
 „(+)" oznacza frazy dodane w analizie.
 
 | Podstrona (adres PL) | Główna intencja wyszukiwania | Powiązane frazy | KP (Polska / lokalny) | P |
@@ -402,7 +405,7 @@ Priorytet P1/P2/P3 określa wyłącznie kolejność analiz i weryfikacji SEO, ni
 - **P3 Pierwsza wizyta, O mnie, Blog, `/uslugi`:** treści informacyjne lub marki, bez danych. Rewizja po danych z Search Console.
 
 ### 8.6 Licówki
-- **„Licówki Reda" przypisujemy przede wszystkim do Stomatologii estetycznej.** Nie usuwamy ani nie zmieniamy zatwierdzonych opisów licówek, także w Protetyce, która może wspierać frazę jako strona drugorzędna.
+- **Propozycja (SEO-D6-B, bez potwierdzonej akceptacji): „Licówki Reda" przypisać przede wszystkim do Stomatologii estetycznej.** Nie usuwamy ani nie zmieniamy zatwierdzonych opisów licówek, także w Protetyce, która może wspierać frazę jako strona drugorzędna.
 - Linkowanie: Protetyka linkuje do Stomatologii estetycznej w kontekście licówek (opisowy odnośnik), a Stomatologia estetyczna do Protetyki w kontekście koron i mostów. Identyczny akapit o licówkach na obu stronach pozostaje bez zmian. W Cenniku licówka porcelanowa jest w kategorii Protetyka i nie zmieniamy tego.
 
 ### 8.7 SEO lokalne i AI Search
@@ -435,7 +438,7 @@ Przy przyszłych eksportach zapis zasięgu, języka i sieci robimy w rejestrze w
 ### 9.1 Zasady
 - Poprawność znaczników oceniamy według Schema.org, wymagania Google dla wyników rozszerzonych osobno, a wpływ na wyszukiwarki AI jako hipotezę (punkt 9.2). **Poprawny znacznik nie gwarantuje specjalnego wyglądu wyniku.** **[POTWIERDZONE]** Google nie gwarantuje wyświetlenia funkcji opartych na danych strukturalnych, a znaczniki łamiące zasady mogą skutkować działaniem ręcznym ([Organization](https://developers.google.com/search/docs/appearance/structured-data/organization)).
 - **Wszystkie dane muszą odpowiadać zatwierdzonym treściom gabinetu.** Nie dodajemy niepotwierdzonych kwalifikacji, specjalizacji, opinii, godzin, cen, współrzędnych ani usług.
-- Reprezentacja **serwisu** (`WebSite`, `Dentist`, `Person`) jest jedna dla wszystkich wersji językowych, a reprezentacja **stron** (`WebPage`) jest odrębna dla każdej wersji językowej. JSON-LD zapisany statycznie w HTML, ze stabilnymi identyfikatorami `@id` opartymi na `https://www.kasiadent.pl`.
+- Reprezentacja **serwisu** (`WebSite`, `Dentist`, `Person`) jest jedna dla wszystkich wersji językowych, a reprezentacja **stron** (`WebPage`) jest odrębna dla każdej wersji językowej (model: propozycja, SEO-D6-B). JSON-LD zapisany statycznie w HTML, ze stabilnymi identyfikatorami `@id` opartymi na `https://www.kasiadent.pl`.
 - **Zasada dotycząca placeholderów.** Placeholdery typu `[DO ZATWIERDZENIA …]` i `[DO POTWIERDZENIA …]` służą **wyłącznie dokumentacji**. **Podczas implementacji niezatwierdzone właściwości należy pominąć w całości**, a nie publikować w produkcyjnym JSON-LD tekstów zastępczych ani pustych wartości. Węzeł lub właściwość pojawia się w znaczniku dopiero po zatwierdzeniu danych i musi zgadzać się z widoczną treścią. **Niezatwierdzone pola opcjonalne pomijamy.**
 - **`WebPage.name`** może pochodzić z zatwierdzonej nazwy strony (np. zatwierdzony nagłówek lub nazwa usługi) i nie zależy od końcowego meta title. W przykładach 9.5 zapis `[zatwierdzona nazwa strony]` oznacza miejsce na taką nazwę. Jeśli zatwierdzonej nazwy brak, właściwość `name` pomijamy.
 - Dane źródłowe: NAP z `kontakt_pl.md`, fakty o lekarzu z `o-mnie_pl.md`. Użycie każdego pola: DO ZATWIERDZENIA (punkt 9.6).
@@ -684,19 +687,19 @@ Wskazuję **obszary do sprawdzenia**, a nie wnioski prawne: informowanie o świa
 - **Rozdzielamy cztery role:** (1) indeksowanie przez tradycyjne wyszukiwarki, (2) crawlery wyszukiwania asystentów AI, (3) crawlery treningowe, (4) pobieranie treści na żądanie użytkownika. **Nie zakładamy**, że blokada treningu blokuje wyszukiwanie. **Wyjątek `Google-Extended`**, który obejmuje trening i uziemianie w Gemini Apps (dopuszczony decyzją właściciela, punkt 11.2a). Nie przypisujemy platformie mechanizmu, którego dostawca oficjalnie nie opisał.
 - Google AI Overviews i AI Mode oraz Gemini są osobnymi powierzchniami. Treść tworzymy dla pacjentów, nie „dla AI". Bez osobnych wersji pod AI i bez dzielenia treści.
 
-### 11.2 Role mechanizmów i polityka (zatwierdzona zasada)
+### 11.2 Role mechanizmów i polityka (propozycja, bez potwierdzonej akceptacji; SEO-D6-B)
 | Rola | Roboty | Polityka |
 |---|---|---|
 | 1. Tradycyjne wyszukiwarki | `Googlebot`, `Bingbot` | dopuszczone (grupa `*`) |
 | 2. Wyszukiwanie asystentów AI | `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Meta-WebIndexer` | dopuszczone (grupa `*`) |
 | 3. Trening | `GPTBot`, `ClaudeBot`, `Meta-ExternalAgent` | ograniczone (`Disallow: /`) |
-| 3a. Trening i uziemianie (Google) | `Google-Extended` | **dopuszczony** (jawna grupa; świadomy wyjątek) |
+| 3a. Trening i uziemianie (Google) | `Google-Extended` | **propozycja: dopuszczony** (jawna grupa; świadomy wyjątek; decyzja właściciela otwarta) |
 | 4. Na żądanie użytkownika | `ChatGPT-User`, `Perplexity-User`, `Claude-User`, `Meta-ExternalFetcher`, `Google-Agent`, `Google-GeminiNotebook` | dopuszczone (grupa `*`); część ignoruje `robots.txt` |
 
 ### 11.2a Wyjątek: Google-Extended
 - **[POTWIERDZONE]** Token `Google-Extended` dotyczy łącznie: (1) zastosowań **treningowych** (trenowanie przyszłych generacji modeli Gemini w Gemini Apps i Vertex AI) oraz (2) **uziemiania** odpowiedzi (dostarczania modelowi treści indeksu Google Search w momencie zapytania w Gemini Apps i Grounding with Google Search w Vertex AI). Nie ma własnego user-agenta i nie wpływa na Google Search ([Google](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers)).
 - **Sam `Google-Extended` nie rozdziela treningu i uziemiania.** Nie można więc dopuścić uziemiania w Gemini Apps i jednocześnie zabronić treningu tym tokenem.
-- **Dopuszczenie jest świadomie zatwierdzonym wyjątkiem** od zasady „ograniczamy trening tam, gdzie można te mechanizmy rozdzielić". Celem jest zwiększenie widoczności gabinetu w Gemini Apps.
+- **Dopuszczenie jest proponowanym, świadomym wyjątkiem** (decyzja właściciela otwarta) od zasady „ograniczamy trening tam, gdzie można te mechanizmy rozdzielić". Celem jest zwiększenie widoczności gabinetu w Gemini Apps.
 - **[POTWIERDZONE]** Google informuje, że witryny jawnie dopuszczające `Google-Extended` kwalifikują się do pojawiania się w odpowiedziach i otrzymywania kliknięć przez uziemianie w Gemini Apps ([blog Google, 30.10.2026](https://developers.google.com/search/blog/2026/10/ai-training-control)). **Dopuszczenie nie gwarantuje cytowania ani rekomendowania gabinetu.**
 
 ### 11.3 Platformy (stan na 13.11.2026)
@@ -716,7 +719,7 @@ Google: Search z niego nie korzysta. Dla pozostałych platform (OpenAI, Microsof
 - **Microsoft (blog z 30.10.2026, [źródło](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/)) [POTWIERDZONE]:** preferencje „AI Training" (`robots.txt`: `User-Agent: __usage_ai-training`; na poziomie strony także `<meta name="Bingbot" content="ai-training:disallow">` lub nagłówek `X-Robots-Tag: Bingbot: ai-training:disallow`, z pierwszeństwem przed `robots.txt`) i „AI Grounding" (tylko na poziomie strony: `<meta name="Bingbot" content="ai-grounding:disallow">` lub nagłówek `X-Robots-Tag: Bingbot: ai-grounding:disallow`; wartości `allow` (domyślna), `disallowextended`, `disallow`; brak ustawienia grounding w `robots.txt`). Terminy: **15.12.2026** (tymczasowe preferencje w Bing Webmaster Tools dla witryn używających NoArchive/NoCache), **1.02.2027** (Microsoft uwzględnia nowe preferencje podczas crawlowania), **1.03.2027** (po tej dacie NoArchive i NoCache nie są czytane jako preferencje), **30.09.2027** (wygasają tymczasowe preferencje). Ustawienia nie zmieniają kwalifikacji do wyników Bing, a „Allow" nie zastępuje blokady Bingbota w `robots.txt`. Trening i uziemianie mają domyślnie wartość Allow. Dla nowej strony bez tagów NoArchive/NoCache nie ma preferencji do migracji. Nie odczytano bezpośrednio powiązanego szkicu IETF z tego wpisu ani FAQ Bing Webmaster Tools.
 - **Anthropic [POTWIERDZONE]:** od 30.10.2026 rozpoznaje maszynowo czytelny sygnał „no AI training", oparty na szkicu IETF, wdrażany „stopniowo i globalnie" (bez opisu składni na stronie pomocy; nazwana reguła `ClaudeBot` ma pierwszeństwo) ([Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)).
 - **Google [POTWIERDZONE jako zamiar, nie jako data wdrożenia]:** zamierza obsługiwać wspólny sygnał (token `__usage_ai-training`) w 2027; **blog Google podaje „w 2027", a strona crawlerów Google „early 2027"**. Istniejące kontrole działają obok niego. Termin traktujemy jako zamiar, a nie datę. Blog nie podaje składni tokenu (podaje ją strona crawlerów). OpenAI, Perplexity i Meta nie wspominają o AIPREF w odczytanej dokumentacji.
-- **AIPREF: wdrożenie odroczone.** Zatwierdzona decyzja: token `__usage_ai-training` nie jest częścią produkcyjnego `robots.txt`, ze względu na niejednoznaczną relację z jawnym `Allow` dla `Google-Extended`. Stan dokumentów **[POTWIERDZONE]** (odczyt 13.11.2026): grupa robocza IETF `aipref` jest aktywna, a jej dokumenty są szkicami: słownik (`draft-ietf-aipref-vocab-08`, z ostrzeżeniem „contents DO NOT REFLECT CONSENSUS"; kategorie `train-ai`, `ai-use`, `search`) i dokument o przekazywaniu preferencji (`draft-ietf-aipref-attach-05`, dyrektywa `Content-Usage` w `robots.txt` i nagłówek HTTP). Osobny szkic indywidualny (`draft-kelley-aipref-training-preference-signal-00`, 30.10.2026, „not endorsed by the IETF") definiuje pseudo-token `__usage_ai-training`, który opisują Microsoft i Google. Szkice odsyłają do siebie w różnych wersjach (np. `attach-05` cytuje `vocab-07`), co potwierdza ich nieustabilizowany stan. Blog Google z 30.10.2026 mówi o celu wdrożenia w 2027 i o tym, że istniejące kontrole firmowe działają obok nowego sygnału oraz że przy zakazie treningu i niejawnym `Google-Extended` Google planuje traktować go jak zablokowany. Nie opisuje wprost przypadku „jawny Allow dla `Google-Extended` i zakaz w sygnale". Do tego czasu jedynym ograniczeniem treningu są nazwane crawlery (`GPTBot`, `ClaudeBot`, `meta-externalagent`). Bez tokenu preferencja Microsoftu „AI Training" pozostaje domyślnie Allow.
+- **AIPREF: wdrożenie odroczone (propozycja, decyzja właściciela otwarta).** Token `__usage_ai-training` nie jest częścią produkcyjnego `robots.txt`, ze względu na niejednoznaczną relację z jawnym `Allow` dla `Google-Extended`. Stan dokumentów **[POTWIERDZONE]** (odczyt 13.11.2026): grupa robocza IETF `aipref` jest aktywna, a jej dokumenty są szkicami: słownik (`draft-ietf-aipref-vocab-08`, z ostrzeżeniem „contents DO NOT REFLECT CONSENSUS"; kategorie `train-ai`, `ai-use`, `search`) i dokument o przekazywaniu preferencji (`draft-ietf-aipref-attach-05`, dyrektywa `Content-Usage` w `robots.txt` i nagłówek HTTP). Osobny szkic indywidualny (`draft-kelley-aipref-training-preference-signal-00`, 30.10.2026, „not endorsed by the IETF") definiuje pseudo-token `__usage_ai-training`, który opisują Microsoft i Google. Szkice odsyłają do siebie w różnych wersjach (np. `attach-05` cytuje `vocab-07`), co potwierdza ich nieustabilizowany stan. Blog Google z 30.10.2026 mówi o celu wdrożenia w 2027 i o tym, że istniejące kontrole firmowe działają obok nowego sygnału oraz że przy zakazie treningu i niejawnym `Google-Extended` Google planuje traktować go jak zablokowany. Nie opisuje wprost przypadku „jawny Allow dla `Google-Extended` i zakaz w sygnale". Do tego czasu jedynym ograniczeniem treningu są nazwane crawlery (`GPTBot`, `ClaudeBot`, `meta-externalagent`). Bez tokenu preferencja Microsoftu „AI Training" pozostaje domyślnie Allow.
 - **Ponowna weryfikacja AIPREF** po ustabilizowaniu specyfikacji i polityk dostawców (przegląd kwartalny, punkt 12.4). Kryteria: status dokumentów IETF, opublikowanie przez Google składni i relacji z `Google-Extended`, wdrożenie przez Microsoft (1.02.2027) i inne platformy.
 - Terminy i nazwy crawlerów weryfikujemy przy każdym kwartalnym przeglądzie. Strony pomocy Bing Webmaster Tools nie dały się odczytać automatycznie, więc składnię przyjęto z bloga Microsoftu.
 
@@ -728,7 +731,7 @@ Google: Search z niego nie korzysta. Dla pozostałych platform (OpenAI, Microsof
 Google AI Overviews, Google AI Mode, Gemini, ChatGPT Search, Claude, Perplexity, Microsoft Copilot. Opcjonalnie Meta AI i Grok.
 
 ### 11.8 Metodologia audytu (bez automatyzacji płatnymi API)
-- Lista pytań (11.9) zatwierdzona przez właściciela i stała. **Punkt odniesienia przed publikacją.** Każde pytanie **3–5 razy** na platformę, w osobnych sesjach. Tryb z wyszukiwaniem sieciowym, wyłączona personalizacja, udokumentowana lokalizacja i język. Zakładanie kont lub płatne plany wymagają zgody. Bez danych pacjentów w pytaniach. **Nie przeprowadzamy audytu teraz.**
+- Lista pytań (11.9) jest propozycją bez potwierdzonej akceptacji właściciela; po jej zatwierdzeniu będzie stała. **Punkt odniesienia przed publikacją.** Każde pytanie **3–5 razy** na platformę, w osobnych sesjach. Tryb z wyszukiwaniem sieciowym, wyłączona personalizacja, udokumentowana lokalizacja i język. Zakładanie kont lub płatne plany wymagają zgody. Bez danych pacjentów w pytaniach. **Nie przeprowadzamy audytu teraz.**
 - **Zapisujemy:** datę, platformę, tryb i wersję modelu (jeśli widoczna), pytanie, numer próby; czy wymieniono gabinet i lekarza; czy zacytowano adres strony; inne cytowane źródła; zgodność podanych danych z zatwierdzonym NAP i zakresem usług; obietnice skuteczności lub nieprawdziwe informacje.
 - **Wynik:** odsetek wystąpień z liczbą prób (np. „3 z 5, n=5"), osobno dla pytań z nazwą gabinetu i bez niej. Nie jest gwarancją. Błędne informacje: najpierw sprawdzamy spójność danych w źródłach, a zgłoszenia do platform wymagają zgody.
 - **Logi serwera** (jeśli hosting je udostępnia): obecność żądań `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `meta-webindexer`, `Bingbot`, `Googlebot`, weryfikowana po opublikowanych zakresach IP (OpenAI, Perplexity, Anthropic). Obecność crawlera nie oznacza cytowania.
@@ -807,7 +810,7 @@ Każdy etap to osobne zadanie z planem (`D-001`). Merge i publikacja zawsze wyma
 | 1 | Mapa fraz i architektura SEO (ten dokument, rozdziały 4 i 8) | Claude Code (propozycje), ChatGPT (przegląd), właściciel (decyzje) | zatwierdzone treści usług | – |
 | 2 | Google Ads i Keyword Planner | właściciel | etap 1 | **wykonany** (badanie z 13.11.2026); dobadanie rekomendowane, nie warunek |
 | 3 | Analiza danych i zatwierdzenie docelowych fraz | Claude Code, ChatGPT, właściciel | dane z 13.11.2026 wystarczają | – |
-| 4 | Końcowe meta title i meta description (zbiorczo) | Claude Code (propozycja), właściciel | zatwierdzone treści, adresy i mapa fraz; weryfikacja prawna | – |
+| 4 | Końcowa weryfikacja wdrożenia metadanych PL (wartości zatwierdzone w rejestrze, punkt 7.2); metadane EN na etapie wersji angielskiej | Claude Code (weryfikacja), właściciel | zatwierdzone metadane PL; weryfikacja prawna | – |
 | 5 | Implementacja technicznego SEO (adresy, canonical, hreflang, `robots.txt`, `sitemap.xml`, JSON-LD) | Claude Code | etapy 1–4, hosting i DNS, decyzja o rozpoczęciu implementacji strony | – |
 | 6 | Publikacja i konfiguracja Google Search Console oraz Bing Webmaster Tools; przekierowania domen | właściciel | zatwierdzona publikacja, kontrole 12.3 | **WYMAGA DZIAŁANIA WŁAŚCICIELA** |
 | 7 | Monitorowanie Google i wyszukiwarek AI | właściciel (dostęp), Claude Code i ChatGPT (analiza) | etap 6 | – |
@@ -867,7 +870,7 @@ Każdy etap to osobne zadanie z planem (`D-001`). Merge i publikacja zawsze wyma
 - Rezerwacja online IQDental: nie implementować, więc bez `potentialAction` w schema.
 - Zakaz fikcyjnych zdjęć lekarza, personelu i gabinetu: schema `image`, `logo` i Open Graph tylko z zatwierdzonych plików.
 **`docs/DECISIONS.md`**
-- Rejestr (`docs/DECISIONS.md`) zawiera wpisy D-001 i kolejne; nie podajemy ich liczby, bo się zmienia. Ustalenia SEO zapisane w rejestrze: standard kluczy metadanych (D-202), `.gitignore` (D-203), statusy D-009 i D-042 (D-204), okruszki (D-205), sitemap (D-206). Pozostałe pozycje punktu 1 bez wpisu są otwarte (punkt 1).
+- Rejestr (`docs/DECISIONS.md`) zawiera wpisy D-001 i kolejne; nie podajemy ich liczby, bo się zmienia. Ustalenia SEO zapisane w rejestrze: standard kluczy metadanych (D-202), `.gitignore` (D-203), statusy D-009 i D-042 (D-204), okruszki (D-205), sitemap (D-206). Pozostałe pozycje punktu 1 bez wpisu mają status propozycji lub kwestii otwartej (punkt 1).
 **Zatwierdzone treści i materiały**
 - `WYMAGANIA_DLA_CLAUDE.md` mówi o „projekcie strony w Astro", a `CLAUDE.md` o wersji początkowej w czystym HTML/CSS/JS z możliwością późniejszej migracji do Astro. **DO ZATWIERDZENIA**: wpływa na sposób generowania `sitemap.xml` i przekierowań.
 - Fraza „dentysta” występuje w treści jednego artykułu blogowego i w metadanych kilku stron (punkt 8.2). Frazy z mapy są analizą, a zmiany tekstów wymagają osobnych zgód.
@@ -878,7 +881,7 @@ Każdy etap to osobne zadanie z planem (`D-001`). Merge i publikacja zawsze wyma
 - Sformułowania marketingowe na stronie głównej (np. o doświadczeniu i nowoczesnych metodach) podlegają weryfikacji prawnej (punkt 10.3).
 
 ## 17. Lista decyzji DO ZATWIERDZENIA
-Ustalenia niepowtarzane tutaj (status wobec rejestru: punkt 1; pozycje bez wpisu w rejestrze są otwarte, SEO-D6-B): domena główna, host kanoniczny, domena dodatkowa, wariant A (architektura PL `/` i EN `/en/`), polityka crawlerów (pięć grup), Google-Extended, odroczenie AIPREF i IndexNow, mapa intencji i priorytety P1/P2/P3, przypisanie „licówki Reda", model `WebSite`/`WebPage`, 45 i 13 pytań audytu, Keyword Planner jako rekomendacja, brak zmian zatwierdzonych treści.
+Ustalenia niepowtarzane tutaj (status wobec rejestru: punkt 1; pozycje SEO-D6-B są propozycjami lub kwestiami otwartymi, zgodnie z grupami w punkcie 1): domena główna, host kanoniczny, domena dodatkowa, wariant A (architektura PL `/` i EN `/en/`), polityka crawlerów (pięć grup), Google-Extended, odroczenie AIPREF i IndexNow, mapa intencji i priorytety P1/P2/P3, przypisanie „licówki Reda", model `WebSite`/`WebPage`, 45 i 13 pytań audytu, Keyword Planner jako rekomendacja, brak zmian zatwierdzonych treści.
 
 **Opcjonalne właściwości Schema.org, analityka i Open Graph nie są warunkiem uruchomienia strony.** Strona może zostać uruchomiona bez nich, a niezatwierdzone właściwości pomijamy (punkt 9.1).
 
