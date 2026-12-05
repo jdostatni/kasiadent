@@ -29,6 +29,13 @@
 - **Bezpieczeństwo:** Turnstile, honeypot, rate limiting, logi bez treści wiadomości, nagłówki CSP/HSTS, 2FA, backup hostingu i GitHub, monitoring HTTPS/uptime.
 - **Proces:** każda aktualizacja przez PR i zgodę przed merge; poprawki z testów w uporządkowanym rejestrze; CI zostało zatwierdzone w D-049 (kontrola linków, podstawowej poprawności HTML oraz testów przy każdym PR), **ale nie zostało jeszcze zaimplementowane**; realizacja nastąpi na właściwym etapie technicznym. Nie instalować narzędzi ani zależności bez odrębnej zgody.
 
+## Budowanie wydania i skrypty nieaktualne (D-259)
+
+- **NIEAKTUALNE – nie używać:** `generuj-p1.py`, `przenies-p2-5.py`, `przenies-k5.py`, `przenies-c3.py`, `przenies-bp2.py`, `przenies-o2.py` (`kasiadent-podstrony-raport/narzedzia/`, poza repozytorium). Kończą się błędem przy każdej opcji; blokady nie usuwać, wycofywanie zmian wyłącznie za zgodą właściciela i z aktualnych kopii.
+- **Wydanie:** wyłącznie `buduj-witryne.py`. Warunek budowy: wszystkie blokady plików z `kasiadent-prototypy/podstrony/` w `uslugi.json` zgodne (pliki istnieją, sumy zatwierdzone), w tym obowiązkowa blokada strony głównej `podstrony/index.html`. Przy niezgodności nic nie jest zapisywane.
+- **Zmiana zablokowanego pliku:** tylko po akceptacji właściciela, jako kontrolowana aktualizacja (D-154): kopia poprzedniej wersji, wpis w „poprzednie”, nowa suma. Kontrola niczego nie aktualizuje sama.
+- **Granice kontroli:** nie obejmuje stron i fotografii bez blokady w `podstrony/`; starsze katalogi `wydanie-*` mogą zawierać poprzednie fotografie – wysyłać tylko wskazane, aktualne wydanie.
+
 ## Rzeczy niewykonane i blokery publikacji
 
 - Sama paczka `content/` zawiera Markdown, nie gotową witrynę HTML.
