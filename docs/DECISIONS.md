@@ -1150,7 +1150,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** Lokalny prototyp D (baza: prototyp C „Granat redakcyjny premium”) jest docelowym projektem graficznym strony głównej dr KASIA DENT. Ostatecznie zaakceptowane są wszystkie wymagania C1–C7 z `docs/PROTOTYPE_D_SPEC.md` (C1 zdjęcie hero, C2 nawigacja desktop, C3 stopka w układzie A i kolorach C z białym paskiem copyright, C4 kadrowanie hero W3 na telefonie, C5 usługi L4 z hoverem H2, kafelkiem konsultacji K1 i wariantem C oznaczenia klikalności, C6 sekcja „Dlaczego…” L6 z tekstem T2, C7 hamburger przechodzący w ×) oraz późniejsze poprawki mobilne: wewnętrzny odstęp 24 px z lewej i prawej w kafelkach usług dla szerokości do 639 px włącznie (jednakowo w spoczynku, przy hover i fokusie) oraz kreski hamburgera 2,5 / 2,0 / 2,5 px o równej długości, kwadratowych zakończeniach i kolorze #113269. Wdrożenie zachowuje zatwierdzony wygląd; nie oznacza zgody na publikację, merge kodu ani deployment.
 - **Uzasadnienie:** Zakończenie etapu porównania koncepcji (D-134–D-137) i analiz C1–C7; wybór kierunku przed implementacją HTML/CSS/JS (D-126).
 - **Źródło:** własna decyzja właściciela
-- **Status:** Zatwierdzona; częściowo zastąpiona przez D-234 w zakresie wyglądu hamburgera i krzyżyka (specyfikacja C7); pozostałe ustalenia C7 bez zmian
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-234 w zakresie wyglądu hamburgera i krzyżyka (specyfikacja C7); pozostałe ustalenia C7 bez zmian; w zakresie pliku fotografii hero (C1, C4) częściowo zastąpiona przez D-257
 
 ### D-139 – decyzje 192–198: hosting i poczta (zakres udokumentowany)
 - **Data rejestracji:** 2026-11-22
@@ -1930,7 +1930,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) Zaakceptowano sześć fotografii: w treści 48 (portret, blok 1, po prawej) i 29 (przy mikroskopie, blok 2, po lewej); minigaleria 58, 35, 66, 67 (kolejność zgodna z `content/o-mnie_pl.md`). Oryginały JPG pozostają poza repozytorium w `kasiadent-prototypy/o-mnie-zdjecia/` pod nazwami `Kasia_28.11.2026-<numer>.jpg`. (2) (R1) Kopie WebP: jakość 80 %; szerokości 48, 29, 58, 67 – 480, 720, 960, 1280 px; 35, 66 – 640, 960, 1280, 1600 px. Oryginały nie są zmieniane; sumy SHA-256 w raporcie wdrożenia. (3) (R3) Teksty alternatywne: 48 – „Lek. dent. Katarzyna Dostatnia – portret w gabinecie dr KASIA DENT”; 29 – „Praca pod mikroskopem stomatologicznym w gabinecie dr KASIA DENT”; 58 – „Zespół dr KASIA DENT na tle logo gabinetu”; 35 – „Leczenie pod mikroskopem w gabinecie dr KASIA DENT”; 66 – „Wnętrze gabinetu dr KASIA DENT”; 67 – „Poczekalnia gabinetu dr KASIA DENT”. (4) (R5) Zdjęcia w treści w kadrze 4 : 5, bez powiększania; 48 – położenie 50 % 30 % (bez przybliżenia); 29 – 55 % 30 %; miniatury galerii bez kadrowania. Modyfikatory kadru według numeru z nazwy pliku. (5) Fotografie 15114, 15121, 15123 i 15125 pozostają w katalogu bez zmian, nie są usuwane ani przenoszone; ich identyfikatory nie występują w aktywnych plikach strony (zob. D-241).
 - **Uzasadnienie:** Zaakceptowany wygląd fotografii, kadrów i tekstów alternatywnych; WebP 80 % zgodnie z zaakceptowanymi kopiami.
 - **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „Finalizacja aktualizacji podstrony O mnie (PL)”; akceptacje R1–R8 i B1–B5)
-- **Status:** Zatwierdzona
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-258 w zakresie zdjęcia 48 (kadr i kopie WebP)
 
 ### D-236 – O mnie PL: zgody na wizerunek – zasada akceptacji i warunek publikacji (R2)
 - **Data:** 2026-12-04
@@ -2098,4 +2098,20 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) Domena `kasiadent.pl` nie jest dodana na koncie hostingowym, a jej DNS wskazuje poza Hostido. Właściciel zdecydował o wdrożeniu witryny testowej na domenie technicznej: `https://host126812.xce.pl/test/`, z HTTP Basic Auth (jedno wspólne konto, hasło ustawia właściciel, plik haseł poza `public_html`), wymuszonym HTTPS i `noindex`. (2) Rozwiązanie jest tymczasowe i uzupełnia D-006 w zakresie adresu; docelowy adres z D-006 (`https://www.kasiadent.pl/test/`) pozostaje do uruchomienia po dodaniu domeny i konfiguracji DNS. (3) Bez zmian DNS, ustawień domeny i bez publikacji produkcyjnej.
 - **Uzasadnienie:** Uruchomienie testów bez czekania na konfigurację domeny.
 - **Źródło:** rozmowa właściciela z 2026-12-05 (pakiet P2, wybór „Domena techniczna teraz”)
+- **Status:** Zatwierdzona
+
+### D-257 – Strona główna PL: fotografia HERO 3 w rozdzielczości 4096 px
+- **Data:** 2026-12-05
+- **Obszar:** wygląd / materiały graficzne / strona główna
+- **Opis:** (1) **Akceptacja końcowa właściciela:** fotografia hero `foto-start-hero3-4096.webp` – 4096 × 2304 px, WebP, 434 056 B (ok. 424 KB), SHA-256 `43da9976bce37363…`; twarz i uzębienie zweryfikowane i zaakceptowane przez właściciela. Przygotowana z `foto-start-hero3.png` (4096 × 2304) za pomocą Pillow 13.0.0: jakość 90, metoda 6, bez wyostrzania, retuszu, odszumiania i zmian kolorów. (2) Zastępuje `foto-start-hero2.png` wyłącznie w zakresie pliku fotografii (D-138: C1 i C4 specyfikacji D). Kadrowanie, wielkość i położenie twarzy, gradient, wysokość sekcji, teksty, typografia, przyciski, animacje i CSS bez zmian. (3) Jeden plik dla wszystkich szerokości – bez responsywnego wyboru rozdzielczości; mechanizm ładowania bez zmian (zmieniony wyłącznie `src`). (4) Zakres wdrożenia: strona główna PL (`kasiadent-prototypy/podstrony/index.html`, poza repozytorium). Prototyp D i prototyp EN bez zmian. (5) Fotografie pozostają poza repozytorium (D-140 pkt 3); poprzednia fotografia i niewybrane warianty nie są usuwane. (6) Instalacja Pillow 13.0.0 w osobnym środowisku `kasiadent-narzedzia/venv-pillow` za zgodą właściciela (wersja w `WERSJE.md`).
+- **Uzasadnienie:** Poprzednia fotografia (2048 × 1152) była powiększana na ekranach 2560 i 3840 px; HERO 3 jest ostrzejsza i ma mniejszy plik.
+- **Źródło:** rozmowa właściciela z 2026-12-05 (zadanie „korekta dwóch fotografii – HERO 3 i O mnie” i jego akceptacja)
+- **Status:** Zatwierdzona
+
+### D-258 – O mnie PL: kadrowanie B1 portretu (zdjęcie 48)
+- **Data:** 2026-12-05
+- **Obszar:** wygląd / materiały graficzne / O mnie
+- **Opis:** (1) **Akceptacja końcowa właściciela:** wariant B1 portretu `Kasia_28.11.2026-48` – wycinek 4 : 5 z oryginału 4024 × 6048: pełna szerokość, w pionie od 940 do 5970 px (4024 × 5030), bez czerwonych szafek nad głową. (2) Zaakceptowane kopie WebP `Kasia_28.11.2026-48-b1-<szerokość>.webp` – 480, 720, 960 i 1280 px (Lanczos, jakość 90, metoda 6, profil ICC zachowany), bez AI, retuszu i zmian kolorów; użyte dokładnie pliki z zaakceptowanego prototypu. (3) Zmienia D-235 wyłącznie w zakresie zdjęcia 48 (kadr i kopie WebP; jakość 90 zamiast 80). Ramka, układ, teksty, tekst alternatywny, responsywne ładowanie, CSS i pozostałe fotografie bez zmian. (4) Technicznie: tabela kadrów w `narzedzia/buduj-o-mnie.py` (poza repozytorium); kontrolowana aktualizacja D-154 obu zablokowanych kopii `o-mnie.html` – nowa SHA-256 `1450071818c67288295df5ceeeb245584c2a1167106b33db0b361175de9a11d4`, poprzednie wersje z kopiami w `narzedzia/kopie-przed-hero3-b1/`. (5) Oryginał, poprzednie kopie WebP i niewybrane warianty B2 i B3 pozostają poza repozytorium i nie są usuwane.
+- **Uzasadnienie:** Usunięcie czerwonych szafek nad głową przy zachowaniu przestrzeni nad głową i widoczności fotela.
+- **Źródło:** rozmowa właściciela z 2026-12-05 (zadanie „korekta dwóch fotografii – HERO 3 i O mnie” i jego akceptacja)
 - **Status:** Zatwierdzona
