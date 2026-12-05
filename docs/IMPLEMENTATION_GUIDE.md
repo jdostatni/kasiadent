@@ -33,7 +33,7 @@
 
 - Sama paczka `content/` zawiera Markdown, nie gotową witrynę HTML.
 - Brak gotowych indeksów `/uslugi` i `/blog`; budować z zatwierdzonych treści, bez tworzenia nowych opisów bez zgody.
-- Brak wersji EN polityki prywatności/cookies i strony 404 (D-229); treści PL zatwierdzone (D-222, D-225); strona HTML polityki wygenerowana lokalnie w pakiecie P1, wygląd zaakceptowany i zablokowany (D-250); formularz Kontaktu do zgodności z D-212 i D-213 – pakiet P3 (D-251); zdjęcia O mnie 29, 35 i 58 – zgody i prawa potwierdzone przez właściciela, wdrożone na /test/ (D-252, D-255); strona 404: wygląd zatwierdzony (D-233), test HTTP 404 przed publikacją (sekcja 404-PL).
+- Brak wersji EN polityki prywatności/cookies i strony 404 (D-229); treści PL zatwierdzone (D-222, D-225); strona HTML polityki wygenerowana lokalnie w pakiecie P1, wygląd zaakceptowany i zablokowany (D-250); formularz Kontaktu do zgodności z D-212 i D-213 – pakiet P3 (D-251); zdjęcia O mnie 29, 35 i 58 – zgody i prawa potwierdzone przez właściciela, wdrożone na /test/ (D-252, D-255); strona 404: wygląd zatwierdzony (D-233), test HTTP 404 przed publikacją (sekcja 404-PL). Korekta fotografii (2026-12-05): HERO 3 4096 px na stronie głównej PL (D-257) i kadr B1 portretu na O mnie (D-258) wdrożone w lokalnych materiałach; na `/test/` jeszcze nie wysłane.
 - Do potwierdzenia RODO: usługa formularza, zakres danych, podstawa przetwarzania i brzmienie checkboxa; mapa Google i ewentualne cookies.
 - Potrzebne: ostateczna grafika Hero, zaakceptowana grafika Open Graph, licencje fontów, konfiguracja hostingu, uwierzytelnienie /test/, konfiguracja DNS/HTTPS, monitoring i backup.
 - Zweryfikować możliwy konflikt 96 B z WCAG 2.2 AA; nie deklarować zgodności bez audytu.
