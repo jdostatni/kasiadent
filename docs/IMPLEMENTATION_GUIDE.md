@@ -33,7 +33,7 @@
 
 - Sama paczka `content/` zawiera Markdown, nie gotową witrynę HTML.
 - Brak gotowych indeksów `/uslugi` i `/blog`; budować z zatwierdzonych treści, bez tworzenia nowych opisów bez zgody.
-- Brak wersji EN polityki prywatności/cookies i strony 404 (D-229); treści PL zatwierdzone (D-222, D-225); strona HTML polityki nie jest jeszcze wygenerowana; strona 404: wygląd zatwierdzony (D-233), test HTTP 404 przed publikacją (sekcja 404-PL).
+- Brak wersji EN polityki prywatności/cookies i strony 404 (D-229); treści PL zatwierdzone (D-222, D-225); strona HTML polityki wygenerowana lokalnie w pakiecie P1, wygląd zaakceptowany i zablokowany (D-250); formularz Kontaktu do zgodności z D-212 i D-213 – pakiet P3 (D-251); zdjęcia O mnie 29, 35 i 58 – rozstrzygnięcie przed wdrożeniem testowym (D-252); strona 404: wygląd zatwierdzony (D-233), test HTTP 404 przed publikacją (sekcja 404-PL).
 - Do potwierdzenia RODO: usługa formularza, zakres danych, podstawa przetwarzania i brzmienie checkboxa; mapa Google i ewentualne cookies.
 - Potrzebne: ostateczna grafika Hero, zaakceptowana grafika Open Graph, licencje fontów, konfiguracja hostingu, uwierzytelnienie /test/, konfiguracja DNS/HTTPS, monitoring i backup.
 - Zweryfikować możliwy konflikt 96 B z WCAG 2.2 AA; nie deklarować zgodności bez audytu.

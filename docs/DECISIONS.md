@@ -2043,3 +2043,43 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Reguła nie jest zaimplementowana w CSS, a przy czterech zdjęciach nie ma zastosowania.
 - **Źródło:** rozmowa właściciela z 2026-12-04 (zadanie „O mnie PL – ostateczne zamknięcie PR #32”, decyzja K8)
 - **Status:** Zatwierdzona
+
+### D-250 – Polityka prywatności PL: akceptacja wyglądu i blokada
+- **Data:** 2026-12-05
+- **Obszar:** wygląd / polityka prywatności
+- **Opis:** (R1) Zaakceptowano wygląd strony `/polityka-prywatnosci` z pakietu P1: układ jak „Pierwsza wizyta” (baner bez fotografii, okruszki, treść), pierwsza sekcja bez linii i podwójnego odstępu, blok adresowy w jednym akapicie, telefon i e-mail jako odnośniki; treść i metadane bez zmian (D-222, D-223). Zastosowano blokady (D-154) w `narzedzia/uslugi.json`: `podstrony-test/polityka-prywatnosci.html` (SHA-256 `e9872ad04829e7d6b3b3bb72b079eb734f157b71fe8bad5ae5a4a1dee8732227`) i `podstrony-test/assets/css/polityka.css` (`8327e87d9aee797cb1701e6b0890f260fc828d42e678d97be9411a885d62c822`); 27 wpisów aktywnych. Akceptacja wyglądu nie zamyka warunków publikacji polityki.
+- **Uzasadnienie:** Akceptacja właściciela po przedstawieniu strony w raporcie P1.
+- **Źródło:** rozmowa właściciela z 2026-12-05 (akceptacja wyników pakietu P1, decyzja R1)
+- **Status:** Zatwierdzona
+
+### D-251 – Formularz kontaktowy PL: naprawa niezgodności w pakiecie P3
+- **Data:** 2026-12-05
+- **Obszar:** funkcjonalność / formularz / proces
+- **Opis:** (R2) Niezgodność prototypu Kontaktu z D-212 i D-213 (brak zatwierdzonego ostrzeżenia i skróconej klauzuli z odnośnikiem do polityki; pole potwierdzenia nadal obowiązkowe) zostanie naprawiona w pakiecie P3, zgodnie z D-212 i D-213. Wymagania D-212 i D-213 bez zmian.
+- **Uzasadnienie:** Oddzielenie naprawy formularza od pakietów P1 i P2.
+- **Źródło:** rozmowa właściciela z 2026-12-05 (akceptacja wyników pakietu P1, decyzja R2)
+- **Status:** Zatwierdzona
+
+### D-252 – O mnie PL: kompletna galeria; dopuszczenie zdjęć 29, 35 i 58 na hosting do rozstrzygnięcia przed wdrożeniem
+- **Data:** 2026-12-05
+- **Obszar:** fotografie / wdrożenie testowe
+- **Opis:** (R3) Nie zaakceptowano docelowego pominięcia zdjęć 29, 35 i 58. Strona O mnie ma zachować kompletną galerię i zdjęcia zgodne z zatwierdzonym wyglądem (D-235, D-237). Dopuszczenie tych zdjęć do przesłania na hosting zostanie rozstrzygnięte przed wdrożeniem; ta decyzja nie jest zgodą na ich przesłanie. Warunek udokumentowanych zgód na wizerunek (D-201, D-236) bez zmian. Fotografie pozostają poza repozytorium.
+- **Uzasadnienie:** Właściciel chce kompletnego, zatwierdzonego wyglądu strony.
+- **Źródło:** rozmowa właściciela z 2026-12-05 (akceptacja wyników pakietu P1, decyzja R3)
+- **Status:** Zatwierdzona
+
+### D-253 – Środowisko testowe: tymczasowy przełącznik EN i szkic mapy
+- **Data:** 2026-12-05
+- **Obszar:** wygląd / środowisko testowe
+- **Opis:** (R4) W środowisku testowym zaakceptowano tymczasowy przełącznik EN (komunikat o późniejszym etapie; na stronie 404 odnośnik kończy się błędem 404) oraz lokalny szkic zastępczy mapy bez połączenia z Google. Akceptacja nie obejmuje publikacji produkcyjnej; D-105, D-177 i D-220 bez zmian.
+- **Uzasadnienie:** Wersja EN i integracja mapy nie są częścią wdrożenia testowego.
+- **Źródło:** rozmowa właściciela z 2026-12-05 (akceptacja wyników pakietu P1, decyzja R4)
+- **Status:** Zatwierdzona
+
+### D-254 – Wersjonowanie generatorów: kierunek zaakceptowany, realizacja odłożona
+- **Data:** 2026-12-05
+- **Obszar:** narzędzia / repozytorium / proces
+- **Opis:** (R5) Zaakceptowano kierunek: generatory, szablony oraz konfiguracja z blokadami (`uslugi.json`) w katalogu `narzedzia/` repozytorium (rejestr tras pozostaje w `content/docs/URL_MAP_PL_EN.md`); źródła stron wymagane przez generatory w drugim kroku; fotografie, kopie, wydania i wyniki testów poza repozytorium. Realizacja odłożona; wymaga osobnego planu z dokładnym wykazem plików i osobnej zgody.
+- **Uzasadnienie:** Wersjonowanie nie może blokować wdrożenia testowego.
+- **Źródło:** rozmowa właściciela z 2026-12-05 (akceptacja wyników pakietu P1, decyzja R5)
+- **Status:** Zatwierdzona
