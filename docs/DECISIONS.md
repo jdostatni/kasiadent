@@ -2083,3 +2083,19 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Wersjonowanie nie może blokować wdrożenia testowego.
 - **Źródło:** rozmowa właściciela z 2026-12-05 (akceptacja wyników pakietu P1, decyzja R5)
 - **Status:** Zatwierdzona
+
+### D-255 – Fotografie: potwierdzenie zgód i praw; dopuszczenie zdjęć 29, 35 i 58 do wdrożenia testowego
+- **Data:** 2026-12-05
+- **Obszar:** fotografie / prywatność / wdrożenie testowe
+- **Opis:** (1) Właściciel zaakceptował wdrożenie testowe i potwierdził posiadanie zgód i praw do wykorzystania fotografii, w tym zdjęć 29, 35 i 58. (2) Rozstrzyga to otwartą kwestię D-252: komplet zatwierdzonych fotografii wraz z pochodnymi może zostać przesłany do zabezpieczonego środowiska `/test/`. (3) Potwierdzenie jest oświadczeniem właściciela w odniesieniu do warunków zgód i praw z D-201 pkt 2 i D-236 pkt 2; dokumentów zgód nie przekazano ani nie weryfikowano. Dokumenty zgód i dane pacjentów nie trafiają do repozytorium ani katalogu publicznego; fotografie pozostają poza repozytorium. Nie zmienia to zadań dotyczących fotografii RTG (D-161, D-167) ani weryfikacji prawnej (D-004).
+- **Uzasadnienie:** Zlecenie pakietu P2 (wdrożenie kompletnej witryny na Hostido).
+- **Źródło:** rozmowa właściciela z 2026-12-05 (zlecenie pakietu P2, pkt 2)
+- **Status:** Zatwierdzona
+
+### D-256 – Środowisko testowe: tymczasowo na domenie technicznej Hostido
+- **Data:** 2026-12-05
+- **Obszar:** hosting / wdrożenie testowe
+- **Opis:** (1) Domena `kasiadent.pl` nie jest dodana na koncie hostingowym, a jej DNS wskazuje poza Hostido. Właściciel zdecydował o wdrożeniu witryny testowej na domenie technicznej: `https://host126812.xce.pl/test/`, z HTTP Basic Auth (jedno wspólne konto, hasło ustawia właściciel, plik haseł poza `public_html`), wymuszonym HTTPS i `noindex`. (2) Rozwiązanie jest tymczasowe i uzupełnia D-006 w zakresie adresu; docelowy adres z D-006 (`https://www.kasiadent.pl/test/`) pozostaje do uruchomienia po dodaniu domeny i konfiguracji DNS. (3) Bez zmian DNS, ustawień domeny i bez publikacji produkcyjnej.
+- **Uzasadnienie:** Uruchomienie testów bez czekania na konfigurację domeny.
+- **Źródło:** rozmowa właściciela z 2026-12-05 (pakiet P2, wybór „Domena techniczna teraz”)
+- **Status:** Zatwierdzona
