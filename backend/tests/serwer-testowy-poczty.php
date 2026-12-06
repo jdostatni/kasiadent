@@ -4,7 +4,7 @@ declare(strict_types=1);
 /*
  * Atrapa serwera SMTP wyłącznie do testów: nasłuchuje na 127.0.0.1 na losowym porcie (pierwszy wiersz na STDOUT = port),
  * przyjmuje wiadomości (bez TLS; AUTH akceptuje dowolne dane) i zapisuje je jako JSON Lines do pliku podanego w argumencie.
- * Nic nie jest przekazywane dalej. Kończy po otrzymaniu wiadomości (liczba w argumencie 2, domyślnie 1) lub po 30 s bezczynności.
+ * Nic nie jest przekazywane dalej. Kończy po otrzymaniu wiadomości (liczba w argumencie 2, domyślnie 1) lub po bezczynności (argument 3, domyślnie 30 s).
  */
 
 $plik = $argv[1] ?? '';
@@ -19,13 +19,15 @@ echo (int) substr((string) strrchr($nazwa, ':'), 1), "\n";
 fflush(STDOUT);
 
 $odebrane = 0;
-$koniec = time() + 30;
+$bezczynnosc = (int) ($argv[3] ?? 30);
+$koniec = time() + $bezczynnosc;
 while ($odebrane < $ileWiadomosci && time() < $koniec) {
     $polaczenie = @stream_socket_accept($serwer, 2);
     if ($polaczenie === false) {
         continue;
     }
     stream_set_timeout($polaczenie, 5);
+    $koniec = time() + $bezczynnosc;   // limit bezczynności liczony od ostatniego połączenia
     $odp = static fn (string $t) => fwrite($polaczenie, $t . "\r\n");
     $odp('220 atrapa.test ESMTP');
     $od = '';
