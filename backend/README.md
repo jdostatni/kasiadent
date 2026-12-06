@@ -45,6 +45,14 @@ Okna są ruchome i pełne: liczone są zdarzenia z `ts > teraz − okno`; usuwan
 
 **Znacznik czasu:** jest bezstanowy (bez nowego magazynu danych), można go użyć wielokrotnie w ciągu 2 h; nie omija to limitów, bo limity liczone są per IP (i globalnie), atomowo, niezależnie od znacznika (testy sekwencyjne i równoległe). Znacznik chroni wyłącznie przed wysyłką szybszą niż 3 s.
 
+**Utrata, opróżnienie lub odtworzenie bazy (przegląd 2026-12-06):**
+- Brak pliku, plik 0 B albo brak którejkolwiek tabeli → schemat tworzony od nowa, w bazie zapisywane jest `utworzono`, a w dzienniku zdarzenie `magazyn_utworzony` (z punktu wejścia i z crona; `--status` pokazuje `utworzono`). **Limity zaczynają się od zera** – każde takie zdarzenie wymaga wyjaśnienia w przeglądzie miesięcznym (D-262).
+- Utrata bazy przy działającym cronie: cron zapisuje znacznik życia w nowej bazie w ciągu minuty. Przy niedziałającym cronie odtworzenie otwiera nowe okno tolerancji startowej (`cron_start_tolerancja_s`, 300 s), po którym – fail closed (503).
+- Przywrócenie starszej kopii: znacznik crona z kopii jest stary → 503 do najbliższego uruchomienia crona (≤ 60 s); wpisy starsze niż 24 h są usuwane przy pierwszym czyszczeniu. **Kopie zapasowe dostawcy mogą przechowywać dane limitów dłużej niż 24 h + 90 s** (D-278 pkt 6) – do decyzji: wyłączenie pliku bazy z kopii lub akceptacja w weryfikacji prawnej.
+- Uszkodzony plik → wyjątek przy otwarciu → 503 (bez wysyłki). Zablokowana baza → 503 po `busy_timeout` (2 s).
+- Cron i aplikacja muszą wskazywać **tę samą** bazę i działać jako **ten sam użytkownik** systemu (plik 0600): inna ścieżka lub inny właściciel = 503 po tolerancji startowej (fail closed, test).
+- Dziennik: pliki dzienne `kontakt-RRRR-MM-DD.log` (UTC) – retencja `logi_retencja_dni` dotrzymana z dokładnością do doby (pliki miesięczne pozwalały na ok. 61 dni).
+
 Czyszczenie: cron **co minutę** (`* * * * * php /ścieżka/bin/czyszczenie.php`) oraz dodatkowo przy każdym żądaniu. Projektowa retencja operacyjna ≤ 24 h + 90 s. **Przy długotrwałej awarii crona (i braku ruchu) rozwiązanie nie gwarantuje usunięcia danych w tym czasie.** `php bin/czyszczenie.php --status` wypisuje liczby do przeglądu miesięcznego (D-262).
 
 ### Parametry zatwierdzone

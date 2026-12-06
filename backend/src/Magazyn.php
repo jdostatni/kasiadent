@@ -14,10 +14,10 @@ final class Magazyn
     public const RETENCJA_S = 86400;
 
     private \PDO $pdo;
+    private bool $utworzona = false;
 
     public function __construct(string $sciezka)
     {
-        $nowa = !file_exists($sciezka);
         $this->pdo = new \PDO('sqlite:' . $sciezka, null, null, [
             \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
             \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_NUM,
@@ -26,13 +26,24 @@ final class Magazyn
         $this->pdo->exec('PRAGMA journal_mode=DELETE');
         $this->pdo->exec('PRAGMA secure_delete=ON');
         $this->pdo->exec('PRAGMA synchronous=FULL');
+        // Brak schematu = baza nowa, pusta (plik 0 B) albo odtworzona po utracie: liczniki limitów i stan crona zaczynają się od zera.
+        // Odnotowujemy to (meta „utworzono”, zdarzenie w dzienniku – Aplikacja, bin/czyszczenie.php), aby odtworzenie nie przeszło bez śladu.
+        $tabele = (int) $this->pdo->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('zdarzenia', 'meta')")->fetchColumn();
+        $this->utworzona = $tabele < 2;
         $this->pdo->exec('CREATE TABLE IF NOT EXISTS zdarzenia (id INTEGER PRIMARY KEY, typ TEXT NOT NULL, ip TEXT, ts INTEGER NOT NULL)');
         $this->pdo->exec('CREATE INDEX IF NOT EXISTS zd_ts ON zdarzenia(ts)');
         $this->pdo->exec('CREATE INDEX IF NOT EXISTS zd_typ_ip_ts ON zdarzenia(typ, ip, ts)');
         $this->pdo->exec('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
-        if ($nowa) {
+        if ($this->utworzona) {
+            self::metaUstaw($this->pdo, 'utworzono', (string) time());
             @chmod($sciezka, 0600);
         }
+    }
+
+    /** Czy przy otwarciu utworzono schemat (baza nowa, pusta lub odtworzona po utracie – limity i stan crona od zera). */
+    public function utworzona(): bool
+    {
+        return $this->utworzona;
     }
 
     /** Krótka, atomowa transakcja (BEGIN IMMEDIATE) – serializuje równoległe żądania; SMTP wykonuje się poza nią (D-270). */
@@ -108,6 +119,7 @@ final class Magazyn
                 'ostatnie_czyszczenie' => self::metaPobierz($p, 'ostatnie_czyszczenie'),
                 'cron_ostatni' => self::metaPobierz($p, 'cron_ostatni'),
                 'pierwsze_uruchomienie' => self::metaPobierz($p, 'pierwsze_uruchomienie'),
+                'utworzono' => self::metaPobierz($p, 'utworzono'),
                 'max_wiek_s_ostatni' => self::metaPobierz($p, 'max_wiek_s'),
                 'max_wiek_s_maks' => self::metaPobierz($p, 'max_wiek_s_maks'),
             ];
