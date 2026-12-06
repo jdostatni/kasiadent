@@ -2266,3 +2266,19 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Jednoznaczne odróżnienie wiadomości testowych od zgłoszeń pacjentów również po przekierowaniu do Gmaila.
 - **Źródło:** rozmowa właściciela z 2026-12-06 (P3-R15-A, oznaczenie TEST zgodnie z propozycją)
 - **Status:** Zatwierdzona
+
+### D-278 – Retencja danych limitów: pełne ruchome okno i tolerancja czyszczenia (częściowo zastępuje D-263 w zakresie maksymalnej retencji)
+- **Data:** 2026-12-06
+- **Obszar:** formularz / bezpieczeństwo / prywatność
+- **Opis:** (1) Zatwierdzony wariant 1: **pełne ruchome okna limitów** – dla limitów 24-godzinnych dokładnie 24 godziny, dla 60-minutowych dokładnie 60 minut; zliczane są wyłącznie zdarzenia z czasem późniejszym niż „teraz minus okno”. (2) Wpisy usuwa się **dopiero po wygaśnięciu najdłuższego okna** (czas zdarzenia nie późniejszy niż „teraz minus 24 godziny”); wcześniejsze usuwanie, skracające okno, jest niedozwolone. (3) Czyszczenie: cron **co minutę** oraz dodatkowo **przy każdym żądaniu**. (4) **Projektowa retencja operacyjna: do 24 godzin + 90 sekund** (uwzględnia niewielkie opóźnienie crona); w tym zakresie zastępuje D-263 pkt 1 („retencja identyfikatorów IP i powiązanych danych limitów – najwyżej 24 godziny”). (5) Mierzalność: przy każdym czyszczeniu zapisywany jest największy wiek wpisu przed usunięciem i czas ostatniego czyszczenia (liczby, bez danych osobowych); miesięczny przegląd (D-262) sprawdza, czy wiek nie przekracza 24 h + 90 s. (6) **Awaria czyszczenia: fail closed** (formularz nie przyjmuje żądań; zatwierdzony komunikat błędu z alternatywnymi danymi kontaktowymi). **Nie deklaruje się**, że rozwiązanie gwarantuje usunięcie danych przy długotrwałej awarii crona; przy braku ruchu i awarii crona dane mogą pozostać do przywrócenia czyszczenia. Rozwiązanie nie obejmuje kopii zapasowych dostawcy ani warstwy nośnika. (7) **Warunki wdrożenia (niespełnione):** weryfikacja prawna retencji; potwierdzenie, że Hostido obsługuje uruchamianie crona co minutę. (8) D-263 nie jest edytowana; jej pozostałe postanowienia (parametry limitów, wymagania pkt 2 – w tym automatyczne usuwanie również przy braku ruchu) oraz D-270 obowiązują bez zmian.
+- **Uzasadnienie:** Pełne okno limitów i bezwzględna retencja 24 h nie dają się pogodzić co do sekundy w mechanizmie cyklicznym; wybrano pełne okno z mierzalną, ograniczoną tolerancją czyszczenia.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (wybór wariantu 1)
+- **Status:** Zatwierdzona (częściowo zastępuje D-263 – maksymalna retencja)
+
+### D-279 – Dodatkowa ochrona endpointu: kierunek techniczny (uzupełnia D-271 i D-274)
+- **Data:** 2026-12-06
+- **Obszar:** formularz / bezpieczeństwo
+- **Opis:** (1) Endpoint przyjmuje wyłącznie `application/x-www-form-urlencoded`; `multipart/form-data` nie jest obsługiwane (formularz nie ma załączników – D-267). (2) **Bez dodatkowego limitu IPv6 /48** bez osobnej akceptacji właściciela. (3) Zatwierdzone limity wysyłek D-263/D-270 i semantyka D-270 bez zmian. (4) Tabela zabezpieczeń w `docs/IMPLEMENTATION_GUIDE.md` pozostaje propozycją co do progów i szczegółów, z wyjątkiem pozycji oznaczonych w niej jako zatwierdzone; niezatwierdzone progi są w implementacji wyłącznie konfigurowalnymi propozycjami, nie ustawieniami produkcyjnymi. (5) Otwarte warunki hostingowe i prawne (niespełnione): wersja PHP WWW na Hostido, `pdo_sqlite` w PHP WWW, lokalny (nie sieciowy) system plików katalogu domowego, katalog poza `public_html`, cron co minutę, uprawnienia plików, logi dostępu Hostido, kopie zapasowe; weryfikacja prawna retencji; pozostałe warunki RODO z raportu P3.2.
+- **Uzasadnienie:** Zamknięcie pytań technicznych z raportu przed implementacją backendu.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (zamknięcie decyzji P3, rozpoczęcie P3.4)
+- **Status:** Zatwierdzona

@@ -91,7 +91,7 @@ Kontakt zintegrowany w `podstrony/kontakt.html` (K5): 57 aktywnych odnośników 
 
 **TO DO LATER (nie blokują publikacji PL):** Galeria gabinetu – rzeczywiste fotografie gabinetu i wejścia, przygotowanie i optymalizacja, galeria, ewentualne zdjęcie wejścia w Kontakcie, osobna akceptacja wyglądu i rozmieszczenia; bez zdjęć stockowych i AI sugerujących wygląd gabinetu. Rezerwacja online IQDental – w przyszłości, po osobnych decyzjach; bez pustego miejsca w Kontakcie.
 
-## 10. Pakiet P3 – stan formularza (2026-12-06, uzupełnienie D-268–D-277)
+## 10. Pakiet P3 – stan formularza (2026-12-06, uzupełnienie D-268–D-279)
 Decyzje: D-260–D-267 w `docs/DECISIONS.md`. Zatwierdzone: usunięcie obowiązkowego pola polityki, nowe ostrzeżenie nad polem wiadomości i klauzula nad przyciskiem (D-260); poczta na `kontakt@kasiadent.pl` z przekierowaniem na dotychczasowy Gmail (D-261, częściowo zastępuje D-214); retencja (D-262); parametry antyspamowe (D-263); brak JavaScriptu i oznaczenie testu (D-264); PHP/Composer i sekrety (D-265); blokady (D-266); wymagania wysyłki (D-267). **Niewdrożone:** backend, wysyłka, skrzynka, przekierowanie, blokady Kontaktu. Aktywna strona i jej zasoby bez zmian; lokalny prototyp tekstów – do akceptacji właściciela. **Zatwierdzone teksty (D-268, D-269):**
 - *Bez JavaScriptu:* „Formularz jest obecnie niedostępny. Skontaktuj się z nami telefonicznie: 505 518 718 lub e-mailowo: drkasiadent@gmail.com.” (telefon i e-mail jako odnośniki).
 - *Informacja testowa (tylko prototyp i `/test/`, nigdy produkcja):* „Formularz testowy. Prosimy nie wpisywać prawdziwych danych osobowych.” (niebieskie tło, granatowa kreska po lewej).
