@@ -1,0 +1,50 @@
+# Warunki uruchomienia produkcyjnego (stan: 2026-12-06)
+
+Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed publikacją. Nie zmienia zasad zgód z `CLAUDE.md`. Wdrożenie, poczta i DNS wymagają osobnej zgody właściciela.
+
+## 1. RODO i prawo
+- [ ] Weryfikacja prawna retencji: logi 30 dni (`logi_retencja_dni`) i dane limitów (pseudonimy IP HMAC, okno 24 h).
+- [ ] Umowy powierzenia przetwarzania z hostingiem (Hostido) i dostawcą poczty/SMTP.
+- [ ] Gmail jako skrzynka odbiorcza: ocena transferu poza EOG i ryzyka danych zdrowotnych w wiadomościach (formularz zabrania ich podawania – D-213).
+- [ ] Polityka prywatności zgodna z faktycznym przetwarzaniem (formularz, logi, limity, hosting, poczta). Strona ma `noindex`.
+- [ ] Mapa Google na Kontakcie (D-105/D-177): ocena prawna i zgody przed osadzeniem; do tego czasu bez mapy.
+- [ ] Licencje i zgody do fotografii (D-255), w tym fotografia w obrazie Open Graph (D-289).
+
+## 2. Poczta i SMTP
+- [ ] Wybór dostawcy SMTP (szyfrowany, uwierzytelniony; produkcja nie przyjmie `secure: none` ani localhost).
+- [ ] Skrzynka nadawcy i odbiorcy; hasło wyłącznie w `config/konfiguracja.php` poza Git i poza `public_html`.
+- [ ] SPF, DKIM i DMARC dla domeny nadawczej; sprawdzenie dostarczalności do Gmaila.
+- [ ] Jednorazowy test prawdziwej wiadomości po wdrożeniu (wymaga zgody).
+
+## 3. DNS i domeny
+- [ ] Rekordy dla `kasiadent.pl` i `www.kasiadent.pl`; host kanoniczny `www`.
+- [ ] Certyfikat HTTPS na obu hostach; decyzja o HSTS dopiero po sprawdzeniu.
+- [ ] Przekierowania domen dodatkowych (np. `drkasiadent.pl`) po stronie hostingu (`docs/SEO.md` pkt 3).
+
+## 4. Konfiguracja Hostido
+- [ ] PHP ≥ 8.3 z `pdo_sqlite`, `mbstring`, `openssl` dla WWW i dla crona.
+- [ ] Cron co minutę (`bin/czyszczenie.php`) jako ten sam użytkownik co WWW; potwierdzenie warunkuje `cron_max_cisza_s` 180 i `cron_start_tolerancja_s` 300 (D-280).
+- [ ] Baza, dziennik, `src/`, `bin/`, `config/`, `vendor/` poza `public_html` (katalog 0700, pliki 0600); `KD_KORZEN` ustawiony (np. `SetEnv`).
+- [ ] `composer install --no-dev` i wgranie `vendor/`; jednorazowo `php bin/czyszczenie.php --inicjuj` (bez tego formularz zwraca 503).
+- [ ] `mod_rewrite` i `AllowOverride` dla `.htaccess`; `.htaccess` i pliki `.ht*` niedostępne z WWW; `ErrorDocument 404`.
+- [ ] Wymuszony HTTPS; kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/AUDYT_P5.md`, pkt 2–3).
+- [ ] Retencja i dostęp do logów hostingu (logi dostępu).
+
+## 5. Kopie zapasowe
+- [ ] Odpowiedź Hostido na zapytanie (`docs/HOSTIDO_ZAPYTANIE_KOPIE.md`): wyłączenie katalogu bazy z JetBackup, kopie historyczne, okres i miejsce przechowywania.
+- [ ] Decyzja właściciela: wyłączenie katalogu (jeśli możliwe), akceptacja przechowywania w kopiach (14–56 dni według publicznych informacji Hostido) albo rotacja klucza HMAC (`backend/README.md`).
+
+## 6. Wygląd, treść i wydajność – decyzje
+- [ ] Tekst alternatywny obrazu OG (przyjęty roboczo, D-289).
+- [ ] WOFF2 z podzbiorem i `srcset` hero (`docs/AUDYT_P5.md`, pkt 1).
+- [ ] Landmark dla paska CTA na mobile, usuwanie komentarzy wewnętrznych (pkt 4–5 audytu).
+- [ ] Wersja angielska: przełącznik EN ukryty do czasu jej uruchomienia (D-282).
+
+## 7. Ryzyka otwarte
+- [ ] Globalny limit 100 wysyłek / 24 h (D-263) może zostać wyczerpany przez rozproszonych nadawców; zabezpieczenie wymaga decyzji (rezerwa, alert, dodatkowa weryfikacja).
+- [ ] Monitoring: cron i przegląd miesięczny (D-262), Search Console i Bing Webmaster po uruchomieniu.
+- [ ] Plan wycofania wdrożenia i kopia poprzedniego stanu hostingu.
+
+## 8. Proces
+- [ ] Akceptacja PR z dokumentacją (rejestr D-288–D-291, `docs/AUDYT_P5.md`, ten plik).
+- [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
