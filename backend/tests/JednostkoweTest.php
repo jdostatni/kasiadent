@@ -117,15 +117,12 @@ test('konfiguracja: przykład nie ładuje się z kluczem wzorcowym', function ()
     wyjatek(fn () => Konfiguracja::z($w), \InvalidArgumentException::class, 'klucz z przykładu');
 });
 
-test('konfiguracja: produkcja wymaga szyfrowanego i uwierzytelnionego SMTP', function () {
-    $baza = [
-        'srodowisko' => 'produkcja', 'tajne_klucze' => [KLUCZ_A], 'baza' => 'x.sqlite', 'dozwolone_hosty' => ['strona.example'],
-        'smtp' => ['host' => 'smtp.example.invalid', 'port' => 587, 'secure' => 'tls', 'uzytkownik' => 'u', 'haslo' => 'h', 'od' => 'a@example.invalid', 'do' => 'b@example.invalid'],
-    ];
-    rowne('produkcja', Konfiguracja::z($baza)->srodowisko);
-    wyjatek(fn () => Konfiguracja::z(array_replace_recursive($baza, ['smtp' => ['secure' => 'none']])), \InvalidArgumentException::class);
-    wyjatek(fn () => Konfiguracja::z(array_replace_recursive($baza, ['smtp' => ['haslo' => '']])), \InvalidArgumentException::class);
-    wyjatek(fn () => Konfiguracja::z(array_replace_recursive($baza, ['srodowisko' => 'inne'])), \InvalidArgumentException::class);
+test('konfiguracja: produkcja wymaga szyfrowanego i uwierzytelnionego SMTP (szczegóły: BezpieczenstwoTest)', function () {
+    $w = tablicaProdukcyjna(katalogTmp());
+    rowne('produkcja', Konfiguracja::z($w)->srodowisko);
+    wyjatek(fn () => Konfiguracja::z(array_replace_recursive($w, ['smtp' => ['secure' => 'none']])), \InvalidArgumentException::class);
+    wyjatek(fn () => Konfiguracja::z(array_replace_recursive($w, ['smtp' => ['haslo' => '']])), \InvalidArgumentException::class);
+    wyjatek(fn () => Konfiguracja::z(array_replace_recursive($w, ['srodowisko' => 'inne'])), \InvalidArgumentException::class);
 });
 
 test('konfiguracja: nieznane i ujemne limity odrzucone; zatwierdzone wartości domyślne', function () {

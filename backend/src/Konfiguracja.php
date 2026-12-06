@@ -38,7 +38,39 @@ final class Konfiguracja
         'email_max_znakow' => 254,
         'telefon_max_znakow' => 40,
         'logi_retencja_dni' => 30,
+        'tryb_obnizony_przerwa_s' => 300,       // po wygaśnięciu trybu obniżonego nie można go włączyć ponownie przez ten czas
+        'cron_max_cisza_s' => 180,              // dłuższa cisza crona czyszczenia = fail closed (gdy kontrola włączona)
+        'cron_start_tolerancja_s' => 300,       // czas od pierwszego żądania, w którym brak crona jest jeszcze tolerowany
     ];
+
+    /** Dopuszczalne zakresy [min, max] wszystkich progów (walidacja także dla wartości zatwierdzonych). */
+    private const ZAKRESY = [
+        'min_czas_wypelnienia_s' => [0, 3600],
+        'wysylki_ip_60min' => [1, 1000],
+        'wysylki_ip_24h' => [1, 10000],
+        'wysylki_globalnie_24h' => [1, 100000],
+        'wiadomosc_max_znakow' => [1, 10000],
+        'max_rozmiar_zadania_b' => [1024, 1048576],
+        'zadania_ip_10min' => [1, 10000],
+        'zadania_ip_24h' => [1, 100000],
+        'niepoprawne_ip_60min' => [1, 10000],
+        'presja_zadan_na_min' => [1, 100000],
+        'tryb_obnizony_s' => [1, 86400],
+        'tryb_obnizony_zadania_ip_10min' => [3, 10000],   // dolna granica 3: tryb obniżony nie może zablokować pojedynczej wysyłki
+        'bez_origin_wspolczynnik' => [0.1, 1.0],
+        'znacznik_max_wiek_s' => [60, 86400],
+        'ipv6_prefiks' => [32, 128],
+        'imie_max_znakow' => [1, 1000],
+        'email_max_znakow' => [6, 254],
+        'telefon_max_znakow' => [7, 100],
+        'logi_retencja_dni' => [1, 3650],
+        'tryb_obnizony_przerwa_s' => [0, 86400],
+        'cron_max_cisza_s' => [60, 86400],
+        'cron_start_tolerancja_s' => [60, 86400],
+    ];
+
+    /** Rozszerzenia PHP wymagane przez backend. */
+    public const ROZSZERZENIA = ['mbstring', 'openssl', 'pdo_sqlite'];
 
     /** @param list<string> $tajneKlucze surowe bajty; pierwszy – bieżący, kolejne – poprzednie (rotacja, okno nakładania ≤ 24 h) */
     private function __construct(
@@ -52,7 +84,8 @@ final class Konfiguracja
     ) {
     }
 
-    public static function zPliku(string $sciezka): self
+    /** Wczytanie z pliku: w produkcji plik nie może leżeć w katalogu publicznym ani być czytelny dla „innych” (POSIX). */
+    public static function zPliku(string $sciezka, ?\Closure $czyRozszerzenie = null): self
     {
         if (!is_file($sciezka)) {
             throw new \RuntimeException('brak_konfiguracji');
@@ -61,15 +94,41 @@ final class Konfiguracja
         if (!is_array($w)) {
             throw new \RuntimeException('konfiguracja_niepoprawna');
         }
-        return self::z($w);
+        $k = self::z($w, $czyRozszerzenie);
+        if ($k->srodowisko === 'produkcja') {
+            $prawdziwa = realpath($sciezka) ?: $sciezka;
+            foreach (self::katalogiPubliczne($w) as $kat) {
+                if (self::wKatalogu($prawdziwa, $kat)) {
+                    throw new \InvalidArgumentException('plik_konfiguracji_w_katalogu_publicznym');
+                }
+            }
+            if (DIRECTORY_SEPARATOR === '/' && (fileperms($sciezka) & 0007) !== 0) {
+                throw new \InvalidArgumentException('plik_konfiguracji_czytelny_dla_wszystkich');
+            }
+        }
+        return $k;
     }
 
-    public static function z(array $w): self
+    /**
+     * @param \Closure(string):bool|null $czyRozszerzenie podmiana extension_loaded (testy)
+     */
+    public static function z(array $w, ?\Closure $czyRozszerzenie = null): self
     {
+        $czyRozszerzenie ??= static fn (string $r): bool => extension_loaded($r);
+        foreach (self::ROZSZERZENIA as $r) {
+            if (!$czyRozszerzenie($r)) {
+                throw new \RuntimeException('brak_rozszerzenia_' . $r);
+            }
+        }
+        if (PHP_VERSION_ID < 80300) {
+            throw new \RuntimeException('wymagany_php_8_3');
+        }
+
         $srodowisko = $w['srodowisko'] ?? null;
         if (!in_array($srodowisko, ['test', 'produkcja'], true)) {
             throw new \InvalidArgumentException('srodowisko');
         }
+        $prod = $srodowisko === 'produkcja';
 
         $klucze = [];
         foreach ((array) ($w['tajne_klucze'] ?? []) as $k) {
@@ -80,13 +139,27 @@ final class Konfiguracja
             }
             $klucze[] = $bin;
         }
-        if ($klucze === []) {
+        if ($klucze === [] || count($klucze) > 2 || count(array_unique($klucze)) !== count($klucze)) {
             throw new \InvalidArgumentException('tajne_klucze');
         }
 
+        $publiczne = self::katalogiPubliczne($w);
+        if ($prod && $publiczne === []) {
+            throw new \InvalidArgumentException('katalogi_publiczne');   // produkcja musi wskazać, czego nie wolno używać na dane prywatne
+        }
         $baza = $w['baza'] ?? null;
-        if (!is_string($baza) || $baza === '') {
-            throw new \InvalidArgumentException('baza');
+        $dz = $w['dziennik_katalog'] ?? null;
+        self::sciezka($baza, $publiczne, 'baza');
+        if ($dz !== null && $dz !== '') {
+            self::sciezka($dz, $publiczne, 'dziennik_katalog');
+        }
+        if ($prod) {
+            if (!is_dir(dirname($baza))) {
+                throw new \InvalidArgumentException('baza_katalog_nie_istnieje');
+            }
+            if (!is_string($dz) || $dz === '' || !is_dir($dz)) {
+                throw new \InvalidArgumentException('dziennik_katalog');
+            }
         }
 
         $hosty = [];
@@ -94,7 +167,11 @@ final class Konfiguracja
             if (!is_string($h) || $h === '' || preg_match('/[\s\/:@]/', $h)) {
                 throw new \InvalidArgumentException('dozwolone_hosty');
             }
-            $hosty[] = strtolower($h);
+            $h = strtolower($h);
+            if ($prod && ($h === 'localhost' || str_ends_with($h, '.localhost') || filter_var($h, FILTER_VALIDATE_IP) !== false || str_ends_with($h, '.invalid') || str_ends_with($h, '.example'))) {
+                throw new \InvalidArgumentException('dozwolone_hosty_produkcja');
+            }
+            $hosty[] = $h;
         }
         if ($hosty === []) {
             throw new \InvalidArgumentException('dozwolone_hosty');
@@ -107,32 +184,75 @@ final class Konfiguracja
             }
         }
         foreach (['od', 'do'] as $k) {
-            if (!filter_var($smtp[$k], FILTER_VALIDATE_EMAIL)) {
+            if (!filter_var($smtp[$k], FILTER_VALIDATE_EMAIL) || preg_match('/[\x00-\x1F\x7F]/', $smtp[$k])) {
                 throw new \InvalidArgumentException('smtp.' . $k);
             }
+        }
+        if (preg_match('/[\s\x00-\x1F\x7F]/', $smtp['host'])) {
+            throw new \InvalidArgumentException('smtp.host');
         }
         $smtp['port'] = (int) ($smtp['port'] ?? 587);
         $smtp['secure'] = $smtp['secure'] ?? 'tls';
         $smtp['uzytkownik'] = (string) ($smtp['uzytkownik'] ?? '');
         $smtp['haslo'] = (string) ($smtp['haslo'] ?? '');
         $smtp['limit_czasu'] = (int) ($smtp['limit_czasu'] ?? 10);
-        if (!in_array($smtp['secure'], ['tls', 'ssl', 'none'], true) || $smtp['port'] < 1 || $smtp['port'] > 65535) {
+        if (!in_array($smtp['secure'], ['tls', 'ssl', 'none'], true) || $smtp['port'] < 1 || $smtp['port'] > 65535
+            || $smtp['limit_czasu'] < 1 || $smtp['limit_czasu'] > 60) {
             throw new \InvalidArgumentException('smtp.secure');
         }
-        // Produkcja: wyłącznie uwierzytelniony, szyfrowany SMTP (D-214, D-261).
-        if ($srodowisko === 'produkcja' && ($smtp['secure'] === 'none' || $smtp['uzytkownik'] === '' || $smtp['haslo'] === '')) {
-            throw new \InvalidArgumentException('smtp.produkcja_wymaga_szyfrowania_i_uwierzytelnienia');
+        // Produkcja: wyłącznie uwierzytelniony, szyfrowany SMTP na zdalnym hoście (D-214, D-261).
+        if ($prod) {
+            $h = strtolower($smtp['host']);
+            if ($smtp['secure'] === 'none' || $smtp['uzytkownik'] === '' || $smtp['haslo'] === '') {
+                throw new \InvalidArgumentException('smtp.produkcja_wymaga_szyfrowania_i_uwierzytelnienia');
+            }
+            if ($h === 'localhost' || str_ends_with($h, '.localhost') || str_starts_with($h, '127.') || $h === '::1' || str_ends_with($h, '.invalid')) {
+                throw new \InvalidArgumentException('smtp.host_produkcja');
+            }
         }
 
         $domyslne = self::ZATWIERDZONE + self::PROPOZYCJE;
-        $limity = $domyslne;
-        foreach ((array) ($w['limity'] ?? []) as $k => $v) {
-            if (!array_key_exists($k, $domyslne) || !is_int($v) && !is_float($v) || $v < 0) {
-                throw new \InvalidArgumentException('limity.' . $k);
-            }
-            $limity[$k] = is_float($domyslne[$k]) ? (float) $v : (int) $v;
+        $podane = $w['limity'] ?? [];
+        if (!is_array($podane)) {
+            throw new \InvalidArgumentException('limity');
         }
-        $dz = $w['dziennik_katalog'] ?? null;
+        $limity = $domyslne;
+        foreach ($podane as $k => $v) {
+            if (!is_string($k) || !array_key_exists($k, $domyslne)) {
+                throw new \InvalidArgumentException('limity.nieznany_klucz');
+            }
+            $limity[$k] = $v;
+        }
+        foreach ($limity as $k => $v) {
+            self::sprawdzLimit($k, $v);
+        }
+        if ($prod) {
+            // Produkcja nie uruchomi się z niezatwierdzonymi domyślnymi progami: każdą propozycję należy ustawić jawnie
+            // (po akceptacji właściciela); wartości zatwierdzone (D-118, D-263) nie mogą być nadpisane.
+            foreach (array_keys(self::PROPOZYCJE) as $k) {
+                if (!array_key_exists($k, $podane)) {
+                    throw new \InvalidArgumentException('limity.brak_jawnej_wartosci.' . $k);
+                }
+            }
+            foreach (self::ZATWIERDZONE as $k => $v) {
+                if (array_key_exists($k, $podane) && $podane[$k] !== $v) {
+                    throw new \InvalidArgumentException('limity.zatwierdzona_wartosc_zmieniona.' . $k);
+                }
+            }
+        }
+        foreach ([['wysylki_ip_60min', 'wysylki_ip_24h'], ['wysylki_ip_24h', 'wysylki_globalnie_24h'], ['zadania_ip_10min', 'zadania_ip_24h'],
+                     ['tryb_obnizony_zadania_ip_10min', 'zadania_ip_10min'], ['min_czas_wypelnienia_s', 'znacznik_max_wiek_s']] as [$mniejszy, $wiekszy]) {
+            if ($limity[$mniejszy] > $limity[$wiekszy]) {
+                throw new \InvalidArgumentException('limity.niespojne.' . $mniejszy);
+            }
+        }
+
+        // Kontrola ostatniego uruchomienia crona czyszczenia (D-278): w produkcji obowiązkowa.
+        $cron = $w['cron_wymagany'] ?? $prod;
+        if (!is_bool($cron) || ($prod && !$cron)) {
+            throw new \InvalidArgumentException('cron_wymagany');
+        }
+        $limity['cron_wymagany'] = $cron;
 
         return new self($srodowisko, $klucze, $baza, is_string($dz) && $dz !== '' ? $dz : null, $hosty, $smtp, $limity);
     }
@@ -146,5 +266,57 @@ final class Konfiguracja
     public static function niezatwierdzone(): array
     {
         return array_keys(self::PROPOZYCJE);
+    }
+
+    private static function sprawdzLimit(string $k, mixed $v): void
+    {
+        [$min, $max] = self::ZAKRESY[$k];
+        $typOk = is_float(self::ZATWIERDZONE[$k] ?? self::PROPOZYCJE[$k]) ? (is_int($v) || is_float($v)) : is_int($v);
+        if (!$typOk || $v < $min || $v > $max) {
+            throw new \InvalidArgumentException('limity.' . $k);
+        }
+    }
+
+    /** @return list<string> */
+    private static function katalogiPubliczne(array $w): array
+    {
+        $wynik = [];
+        foreach ((array) ($w['katalogi_publiczne'] ?? []) as $k) {
+            if (!is_string($k) || !self::bezwzgledna($k)) {
+                throw new \InvalidArgumentException('katalogi_publiczne');
+            }
+            $wynik[] = $k;
+        }
+        return $wynik;
+    }
+
+    private static function sciezka(mixed $s, array $publiczne, string $nazwa): void
+    {
+        if (!is_string($s) || $s === '' || !self::bezwzgledna($s) || str_contains($s, "\0") || preg_match('#(^|[/\\\\])\.\.([/\\\\]|$)#', $s)) {
+            throw new \InvalidArgumentException($nazwa);
+        }
+        foreach ($publiczne as $kat) {
+            if (self::wKatalogu($s, $kat)) {
+                throw new \InvalidArgumentException($nazwa . '_w_katalogu_publicznym');
+            }
+        }
+    }
+
+    private static function bezwzgledna(string $s): bool
+    {
+        return (bool) preg_match('#^(/|[A-Za-z]:[/\\\\])#', $s);
+    }
+
+    private static function normalizuj(string $s): string
+    {
+        $r = rtrim(strtr($s, '\\', '/'), '/');
+        return DIRECTORY_SEPARATOR === '\\' ? strtolower($r) : $r;
+    }
+
+    private static function wKatalogu(string $sciezka, string $katalog): bool
+    {
+        $s = self::normalizuj(realpath($sciezka) ?: $sciezka);
+        $k = self::normalizuj(realpath($katalog) ?: $katalog);
+        return $s === $k || str_starts_with($s, $k . '/');
     }
 }

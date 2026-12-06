@@ -12,6 +12,9 @@ use KasiaDent\Kontakt\SmtpTransport;
 use KasiaDent\Kontakt\Znacznik;
 
 test('integracja SMTP: PHPMailer → lokalna atrapa; nagłówki, kodowanie, brak X-Mailer', function () {
+    if (!is_file(__DIR__ . '/serwer-testowy-poczty.php')) {
+        throw new Pominiecie('brak tests/serwer-testowy-poczty.php (plik przeniesiony do kwarantanny przez antywirus)');
+    }
     $katalog = katalogTmp();
     [$proces, $port, $plik] = uruchomAtrapeSmtp($katalog);
     $k = konfig(['smtp' => ['port' => $port, 'od' => 'nadawca@example.invalid', 'do' => 'odbiorca@example.invalid']], $katalog);

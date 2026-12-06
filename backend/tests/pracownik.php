@@ -14,6 +14,18 @@ use KasiaDent\Kontakt\Magazyn;
 require __DIR__ . '/../vendor/autoload.php';
 
 [, $baza, $tryb, $ip, $teraz, $start] = $argv;
+if ($tryb === 'endpoint') {      // pełny endpoint z atrapą transportu: argument 7 = znacznik
+    $znacznik = $argv[6];
+    require __DIR__ . '/bootstrap.php';
+    $k = \KasiaDent\Kontakt\Testy\konfig([], dirname($baza));
+    $e = new KasiaDent\Kontakt\Endpoint($k, new Limity(new Magazyn($baza), $k->limity), new KasiaDent\Kontakt\Znacznik($k->tajneKlucze), new KasiaDent\Kontakt\Testy\AtrapaTransport(), new KasiaDent\Kontakt\Dziennik(null), fn () => (int) $teraz);
+    while (microtime(true) * 1e6 < (float) $start) {
+        usleep(200);
+    }
+    $p = KasiaDent\Kontakt\Testy\poprawnePola($k, (int) $teraz, 10, ['znacznik' => $znacznik]);
+    echo $e->obsluz(KasiaDent\Kontakt\Testy\zadanie($p, ['adres' => $ip]))->status, "\n";
+    exit;
+}
 while (microtime(true) * 1e6 < (float) $start) {
     usleep(200);
 }

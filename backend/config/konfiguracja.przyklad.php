@@ -20,6 +20,11 @@ return [
     'baza' => '/sciezka/poza/public_html/kontakt/limity.sqlite',
     'dziennik_katalog' => '/sciezka/poza/public_html/kontakt/dziennik',
 
+    // Katalogi serwowane przez WWW (np. public_html). Wymagane w produkcji: baza, dziennik i plik konfiguracji nie mogą w nich leżeć.
+    'katalogi_publiczne' => ['/sciezka/poza/public_html-to-jest-katalog-publiczny'],
+
+    // 'cron_wymagany' => true,                 // w produkcji zawsze true (kontrola ostatniego uruchomienia crona czyszczenia, fail closed)
+
     // dozwolone hosty dla kontroli Origin/Referer (dodatkowa kontrola, nie jedyne zabezpieczenie)
     'dozwolone_hosty' => ['host-testowy.example'],
 
@@ -34,10 +39,26 @@ return [
         'limit_czasu' => 10,
     ],
 
-    // Nadpisania progów. Domyślne wartości i status (zatwierdzone / propozycja): src/Konfiguracja.php.
-    // Parametry NIEZATWIERDZONE (propozycje do akceptacji właściciela) – nie traktować jako ustawień produkcyjnych.
+    // Progi. W środowisku 'test' wystarczą wartości domyślne (src/Konfiguracja.php). W środowisku 'produkcja' backend NIE
+    // uruchomi się, dopóki każda propozycja niżej nie zostanie ustawiona JAWNIE (po akceptacji właściciela), a wartości
+    // zatwierdzone (D-118, D-263) nie mogą być nadpisane. Poniższe liczby to PROPOZYCJE (nie decyzje właściciela).
     'limity' => [
-        // 'wysylki_ip_60min' => 3,             // ZATWIERDZONE (D-263)
-        // 'zadania_ip_10min' => 20,            // PROPOZYCJA
+        // 'max_rozmiar_zadania_b' => 16384,
+        // 'zadania_ip_10min' => 20,
+        // 'zadania_ip_24h' => 60,
+        // 'niepoprawne_ip_60min' => 10,
+        // 'presja_zadan_na_min' => 120,
+        // 'tryb_obnizony_s' => 300,
+        // 'tryb_obnizony_zadania_ip_10min' => 3,
+        // 'tryb_obnizony_przerwa_s' => 300,
+        // 'bez_origin_wspolczynnik' => 0.5,
+        // 'znacznik_max_wiek_s' => 7200,
+        // 'ipv6_prefiks' => 64,
+        // 'imie_max_znakow' => 100,
+        // 'email_max_znakow' => 254,
+        // 'telefon_max_znakow' => 40,
+        // 'logi_retencja_dni' => 30,
+        // 'cron_max_cisza_s' => 180,
+        // 'cron_start_tolerancja_s' => 300,
     ],
 ];

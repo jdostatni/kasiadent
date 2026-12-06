@@ -80,7 +80,7 @@ final class Endpoint
                 return $this->odmowa(429, 'limit', $r->kod ?? 'limit', $teraz, ['Retry-After' => (string) $r->retryAfter]);
             }
         } catch (\Throwable $e) {
-            $this->dziennik->zdarzenie('awaria_antyspam', $teraz);
+            $this->dziennik->zdarzenie($e instanceof CronNieaktywny ? 'cron_nieaktywny' : 'awaria_antyspam', $teraz);
             return Odpowiedz::blad(503, 'awaria');                  // fail closed
         }
 

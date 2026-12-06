@@ -1,0 +1,576 @@
+<?php
+declare(strict_types=1);
+
+namespace KasiaDent\Kontakt\Testy;
+
+use KasiaDent\Kontakt\CronNieaktywny;
+use KasiaDent\Kontakt\Dziennik;
+use KasiaDent\Kontakt\Endpoint;
+use KasiaDent\Kontakt\Konfiguracja;
+use KasiaDent\Kontakt\Limity;
+use KasiaDent\Kontakt\Magazyn;
+use KasiaDent\Kontakt\Transport;
+use KasiaDent\Kontakt\Znacznik;
+
+/** Konfiguracja produkcyjna (fikcyjna) w tablicy: wszystkie propozycje ustawione jawnie. */
+function tablicaProdukcyjna(string $katalog): array
+{
+    mkdir($katalog . '/prywatne', 0777, true);
+    mkdir($katalog . '/public_html', 0777, true);
+    return [
+        'srodowisko' => 'produkcja',
+        'tajne_klucze' => [KLUCZ_A],
+        'baza' => $katalog . '/prywatne/limity.sqlite',
+        'dziennik_katalog' => $katalog . '/prywatne',
+        'katalogi_publiczne' => [$katalog . '/public_html'],
+        'dozwolone_hosty' => ['strona-produkcyjna.pl'],
+        'smtp' => ['host' => 'smtp.dostawca.pl', 'port' => 587, 'secure' => 'tls', 'uzytkownik' => 'u', 'haslo' => 'h', 'od' => 'a@example.invalid', 'do' => 'b@example.invalid'],
+        'limity' => Konfiguracja::PROPOZYCJE,
+    ];
+}
+
+function odrzuca(array $w, string $fragmentKomunikatu, ?\Closure $rozszerzenia = null): void
+{
+    try {
+        Konfiguracja::z($w, $rozszerzenia);
+    } catch (\Throwable $e) {
+        prawda(str_contains($e->getMessage(), $fragmentKomunikatu), 'komunikat „' . $e->getMessage() . '” nie zawiera „' . $fragmentKomunikatu . '”');
+        return;
+    }
+    throw new \AssertionError('konfiguracja przyjęta, a powinna być odrzucona: ' . $fragmentKomunikatu);
+}
+
+test('konfiguracja: produkcja z jawnie ustawionymi progami jest przyjęta', function () {
+    $w = tablicaProdukcyjna(katalogTmp());
+    $k = Konfiguracja::z($w);
+    rowne('produkcja', $k->srodowisko);
+    rowne(true, $k->limity['cron_wymagany']);
+});
+
+test('konfiguracja: produkcja nie startuje z niezatwierdzonymi domyślnymi progami', function () {
+    $w = tablicaProdukcyjna(katalogTmp());
+    foreach (Konfiguracja::niezatwierdzone() as $klucz) {
+        $z = $w;
+        unset($z['limity'][$klucz]);
+        odrzuca($z, 'limity.brak_jawnej_wartosci.' . $klucz);
+    }
+    $z = $w;
+    unset($z['limity']);
+    odrzuca($z, 'limity.brak_jawnej_wartosci');
+});
+
+test('konfiguracja: produkcja nie pozwala zmienić wartości zatwierdzonych (D-118, D-263); test pozwala', function () {
+    $w = tablicaProdukcyjna(katalogTmp());
+    foreach (Konfiguracja::ZATWIERDZONE as $klucz => $wartosc) {
+        $z = $w;
+        $z['limity'][$klucz] = $wartosc;           // taka sama wartość jest dozwolona
+        Konfiguracja::z($z);
+        $z['limity'][$klucz] = $wartosc + 1;
+        odrzuca($z, 'limity.zatwierdzona_wartosc_zmieniona.' . $klucz);
+    }
+    $k = konfig(['limity' => ['wysylki_ip_60min' => 2]]);
+    rowne(2, $k->limity['wysylki_ip_60min']);
+});
+
+test('konfiguracja: zakresy, typy i spójność progów', function () {
+    $w = tablicaProdukcyjna(katalogTmp());
+    foreach ([
+        ['zadania_ip_10min', 0], ['zadania_ip_10min', 1.5], ['zadania_ip_10min', '20'], ['zadania_ip_10min', null], ['zadania_ip_10min', true],
+        ['tryb_obnizony_zadania_ip_10min', 2], ['bez_origin_wspolczynnik', 0.0], ['bez_origin_wspolczynnik', 1.5], ['bez_origin_wspolczynnik', 'a'],
+        ['ipv6_prefiks', 8], ['ipv6_prefiks', 200], ['max_rozmiar_zadania_b', 10], ['znacznik_max_wiek_s', 1], ['cron_max_cisza_s', 5],
+        ['logi_retencja_dni', 0], ['tryb_obnizony_zadania_ip_10min', 100], ['znacznik_max_wiek_s', 59],
+    ] as [$klucz, $wartosc]) {
+        $z = $w;
+        $z['limity'][$klucz] = $wartosc;
+        odrzuca($z, 'limity.');
+    }
+    $z = $w;
+    $z['limity'] = 'nie-tablica';
+    odrzuca($z, 'limity');
+    $z = $w;
+    $z['limity']['nieznany'] = 1;
+    odrzuca($z, 'limity.nieznany_klucz');
+    // niespójność: 6 wysyłek / 60 min > 5 / 24 h
+    $z = konfigTablicaTest();
+    $z['limity'] = ['wysylki_ip_60min' => 6];
+    odrzuca($z, 'limity.niespojne.wysylki_ip_60min');
+    $z['limity'] = ['zadania_ip_10min' => 50, 'zadania_ip_24h' => 40];
+    odrzuca($z, 'limity.niespojne.zadania_ip_10min');
+});
+
+function konfigTablicaTest(): array
+{
+    $k = katalogTmp();
+    return [
+        'srodowisko' => 'test', 'tajne_klucze' => [KLUCZ_A], 'baza' => $k . '/l.sqlite', 'dozwolone_hosty' => ['127.0.0.1'],
+        'smtp' => ['host' => '127.0.0.1', 'port' => 2525, 'secure' => 'none', 'od' => 'a@example.invalid', 'do' => 'b@example.invalid'],
+    ];
+}
+
+test('konfiguracja: ścieżki – bezwzględne, bez „..”, poza katalogiem publicznym', function () {
+    $katalog = katalogTmp();
+    $w = tablicaProdukcyjna($katalog);
+    $z = $w;
+    $z['baza'] = $katalog . '/public_html/limity.sqlite';
+    odrzuca($z, 'baza_w_katalogu_publicznym');
+    $z = $w;
+    $z['baza'] = $katalog . '/public_html/../public_html/x/limity.sqlite';
+    odrzuca($z, 'baza');
+    $z = $w;
+    $z['dziennik_katalog'] = $katalog . '/public_html';
+    odrzuca($z, 'dziennik_katalog_w_katalogu_publicznym');
+    $z = $w;
+    $z['baza'] = 'limity.sqlite';
+    odrzuca($z, 'baza');
+    $z = $w;
+    $z['baza'] = $katalog . '/prywatne/../prywatne/limity.sqlite';
+    odrzuca($z, 'baza');
+    $z = $w;
+    $z['baza'] = $katalog . '/nie-ma-takiego/limity.sqlite';
+    odrzuca($z, 'baza_katalog_nie_istnieje');
+    $z = $w;
+    unset($z['dziennik_katalog']);
+    odrzuca($z, 'dziennik_katalog');
+    $z = $w;
+    $z['katalogi_publiczne'] = [];
+    odrzuca($z, 'katalogi_publiczne');
+    $z['katalogi_publiczne'] = ['wzgledna/sciezka'];
+    odrzuca($z, 'katalogi_publiczne');
+    $z = $w;
+    $z['baza'] = "/tmp/a\0b.sqlite";
+    odrzuca($z, 'baza');
+});
+
+test('konfiguracja: plik produkcyjny w katalogu publicznym jest odrzucony; poza nim wczytany', function () {
+    $katalog = katalogTmp();
+    $w = tablicaProdukcyjna($katalog);
+    $eksport = '<?php return ' . var_export($w, true) . ';';
+    file_put_contents($katalog . '/public_html/konfiguracja.php', $eksport);
+    file_put_contents($katalog . '/prywatne/konfiguracja.php', $eksport);
+    wyjatek(fn () => Konfiguracja::zPliku($katalog . '/public_html/konfiguracja.php'), \InvalidArgumentException::class, 'plik w public');
+    if (DIRECTORY_SEPARATOR === '/') {
+        chmod($katalog . '/prywatne/konfiguracja.php', 0644);
+        wyjatek(fn () => Konfiguracja::zPliku($katalog . '/prywatne/konfiguracja.php'), \InvalidArgumentException::class, 'czytelny dla wszystkich');
+        chmod($katalog . '/prywatne/konfiguracja.php', 0600);
+    }
+    rowne('produkcja', Konfiguracja::zPliku($katalog . '/prywatne/konfiguracja.php')->srodowisko);
+    wyjatek(fn () => Konfiguracja::zPliku($katalog . '/brak.php'), \RuntimeException::class);
+    file_put_contents($katalog . '/zly.php', '<?php return 5;');
+    wyjatek(fn () => Konfiguracja::zPliku($katalog . '/zly.php'), \RuntimeException::class);
+});
+
+test('konfiguracja: produkcja – hosty, SMTP i cron', function () {
+    $w = tablicaProdukcyjna(katalogTmp());
+    foreach (['localhost', '127.0.0.1', 'a.localhost', 'host.example', 'x.invalid'] as $h) {
+        $z = $w;
+        $z['dozwolone_hosty'] = [$h];
+        odrzuca($z, 'dozwolone_hosty_produkcja');
+    }
+    foreach (['localhost', '127.0.0.1', 'smtp.test.invalid'] as $h) {
+        $z = $w;
+        $z['smtp']['host'] = $h;
+        odrzuca($z, 'smtp.host_produkcja');
+    }
+    $z = $w;
+    $z['smtp']['secure'] = 'none';
+    odrzuca($z, 'smtp.produkcja_wymaga');
+    $z = $w;
+    $z['smtp']['uzytkownik'] = '';
+    odrzuca($z, 'smtp.produkcja_wymaga');
+    $z = $w;
+    $z['smtp']['haslo'] = '';
+    odrzuca($z, 'smtp.produkcja_wymaga');
+    foreach ([['od', "a@example.invalid\r\nBcc: x@example.invalid"], ['do', 'nie-adres'], ['od', ''], ['host', "smtp.x\r\nEvil"]] as [$pole, $wartosc]) {
+        $z = $w;
+        $z['smtp'][$pole] = $wartosc;
+        odrzuca($z, 'smtp.');
+    }
+    $z = $w;
+    $z['smtp']['port'] = 70000;
+    odrzuca($z, 'smtp.secure');
+    $z = $w;
+    $z['smtp']['secure'] = 'starttls-niby';
+    odrzuca($z, 'smtp.secure');
+    $z = $w;
+    $z['cron_wymagany'] = false;
+    odrzuca($z, 'cron_wymagany');
+    $z['cron_wymagany'] = 'tak';
+    odrzuca($z, 'cron_wymagany');
+});
+
+test('konfiguracja: klucze – za krótkie, niebase64, powtórzone, zbyt wiele, o niskiej różnorodności', function () {
+    $w = tablicaProdukcyjna(katalogTmp());
+    foreach ([[], ['!!!nie-base64!!!'], [base64_encode(str_repeat('a', 40))], [base64_encode(random_bytes(16))], [KLUCZ_A, KLUCZ_A], [KLUCZ_A, KLUCZ_B, base64_encode(random_bytes(40))], [123]] as $klucze) {
+        $z = $w;
+        $z['tajne_klucze'] = $klucze;
+        odrzuca($z, 'tajne_klucze');
+    }
+    $z = $w;
+    $z['tajne_klucze'] = [KLUCZ_B, KLUCZ_A];
+    rowne(2, count(Konfiguracja::z($z)->tajneKlucze), 'rotacja: dwa klucze');
+});
+
+test('konfiguracja: brak wymaganego rozszerzenia PHP', function () {
+    $w = tablicaProdukcyjna(katalogTmp());
+    foreach (Konfiguracja::ROZSZERZENIA as $brak) {
+        odrzuca($w, 'brak_rozszerzenia_' . $brak, fn (string $r): bool => $r !== $brak);
+    }
+    prawda(PHP_VERSION_ID >= 80300);
+});
+
+test('konfiguracja: komunikaty wyjątków nie zawierają wartości (hasła, klucza, ścieżek)', function () {
+    $katalog = katalogTmp();
+    $w = tablicaProdukcyjna($katalog);
+    $w['smtp']['haslo'] = 'SEKRETNE-HASLO-123';
+    $w['smtp']['secure'] = 'none';
+    $w['tajne_klucze'] = ['TAJNY-KLUCZ-BASE64-NIEPOPRAWNY'];
+    foreach ([$w, ['tajne_klucze' => [KLUCZ_A]] + $w] as $z) {
+        try {
+            Konfiguracja::z($z);
+        } catch (\Throwable $e) {
+            foreach (['SEKRETNE', 'TAJNY-KLUCZ', $katalog, 'smtp.dostawca.pl'] as $zakazane) {
+                prawda(!str_contains($e->getMessage(), $zakazane), $zakazane);
+            }
+        }
+    }
+});
+
+function limityCron(?string $baza = null, array $nadpisania = []): array
+{
+    $baza ??= katalogTmp() . '/l.sqlite';
+    $c = ['cron_wymagany' => true] + $nadpisania + Konfiguracja::ZATWIERDZONE + Konfiguracja::PROPOZYCJE;
+    $m = new Magazyn($baza);
+    return [new Limity($m, $c), $m, $baza, $c];
+}
+
+test('cron: pierwsze uruchomienie aplikacji – tolerancja 300 s, potem fail closed bez crona', function () {
+    [$l] = limityCron();
+    prawda($l->dopuscZadanie(['a'], T0, false)->ok, 'pierwsze żądanie');
+    prawda($l->dopuscZadanie(['a'], T0 + 300, false)->ok, 'dokładnie na granicy tolerancji');
+    wyjatek(fn () => $l->dopuscZadanie(['a'], T0 + 301, false), CronNieaktywny::class);
+    wyjatek(fn () => $l->zarezerwujWysylke(['a'], T0 + 301), CronNieaktywny::class);
+});
+
+test('cron: pierwsze uruchomienie – cron uruchomiony w tolerancji utrzymuje działanie', function () {
+    [$l, $m] = limityCron();
+    $l->dopuscZadanie(['a'], T0, false);
+    $m->czyscTeraz(T0 + 60);
+    prawda($l->dopuscZadanie(['a'], T0 + 200, false)->ok);
+    prawda($l->zarezerwujWysylke(['a'], T0 + 240)->ok);
+});
+
+test('cron: cisza dłuższa niż 180 s = fail closed; wznowienie crona przywraca działanie', function () {
+    [$l, $m] = limityCron();
+    $m->czyscTeraz(T0);
+    prawda($l->dopuscZadanie(['a'], T0 + 180, false)->ok, 'granica 180 s');
+    wyjatek(fn () => $l->dopuscZadanie(['a'], T0 + 181, false), CronNieaktywny::class);
+    $m->czyscTeraz(T0 + 500);
+    prawda($l->dopuscZadanie(['a'], T0 + 501, false)->ok, 'po wznowieniu');
+});
+
+test('cron: czyszczenie przy żądaniach NIE jest dowodem życia crona', function () {
+    [$l, $m] = limityCron();
+    $m->czyscTeraz(T0);
+    for ($t = T0 + 10; $t <= T0 + 170; $t += 20) {
+        $l->dopuscZadanie(['ip' . $t], $t, false);       // ruch podtrzymuje czyszczenie wpisów, ale nie znacznik crona
+    }
+    rowne((string) T0, $m->status(T0 + 171)['cron_ostatni']);
+    wyjatek(fn () => $l->dopuscZadanie(['x'], T0 + 181, false), CronNieaktywny::class);
+});
+
+test('cron: restart aplikacji – stan pierwszego uruchomienia i crona przetrwa (nowe instancje, ten plik bazy)', function () {
+    [$l, , $baza, $c] = limityCron();
+    $l->dopuscZadanie(['a'], T0, false);
+    $l2 = new Limity(new Magazyn($baza), $c);                         // „restart”
+    wyjatek(fn () => $l2->dopuscZadanie(['a'], T0 + 301, false), CronNieaktywny::class, 'restart nie wydłuża tolerancji');
+    (new Magazyn($baza))->czyscTeraz(T0 + 310);
+    $l3 = new Limity(new Magazyn($baza), $c);
+    prawda($l3->dopuscZadanie(['a'], T0 + 320, false)->ok);
+    rowne((string) T0, (new Magazyn($baza))->status(T0 + 400)['pierwsze_uruchomienie']);
+});
+
+test('cron: kontrola wyłączona w środowisku testowym; w produkcji wymuszona konfiguracją', function () {
+    [$l] = limity();
+    prawda($l->dopuscZadanie(['a'], T0 + 10_000_000, false)->ok, 'bez kontroli (domyślnie w teście)');
+    rowne(true, Konfiguracja::z(tablicaProdukcyjna(katalogTmp()))->limity['cron_wymagany']);
+    rowne(false, konfig()->limity['cron_wymagany']);
+    rowne(true, konfig(['cron_wymagany' => true])->limity['cron_wymagany']);
+});
+
+test('cron: awaria czyszczenia nie zapisuje znacznika życia (transakcja wycofana)', function () {
+    [$l, $m, $baza] = limityCron();
+    $m->czyscTeraz(T0);
+    (new \PDO('sqlite:' . $baza))->exec('DROP TABLE zdarzenia');
+    wyjatek(fn () => $m->czyscTeraz(T0 + 100), \Throwable::class);
+    $meta = (new \PDO('sqlite:' . $baza))->query("SELECT v FROM meta WHERE k='cron_ostatni'")->fetchColumn();
+    rowne((string) T0, $meta);
+});
+
+test('endpoint + cron: brak crona → 503, brak wysyłki, kod w dzienniku bez danych osobowych', function () {
+    $katalog = katalogTmp();
+    $k = konfig(['cron_wymagany' => true], $katalog);
+    $zegar = new Zegar();
+    $t = new AtrapaTransport();
+    $e = new Endpoint($k, new Limity(new Magazyn($k->baza), $k->limity), new Znacznik($k->tajneKlucze), $t, new Dziennik($k->dziennikKatalog), $zegar->fn());
+    rowne(200, $e->obsluz(zadanie(poprawnePola($k, $zegar->t)))->status, 'pierwsze uruchomienie');
+    $zegar->t += 301;
+    $r = $e->obsluz(zadanie(poprawnePola($k, $zegar->t)));
+    rowne(503, $r->status);
+    rowne('awaria', $r->dane['blad']);
+    rowne(1, count($t->wyslane));
+    $log = (string) file_get_contents(glob($katalog . '/kontakt-*.log')[0]);
+    prawda(str_contains($log, ' cron_nieaktywny'));
+    (new Magazyn($k->baza))->czyscTeraz($zegar->t);
+    rowne(200, $e->obsluz(zadanie(poprawnePola($k, $zegar->t)))->status, 'po uruchomieniu crona');
+});
+
+test('SQLite: zablokowana baza (inny proces trzyma blokadę) → 503 bez wysyłki, bez wiszenia', function () {
+    [$e, $t, $z, $k] = srodowisko();
+    $blokada = new \PDO('sqlite:' . $k->baza);
+    $blokada->exec('BEGIN EXCLUSIVE');
+    $start = microtime(true);
+    $r = $e->obsluz(zadanie(poprawnePola($k, $z->t)));
+    $blokada->exec('ROLLBACK');
+    rowne(503, $r->status);
+    rowne(0, count($t->wyslane));
+    prawda(microtime(true) - $start < 10, 'czas oczekiwania ograniczony (busy_timeout)');
+    rowne(200, $e->obsluz(zadanie(poprawnePola($k, $z->t)))->status, 'po zwolnieniu blokady');
+});
+
+test('SQLite: uszkodzony plik bazy → wyjątek przy otwarciu (fail closed w punkcie wejścia)', function () {
+    $katalog = katalogTmp();
+    file_put_contents($katalog . '/zla.sqlite', str_repeat('to nie jest baza ', 400));
+    wyjatek(fn () => new Magazyn($katalog . '/zla.sqlite'), \Throwable::class);
+});
+
+test('punkt wejścia: brak vendor/autoload i błąd konfiguracji → 503 JSON bez szczegółów i bez ścieżek', function () {
+    $katalog = katalogTmp();
+    foreach (['kontakt-wyslij.php', 'kontakt-znacznik.php'] as $plik) {
+        $d = [1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
+        $p = proc_open([PHP_BINARY, __DIR__ . '/../public/' . $plik], $d, $rury, null, ['KD_KORZEN' => $katalog, 'REQUEST_METHOD' => 'GET', 'SystemRoot' => (string) getenv('SystemRoot')]);
+        $o = (string) stream_get_contents($rury[1]);
+        $b = (string) stream_get_contents($rury[2]);
+        proc_close($p);
+        rowne('{"ok":false,"blad":"awaria"}', trim($o), $plik);
+        prawda(!str_contains($o . $b, $katalog), 'ścieżka w odpowiedzi');
+    }
+    mkdir($katalog . '/config', 0777, true);
+    symlink_lub_kopia($katalog);
+    file_put_contents($katalog . '/config/konfiguracja.php', '<?php return ["srodowisko" => "zle"];');
+    $d = [1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
+    $p = proc_open([PHP_BINARY, __DIR__ . '/../public/kontakt-znacznik.php'], $d, $rury, null, ['KD_KORZEN' => $katalog, 'REQUEST_METHOD' => 'GET', 'SystemRoot' => (string) getenv('SystemRoot')]);
+    $o = (string) stream_get_contents($rury[1]);
+    proc_close($p);
+    rowne('{"ok":false,"blad":"awaria"}', trim($o));
+});
+
+/** Minimalny autoload w katalogu tymczasowym, aby test dotarł do błędu konfiguracji (a nie do braku autoload). */
+function symlink_lub_kopia(string $katalog): void
+{
+    mkdir($katalog . '/vendor', 0777, true);
+    file_put_contents($katalog . '/vendor/autoload.php', '<?php require ' . var_export(realpath(__DIR__ . '/../vendor/autoload.php'), true) . ';');
+}
+
+test('presja globalna: tryb obniżony ma ograniczony czas i przerwę – nie da się go utrzymać bez końca', function () {
+    [$l] = limity(null, ['presja_zadan_na_min' => 5, 'zadania_ip_10min' => 100, 'zadania_ip_24h' => 1000, 'tryb_obnizony_s' => 300, 'tryb_obnizony_przerwa_s' => 300]);
+    $serie = function (int $t, string $prefiks) use ($l) {
+        for ($i = 0; $i < 5; $i++) {
+            $l->dopuscZadanie([$prefiks . $i], $t, false);
+        }
+    };
+    $obnizony = function (int $t) use ($l): bool {
+        for ($i = 0; $i < 4; $i++) {
+            if (!$l->dopuscZadanie(['sonda' . $t], $t + $i, false)->ok) {
+                return true;
+            }
+        }
+        return false;
+    };
+    $serie(T0, 'a');
+    prawda($obnizony(T0 + 1), 'tryb włączony');
+    $serie(T0 + 310, 'b');                                   // presja trwa, ale trwa przerwa (do T0+600)
+    prawda(!$obnizony(T0 + 320), 'brak ponownego włączenia w czasie przerwy');
+    $serie(T0 + 620, 'c');
+    prawda($obnizony(T0 + 621), 'po przerwie można włączyć ponownie');
+});
+
+test('presja globalna: tryb obniżony nikogo nie blokuje całkowicie – nowy IP przechodzi i wysyła', function () {
+    [$l] = limity(null, ['presja_zadan_na_min' => 5, 'zadania_ip_10min' => 100, 'zadania_ip_24h' => 1000]);
+    for ($i = 0; $i < 5; $i++) {
+        $l->dopuscZadanie(['atak' . $i], T0, false);
+    }
+    for ($i = 0; $i < 3; $i++) {
+        prawda($l->dopuscZadanie(['pacjent'], T0 + 1 + $i, false)->ok, "żądanie $i");
+    }
+    prawda($l->zarezerwujWysylke(['pacjent'], T0 + 5)->ok, 'wysyłka możliwa w trybie obniżonym');
+    prawda($l->dopuscZadanie(['pacjent2'], T0 + 6, false)->ok);
+});
+
+test('znacznik: ponowne użycie tego samego znacznika nie omija limitów per IP', function () {
+    [$e, $t, $z, $k] = srodowisko();
+    $p = poprawnePola($k, $z->t);
+    $wyniki = [];
+    for ($i = 0; $i < 6; $i++) {
+        $wyniki[] = $e->obsluz(zadanie($p))->status;
+    }
+    rowne([200, 200, 200, 429, 429, 429], $wyniki);
+    rowne(3, count($t->wyslane));
+});
+
+test('znacznik: jeden znacznik i 105 różnych IP – globalny limit 100 / 24 h nadal obowiązuje', function () {
+    [$e, $t, $z, $k] = srodowisko(['limity' => ['presja_zadan_na_min' => 100000]]);
+    $p = poprawnePola($k, $z->t);
+    $kody = [];
+    for ($i = 0; $i < 105; $i++) {
+        $kody[] = $e->obsluz(zadanie($p, ['adres' => '10.' . intdiv($i, 250) . '.' . ($i % 250) . '.1']))->status;
+    }
+    $licz = array_count_values($kody);
+    rowne(100, $licz[200] ?? 0);
+    rowne(5, $licz[429] ?? 0);
+    rowne(100, count($t->wyslane));
+});
+
+test('znacznik: równoległe żądania z tym samym znacznikiem i IP – dokładnie 3 wysyłki', function () {
+    $katalog = katalogTmp();
+    $baza = $katalog . '/limity.sqlite';
+    $k = konfig([], $katalog);
+    new Magazyn($baza);
+    $znacznik = (new Znacznik($k->tajneKlucze))->wystaw(T0 + 5 - 10);
+    $start = (microtime(true) + 2.5) * 1e6;
+    $procesy = [];
+    for ($i = 0; $i < 12; $i++) {
+        $d = [1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
+        $procesy[] = [proc_open([PHP_BINARY, __DIR__ . '/pracownik.php', $baza, 'endpoint', '203.0.113.50', (string) (T0 + 5), sprintf('%.0f', $start), $znacznik], $d, $rury), $rury];
+    }
+    $kody = [];
+    foreach ($procesy as [$p, $rury]) {
+        $kody[] = trim((string) stream_get_contents($rury[1]));
+        stream_get_contents($rury[2]);
+        proc_close($p);
+    }
+    $licz = array_count_values($kody);
+    rowne(3, $licz['200'] ?? 0, json_encode($licz));
+    rowne(9, $licz['429'] ?? 0, json_encode($licz));
+});
+
+test('współbieżność: limit żądań (zad) 20 / 10 min przy 30 równoległych procesach – dokładnie 20 przyjętych', function () {
+    $katalog = katalogTmp();
+    $baza = $katalog . '/l.sqlite';
+    new Magazyn($baza);
+    $start = (microtime(true) + 3) * 1e6;
+    $procesy = [];
+    for ($i = 0; $i < 30; $i++) {
+        $d = [1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
+        $procesy[] = [proc_open([PHP_BINARY, __DIR__ . '/pracownik.php', $baza, 'zadanie', 'wspolny', (string) T0, sprintf('%.0f', $start)], $d, $rury), $rury];
+    }
+    $wyniki = [];
+    foreach ($procesy as [$p, $rury]) {
+        $wyniki[] = trim((string) stream_get_contents($rury[1]));
+        stream_get_contents($rury[2]);
+        proc_close($p);
+    }
+    $licz = array_count_values($wyniki);
+    rowne(20, $licz['OK'] ?? 0, json_encode($licz));
+    rowne(10, $licz['ODMOWA'] ?? 0, json_encode($licz));
+});
+
+test('Content-Type: akceptowany tylko application/x-www-form-urlencoded (wielkość liter i parametry dowolne)', function () {
+    [$e, , $z, $k] = srodowisko(['limity' => ['zadania_ip_10min' => 1000, 'zadania_ip_24h' => 10000, 'niepoprawne_ip_60min' => 1000, 'presja_zadan_na_min' => 100000, 'wysylki_ip_60min' => 5]]);
+    $p = poprawnePola($k, $z->t);
+    foreach (['application/x-www-form-urlencoded', 'APPLICATION/X-WWW-FORM-URLENCODED; charset=UTF-8', ' application/x-www-form-urlencoded ;charset=utf-8'] as $typ) {
+        $r = $e->obsluz(zadanie($p, ['typ' => $typ]));
+        prawda($r->status !== 415, $typ);
+    }
+    foreach (['text/plain', 'multipart/form-data; boundary=abc', 'application/json', 'application/x-www-form-urlencoded-x', 'application/xml', 'x', ';application/x-www-form-urlencoded', ''] as $typ) {
+        rowne(415, $e->obsluz(zadanie($p, ['typ' => $typ]))->status, $typ);
+    }
+});
+
+test('rozmiar żądania: granica 16384 B, deklarowana długość i brak długości', function () {
+    [$e, , $z, $k] = srodowisko(['limity' => ['zadania_ip_10min' => 1000, 'zadania_ip_24h' => 10000, 'niepoprawne_ip_60min' => 1000, 'presja_zadan_na_min' => 100000]]);
+    $p = poprawnePola($k, $z->t);
+    $cialo = http_build_query($p);
+    $wypelnione = $cialo . '&x=' . str_repeat('a', 16384 - strlen($cialo) - 3);
+    rowne(16384, strlen($wypelnione));
+    prawda($e->obsluz(zadanie($p, ['cialo' => $wypelnione]))->status !== 413, 'dokładnie 16384 B');
+    rowne(413, $e->obsluz(zadanie($p, ['cialo' => $wypelnione . 'a']))->status, '16385 B');
+    rowne(413, $e->obsluz(zadanie($p, ['cialo' => 'a', 'dlugosc' => 16385]))->status, 'deklarowana > limit przy małym ciele');
+    prawda($e->obsluz(zadanie($p, ['dlugosc' => null]))->status !== 413, 'brak Content-Length, małe ciało');
+    rowne(413, $e->obsluz(zadanie($p, ['cialo' => str_repeat('a', 20000), 'dlugosc' => null]))->status, 'brak Content-Length, duże ciało');
+});
+
+test('rozmiar żądania: odrzucenie przed zapisem w bazie (413 / 415 nie tworzą wpisów)', function () {
+    [$e, , $z, $k] = srodowisko();
+    $p = poprawnePola($k, $z->t);
+    $e->obsluz(zadanie($p, ['cialo' => str_repeat('a', 20000)]));
+    $e->obsluz(zadanie($p, ['typ' => 'application/json']));
+    $e->obsluz(zadanie($p, ['metoda' => 'PUT']));
+    $e->obsluz(zadanie($p, ['origin' => 'https://zly.example']));
+    rowne(0, liczWpisy($k->baza), 'tanie kontrole nie zużywają pamięci ani limitów');
+});
+
+test('granice okien żądań: 20 / 10 min – 21. w ciągu 599 s odrzucone, po 600 s przyjęte', function () {
+    [$l] = limity();
+    for ($i = 0; $i < 20; $i++) {
+        prawda($l->dopuscZadanie(['a'], T0, false)->ok);
+    }
+    prawda(!$l->dopuscZadanie(['a'], T0 + 599, false)->ok);
+    prawda($l->dopuscZadanie(['a'], T0 + 600, false)->ok);
+});
+
+test('restart aplikacji: limity wysyłek zachowane po utworzeniu nowych obiektów na tym samym pliku', function () {
+    $katalog = katalogTmp();
+    $k = konfig([], $katalog);
+    $zegar = new Zegar();
+    $utworz = fn (AtrapaTransport $t) => new Endpoint($k, new Limity(new Magazyn($k->baza), $k->limity), new Znacznik($k->tajneKlucze), $t, new Dziennik($k->dziennikKatalog), $zegar->fn());
+    for ($i = 0; $i < 3; $i++) {
+        rowne(200, $utworz(new AtrapaTransport())->obsluz(zadanie(poprawnePola($k, $zegar->t)))->status);
+    }
+    rowne(429, $utworz(new AtrapaTransport())->obsluz(zadanie(poprawnePola($k, $zegar->t)))->status);
+});
+
+final class TransportZSekretem implements Transport
+{
+    public function wyslij(string $temat, string $tresc, string $replyTo): void
+    {
+        throw new \RuntimeException('535 Authentication failed for haslo=SEKRETNE-HASLO-SMTP user=admin@example.invalid');
+    }
+}
+
+test('błędy SMTP: szczegóły (hasło, serwer) nie trafiają do odpowiedzi ani dziennika', function () {
+    $katalog = katalogTmp();
+    $k = konfig([], $katalog);
+    $zegar = new Zegar();
+    $e = new Endpoint($k, new Limity(new Magazyn($k->baza), $k->limity), new Znacznik($k->tajneKlucze), new TransportZSekretem(), new Dziennik($k->dziennikKatalog), $zegar->fn());
+    $r = $e->obsluz(zadanie(poprawnePola($k, $zegar->t)));
+    rowne(503, $r->status);
+    rowne('{"ok":false,"blad":"wysylka"}', $r->json());
+    $log = (string) file_get_contents(glob($katalog . '/kontakt-*.log')[0]);
+    foreach (['SEKRETNE', 'Authentication', 'admin@', 'jan.testowy'] as $zakazane) {
+        prawda(!str_contains($log . $r->json(), $zakazane), $zakazane);
+    }
+    prawda(str_contains($log, ' smtp_blad'));
+});
+
+test('licencje i zależności: composer.lock zgodny z composer.json, PHPMailer 7.4.1 LGPL-2.1-only', function () {
+    $json = json_decode((string) file_get_contents(__DIR__ . '/../composer.json'), true);
+    $lock = json_decode((string) file_get_contents(__DIR__ . '/../composer.lock'), true);
+    rowne('7.4.1', $json['require']['phpmailer/phpmailer']);
+    rowne(1, count($lock['packages']), 'dokładnie jedna zależność produkcyjna');
+    rowne('phpmailer/phpmailer', $lock['packages'][0]['name']);
+    rowne('7.4.1', ltrim($lock['packages'][0]['version'], 'v'));
+    rowne(['LGPL-2.1-only'], $lock['packages'][0]['license']);
+    rowne([], $lock['packages-dev']);
+    prawda(str_contains($lock['content-hash'], ''), 'hash obecny');
+    $zainstalowane = json_decode((string) file_get_contents(__DIR__ . '/../vendor/composer/installed.json'), true);
+    rowne('7.4.1', ltrim($zainstalowane['packages'][0]['version'], 'v'), 'vendor zgodny z lockiem');
+});
+
+test('kod: nie używa X-Forwarded-For ani innych nagłówków pośredniczących do ustalania IP', function () {
+    foreach (glob(__DIR__ . '/../src/*.php') as $plik) {
+        $kod = (string) file_get_contents($plik);
+        foreach (['X_FORWARDED', 'FORWARDED_FOR', 'HTTP_CLIENT_IP', 'X_REAL_IP', 'CF_CONNECTING'] as $zakazane) {
+            prawda(!str_contains($kod, $zakazane), basename($plik) . ' ' . $zakazane);
+        }
+    }
+});

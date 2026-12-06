@@ -24,6 +24,10 @@ final class Rejestr
     public static int $licznik = 0;
 }
 
+final class Pominiecie extends \RuntimeException
+{
+}
+
 function test(string $nazwa, callable $f): void
 {
     Rejestr::$testy[$nazwa] = $f;

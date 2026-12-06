@@ -9,6 +9,8 @@ declare(strict_types=1);
  * Wyjście zawiera wyłącznie liczby (bez danych osobowych). Kod wyjścia ≠ 0 = awaria czyszczenia.
  */
 
+ini_set('display_errors', '0');
+
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;

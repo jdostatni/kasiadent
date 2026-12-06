@@ -89,7 +89,11 @@ final class Magazyn
     /** Czyszczenie jako osobna transakcja (cron). */
     public function czyscTeraz(int $teraz): array
     {
-        return $this->transakcja(fn (\PDO $p) => self::czysc($p, $teraz));
+        return $this->transakcja(function (\PDO $p) use ($teraz) {
+            $w = self::czysc($p, $teraz);
+            self::metaUstaw($p, 'cron_ostatni', (string) $teraz);   // znacznik życia crona – tylko tu (nie przy żądaniach)
+            return $w;
+        });
     }
 
     /** Stan do przeglądu miesięcznego (D-262) – wyłącznie liczby, bez danych osobowych. */
@@ -102,6 +106,8 @@ final class Magazyn
                 'wpisow' => $n,
                 'najstarszy_wiek_s' => ($min === null || $min === false) ? 0 : max(0, $teraz - (int) $min),
                 'ostatnie_czyszczenie' => self::metaPobierz($p, 'ostatnie_czyszczenie'),
+                'cron_ostatni' => self::metaPobierz($p, 'cron_ostatni'),
+                'pierwsze_uruchomienie' => self::metaPobierz($p, 'pierwsze_uruchomienie'),
                 'max_wiek_s_ostatni' => self::metaPobierz($p, 'max_wiek_s'),
                 'max_wiek_s_maks' => self::metaPobierz($p, 'max_wiek_s_maks'),
             ];

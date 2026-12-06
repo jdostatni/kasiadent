@@ -5,6 +5,7 @@ namespace KasiaDent\Kontakt\Testy;
 
 use KasiaDent\Kontakt\Dziennik;
 use KasiaDent\Kontakt\Endpoint;
+use KasiaDent\Kontakt\Konfiguracja;
 use KasiaDent\Kontakt\Limity;
 use KasiaDent\Kontakt\Magazyn;
 use KasiaDent\Kontakt\Znacznik;
@@ -53,9 +54,12 @@ test('endpoint: Origin – obcy host odrzucony (403), http dozwolony tylko w te�
     rowne(200, $e->obsluz(zadanie($p, ['origin' => 'https://STRONA.example']))->status);
     [$e2, , $z2, $k2] = srodowisko();
     rowne(200, $e2->obsluz(zadanie(poprawnePola($k2, $z2->t), ['origin' => null]))->status);
-    [$e3, , $z3, $k3] = srodowisko(['srodowisko' => 'produkcja', 'smtp' => ['secure' => 'tls', 'uzytkownik' => 'u', 'haslo' => 'h']]);
-    rowne(403, $e3->obsluz(zadanie(poprawnePola($k3, $z3->t), ['origin' => 'http://strona.example']))->status, 'http w produkcji');
-    rowne(200, $e3->obsluz(zadanie(poprawnePola($k3, $z3->t), ['origin' => 'https://strona.example']))->status);
+    $k3 = Konfiguracja::z(tablicaProdukcyjna(katalogTmp()));
+    $z3 = new Zegar();
+    $e3 = new Endpoint($k3, new Limity(new Magazyn($k3->baza), $k3->limity), new Znacznik($k3->tajneKlucze), new AtrapaTransport(), new Dziennik($k3->dziennikKatalog), $z3->fn());
+    $e3->obsluz(zadanie(poprawnePola($k3, $z3->t), ['origin' => 'https://strona-produkcyjna.pl']));   // pierwsze uruchomienie (cron wymagany)
+    rowne(403, $e3->obsluz(zadanie(poprawnePola($k3, $z3->t), ['origin' => 'http://strona-produkcyjna.pl']))->status, 'http w produkcji');
+    rowne(200, $e3->obsluz(zadanie(poprawnePola($k3, $z3->t), ['origin' => 'https://strona-produkcyjna.pl']))->status);
 });
 
 test('endpoint: Referer zastępuje brakujący Origin', function () {

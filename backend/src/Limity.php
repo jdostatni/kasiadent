@@ -33,6 +33,7 @@ final class Limity
         $c = $this->limity;
         return $this->magazyn->transakcja(function (\PDO $p) use ($ipy, $teraz, $bezOrigin, $c): Decyzja {
             Magazyn::czysc($p, $teraz);
+            self::sprawdzCron($p, $teraz, $c);
             $obnizony = (int) (Magazyn::metaPobierz($p, 'tryb_obnizony_do') ?? 0) > $teraz;
             $l10 = $obnizony ? (int) $c['tryb_obnizony_zadania_ip_10min'] : (int) $c['zadania_ip_10min'];
             $l24 = (int) $c['zadania_ip_24h'];
@@ -56,7 +57,15 @@ final class Limity
             self::dodaj($p, 'zad', $ipy[0], $teraz);
             // Presja globalna liczy wyłącznie żądania dopuszczone przez limity per IP (jeden IP nie wypełni licznika).
             if (self::licz($p, 'zad', null, 60, $teraz) >= (int) $c['presja_zadan_na_min']) {
-                Magazyn::metaUstaw($p, 'tryb_obnizony_do', (string) ($teraz + (int) $c['tryb_obnizony_s']));
+                // Tryb obniżony ma ograniczony czas i obowiązkową przerwę – rozproszony atak nie utrzyma go bez końca.
+                // Nie blokuje nikogo całkowicie (dolna granica 3 żądania / 10 min na IP) i nie dotyka limitów wysyłek.
+                $do = (int) (Magazyn::metaPobierz($p, 'tryb_obnizony_do') ?? 0);
+                $przerwaDo = (int) (Magazyn::metaPobierz($p, 'tryb_obnizony_przerwa_do') ?? 0);
+                if ($teraz >= $do && $teraz >= $przerwaDo) {
+                    $nowyDo = $teraz + (int) $c['tryb_obnizony_s'];
+                    Magazyn::metaUstaw($p, 'tryb_obnizony_do', (string) $nowyDo);
+                    Magazyn::metaUstaw($p, 'tryb_obnizony_przerwa_do', (string) ($nowyDo + (int) $c['tryb_obnizony_przerwa_s']));
+                }
             }
             return Decyzja::ok();
         });
@@ -80,6 +89,7 @@ final class Limity
         $c = $this->limity;
         return $this->magazyn->transakcja(function (\PDO $p) use ($ipy, $teraz, $c): Decyzja {
             Magazyn::czysc($p, $teraz);
+            self::sprawdzCron($p, $teraz, $c);
             $retry = 0;
             $sprawdzenia = [
                 ['wys', $ipy, self::OKNO_60MIN, (int) $c['wysylki_ip_60min']],
@@ -99,6 +109,29 @@ final class Limity
             self::dodaj($p, 'wys_g', null, $teraz);
             return Decyzja::ok();
         });
+    }
+
+    /**
+     * Kontrola ostatniego uruchomienia crona czyszczenia (D-278, fail closed). Obecność czyszczenia przy żądaniach nie dowodzi,
+     * że cron działa – dowodem jest znacznik czasu zapisywany wyłącznie przez bin/czyszczenie.php. Pierwsze uruchomienie
+     * aplikacji ma ograniczoną tolerancję (od pierwszego żądania), potem brak crona = wyjątek (503, brak wysyłki).
+     */
+    private static function sprawdzCron(\PDO $p, int $teraz, array $c): void
+    {
+        if (empty($c['cron_wymagany'])) {
+            return;
+        }
+        $pierwsze = Magazyn::metaPobierz($p, 'pierwsze_uruchomienie');
+        if ($pierwsze === null) {
+            Magazyn::metaUstaw($p, 'pierwsze_uruchomienie', (string) $teraz);
+            $pierwsze = (string) $teraz;
+        }
+        $cron = Magazyn::metaPobierz($p, 'cron_ostatni');
+        $cisza = $cron === null ? $teraz - (int) $pierwsze : $teraz - (int) $cron;
+        $maks = $cron === null ? (int) $c['cron_start_tolerancja_s'] : (int) $c['cron_max_cisza_s'];
+        if ($cisza > $maks) {
+            throw new CronNieaktywny('cron_nieaktywny');
+        }
     }
 
     private static function dodaj(\PDO $p, string $typ, ?string $ip, int $teraz): void
