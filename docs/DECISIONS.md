@@ -2226,3 +2226,27 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Umożliwienie lokalnego, powtarzalnego przygotowania i testów kodu PHP przy minimalnym wpływie na system (D-265).
 - **Źródło:** rozmowa właściciela z 2026-12-06 (zatwierdzenie planu lokalnej instalacji PHP i Composer)
 - **Status:** Zatwierdzona
+
+### D-273 – Lokalna instalacja PHP 8.3 NTS x64 i Composer: odstępstwo od warunku D-272 (P3-R12-A)
+- **Data:** 2026-12-06
+- **Obszar:** narzędzia / technologia
+- **Opis:** (1) Właściciel zatwierdził lokalną, przenośną instalację PHP 8.3 NTS x64 (najnowsza dostępna poprawka) i aktualnej wspieranej wersji Composer, z oficjalnych źródeł (windows.php.net / downloads.php.net, getcomposer.org), z weryfikacją sum kontrolnych, w katalogu `C:\Kuguar\Strona\kasiadent-narzedzia\`, bez zmian systemowego PATH i globalnej konfiguracji Windows oraz bez dodatkowych komponentów systemowych bez osobnej zgody. (2) **Odstępstwo od D-272:** zgoda na instalację PHP 8.3 przed potwierdzeniem wersji PHP obsługującego WWW na Hostido – wyjątek od warunku D-272 pkt 2 (weryfikacja przed instalacją) i dopuszczenie wersji 8.3 w rozumieniu D-272 pkt 3. (3) **Bez znoszenia obowiązku:** wersję PHP WWW na Hostido należy zweryfikować przed wdrożeniem; instalacja lokalna nie jest potwierdzeniem zgodności środowisk. Pozostałe postanowienia D-272 (pkt 1, 4–8) obowiązują. (4) Zakres: sprawdzenie działania PHP, Composer i rozszerzeń (w szczególności OpenSSL, mbstring, PDO, SQLite) oraz ustalenie rekomendowanej wersji PHPMailer, jej licencji, kompatybilności i znanych podatności. PHPMailer nie jest instalowany; instalacja należy do etapu implementacji backendu, na który nie ma zgody.
+- **Uzasadnienie:** Umożliwienie lokalnych testów kodu PHP przed uzyskaniem dostępu do informacji o PHP WWW na Hostido, bez wpływu na hosting i bez uznania środowisk za zgodne.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (P3-R12-A)
+- **Status:** Zatwierdzona
+
+### D-274 – Dodatkowa ochrona endpointu: kierunek i korekty (P3-R13-A; uzupełnia D-271)
+- **Data:** 2026-12-06
+- **Obszar:** formularz / bezpieczeństwo
+- **Opis:** (1) **Zatwierdzony kierunek:** SQLite poza `public_html`; krótkie, atomowe transakcje; niezależne limity żądań per IP; ograniczenie wielkości żądania; dodatkowa kontrola Origin. (2) **Korekty:** (A) retencja nie dłuższa niż 24 godziny – częstotliwość cron (rozważany co 5 minut) dobrana tak, aby dane nie pozostawały dłużej; uwzględnienie WAL, kopii zapasowych i logów; mechanizm wykrywania awarii czyszczenia; rotacja HMAC nie zastępuje usuwania danych i nie może resetować limitów w ruchomych okresach; (B) globalny limit dodatkowych żądań nie może blokować całego formularza na resztę doby i musi być odporny na celowe wyczerpanie; (C) Origin jest dodatkową kontrolą, nie jedynym zabezpieczeniem, i uwzględnia klientów niewysyłających tego nagłówka; (D) sprawdzenie dostępności sterownika SQLite, wymagań dla Hostido oraz obsługi równoczesnych żądań, blokad, awarii i czyszczenia. (3) Zatwierdzone limity wysyłek D-263/D-270 (minimum 3 s; 3 próby/60 min i 5 prób/24 h z jednego IP; 100 prób globalnie/24 h) i semantyka D-270 pozostają bez zmian. (4) **Konkretne progi, architektura i retencja poszczególnych zabezpieczeń nie są zatwierdzone** – propozycja do osobnej akceptacji (tabela w `docs/IMPLEMENTATION_GUIDE.md`); mechanizm nie jest implementowany.
+- **Uzasadnienie:** Doprecyzowanie kierunku D-271 przed przedstawieniem ostatecznej tabeli progów.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (P3-R13-A)
+- **Status:** Zatwierdzona (kierunek); progi i architektura – oczekują na akceptację
+
+### D-275 – Wygląd prototypu formularza Kontakt oczekuje na akceptację (P3-R14-B)
+- **Data:** 2026-12-06
+- **Obszar:** formularz / wygląd
+- **Opis:** (1) Wygląd lokalnego prototypu P3.3 nie jest zatwierdzony; oczekuje na ocenę i akceptację właściciela. (2) Do czasu akceptacji nie zmienia się wyglądu ani zatwierdzonych tekstów prototypu (D-268). (3) Prototyp pozostaje lokalny i poza repozytorium; aktywna strona Kontakt, jej zasoby i blokady bez zmian. (4) Akceptacja wyglądu jest warunkiem przejścia do wdrożenia formularza w aktywnych plikach (D-266).
+- **Uzasadnienie:** Rozdzielenie akceptacji wyglądu od akceptacji tekstów i decyzji technicznych.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (P3-R14-B)
+- **Status:** Zatwierdzona
