@@ -2250,3 +2250,19 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Rozdzielenie akceptacji wyglądu od akceptacji tekstów i decyzji technicznych.
 - **Źródło:** rozmowa właściciela z 2026-12-06 (P3-R14-B)
 - **Status:** Zatwierdzona
+
+### D-276 – Osobny pakiet CA z certyfikatem Nortona dla lokalnego PHP i Composer (P3-R15-A)
+- **Data:** 2026-12-06
+- **Obszar:** narzędzia / bezpieczeństwo
+- **Opis:** (1) Program antywirusowy na komputerze właściciela (Norton 360) skanuje ruch TLS i podpisuje certyfikaty własnym urzędem „Norton Web/Mail Shield Root”; bez jego zaufania lokalny PHP i Composer nie mogą połączyć się z Packagist (błąd weryfikacji certyfikatu). (2) Właściciel zatwierdził **osobny pakiet CA** zawierający oryginalny `cacert.pem` (curl.se) oraz ten certyfikat, utworzony jako odrębny plik `cacert-norton.pem`; oryginalny `cacert.pem` pozostaje bez zmian. (3) Pakiet konfiguruje się **wyłącznie dla lokalnego PHP i Composer** (lokalny `php.ini` w katalogu narzędzi). Bez zmian ustawień Nortona, Windows i systemowego magazynu certyfikatów; weryfikacja TLS pozostaje włączona. (4) Przed utworzeniem pakietu zweryfikowano pochodzenie certyfikatu (zainstalowany przez produkt Norton w magazynie `LocalMachine\Root`; zgodny z wystawcą łańcucha prezentowanego przez serwer Packagist; liść podpisany jego kluczem). (5) **Skutek i ograniczenie:** ruch lokalnego PHP i Composer jest widoczny dla programu Norton. Pakietu nie używa się do ruchu zawierającego sekrety (hasła SMTP, klucze) ani do komunikacji z Hostido bez osobnej decyzji; certyfikat nie trafia do repozytorium, na serwer ani do środowiska produkcyjnego. (6) Nie jest to zgoda na instalację PHPMailer ani implementację backendu.
+- **Uzasadnienie:** Umożliwienie pobierania zależności przez Composer przy zachowaniu weryfikacji TLS i bez zmian ustawień systemu.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (P3-R15-A)
+- **Status:** Zatwierdzona
+
+### D-277 – Oznaczenie TEST w treści wiadomości e-mail (uzupełnia D-269)
+- **Data:** 2026-12-06
+- **Obszar:** formularz / poczta / testy
+- **Opis:** (1) Dokładne brzmienie oznaczenia w treści wiadomości testowej: „[TEST] Wiadomość z formularza testowego. To nie jest zgłoszenie pacjenta.” (2) Oznaczenie jest pierwszym wierszem treści, po nim pusty wiersz i dalej wzorzec z D-269 pkt 2. (3) W środowisku produkcyjnym wiersz nie występuje. (4) Oznaczenie wynika z konfiguracji serwera, nie z parametru przeglądarki (D-264 pkt 2, D-269 pkt 1). (5) Uzupełnia D-269 pkt 2 (ostatnie zdanie: „dokładne brzmienie zostanie przedstawione do akceptacji”); D-269 pozostaje bez zmian.
+- **Uzasadnienie:** Jednoznaczne odróżnienie wiadomości testowych od zgłoszeń pacjentów również po przekierowaniu do Gmaila.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (P3-R15-A, oznaczenie TEST zgodnie z propozycją)
+- **Status:** Zatwierdzona
