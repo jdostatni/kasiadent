@@ -109,3 +109,51 @@ test('cron: awaria czyszczenia (uszkodzona baza) → kod wyjścia 1', function (
     stream_get_contents($rury[2]);
     rowne(1, proc_close($p));
 });
+
+test('cron (produkcja, tryb ścisły): nie tworzy bazy; --inicjuj / --po-utracie; utrata = kod 3 do świadomej interwencji', function () {
+    $katalog = katalogTmp();
+    $w = tablicaProdukcyjna($katalog);
+    $baza = $w['baza'];
+    $konfPlik = $katalog . '/konfiguracja.php';
+    file_put_contents($konfPlik, '<?php return ' . var_export($w, true) . ';');
+    $uruchom = function (array $args) use ($konfPlik) {
+        $d = [1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
+        $p = proc_open([PHP_BINARY, __DIR__ . '/../bin/czyszczenie.php', ...$args], $d, $rury, null, ['KD_KONFIGURACJA' => $konfPlik, 'SystemRoot' => (string) getenv('SystemRoot')]);
+        $o = stream_get_contents($rury[1]);
+        $b = stream_get_contents($rury[2]);
+        return [proc_close($p), trim($o), trim($b)];
+    };
+    [$kod, $o, $b] = $uruchom([]);
+    rowne(3, $kod, 'brak bazy');
+    prawda(str_contains($b, 'magazyn_niezainicjowany'), $b);
+    prawda(!file_exists($baza), 'cron nie tworzy bazy');
+    rowne(3, $uruchom(['--status'])[0], '--status też nie tworzy');
+    [$kod, $o] = $uruchom(['--inicjuj']);
+    rowne(0, $kod);
+    rowne('magazyn_zainicjowany', $o);
+    [$kod, , $b] = $uruchom(['--inicjuj']);
+    rowne(4, $kod, 'ponowna inicjalizacja');
+    prawda(str_contains($b, 'juz_zainicjowana'), $b);
+    [$kod, $o] = $uruchom([]);
+    rowne(0, $kod);
+    prawda(preg_match('/^usuniete=0 max_wiek_s=0 logi_usuniete=0$/', $o) === 1, $o);
+    prawda(@unlink($baza), 'utrata bazy');
+    [$kod, , $b] = $uruchom([]);
+    rowne(3, $kod, 'utrata bazy');
+    prawda(str_contains($b, 'magazyn_utracony'), $b);
+    prawda(!file_exists($baza), 'cron nie odtwarza bazy po utracie');
+    [$kod, , $b] = $uruchom(['--inicjuj']);
+    rowne(4, $kod, 'bez potwierdzenia utraty');
+    prawda(str_contains($b, 'utrata_wymaga_potwierdzenia'), $b);
+    [$kod, $o] = $uruchom(['--inicjuj', '--po-utracie']);
+    rowne(0, $kod);
+    rowne('magazyn_odtworzony_po_utracie', $o);
+    [$kod, $o] = $uruchom(['--status']);
+    rowne(0, $kod);
+    rowne('po_utracie', json_decode($o, true)['tryb_inicjalizacji']);
+    $log = implode('', array_map('file_get_contents', glob($katalog . '/prywatne/kontakt-*.log')));
+    foreach (['magazyn_niezainicjowany', 'magazyn_zainicjowany', 'magazyn_utracony', 'magazyn_odtworzony_po_utracie'] as $zd) {
+        prawda(str_contains($log, $zd), 'dziennik: ' . $zd);
+    }
+    prawda(!str_contains($log . $b, $katalog), 'bez ścieżek');
+});

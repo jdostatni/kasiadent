@@ -10,6 +10,7 @@ use KasiaDent\Kontakt\Endpoint;
 use KasiaDent\Kontakt\Konfiguracja;
 use KasiaDent\Kontakt\Limity;
 use KasiaDent\Kontakt\Magazyn;
+use KasiaDent\Kontakt\MagazynNiedostepny;
 use KasiaDent\Kontakt\Transport;
 use KasiaDent\Kontakt\Znacznik;
 
@@ -761,4 +762,198 @@ test('dziennik: pliki dzienne; retencja 30 dni dotrzymana z dokładnością do d
     file_put_contents($katalog . '/kontakt-2027-01.log', "stary\n");
     touch($katalog . '/kontakt-2027-01.log', $teraz - 40 * 86400);
     rowne(1, $d->czysc(30, $teraz), 'dawny plik miesięczny – wg daty modyfikacji');
+});
+
+/* ---- Tryb ścisły (produkcja): świadoma inicjalizacja a nieoczekiwana utrata bazy ---- */
+
+function dziennikTekst(string $katalog): string
+{
+    $t = '';
+    foreach (glob($katalog . '/kontakt-*.log') ?: [] as $p) {
+        $t .= (string) file_get_contents($p);
+    }
+    return $t;
+}
+
+/** Konfiguracja produkcyjna w katalogu tymczasowym: [Konfiguracja, katalog prywatny]. */
+function produkcja(): array
+{
+    $katalog = katalogTmp();
+    return [Konfiguracja::z(tablicaProdukcyjna($katalog)), $katalog . '/prywatne'];
+}
+
+function kodNiedostepnosci(callable $f): string
+{
+    try {
+        $f();
+    } catch (MagazynNiedostepny $e) {
+        return $e->getMessage();
+    }
+    throw new \AssertionError('oczekiwano MagazynNiedostepny');
+}
+
+function kodOdmowy(callable $f): string
+{
+    try {
+        $f();
+    } catch (\RuntimeException $e) {
+        prawda(!($e instanceof MagazynNiedostepny), 'odmowa inicjalizacji to nie niedostępność');
+        return $e->getMessage();
+    }
+    throw new \AssertionError('oczekiwano odmowy inicjalizacji');
+}
+
+test('tryb ścisły: produkcja bez bazy → magazyn_niezainicjowany, zdarzenie w dzienniku, baza NIE jest tworzona', function () {
+    [$k, $prywatne] = produkcja();
+    rowne('magazyn_niezainicjowany', kodNiedostepnosci(fn () => Aplikacja::endpoint($k, new AtrapaTransport())));
+    prawda(!file_exists($k->baza), 'brak automatycznego utworzenia bazy');
+    prawda(!file_exists($k->baza . '.instalacja'), 'brak znacznika');
+    prawda(str_contains(dziennikTekst($prywatne), 'magazyn_niezainicjowany'), 'zdarzenie w dzienniku');
+    prawda(!str_contains(dziennikTekst($prywatne), $prywatne), 'dziennik bez ścieżek');
+});
+
+test('tryb ścisły: świadoma inicjalizacja nowej instalacji → wysyłka działa; ponowna inicjalizacja odrzucona', function () {
+    [$k, $prywatne] = produkcja();
+    rowne('magazyn_zainicjowany', Magazyn::inicjuj($k->baza, false, T0));
+    prawda(preg_match('/^[0-9a-f]{32}$/', trim((string) file_get_contents($k->baza . '.instalacja'))) === 1, 'znacznik instalacji');
+    $m = new Magazyn($k->baza, true);
+    prawda(!$m->utworzona(), 'tryb ścisły nie tworzy schematu');
+    $s = $m->status(T0);
+    rowne('nowa', $s['tryb_inicjalizacji']);
+    rowne((string) T0, $s['zainicjowano']);
+    unset($m);
+    $t = new AtrapaTransport();
+    $z = new Zegar();
+    $e = Aplikacja::endpoint($k, $t, $z->fn());
+    $r = $e->obsluz(zadanie(poprawnePola($k, $z->t), ['origin' => 'https://strona-produkcyjna.pl']));
+    rowne(200, $r->status, $r->json());
+    rowne(1, count($t->wyslane));
+    unset($e);
+    gc_collect_cycles();
+    rowne('juz_zainicjowana', kodOdmowy(fn () => Magazyn::inicjuj($k->baza, false, T0 + 10)));
+    rowne('juz_zainicjowana', kodOdmowy(fn () => Magazyn::inicjuj($k->baza, true, T0 + 10)), 'także z potwierdzeniem utraty');
+    prawda(!str_contains(dziennikTekst($prywatne), 'magazyn_utworzony'), 'produkcja nie tworzy bazy sama');
+});
+
+test('tryb ścisły: nieoczekiwana utrata bazy (usunięta, 0 B, bez schematu) → magazyn_utracony, 503, baza NIE odtwarza się sama', function () {
+    [$k, $prywatne] = produkcja();
+    Magazyn::inicjuj($k->baza, false, T0);
+    $t = new AtrapaTransport();
+    $warianty = [
+        'usunieta' => fn () => prawda(@unlink($k->baza), 'utrata bazy'),
+        'pusta' => fn () => file_put_contents($k->baza, ''),
+        'bez_schematu' => function () use ($k) {
+            @unlink($k->baza);
+            (new \PDO('sqlite:' . $k->baza))->exec('CREATE TABLE inna (x)');
+        },
+    ];
+    foreach ($warianty as $nazwa => $uszkodz) {
+        gc_collect_cycles();
+        $uszkodz();
+        gc_collect_cycles();
+        rowne('magazyn_utracony', kodNiedostepnosci(fn () => Aplikacja::endpoint($k, $t)), $nazwa);
+        rowne('magazyn_utracony', kodNiedostepnosci(fn () => Aplikacja::endpoint($k, $t)), $nazwa . ' – kolejne żądanie nadal zablokowane');
+        prawda(!is_file($k->baza) || filesize($k->baza) === 0 || $nazwa === 'bez_schematu', $nazwa . ': plik nie został odtworzony');
+        if ($nazwa === 'bez_schematu') {
+            $p = new \PDO('sqlite:' . $k->baza);
+            rowne(0, (int) $p->query("SELECT COUNT(*) FROM sqlite_master WHERE name IN ('zdarzenia','meta')")->fetchColumn(), 'schemat nie odtworzony');
+            unset($p);
+        }
+    }
+    rowne(0, count($t->wyslane), 'brak wysyłki');
+    rowne(6, substr_count(dziennikTekst($prywatne), 'magazyn_utracony'), 'każde odrzucenie odnotowane');
+});
+
+test('tryb ścisły: po utracie inicjalizacja wymaga potwierdzenia (--po-utracie) i usunięcia starego pliku; nowy identyfikator', function () {
+    [$k] = produkcja();
+    Magazyn::inicjuj($k->baza, false, T0);
+    $stary = trim((string) file_get_contents($k->baza . '.instalacja'));
+    gc_collect_cycles();
+    prawda(@unlink($k->baza), 'utrata bazy');
+    rowne('utrata_wymaga_potwierdzenia', kodOdmowy(fn () => Magazyn::inicjuj($k->baza, false, T0 + 100)));
+    prawda(!file_exists($k->baza), 'odmowa niczego nie tworzy');
+    rowne('magazyn_odtworzony_po_utracie', Magazyn::inicjuj($k->baza, true, T0 + 100));
+    $nowy = trim((string) file_get_contents($k->baza . '.instalacja'));
+    prawda($nowy !== $stary, 'nowy identyfikator instalacji');
+    $m = new Magazyn($k->baza, true);
+    rowne('po_utracie', $m->status(T0 + 100)['tryb_inicjalizacji']);
+    unset($m);
+    // Uszkodzony plik pozostawiony na miejscu – administrator musi go świadomie usunąć lub przenieść.
+    gc_collect_cycles();
+    file_put_contents($k->baza, str_repeat('uszkodzona ', 300));
+    wyjatek(fn () => Aplikacja::endpoint($k, new AtrapaTransport()), \Throwable::class, 'uszkodzona baza – fail closed');
+    rowne('plik_bazy_istnieje', kodOdmowy(fn () => Magazyn::inicjuj($k->baza, true, T0 + 200)));
+    rowne(str_repeat('uszkodzona ', 300), file_get_contents($k->baza), 'stary plik nienaruszony');
+});
+
+test('tryb ścisły: obca baza (inny identyfikator, brak lub błędny znacznik) → magazyn_obcy', function () {
+    [$k] = produkcja();
+    Magazyn::inicjuj($k->baza, false, T0);
+    file_put_contents($k->baza . '.instalacja', str_repeat('0', 32) . "\n");
+    rowne('magazyn_obcy', kodNiedostepnosci(fn () => new Magazyn($k->baza, true)), 'inny identyfikator');
+    file_put_contents($k->baza . '.instalacja', 'nie-identyfikator');
+    rowne('magazyn_obcy', kodNiedostepnosci(fn () => new Magazyn($k->baza, true)), 'błędny znacznik');
+    gc_collect_cycles();
+    prawda(@unlink($k->baza . '.instalacja'));
+    rowne('magazyn_obcy', kodNiedostepnosci(fn () => Aplikacja::endpoint($k, new AtrapaTransport())), 'brak znacznika przy istniejącej bazie');
+    rowne('plik_bazy_istnieje', kodOdmowy(fn () => Magazyn::inicjuj($k->baza, false, T0 + 10)), 'baza bez znacznika nie jest nadpisywana');
+    // Baza ze środowiska testowego (tryb nieścisły) nie ma identyfikatora instalacji.
+    [$k2] = produkcja();
+    new Magazyn($k2->baza);
+    rowne('magazyn_obcy', kodNiedostepnosci(fn () => new Magazyn($k2->baza, true)));
+});
+
+test('tryb ścisły: przywrócenie kopii bazy TEJ instalacji → otwiera się; ochrona crona działa jak dotychczas (503 do crona)', function () {
+    [$k] = produkcja();
+    Magazyn::inicjuj($k->baza, false, T0);
+    (new Magazyn($k->baza, true))->czyscTeraz(T0);
+    gc_collect_cycles();
+    prawda(copy($k->baza, $k->baza . '.kopia'));
+    $teraz = T0 + 90000;
+    (new Magazyn($k->baza, true))->czyscTeraz($teraz - 30);
+    gc_collect_cycles();
+    prawda(copy($k->baza . '.kopia', $k->baza), 'przywrócenie kopii');
+    $m = new Magazyn($k->baza, true);
+    $l = new Limity($m, $k->limity);
+    wyjatek(fn () => $l->dopuscZadanie(['b'], $teraz, false), CronNieaktywny::class, 'znacznik crona z kopii – fail closed');
+    $m->czyscTeraz($teraz + 5);
+    prawda($l->dopuscZadanie(['b'], $teraz + 6, false)->ok, 'po cronie działa');
+});
+
+test('środowisko testowe: baza nadal tworzona automatycznie (tryb nieścisły) i odnotowana', function () {
+    $katalog = katalogTmp();
+    $k = konfig([], $katalog);
+    prawda($k->jestTest());
+    Aplikacja::endpoint($k, new AtrapaTransport());
+    prawda(is_file($k->baza), 'baza utworzona');
+    prawda(!file_exists($k->baza . '.instalacja'), 'bez znacznika instalacji');
+    prawda(str_contains(dziennikTekst($k->dziennikKatalog), 'magazyn_utworzony'));
+});
+
+test('tryb ścisły: punkt wejścia (produkcja) – brak lub utrata bazy → 503 „awaria” bez szczegółów; baza nie powstaje', function () {
+    $katalog = katalogTmp();
+    $w = tablicaProdukcyjna($katalog);
+    mkdir($katalog . '/config', 0777, true);
+    symlink_lub_kopia($katalog);
+    file_put_contents($katalog . '/config/konfiguracja.php', '<?php return ' . var_export($w, true) . ';');
+    $post = function () use ($katalog): string {
+        $d = [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
+        $p = proc_open([PHP_BINARY, __DIR__ . '/../public/kontakt-wyslij.php'], $d, $rury, null, ['KD_KORZEN' => $katalog, 'REQUEST_METHOD' => 'POST',
+            'CONTENT_TYPE' => 'application/x-www-form-urlencoded', 'HTTP_ORIGIN' => 'https://strona-produkcyjna.pl', 'REMOTE_ADDR' => '203.0.113.10',
+            'SystemRoot' => (string) getenv('SystemRoot')]);
+        fclose($rury[0]);
+        $o = (string) stream_get_contents($rury[1]);
+        $b = (string) stream_get_contents($rury[2]);
+        proc_close($p);
+        prawda(!str_contains($o . $b, $katalog), 'ścieżka w odpowiedzi');
+        return trim($o);
+    };
+    rowne('{"ok":false,"blad":"awaria"}', $post(), 'przed inicjalizacją');
+    prawda(!file_exists($w['baza']), 'baza nie powstała');
+    Magazyn::inicjuj($w['baza'], false, time());
+    gc_collect_cycles();
+    prawda(@unlink($w['baza']), 'utrata bazy');
+    rowne('{"ok":false,"blad":"awaria"}', $post(), 'po utracie');
+    prawda(!file_exists($w['baza']), 'baza nie odtworzona automatycznie');
+    prawda(str_contains(dziennikTekst($katalog . '/prywatne'), 'magazyn_utracony'));
 });
