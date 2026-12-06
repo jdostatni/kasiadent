@@ -40,15 +40,24 @@ async function stos(nazwa) {
 }
 
 const DANE = { imie: "Jan Testowy", email: "jan.testowy@example.invalid", telefon: "+48 123 456 789", wiadomosc: "Dzień dobry, to jest wiadomość próbna (dane fikcyjne).\nDruga linia." };
+const SRODOWISKO = { powtorzenia: 0 };   /* ponowne wczytania strony z powodu jednowątkowego php -S (Windows), raportowane osobno */
 async function otworz(b, S, opcje, moduł = true) {
-  const k = await b.newContext(opcje), p = await k.newPage();
-  const diag = { obce: [], posty: [], konsola: [], zadania: [] };
-  p.on("console", m => { if (m.type() === "error" || m.type() === "warning") diag.konsola.push(m.type() + ": " + m.text()); });
-  p.on("pageerror", e => diag.konsola.push("pageerror: " + e.message));
-  p.on("request", r => { const u = new URL(r.url()); if (u.hostname !== "127.0.0.1" && !r.url().startsWith("data:")) diag.obce.push(r.url()); if (r.method() !== "GET") diag.posty.push({ url: r.url(), met: r.method(), typ: r.headers()["content-type"], cialo: r.postData() }); if (u.pathname.startsWith("/kontakt-")) diag.zadania.push(r.method() + " " + u.pathname + u.search); });
-  if (!moduł) await p.route("**/kontakt-wysylka.js", r => r.abort());
-  await p.goto(S.base + STRONA, { waitUntil: "networkidle" });
-  return { k, p, diag };
+  for (let proba = 1; ; proba++) {
+    const k = await b.newContext(opcje), p = await k.newPage();
+    const diag = { obce: [], posty: [], konsola: [], zadania: [], zerwane: [] };
+    p.on("console", m => { if (m.type() === "error" || m.type() === "warning") diag.konsola.push(m.type() + ": " + m.text()); });
+    p.on("pageerror", e => diag.konsola.push("pageerror: " + e.message));
+    p.on("request", r => { const u = new URL(r.url()); if (u.hostname !== "127.0.0.1" && !r.url().startsWith("data:")) diag.obce.push(r.url()); if (r.method() !== "GET") diag.posty.push({ url: r.url(), met: r.method(), typ: r.headers()["content-type"], cialo: r.postData() }); if (u.pathname.startsWith("/kontakt-")) diag.zadania.push(r.method() + " " + u.pathname + u.search); });
+    /* zerwane połączenie do pliku statycznego (nie do backendu i nie celowo zablokowany moduł) = awaria serwera testowego, nie aplikacji */
+    p.on("requestfailed", r => { const u = new URL(r.url()); if (!u.pathname.startsWith("/kontakt-") && /RESET|EMPTY_RESPONSE|CONNECTION_(CLOSED|ABORTED)/.test(r.failure()?.errorText || "")) diag.zerwane.push(u.pathname); });
+    if (!moduł) await p.route("**/kontakt-wysylka.js", r => r.abort());
+    await p.goto(S.base + STRONA, { waitUntil: "networkidle" });
+    /* wymuszenie załadowania wszystkich czcionek – bez tego zrzut bywa wykonany czcionką zastępczą */
+    const czcionki = await p.evaluate(() => Promise.all([...document.fonts].map(f => f.load().catch(() => null))).then(() => [...document.fonts].every(f => f.status === "loaded")));
+    if ((diag.zerwane.length === 0 && czcionki) || proba >= 4) return { k, p, diag };
+    SRODOWISKO.powtorzenia++;
+    await k.close();
+  }
 }
 async function wypelnij(p, dane = DANE) { for (const n of Object.keys(dane)) await p.fill("#kf-" + n, dane[n]); }
 const status = p => p.evaluate(() => ({ tekst: document.querySelector(".kf-status").textContent.trim(), klasa: document.querySelector(".kf-status").className, przycisk: document.querySelector(".kf-wyslij").textContent.trim(), wyl: document.querySelector(".kf-wyslij").disabled,
@@ -143,6 +152,9 @@ async function wyslij(p) { await p.evaluate(() => document.querySelector(".kf-wy
     const migawka = async moduł => {          /* zrzut samego formularza + struktura DOM; zrzut całej strony zawiera animowane tło (niepowtarzalne) */
       const q = await otworz(b, S, { viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }, moduł);
       await q.p.addStyleTag({ content: "*{animation:none!important;transition:none!important;caret-color:transparent!important}" });
+      /* wymuszenie załadowania WSZYSTKICH zadeklarowanych czcionek – sam document.fonts.ready bywał spełniony przed użyciem
+         czcionki (zrzut czcionką zastępczą, wyścig ładowania) */
+      await q.p.evaluate(() => Promise.all([...document.fonts].map(f => f.load().catch(() => null))).then(() => document.fonts.ready));
       await czekaj(1500);
       const el = q.p.locator("form[data-kontakt-formularz]");
       await el.scrollIntoViewIfNeeded();
@@ -171,6 +183,7 @@ async function wyslij(p) { await p.evaluate(() => document.querySelector(".kf-wy
     await b.close();
   }
   const zle = wyniki.filter(w => !w[1]);
-  console.log("\nZaliczone: " + (wyniki.length - zle.length) + ", niezaliczone: " + zle.length + "  (wynik: " + WYNIK + ")");
+  console.log("\nZaliczone: " + (wyniki.length - zle.length) + ", niezaliczone: " + zle.length + "  (wynik: " + WYNIK + ")" +
+    (SRODOWISKO.powtorzenia ? "  [ponowne wczytania strony z powodu serwera testowego php -S: " + SRODOWISKO.powtorzenia + "]" : ""));
   process.exit(zle.length ? 1 : 0);
 })();
