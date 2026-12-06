@@ -1,0 +1,23 @@
+{
+    "name": "kasiadent/formularz-kontaktowy",
+    "description": "Backend formularza kontaktowego dr KASIA DENT (P3.4) – PHP 8.3, PHPMailer, SQLite",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.3",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "ext-pdo_sqlite": "*",
+        "phpmailer/phpmailer": "7.4.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "KasiaDent\\Kontakt\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true,
+        "preferred-install": "dist"
+    }
+}
