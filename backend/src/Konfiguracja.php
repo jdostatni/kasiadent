@@ -10,38 +10,40 @@ namespace KasiaDent\Kontakt;
  */
 final class Konfiguracja
 {
-    /** Parametry ZATWIERDZONE przez właściciela (D-118, D-263, D-270, D-278). */
+    /** Parametry ZATWIERDZONE przez właściciela: D-118, D-263, D-270 (limity wysyłek) oraz D-280 (17 parametrów zabezpieczeń). */
     public const ZATWIERDZONE = [
         'min_czas_wypelnienia_s' => 3,          // D-263
         'wysylki_ip_60min' => 3,                // D-263
         'wysylki_ip_24h' => 5,                  // D-263
         'wysylki_globalnie_24h' => 100,         // D-263
         'wiadomosc_max_znakow' => 2000,         // D-118
+        'max_rozmiar_zadania_b' => 32768,       // D-280
+        'zadania_ip_10min' => 20,               // D-280
+        'zadania_ip_24h' => 60,                 // D-280
+        'niepoprawne_ip_60min' => 10,           // D-280
+        'presja_zadan_na_min' => 120,           // D-280
+        'tryb_obnizony_s' => 300,               // D-280
+        'tryb_obnizony_zadania_ip_10min' => 3,  // D-280
+        'tryb_obnizony_przerwa_s' => 300,       // D-280 (po trybie obniżonym obowiązkowa przerwa przed ponownym włączeniem)
+        'bez_origin_wspolczynnik' => 0.5,       // D-280
+        'znacznik_max_wiek_s' => 7200,          // D-280
+        'ipv6_prefiks' => 64,                   // D-280
+        'imie_max_znakow' => 100,               // D-280
+        'email_max_znakow' => 254,              // D-280
+        'telefon_max_znakow' => 40,             // D-280
+        'logi_retencja_dni' => 30,              // D-280 (ustawienie projektowe; weryfikacja prawna – warunek produkcji)
+        'cron_max_cisza_s' => 180,              // D-280 WARUNKOWO: wymaga potwierdzenia crona co minutę na Hostido
+        'cron_start_tolerancja_s' => 300,       // D-280 WARUNKOWO: jw.
     ];
 
+    /** Zatwierdzone warunkowo (D-280): ważność zależy od potwierdzenia crona co minutę na Hostido. */
+    public const WARUNKOWE = ['cron_max_cisza_s', 'cron_start_tolerancja_s'];
+
     /**
-     * Parametry NIEZATWIERDZONE – wyłącznie konfigurowalne PROPOZYCJE (D-274, D-279: progi do akceptacji).
-     * Nie są ustawieniami produkcyjnymi ani decyzjami właściciela.
+     * Parametry NIEZATWIERDZONE – wyłącznie konfigurowalne propozycje; obecnie brak (wszystkie progi zatwierdza D-280).
+     * Mechanizm pozostaje: nowy próg dodany tutaj nie uruchomi produkcji bez jawnej wartości w konfiguracji.
      */
-    public const PROPOZYCJE = [
-        'max_rozmiar_zadania_b' => 16384,
-        'zadania_ip_10min' => 20,
-        'zadania_ip_24h' => 60,
-        'niepoprawne_ip_60min' => 10,
-        'presja_zadan_na_min' => 120,
-        'tryb_obnizony_s' => 300,
-        'tryb_obnizony_zadania_ip_10min' => 3,
-        'bez_origin_wspolczynnik' => 0.5,
-        'znacznik_max_wiek_s' => 7200,
-        'ipv6_prefiks' => 64,
-        'imie_max_znakow' => 100,
-        'email_max_znakow' => 254,
-        'telefon_max_znakow' => 40,
-        'logi_retencja_dni' => 30,
-        'tryb_obnizony_przerwa_s' => 300,       // po wygaśnięciu trybu obniżonego nie można go włączyć ponownie przez ten czas
-        'cron_max_cisza_s' => 180,              // dłuższa cisza crona czyszczenia = fail closed (gdy kontrola włączona)
-        'cron_start_tolerancja_s' => 300,       // czas od pierwszego żądania, w którym brak crona jest jeszcze tolerowany
-    ];
+    public const PROPOZYCJE = [];
 
     /** Dopuszczalne zakresy [min, max] wszystkich progów (walidacja także dla wartości zatwierdzonych). */
     private const ZAKRESY = [
@@ -112,7 +114,7 @@ final class Konfiguracja
     /**
      * @param \Closure(string):bool|null $czyRozszerzenie podmiana extension_loaded (testy)
      */
-    public static function z(array $w, ?\Closure $czyRozszerzenie = null): self
+    public static function z(array $w, ?\Closure $czyRozszerzenie = null, ?array $propozycje = null): self
     {
         $czyRozszerzenie ??= static fn (string $r): bool => extension_loaded($r);
         foreach (self::ROZSZERZENIA as $r) {
@@ -211,7 +213,8 @@ final class Konfiguracja
             }
         }
 
-        $domyslne = self::ZATWIERDZONE + self::PROPOZYCJE;
+        $propozycje ??= self::PROPOZYCJE;
+        $domyslne = self::ZATWIERDZONE + $propozycje;
         $podane = $w['limity'] ?? [];
         if (!is_array($podane)) {
             throw new \InvalidArgumentException('limity');
@@ -224,12 +227,12 @@ final class Konfiguracja
             $limity[$k] = $v;
         }
         foreach ($limity as $k => $v) {
-            self::sprawdzLimit($k, $v);
+            self::sprawdzLimit($k, $v, $domyslne);
         }
         if ($prod) {
             // Produkcja nie uruchomi się z niezatwierdzonymi domyślnymi progami: każdą propozycję należy ustawić jawnie
-            // (po akceptacji właściciela); wartości zatwierdzone (D-118, D-263) nie mogą być nadpisane.
-            foreach (array_keys(self::PROPOZYCJE) as $k) {
+            // (po akceptacji właściciela); wartości zatwierdzone (D-118, D-263, D-280) nie mogą być nadpisane.
+            foreach (array_keys($propozycje) as $k) {
                 if (!array_key_exists($k, $podane)) {
                     throw new \InvalidArgumentException('limity.brak_jawnej_wartosci.' . $k);
                 }
@@ -262,16 +265,22 @@ final class Konfiguracja
         return $this->srodowisko === 'test';
     }
 
+    /** Dopuszczalne zakresy [min, max] progów. */
+    public static function zakresy(): array
+    {
+        return self::ZAKRESY;
+    }
+
     /** @return list<string> nazwy parametrów niezatwierdzonych (propozycji) */
     public static function niezatwierdzone(): array
     {
         return array_keys(self::PROPOZYCJE);
     }
 
-    private static function sprawdzLimit(string $k, mixed $v): void
+    private static function sprawdzLimit(string $k, mixed $v, array $domyslne): void
     {
-        [$min, $max] = self::ZAKRESY[$k];
-        $typOk = is_float(self::ZATWIERDZONE[$k] ?? self::PROPOZYCJE[$k]) ? (is_int($v) || is_float($v)) : is_int($v);
+        [$min, $max] = self::ZAKRESY[$k] ?? [PHP_INT_MIN, PHP_INT_MAX];
+        $typOk = is_float($domyslne[$k]) ? (is_int($v) || is_float($v)) : is_int($v);
         if (!$typOk || $v < $min || $v > $max) {
             throw new \InvalidArgumentException('limity.' . $k);
         }

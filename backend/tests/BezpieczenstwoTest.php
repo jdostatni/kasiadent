@@ -25,7 +25,7 @@ function tablicaProdukcyjna(string $katalog): array
         'katalogi_publiczne' => [$katalog . '/public_html'],
         'dozwolone_hosty' => ['strona-produkcyjna.pl'],
         'smtp' => ['host' => 'smtp.dostawca.pl', 'port' => 587, 'secure' => 'tls', 'uzytkownik' => 'u', 'haslo' => 'h', 'od' => 'a@example.invalid', 'do' => 'b@example.invalid'],
-        'limity' => Konfiguracja::PROPOZYCJE,
+        'limity' => [],             // wszystkie progi zatwierdzone w D-280 (wartości domyślne)
     ];
 }
 
@@ -47,29 +47,56 @@ test('konfiguracja: produkcja z jawnie ustawionymi progami jest przyjęta', func
     rowne(true, $k->limity['cron_wymagany']);
 });
 
-test('konfiguracja: produkcja nie startuje z niezatwierdzonymi domyślnymi progami', function () {
-    $w = tablicaProdukcyjna(katalogTmp());
-    foreach (Konfiguracja::niezatwierdzone() as $klucz) {
-        $z = $w;
-        unset($z['limity'][$klucz]);
-        odrzuca($z, 'limity.brak_jawnej_wartosci.' . $klucz);
+test('konfiguracja: produkcja z wartościami domyślnymi używa tylko zatwierdzonych progów (D-280)', function () {
+    $k = Konfiguracja::z(tablicaProdukcyjna(katalogTmp()));
+    rowne(32768, $k->limity['max_rozmiar_zadania_b']);
+    rowne([], Konfiguracja::niezatwierdzone(), 'brak parametrów niezatwierdzonych');
+    // D-280: dokładnie 17 zatwierdzonych parametrów zabezpieczeń + pięć wcześniejszych (D-118, D-263)
+    $d280 = ['max_rozmiar_zadania_b' => 32768, 'zadania_ip_10min' => 20, 'zadania_ip_24h' => 60, 'niepoprawne_ip_60min' => 10, 'presja_zadan_na_min' => 120,
+        'tryb_obnizony_s' => 300, 'tryb_obnizony_zadania_ip_10min' => 3, 'tryb_obnizony_przerwa_s' => 300, 'bez_origin_wspolczynnik' => 0.5,
+        'znacznik_max_wiek_s' => 7200, 'ipv6_prefiks' => 64, 'imie_max_znakow' => 100, 'email_max_znakow' => 254, 'telefon_max_znakow' => 40,
+        'logi_retencja_dni' => 30, 'cron_max_cisza_s' => 180, 'cron_start_tolerancja_s' => 300];
+    rowne(17, count($d280));
+    foreach ($d280 as $klucz => $wartosc) {
+        rowne($wartosc, Konfiguracja::ZATWIERDZONE[$klucz], $klucz);
     }
-    $z = $w;
-    unset($z['limity']);
-    odrzuca($z, 'limity.brak_jawnej_wartosci');
+    rowne(['min_czas_wypelnienia_s' => 3, 'wysylki_ip_60min' => 3, 'wysylki_ip_24h' => 5, 'wysylki_globalnie_24h' => 100, 'wiadomosc_max_znakow' => 2000] + $d280, Konfiguracja::ZATWIERDZONE);
+    rowne(['cron_max_cisza_s', 'cron_start_tolerancja_s'], Konfiguracja::WARUNKOWE);
 });
 
-test('konfiguracja: produkcja nie pozwala zmienić wartości zatwierdzonych (D-118, D-263); test pozwala', function () {
+test('konfiguracja: mechanizm propozycji – nowy niezatwierdzony próg wymaga jawnej wartości w produkcji', function () {
     $w = tablicaProdukcyjna(katalogTmp());
+    odrzucaZPropozycja($w, ['nowy_prog' => 5], 'limity.brak_jawnej_wartosci.nowy_prog');
+    $z = $w;
+    $z['limity']['nowy_prog'] = 7;
+    rowne(7, Konfiguracja::z($z, null, ['nowy_prog' => 5])->limity['nowy_prog']);
+});
+
+function odrzucaZPropozycja(array $w, array $propozycje, string $fragment): void
+{
+    try {
+        Konfiguracja::z($w, null, $propozycje);
+    } catch (\Throwable $e) {
+        prawda(str_contains($e->getMessage(), $fragment), $e->getMessage());
+        return;
+    }
+    throw new \AssertionError('przyjęto: ' . $fragment);
+}
+
+test('konfiguracja: produkcja nie pozwala zmienić żadnej wartości zatwierdzonej (D-118, D-263, D-280); test pozwala', function () {
+    $w = tablicaProdukcyjna(katalogTmp());
+    $zakresy = Konfiguracja::zakresy();
     foreach (Konfiguracja::ZATWIERDZONE as $klucz => $wartosc) {
         $z = $w;
         $z['limity'][$klucz] = $wartosc;           // taka sama wartość jest dozwolona
         Konfiguracja::z($z);
-        $z['limity'][$klucz] = $wartosc + 1;
+        [$min] = $zakresy[$klucz];
+        $inna = is_float($wartosc) ? 0.25 : ($wartosc - 1 >= $min ? $wartosc - 1 : $wartosc + 1);
+        $z['limity'][$klucz] = $inna;
         odrzuca($z, 'limity.zatwierdzona_wartosc_zmieniona.' . $klucz);
     }
     $k = konfig(['limity' => ['wysylki_ip_60min' => 2]]);
-    rowne(2, $k->limity['wysylki_ip_60min']);
+    rowne(2, $k->limity['wysylki_ip_60min'], 'w teście wartości można nadpisywać (tylko lokalne testy)');
 });
 
 test('konfiguracja: zakresy, typy i spójność progów', function () {
@@ -486,23 +513,74 @@ test('Content-Type: akceptowany tylko application/x-www-form-urlencoded (wielko�
     }
 });
 
-test('rozmiar żądania: granica 16384 B, deklarowana długość i brak długości', function () {
+test('rozmiar żądania: granica 32768 B, deklarowana długość i brak długości', function () {
     [$e, , $z, $k] = srodowisko(['limity' => ['zadania_ip_10min' => 1000, 'zadania_ip_24h' => 10000, 'niepoprawne_ip_60min' => 1000, 'presja_zadan_na_min' => 100000]]);
     $p = poprawnePola($k, $z->t);
     $cialo = http_build_query($p);
-    $wypelnione = $cialo . '&x=' . str_repeat('a', 16384 - strlen($cialo) - 3);
-    rowne(16384, strlen($wypelnione));
-    prawda($e->obsluz(zadanie($p, ['cialo' => $wypelnione]))->status !== 413, 'dokładnie 16384 B');
-    rowne(413, $e->obsluz(zadanie($p, ['cialo' => $wypelnione . 'a']))->status, '16385 B');
-    rowne(413, $e->obsluz(zadanie($p, ['cialo' => 'a', 'dlugosc' => 16385]))->status, 'deklarowana > limit przy małym ciele');
+    $wypelnione = $cialo . '&x=' . str_repeat('a', 32768 - strlen($cialo) - 3);
+    rowne(32768, strlen($wypelnione));
+    rowne(200, $e->obsluz(zadanie($p, ['cialo' => $wypelnione]))->status, 'dokładnie 32768 B jest przyjęte (poprawne żądanie z dopełnieniem)');
+    rowne(413, $e->obsluz(zadanie($p, ['cialo' => $wypelnione . 'a']))->status, '32769 B');
+    rowne(413, $e->obsluz(zadanie($p, ['cialo' => 'a', 'dlugosc' => 32769]))->status, 'deklarowana > limit przy małym ciele');
+    prawda($e->obsluz(zadanie($p, ['cialo' => $wypelnione, 'dlugosc' => 32768]))->status !== 413, 'deklarowana = limit');
     prawda($e->obsluz(zadanie($p, ['dlugosc' => null]))->status !== 413, 'brak Content-Length, małe ciało');
-    rowne(413, $e->obsluz(zadanie($p, ['cialo' => str_repeat('a', 20000), 'dlugosc' => null]))->status, 'brak Content-Length, duże ciało');
+    rowne(413, $e->obsluz(zadanie($p, ['cialo' => str_repeat('a', 40000), 'dlugosc' => null]))->status, 'brak Content-Length, duże ciało');
+    prawda($e->obsluz(zadanie($p, ['cialo' => str_repeat('a', 16385)]))->status !== 413, 'dawny limit 16 KB nie obowiązuje');
+});
+
+/** Pola formularza ze znakami 4-bajtowymi (emoji = 12 znaków po zakodowaniu procentowym). */
+function polaEmoji(\KasiaDent\Kontakt\Konfiguracja $k, int $teraz, int $wiadomosc, int $imie = 5): array
+{
+    return poprawnePola($k, $teraz, 10, ['imie' => str_repeat("\u{1F600}", $imie), 'wiadomosc' => str_repeat("\u{1F600}", $wiadomosc)]);
+}
+
+test('Unicode: 2000 znaków 4-bajtowych (ok. 24 KB po zakodowaniu) przechodzi, 2001 jest odrzucone jako „limit”', function () {
+    [$e, $t, $z, $k] = srodowisko(['limity' => ['zadania_ip_10min' => 1000, 'zadania_ip_24h' => 10000, 'niepoprawne_ip_60min' => 1000, 'presja_zadan_na_min' => 100000]]);
+    $p = polaEmoji($k, $z->t, 2000);
+    $rozmiar = strlen(http_build_query($p));
+    prawda($rozmiar > 16384 && $rozmiar < 32768, "rozmiar $rozmiar B mieści się w nowym limicie (a nie w dawnym)");
+    $r = $e->obsluz(zadanie($p));
+    rowne(200, $r->status, $r->json());
+    rowne(1, count($t->wyslane));
+    prawda(str_contains($t->wyslane[0]['tresc'], str_repeat("\u{1F600}", 2000)), 'treść dotarła w całości, bez obcinania');
+    $r = $e->obsluz(zadanie(polaEmoji($k, $z->t, 2001)));
+    rowne(422, $r->status);
+    rowne(['wiadomosc' => 'limit'], $r->dane['pola']);
+});
+
+test('Unicode: najgorszy legalny przypadek (wszystkie pola na maksimum, znaki 4-bajtowe) mieści się w limicie z zapasem', function () {
+    [$e, $t, $z, $k] = srodowisko();
+    $p = poprawnePola($k, $z->t, 10, [
+        'imie' => str_repeat("\u{1F600}", 100),
+        'email' => str_repeat('a', 64) . '@' . str_repeat('b', 63) . '.' . str_repeat('c', 63) . '.' . str_repeat('d', 57) . '.com',   // 254 znaki
+        'telefon' => '+48' . str_repeat(' ', 28) . '123456789',                                                                   // 40 znaków
+        'wiadomosc' => str_repeat("\u{1F600}", 2000),
+    ]);
+    $rozmiar = strlen(http_build_query($p));
+    prawda($rozmiar < 32768 - 4000, "rozmiar $rozmiar B – zapas co najmniej 4 KB");
+    rowne(200, $e->obsluz(zadanie($p))->status);
+    rowne(1, count($t->wyslane));
+});
+
+test('Unicode: polskie znaki i znaki niewidoczne przechodzą; nieprawidłowy UTF-8 odrzucony; limit w punktach kodowych', function () {
+    [$e, $t, $z, $k] = srodowisko(['limity' => ['zadania_ip_10min' => 1000, 'zadania_ip_24h' => 10000, 'niepoprawne_ip_60min' => 1000, 'presja_zadan_na_min' => 100000, 'wysylki_ip_60min' => 5]]);
+    $p = poprawnePola($k, $z->t, 10, ['imie' => 'Zażółć Gęślą Jaźń', 'wiadomosc' => str_repeat('ąęłńóśźż', 250)]);
+    rowne(200, $e->obsluz(zadanie($p))->status, '2000 polskich znaków');
+    $r = $e->obsluz(zadanie(poprawnePola($k, $z->t, 10, ['wiadomosc' => str_repeat('ą', 2001)])));
+    rowne(['wiadomosc' => 'limit'], $r->dane['pola']);
+    $zly = str_replace('wiadomosc=x', 'wiadomosc=%C3%28', http_build_query(poprawnePola($k, $z->t, 10, ['wiadomosc' => 'x'])));
+    $r = $e->obsluz(zadanie([], ['cialo' => $zly]));
+    rowne(422, $r->status);
+    rowne(['wiadomosc' => 'format'], $r->dane['pola']);
+    $r = $e->obsluz(zadanie(poprawnePola($k, $z->t, 10, ['imie' => "Jan\u{200B}Kowalski", 'wiadomosc' => "שלום \u{202E} test"])));
+    rowne(200, $r->status);
+    prawda(!str_contains($t->wyslane[count($t->wyslane) - 1]['temat'], 'Jan'), 'temat bez danych osobowych');
 });
 
 test('rozmiar żądania: odrzucenie przed zapisem w bazie (413 / 415 nie tworzą wpisów)', function () {
     [$e, , $z, $k] = srodowisko();
     $p = poprawnePola($k, $z->t);
-    $e->obsluz(zadanie($p, ['cialo' => str_repeat('a', 20000)]));
+    $e->obsluz(zadanie($p, ['cialo' => str_repeat('a', 40000)]));
     $e->obsluz(zadanie($p, ['typ' => 'application/json']));
     $e->obsluz(zadanie($p, ['metoda' => 'PUT']));
     $e->obsluz(zadanie($p, ['origin' => 'https://zly.example']));

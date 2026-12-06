@@ -40,7 +40,7 @@ test('endpoint: 405 dla GET, 415 dla multipart i JSON, 413 dla zbyt dużego cia�
     rowne(415, $e->obsluz(zadanie($p, ['typ' => 'multipart/form-data; boundary=x']))->status);
     rowne(415, $e->obsluz(zadanie($p, ['typ' => 'application/json']))->status);
     rowne(415, $e->obsluz(zadanie($p, ['typ' => '']))->status);
-    rowne(413, $e->obsluz(zadanie($p, ['cialo' => str_repeat('a', 16385), 'dlugosc' => 16385]))->status);
+    rowne(413, $e->obsluz(zadanie($p, ['cialo' => str_repeat('a', 32769), 'dlugosc' => 32769]))->status);
     rowne(413, $e->obsluz(zadanie($p, ['dlugosc' => 99999999]))->status, 'deklarowana długość');
     rowne(0, count($t->wyslane));
 });

@@ -21,7 +21,7 @@ Na serwerze katalogi `src/`, `bin/`, `config/`, `vendor/` oraz baza i dziennik m
 2. `tajne_klucze`: base64 z co najmniej 32 losowych bajtów (np. `base64_encode(random_bytes(48))`); pierwszy klucz bieżący, kolejne to poprzednie (rotacja; okno nakładania ≤ 24 h). Klucza wzorcowego z przykładu konfiguracja nie przyjmie.
 3. `srodowisko`: `test` albo `produkcja`. W środowisku testowym pierwszy wiersz wiadomości i temat mają oznaczenie `[TEST]` (D-277); `secure: none` jest dozwolone wyłącznie tam (atrapa SMTP). Produkcja wymaga szyfrowanego, uwierzytelnionego SMTP.
 4. Hasła i klucze nigdy nie trafiają do repozytorium.
-5. **Produkcja nie uruchomi się** (wyjątek przy wczytaniu konfiguracji → 503), jeśli: nie ustawiono jawnie każdej propozycji z listy niżej; zmieniono wartość zatwierdzoną; brak `katalogi_publiczne`; baza, dziennik lub plik konfiguracji leży w katalogu publicznym (lub ścieżka jest względna / zawiera `..`); plik konfiguracji jest czytelny dla „innych” (POSIX); brakuje rozszerzenia `mbstring`, `openssl` lub `pdo_sqlite` albo PHP < 8.3; SMTP jest bez szyfrowania, bez uwierzytelnienia lub wskazuje localhost; host dozwolony to localhost / adres IP / `.example`; `cron_wymagany` wyłączony. Progi są sprawdzane pod kątem zakresów, typów i spójności (np. 3/60 min ≤ 5/24 h ≤ globalnie).
+5. **Produkcja nie uruchomi się** (wyjątek przy wczytaniu konfiguracji → 503), jeśli: zmieniono którąkolwiek wartość zatwierdzoną (D-118, D-263, D-280) albo ustawiono nowy, niezatwierdzony próg bez jawnej wartości (obecnie brak niezatwierdzonych progów); brak `katalogi_publiczne`; baza, dziennik lub plik konfiguracji leży w katalogu publicznym (lub ścieżka jest względna / zawiera `..`); plik konfiguracji jest czytelny dla „innych” (POSIX); brakuje rozszerzenia `mbstring`, `openssl` lub `pdo_sqlite` albo PHP < 8.3; SMTP jest bez szyfrowania, bez uwierzytelnienia lub wskazuje localhost; host dozwolony to localhost / adres IP / `.example`; `cron_wymagany` wyłączony. Progi są sprawdzane pod kątem zakresów, typów i spójności (np. 3/60 min ≤ 5/24 h ≤ globalnie).
 
 ## Kontrakt dla przyszłego modułu JS (jeszcze niezbudowany)
 
@@ -41,11 +41,13 @@ Okna są ruchome i pełne: liczone są zdarzenia z `ts > teraz − okno`; usuwan
 
 Czyszczenie: cron **co minutę** (`* * * * * php /ścieżka/bin/czyszczenie.php`) oraz dodatkowo przy każdym żądaniu. Projektowa retencja operacyjna ≤ 24 h + 90 s. **Przy długotrwałej awarii crona (i braku ruchu) rozwiązanie nie gwarantuje usunięcia danych w tym czasie.** `php bin/czyszczenie.php --status` wypisuje liczby do przeglądu miesięcznego (D-262).
 
-### Parametry zatwierdzone (D-118, D-263)
-3 s minimalny czas wypełnienia; 3 wysyłki / 60 min i 5 / 24 h na IP (HMAC, IPv6 – prefiks); 100 wysyłek / 24 h globalnie; wiadomość ≤ 2000 znaków.
+### Parametry zatwierdzone
+- **D-118, D-263, D-270 (bez zmian):** 3 s minimalny czas wypełnienia; 3 wysyłki / 60 min i 5 / 24 h na IP (HMAC; IPv6 – prefiks); **100 wysyłek / 24 h globalnie**; wiadomość ≤ 2000 znaków.
+- **D-280 (17 parametrów, ustawienia projektowe):** `max_rozmiar_zadania_b` 32768; `zadania_ip_10min` 20; `zadania_ip_24h` 60; `niepoprawne_ip_60min` 10; `presja_zadan_na_min` 120; `tryb_obnizony_s` 300; `tryb_obnizony_zadania_ip_10min` 3; `tryb_obnizony_przerwa_s` 300; `bez_origin_wspolczynnik` 0,5; `znacznik_max_wiek_s` 7200; `ipv6_prefiks` 64; `imie_max_znakow` 100; `email_max_znakow` 254; `telefon_max_znakow` 40; `logi_retencja_dni` 30 (weryfikacja prawna – warunek produkcji); `cron_max_cisza_s` 180 i `cron_start_tolerancja_s` 300 (**warunkowo** – wymagają potwierdzenia crona co minutę na Hostido; `Konfiguracja::WARUNKOWE`).
+- Parametry niezatwierdzone: brak (`Konfiguracja::PROPOZYCJE` jest pusta; mechanizm jawnej wartości w produkcji pozostaje dla przyszłych progów).
+- Limit żądania 32768 B wynika z kodowania procentowego: 2000 znaków 4-bajtowych (emoji) to ok. 24 KB; najgorszy legalny przypadek (wszystkie pola na maksimum) to ok. 25 KB, czyli z zapasem poniżej limitu (testy).
 
-### Parametry NIEZATWIERDZONE – konfigurowalne propozycje (nie są decyzją właściciela ani ustawieniem produkcyjnym)
-`max_rozmiar_zadania_b` 16384; `zadania_ip_10min` 20; `zadania_ip_24h` 60; `niepoprawne_ip_60min` 10; `presja_zadan_na_min` 120; `tryb_obnizony_s` 300; `tryb_obnizony_zadania_ip_10min` 3; `bez_origin_wspolczynnik` 0,5; `znacznik_max_wiek_s` 7200; `ipv6_prefiks` 64; `imie_max_znakow` 100; `email_max_znakow` 254; `telefon_max_znakow` 40; `logi_retencja_dni` 30; `tryb_obnizony_przerwa_s` 300; `cron_max_cisza_s` 180; `cron_start_tolerancja_s` 300. Dodatkowo: tryb SQLite (`journal_mode=DELETE`, `secure_delete`, `synchronous=FULL`), format dziennika.
+**Zatwierdzone parametry ≠ zgoda na uruchomienie produkcyjne.** Warunki wdrożenia (niżej) pozostają otwarte.
 
 ## Testy
 
@@ -58,4 +60,4 @@ Testy używają fikcyjnych danych, atrapy transportu oraz lokalnej atrapy SMTP n
 
 ## Warunki przed wdrożeniem produkcyjnym (nierozstrzygnięte)
 
-Wersja PHP dla WWW na Hostido i `pdo_sqlite`; lokalny system plików i katalog poza publicznym; możliwość crona co minutę; uprawnienia plików; logi dostępu i kopie zapasowe Hostido; weryfikacja prawna retencji; RODO, Gmail, dane medyczne, umowy powierzenia, transfery poza EOG; konfiguracja poczty/DNS (niewykonana); akceptacja progów z listy propozycji; akceptacja wyglądu prototypu i moduł JS; przegląd licencji PHPMailer.
+Wersja PHP dla WWW na Hostido i `pdo_sqlite`; lokalny system plików i katalog poza publicznym; możliwość crona co minutę; uprawnienia plików; logi dostępu i kopie zapasowe Hostido; weryfikacja prawna retencji (w tym logów 30 dni); potwierdzenie crona co minutę (warunek zatwierdzenia `cron_max_cisza_s` i `cron_start_tolerancja_s`, D-280); otwarte ryzyko wyczerpania globalnego limitu 100 wysyłek / 24 h przez rozproszonych nadawców; RODO, Gmail, dane medyczne, umowy powierzenia, transfery poza EOG; konfiguracja poczty/DNS (niewykonana); akceptacja wyglądu prototypu i moduł JS; przegląd licencji PHPMailer.

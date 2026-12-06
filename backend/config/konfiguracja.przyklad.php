@@ -39,26 +39,11 @@ return [
         'limit_czasu' => 10,
     ],
 
-    // Progi. W środowisku 'test' wystarczą wartości domyślne (src/Konfiguracja.php). W środowisku 'produkcja' backend NIE
-    // uruchomi się, dopóki każda propozycja niżej nie zostanie ustawiona JAWNIE (po akceptacji właściciela), a wartości
-    // zatwierdzone (D-118, D-263) nie mogą być nadpisane. Poniższe liczby to PROPOZYCJE (nie decyzje właściciela).
+    // Progi: wszystkie zatwierdzone (D-118, D-263, D-270, D-280) i mają wartości domyślne w src/Konfiguracja.php – zwykle
+    // nie trzeba nic ustawiać. W produkcji wartości zatwierdzonych NIE wolno nadpisać (konfiguracja zostanie odrzucona).
+    // W środowisku 'test' nadpisania są dozwolone wyłącznie do lokalnych testów. Zatwierdzenie progów nie jest zgodą na
+    // uruchomienie produkcyjne (RODO, Gmail, retencja, SMTP, Hostido – README, warunki przed wdrożeniem).
     'limity' => [
-        // 'max_rozmiar_zadania_b' => 16384,
-        // 'zadania_ip_10min' => 20,
-        // 'zadania_ip_24h' => 60,
-        // 'niepoprawne_ip_60min' => 10,
-        // 'presja_zadan_na_min' => 120,
-        // 'tryb_obnizony_s' => 300,
-        // 'tryb_obnizony_zadania_ip_10min' => 3,
-        // 'tryb_obnizony_przerwa_s' => 300,
-        // 'bez_origin_wspolczynnik' => 0.5,
-        // 'znacznik_max_wiek_s' => 7200,
-        // 'ipv6_prefiks' => 64,
-        // 'imie_max_znakow' => 100,
-        // 'email_max_znakow' => 254,
-        // 'telefon_max_znakow' => 40,
-        // 'logi_retencja_dni' => 30,
-        // 'cron_max_cisza_s' => 180,
-        // 'cron_start_tolerancja_s' => 300,
+        // przykład (tylko test): 'wysylki_ip_60min' => 2,
     ],
 ];
