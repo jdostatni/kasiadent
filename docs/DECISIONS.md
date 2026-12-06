@@ -2346,3 +2346,35 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Zgoda właściciela na merge obu PR.
 - **Źródło:** rozmowa właściciela z 2026-12-06
 - **Status:** Zatwierdzona
+
+### D-288 – Zatwierdzenie wyglądu formularza kontaktowego P3 (desktop i mobile, wszystkie stany)
+- **Data:** 2026-12-06
+- **Obszar:** wygląd / funkcjonalność / formularz
+- **Opis:** (1) Zatwierdzono wygląd formularza P3 w wersji desktopowej (1440 px) i mobilnej (390 px) na podstawie wszystkich 14 zrzutów zestawu `kasiadent-witryna/zrzuty-formularz-p3-20261206-e/`, wraz ze wszystkimi przedstawionymi stanami: początek strony, formularz (góra i dół), błędy walidacji, sukces, błąd wysyłki, brak JavaScriptu. (2) Zatwierdzenie obejmuje brak dolnego paska „Umów wizytę” na mobilnej stronie Kontakt (polecenie właściciela z 2026-12-06; przyciski „Umów wizytę” w nagłówku i w treści strony pozostają). (3) Informacja „Formularz testowy…” (D-264, D-268) pozostaje wyłącznie w środowisku testowym i prototypie.
+- **Uzasadnienie:** Akceptacja wyglądu była warunkiem wprowadzenia formularza P3 do źródła wydania.
+- **Źródło:** rozmowa właściciela z 2026-12-06
+- **Status:** Zatwierdzona
+
+### D-289 – Zatwierdzenie obrazu Open Graph 1200 × 630 px i jego dołączenie do wydania
+- **Data:** 2026-12-06
+- **Obszar:** SEO / udostępnianie / materiały graficzne
+- **Opis:** (1) Zatwierdzono wygląd obrazu `kasiadent-witryna/og-kandydat-20261206/og-kasiadent.jpg` (1200 × 630 px, JPEG, SHA-256 `be3d0f525cd662eb8d2c6154a56b4f1d3e63988ad2bdc6450325708408a34eb9`) bez zmian graficznych (uzupełnia D-285, który pozostaje bez zmian). (2) Obraz jest dołączany do wydania produkcyjnego jako `assets/img/og-kasiadent.jpg` z metadanymi `og:image`, `og:image:width`, `og:image:height` i `og:image:alt` na stronach indeksowanych (opcja `--obraz-og` generatora, D-286). (3) Tekst alternatywny przyjęty roboczo przez generator („Gabinet stomatologiczny dr KASIA DENT w Redzie”) – do potwierdzenia przez właściciela. (4) Potwierdzenie praw do wykorzystania fotografii (zgody, licencja) pozostaje warunkiem publikacji (D-255).
+- **Uzasadnienie:** Podgląd linków w komunikatorach, mediach społecznościowych i wynikach AI.
+- **Źródło:** rozmowa właściciela z 2026-12-06
+- **Status:** Zatwierdzona (wygląd obrazu); publikacja warunkowana prawami do fotografii
+
+### D-290 – Scalenie PR #39 (backend formularza, tryb ścisły bazy) i PR #40 (moduł JS formularza)
+- **Data:** 2026-12-06
+- **Obszar:** proces / backend / bezpieczeństwo
+- **Opis:** (1) Zatwierdzono i scalono PR #39 (commit 5a8df42, merge c73d46e): w produkcji baza limitów nie jest tworzona automatycznie; tworzy ją wyłącznie świadoma inicjalizacja (`bin/czyszczenie.php --inicjuj`, po utracie `--inicjuj --po-utracie`); utrata, brak lub podmiana bazy blokuje wysyłkę (503, fail closed) do czasu interwencji; zatwierdzone limity (D-118, D-263, D-270, D-280) bez zmian. (2) Zatwierdzono i scalono PR #40 (merge 0492345): moduł JS wysyłki i test integracji. (3) Zgoda nie obejmuje wdrożenia na Hostido, uruchomienia prawdziwej wysyłki, zmian poczty ani DNS.
+- **Uzasadnienie:** Zakończenie przeglądu bezpieczeństwa backendu #39 i przygotowanie kompletnego formularza P3.
+- **Źródło:** rozmowa właściciela z 2026-12-06
+- **Status:** Zatwierdzona
+
+### D-291 – Formularz P3 w źródle wydania (kontrolowana aktualizacja D-154) i kandydat produkcyjny
+- **Data:** 2026-12-06
+- **Obszar:** proces / publikacja / formularz
+- **Opis:** (1) Formularz P3 wprowadzono do źródła wydania `kasiadent-prototypy/podstrony/` (`kontakt.html`, `assets/css/kontakt.css`, `assets/js/kontakt-formularz.js`) zgodnie z procedurą D-154. Poprzednie zaakceptowane wersje zachowano w `kasiadent-podstrony-raport/narzedzia/zaakceptowane-wersje/` (`kontakt-pl-k-przed-p3.html`, `kontakt-css-k-przed-p3.css`, `kontakt-formularz-js-k-przed-p3.js`); w `uslugi.json` dodano trzy blokady (D-259) z odwołaniami do poprzednich wersji. (2) Wygenerowano lokalnego kandydata produkcyjnego z formularzem P3, modułem wysyłki, plikami PHP punktów wejścia i warstwą SEO/AEO/GEO (generator D-286, opcje `--modul-formularza` i `--obraz-og`), bez elementów testowych. (3) Zlecono kompleksowy audyt przedpublikacyjny P5. (4) Kandydat jest lokalny i niewdrożony.
+- **Uzasadnienie:** Przygotowanie kompletnego wydania do oceny przed publikacją.
+- **Źródło:** rozmowa właściciela z 2026-12-06
+- **Status:** Zatwierdzona
