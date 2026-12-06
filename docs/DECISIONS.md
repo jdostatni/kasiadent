@@ -2123,3 +2123,67 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Zabezpieczenie trwałości zatwierdzonych decyzji, w szczególności D-257 i D-258, przed przypadkowym uruchomieniem starych narzędzi i nadpisaniem źródeł wydania, bez przebudowy generatorów.
 - **Źródło:** rozmowa właściciela z 2026-12-05 (analiza `generuj-p1.py` i akceptacja wariantów A i B)
 - **Status:** Zatwierdzona
+
+### D-260 – Formularz kontaktowy PL: brak obowiązkowego pola polityki prywatności, klauzula i rozmieszczenie tekstów
+- **Data:** 2026-12-06
+- **Obszar:** formularz / prywatność
+- **Opis:** (1) Obowiązkowe pole „Zapoznałem się z polityką prywatności.” wraz z komunikatem „Potwierdź zapoznanie się z polityką prywatności.” zostaje usunięte z formularza (D-212 pkt 3, D-213 pkt 7, D-251). (2) Pozostaje zatwierdzona skrócona klauzula informacyjna z D-213 pkt 6; słowa „Polityce prywatności” są aktywnym odnośnikiem do `/polityka-prywatnosci`. (3) Podstawy przetwarzania przyjmuje się roboczo zgodnie z zatwierdzoną polityką prywatności (D-222, sekcja 3): art. 6 ust. 1 lit. b i f RODO, zależnie od charakteru zapytania. Akceptacja tego wariantu przez właściciela nie jest opinią prawną ani potwierdzeniem podstawy w rozumieniu D-212 pkt 4; potwierdzenie właściwej podstawy prawnej jest warunkiem uruchomienia formularza dla rzeczywistych pacjentów (nie blokuje prac wdrożeniowych ani testów na fikcyjnych danych). (4) Rozmieszczenie: ostrzeżenie z D-213 pkt 5 nad polem „Wiadomość”; klauzula z D-213 pkt 6 nad przyciskiem „Wyślij wiadomość”; dokładne brzmienie wg D-213; dotychczasowa stylistyka formularza bez zmian. (5) Realizuje D-251; D-212 i D-213 obowiązują. Polityka prywatności nie jest tą decyzją zmieniana; ewentualne korekty – osobno do akceptacji.
+- **Uzasadnienie:** Usunięcie obowiązkowego pola, które D-212 dopuszcza przy innej właściwej podstawie, oraz wykonanie D-251, z zachowaniem warunku weryfikacji prawnej przed obsługą rzeczywistych pacjentów.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (raport P3.1; P3-R1-A, P3-R2-A)
+- **Status:** Zatwierdzona
+
+### D-261 – Poczta formularza: skrzynka kontakt@kasiadent.pl i przekierowanie na dotychczasowy Gmail (częściowo zastępuje D-214)
+- **Data:** 2026-12-06
+- **Obszar:** formularz / poczta / hosting
+- **Opis:** (1) Docelowy adres odbiorcy wiadomości z formularza: kontakt@kasiadent.pl; poczta domenowa obsługiwana przez Hostido. Preferowane jest uruchomienie od razu docelowej skrzynki, bez tymczasowego adresu na domenie technicznej. (2) Zatwierdzony schemat: formularz wysyła wiadomości przez PHP, PHPMailer i uwierzytelniony, szyfrowany SMTP Hostido (D-214) na kontakt@kasiadent.pl; cała poczta przychodząca na ten adres jest automatycznie przekierowywana na dotychczasowy adres Gmail gabinetu (drkasiadent@gmail.com – adres kontaktowy z D-139 i D-214 pkt 5); właściciel czyta wiadomości wyłącznie w Gmailu (komputer i telefon) i odpowiada pacjentom z dotychczasowego adresu Gmail. (3) Nie konfiguruje się wysyłania z adresu domenowego przez Gmail ani pobierania poczty Hostido przez POP lub IMAP w Gmailu; na tym etapie nie planuje się zakupu Google Workspace. (4) Preferowane jest przekierowanie bez pozostawiania dodatkowej kopii na Hostido, jeżeli rozwiązanie jest technicznie niezawodne; do sprawdzenia: zachowanie Reply-To oraz doręczalność przekazywanych wiadomości. (5) Plan konfiguracji domeny i poczty (rekordy MX, SPF, DKIM i DMARC, przekierowanie) przygotowuje się niezależnie od publikacji witryny; zmiany DNS i konfiguracji Hostido wyłącznie po osobnej zgodzie właściciela. (6) **Częściowe zastąpienie D-214:** zastąpiony zostaje pkt 4 („Wiadomości z formularza nie są automatycznie przekazywane do Gmaila”) oraz, w zakresie przekierowania, zdanie z pkt 5, że drkasiadent@gmail.com nie jest odbiorcą wiadomości z formularza. Pozostałe postanowienia D-214 (pkt 1–3, 6, 7 oraz reszta pkt 5) pozostają w mocy; status D-214 bez zmian (D-204 pkt 4). (7) Korzystanie z bezpłatnego Gmaila wymaga weryfikacji prawnej i sprawdzenia warunków przetwarzania danych przed uruchomieniem formularza dla pacjentów; Gmail nie jest uznawany za zgodny z RODO automatycznie, a niepotwierdzenie warunków blokuje publikację formularza dla rzeczywistych pacjentów. Ewentualne korekty polityki prywatności (sekcje 4, 6 i 7) – osobno do akceptacji.
+- **Uzasadnienie:** Odczyt poczty wyłącznie w dotychczasowym Gmailu, bez zmiany sposobu pracy właściciela i bez nowych płatnych usług (D-221), przy zachowaniu odbioru na domenie gabinetu.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (raport P3.1; P3-R3-B, P3-R4-B)
+- **Status:** Zatwierdzona
+
+### D-262 – Retencja korespondencji z formularza i miesięczny przegląd
+- **Data:** 2026-12-06
+- **Obszar:** prywatność / retencja
+- **Opis:** (1) Okres przechowywania: 180 dni od zakończenia korespondencji, z uwzględnieniem uzasadnionych wyjątków (D-207 pkt 3–4). (2) Ręczny przegląd korespondencji raz w miesiącu. (3) Bez automatycznego usuwania wiadomości na podstawie daty ich otrzymania. (4) Zakres przeglądu: skrzynka odbiorcza, archiwum, wiadomości wysłane, kosz oraz ewentualne kopie na Hostido. (5) Sprawdzić zasady retencji kopii zapasowych dostawców. (6) Krótka procedura dla właściciela jest propozycją do osobnej akceptacji i nie wchodzi w skład tej decyzji.
+- **Uzasadnienie:** Automatyczne kasowanie według daty otrzymania nie rozpozna końca korespondencji ani wyjątków prawnych.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (raport P3.1; P3-R5-A)
+- **Status:** Zatwierdzona
+
+### D-263 – Zabezpieczenia antyspamowe: parametry i wymagania techniczne (uzupełnia D-215)
+- **Data:** 2026-12-06
+- **Obszar:** formularz / bezpieczeństwo / prywatność
+- **Opis:** (1) **Parametry (zastępują pierwotną propozycję raportu P3.1; uzupełniają D-215 pkt 4):** minimalny czas wypełnienia formularza 3 sekundy; najwyżej 3 wysyłki z jednego IP w ruchomym okresie 60 minut; najwyżej 5 wysyłek z jednego IP w ruchomym okresie 24 godzin; najwyżej 100 wysyłek globalnie w ruchomym okresie 24 godzin; retencja identyfikatorów IP i powiązanych danych limitów – najwyżej 24 godziny. (2) **Wymagania:** honeypot; minimalny czas kontrolowany przez serwer z użyciem podpisanego znacznika czasu; brak cookies na potrzeby mechanizmu antyspamowego; pseudonimizacja IP za pomocą HMAC z tajnym kluczem; klucz poza repozytorium i poza `public_html`; pseudonimizowane identyfikatory nie są traktowane jako dane anonimowe; atomowa kontrola i aktualizacja liczników oraz zabezpieczenie przed równoczesnymi żądaniami omijającymi limity; automatyczne usuwanie przeterminowanych danych również przy braku ruchu; dane limitów poza `public_html`; progi zmienialne w konfiguracji bez zmiany kodu; bez reCAPTCHA, bez Turnstile i bez dodatkowych usług zewnętrznych; walidacja po stronie serwera niezależna od JavaScriptu; ochrona przed wstrzykiwaniem nagłówków pocztowych; brak zaufania do dowolnych nagłówków X-Forwarded-For przekazanych przez klienta; ograniczenie wielkości żądania; bezpieczna obsługa błędów bez ujawniania szczegółów technicznych. (3) D-215 pkt 1–3 pozostają w mocy. (4) Przed implementacją backendu należy przedstawić do akceptacji dokładną semantykę liczników (nieudane próby, błędy SMTP, równoczesne żądania) oraz zachowanie limitów przy awarii mechanizmu; nie wchodzi ona w skład tej decyzji.
+- **Uzasadnienie:** Ustalenie progów, których D-215 pkt 4 nie określał, oraz minimalizacja danych osobowych w mechanizmie ochrony przed nadużyciami.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (raport P3.1; P3-R6-A zmodyfikowany)
+- **Status:** Zatwierdzona
+
+### D-264 – Formularz: brak JavaScriptu i oznaczenie środowiska testowego
+- **Data:** 2026-12-06
+- **Obszar:** formularz / testy
+- **Opis:** (1) **Brak JavaScriptu:** przy wyłączonym JavaScripcie formularz pozostaje nieaktywny, a użytkownik widzi czytelną informację o niedostępności formularza oraz alternatywny kontakt telefoniczny i e-mailowy. Nie implementuje się osobnego trybu wysyłki bez JavaScriptu. Dokładny tekst informacji wymaga osobnej akceptacji właściciela. (2) **Środowisko testowe `/test/`:** zachowane Basic Auth i `noindex` (D-056, D-087, D-256); przy formularzu testowym informacja, że jest to środowisko testowe; wiadomości testowe oznaczone prefiksem [TEST] w temacie; oznaczenie wynika z konfiguracji serwera, nie z parametru przekazanego przez przeglądarkę; testy wyłącznie na fikcyjnych danych; informacja testowa nie może znaleźć się w wydaniu produkcyjnym. Dokładny tekst informacji, temat i układ wiadomości e-mail wymagają osobnej akceptacji właściciela. (3) D-012 i D-182 pkt 5 pozostają w mocy.
+- **Uzasadnienie:** Uczciwa informacja dla użytkowników bez JavaScriptu bez rozbudowy backendu oraz niedopuszczenie, by wiadomość testowa została uznana za zgłoszenie pacjenta.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (raport P3.1; P3-R7-A, P3-R10-A)
+- **Status:** Zatwierdzona
+
+### D-265 – Formularz: lokalne środowisko PHP i Composer, organizacja kodu i sekretów
+- **Data:** 2026-12-06
+- **Obszar:** formularz / technologia / bezpieczeństwo
+- **Opis:** (1) **Środowisko:** lokalne środowisko PHP zgodne z wersją PHP obsługującą witrynę na Hostido; Composer lokalnie; zależności zarządzane przez `composer.json` i `composer.lock`; powtarzalna budowa wydania na podstawie zatwierdzonych wersji; zależności przygotowywane podczas budowania wydania, bez automatycznej aktualizacji bibliotek podczas wdrożenia; kontrola znanych podatności i licencji PHPMailer. (2) Przed instalacją PHP i Composera przedstawia się plan (wersje, źródła, wpływ na środowisko); instalacja wymaga osobnej zgody (CLAUDE.md pkt 5, D-140). (3) **Kod i sekrety:** kod PHP i konfiguracja zależności w repozytorium GitHub; przykładowe pliki konfiguracyjne wyłącznie z fikcyjnymi wartościami; rzeczywiste hasła SMTP, klucze HMAC, konfiguracja środowiskowa, logi i dane limitów poza repozytorium oraz poza `public_html`; oddzielna konfiguracja testowa i produkcyjna; hasła na serwerze wprowadza samodzielnie właściciel; sekrety nie trafiają do poleceń, raportów, zrzutów ekranu ani historii Git. Zaplanować reguły `.gitignore` (zmiany po uzgodnieniu) i kontrolę przypadkowego ujawnienia sekretów. (4) Uzupełnia D-214 pkt 1 i 7; D-254 (wersjonowanie generatorów) bez zmian.
+- **Uzasadnienie:** Powtarzalna, testowalna budowa i przegląd kodu przy zachowaniu tajności danych uwierzytelniających w publicznym repozytorium.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (raport P3.1; P3-R8-C, P3-R9-A)
+- **Status:** Zatwierdzona
+
+### D-266 – Blokady podstrony Kontakt po implementacji formularza
+- **Data:** 2026-12-06
+- **Obszar:** narzędzia / blokady
+- **Opis:** Po zatwierdzeniu i implementacji formularza: (1) zabezpieczyć aktywny plik `podstrony/kontakt.html`, dedykowany arkusz stylów formularza i dedykowany skrypt JavaScript formularza; (2) objąć te pliki kontrolą przed budowaniem wydania (D-259); (3) zachować dotychczasowe zasady archiwizacji i aktualizacji blokad (D-154), bez automatycznej aktualizacji blokad; (4) nie przywracać wycofanych generatorów ani skryptów przenoszących (D-259); (5) nie rozszerzać zakresu blokad na inne podstrony. Do czasu implementacji blokady aktywnych plików nie są zmieniane.
+- **Uzasadnienie:** Plik `podstrony/kontakt.html`, z którego powstaje wydanie, jest identyczny z zablokowaną kopią w `podstrony-test/`, ale sam nie jest chroniony kontrolą z D-259.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (raport P3.1; P3-R11-A)
+- **Status:** Zatwierdzona
+
+### D-267 – Formularz kontaktowy: wymagania działania wysyłki w pakiecie P3
+- **Data:** 2026-12-06
+- **Obszar:** formularz / technologia / prywatność
+- **Opis:** Poza wymaganiami zachowanymi z wcześniejszych decyzji (cztery obowiązkowe pola w dotychczasowej kolejności, walidacja telefonu i e-maila, brak załączników, bazy wiadomości, automatycznych odpowiedzi, zgody marketingowej, obietnicy czasu odpowiedzi i informacji o pilnych przypadkach – D-050, D-053, D-057, D-080, D-096, D-116–D-118, D-212, D-213): (1) Reply-To ustawione na zweryfikowany adres e-mail pacjenta (D-052); adres From zgodny z uwierzytelnionym nadawcą SMTP. (2) Komunikat sukcesu na tej samej stronie (D-039) wyłącznie po potwierdzonym przyjęciu wiadomości przez SMTP; przyjęcie przez SMTP nie jest utożsamiane z gwarancją doręczenia do Gmaila. (3) Komunikat błędu z alternatywnymi danymi kontaktowymi, zachowanie danych formularza przy błędzie, blokada przycisku podczas wysyłania i ochrona przed przypadkową wielokrotną wysyłką (D-054, D-082, D-098). (4) Limit wiadomości 2000 znaków (D-118) z czytelną informacją o jego osiągnięciu, bez niezauważalnej utraty wprowadzonego tekstu. (5) Logi techniczne bez treści wiadomości, imienia, numeru telefonu, adresu e-mail i jawnego adresu IP (D-058).
+- **Uzasadnienie:** Doprecyzowanie zachowania wysyłki przed implementacją backendu, zgodnie z decyzjami D-214 i D-263.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (raport P3.1; wymagania P3.2)
+- **Status:** Zatwierdzona
