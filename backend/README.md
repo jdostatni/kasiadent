@@ -23,11 +23,17 @@ Na serwerze katalogi `src/`, `bin/`, `config/`, `vendor/` oraz baza i dziennik m
 4. Hasła i klucze nigdy nie trafiają do repozytorium.
 5. **Produkcja nie uruchomi się** (wyjątek przy wczytaniu konfiguracji → 503), jeśli: zmieniono którąkolwiek wartość zatwierdzoną (D-118, D-263, D-280) albo ustawiono nowy, niezatwierdzony próg bez jawnej wartości (obecnie brak niezatwierdzonych progów); brak `katalogi_publiczne`; baza, dziennik lub plik konfiguracji leży w katalogu publicznym (lub ścieżka jest względna / zawiera `..`); plik konfiguracji jest czytelny dla „innych” (POSIX); brakuje rozszerzenia `mbstring`, `openssl` lub `pdo_sqlite` albo PHP < 8.3; SMTP jest bez szyfrowania, bez uwierzytelnienia lub wskazuje localhost; host dozwolony to localhost / adres IP / `.example`; `cron_wymagany` wyłączony. Progi są sprawdzane pod kątem zakresów, typów i spójności (np. 3/60 min ≤ 5/24 h ≤ globalnie).
 
-## Kontrakt dla przyszłego modułu JS (jeszcze niezbudowany)
+## Kontrakt modułu JS (moduł: `klient/kontakt-wysylka.js`, P3.5 – lokalny, niewdrożony)
 
 - `GET kontakt-znacznik.php` → `{"ok":true,"znacznik":"<czas>.<podpis>"}` (bez cookies, bez stanu).
 - `POST kontakt-wyslij.php`, wyłącznie `application/x-www-form-urlencoded` (bez `multipart`, D-279), pola: `imie`, `email`, `telefon`, `wiadomosc`, `znacznik`, `adres_www` (honeypot – ukryte, musi być puste).
 - Odpowiedzi JSON: `200 {"ok":true}`; błędy `{"ok":false,"blad":"…"}`: `405 metoda`, `415 typ`, `413 rozmiar`, `403 origin`, `422 walidacja` (z `pola`) lub `422 odrzucone`, `429 limit` (nagłówek `Retry-After`), `503 wysylka` (błąd SMTP), `503 awaria` (awaria mechanizmu – fail closed). Treści komunikatów dla użytkownika pozostają w zatwierdzonym JS formularza, nie w backendzie.
+
+## Moduł JS i lokalna integracja (P3.5)
+
+- `klient/kontakt-wysylka.js` rejestruje `form.kontaktWysylka(FormData)` → Promise, którą woła zatwierdzony `kontakt-formularz.js` (spełniona = przyjęte przez SMTP; odrzucona = zatwierdzony komunikat błędu; bez modułu zawsze błąd, nigdy sukces – D-179). Adresy endpointów w atrybutach `data-endpoint` i `data-znacznik` elementu `<script>`. Bez tekstów dla użytkownika, bez cookies i localStorage, bez bibliotek; dodaje ukryte pole pułapkę `adres_www`; znacznik pobierany wcześnie (wiek ≥ 3,2 s przed wysyłką), odświeżany po 55 min i po błędzie.
+- `dev/router.php` – router lokalnego `php -S` (tylko testy; nie jest częścią wdrożenia). Zmienne: `KD_KORZEN` (katalog z testową konfiguracją), `KD_WSTRZYKNIJ` (ścieżka strony, do której w locie dołączany jest `<script>` modułu – pliki prototypu nie są zmieniane).
+- `tests/e2e/integracja-js.cjs` – test przeglądarkowy (Playwright, Edge), cały ruch na `127.0.0.1`, atrapa SMTP, fikcyjne dane. Uruchomienie: `node backend/tests/e2e/integracja-js.cjs` (wymaga `playwright-core`; zmienna `KD_WYNIK` – katalog wyników; domyślnie `tests/tmp/`). Sprawdza m.in.: sukces desktop/mobile, treść i nagłówki wiadomości (znacznik TEST, Reply-To), brak danych w URL, brak cookies/localStorage, błąd sieci → zatwierdzony komunikat z zachowanymi danymi, pułapkę, limit 3/60 min, walidację bez żądania, tryb bez JS (D-264), brak modułu → błąd, dziennik bez danych osobowych, identyczny wygląd formularza z modułem i bez.
 
 ## Limity i okno (D-263, D-270, D-278)
 
