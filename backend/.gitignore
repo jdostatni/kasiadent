@@ -1,0 +1,14 @@
+# Zależności instalowane z composer.lock (D-265) – nie w Git
+/vendor/
+
+# Rzeczywista konfiguracja, klucze, hasła, baza, logi – nigdy w Git (D-265)
+/config/*
+!/config/konfiguracja.przyklad.php
+*.sqlite
+*.sqlite-journal
+*.log
+.env
+.env.*
+
+# Katalogi robocze testów (można usuwać ręcznie)
+/tests/tmp/

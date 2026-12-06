@@ -1,0 +1,54 @@
+# Backend formularza kontaktowego (P3.4) – wersja lokalna, NIEWDROŻONA
+
+Status: **lokalna implementacja i testy**. Nie jest podłączona do aktywnej strony ani do prototypu formularza, nie jest wdrożona na Hostido i nie wysyła żadnych wiadomości poza testową atrapą SMTP. Decyzje: D-260–D-279 w `docs/DECISIONS.md`.
+
+## Układ
+
+| Ścieżka | Rola |
+|---|---|
+| `public/kontakt-wyslij.php`, `public/kontakt-znacznik.php` | jedyne pliki dostępne z WWW (cienkie punkty wejścia) |
+| `src/` | cała logika (przestrzeń nazw `KasiaDent\Kontakt`) |
+| `bin/czyszczenie.php` | czyszczenie danych limitów (cron co minutę, tylko CLI) |
+| `config/konfiguracja.przyklad.php` | wzór konfiguracji z fikcyjnymi wartościami; prawdziwy `config/konfiguracja.php` jest w `.gitignore` |
+| `tests/` | testy (własny, prosty runner – bez PHPUnit, bez nowych zależności) |
+| `composer.json`, `composer.lock` | PHP ≥ 8.3, `phpmailer/phpmailer` 7.4.1 (wersja przypięta, LGPL-2.1-only – do przeglądu licencji przed wdrożeniem) |
+
+Na serwerze katalogi `src/`, `bin/`, `config/`, `vendor/` oraz baza i dziennik muszą leżeć **poza katalogiem publicznym**; publiczne są wyłącznie dwa pliki z `public/` (`KD_KORZEN` lub katalog nadrzędny wskazuje korzeń aplikacji).
+
+## Konfiguracja
+
+1. Skopiuj `config/konfiguracja.przyklad.php` do `config/konfiguracja.php` (plik poza Git) i uzupełnij własnymi wartościami.
+2. `tajne_klucze`: base64 z co najmniej 32 losowych bajtów (np. `base64_encode(random_bytes(48))`); pierwszy klucz bieżący, kolejne to poprzednie (rotacja; okno nakładania ≤ 24 h). Klucza wzorcowego z przykładu konfiguracja nie przyjmie.
+3. `srodowisko`: `test` albo `produkcja`. W środowisku testowym pierwszy wiersz wiadomości i temat mają oznaczenie `[TEST]` (D-277); `secure: none` jest dozwolone wyłącznie tam (atrapa SMTP). Produkcja wymaga szyfrowanego, uwierzytelnionego SMTP.
+4. Hasła i klucze nigdy nie trafiają do repozytorium.
+
+## Kontrakt dla przyszłego modułu JS (jeszcze niezbudowany)
+
+- `GET kontakt-znacznik.php` → `{"ok":true,"znacznik":"<czas>.<podpis>"}` (bez cookies, bez stanu).
+- `POST kontakt-wyslij.php`, wyłącznie `application/x-www-form-urlencoded` (bez `multipart`, D-279), pola: `imie`, `email`, `telefon`, `wiadomosc`, `znacznik`, `adres_www` (honeypot – ukryte, musi być puste).
+- Odpowiedzi JSON: `200 {"ok":true}`; błędy `{"ok":false,"blad":"…"}`: `405 metoda`, `415 typ`, `413 rozmiar`, `403 origin`, `422 walidacja` (z `pola`) lub `422 odrzucone`, `429 limit` (nagłówek `Retry-After`), `503 wysylka` (błąd SMTP), `503 awaria` (awaria mechanizmu – fail closed). Treści komunikatów dla użytkownika pozostają w zatwierdzonym JS formularza, nie w backendzie.
+
+## Limity i okno (D-263, D-270, D-278)
+
+Okna są ruchome i pełne: liczone są zdarzenia z `ts > teraz − okno`; usuwane są dopiero wpisy z `ts <= teraz − 86400`. Poprawnie zwalidowana próba rezerwuje limit atomowo (`BEGIN IMMEDIATE`) przed SMTP, SMTP działa poza transakcją, błąd SMTP nie zwalnia rezerwacji, błędy walidacji nie zużywają limitu wysyłek. Każdy wyjątek mechanizmu antyspamowego/magazynu daje `503` bez wysyłki (fail closed).
+
+Czyszczenie: cron **co minutę** (`* * * * * php /ścieżka/bin/czyszczenie.php`) oraz dodatkowo przy każdym żądaniu. Projektowa retencja operacyjna ≤ 24 h + 90 s. **Przy długotrwałej awarii crona (i braku ruchu) rozwiązanie nie gwarantuje usunięcia danych w tym czasie.** `php bin/czyszczenie.php --status` wypisuje liczby do przeglądu miesięcznego (D-262).
+
+### Parametry zatwierdzone (D-118, D-263)
+3 s minimalny czas wypełnienia; 3 wysyłki / 60 min i 5 / 24 h na IP (HMAC, IPv6 – prefiks); 100 wysyłek / 24 h globalnie; wiadomość ≤ 2000 znaków.
+
+### Parametry NIEZATWIERDZONE – konfigurowalne propozycje (nie są decyzją właściciela ani ustawieniem produkcyjnym)
+`max_rozmiar_zadania_b` 16384; `zadania_ip_10min` 20; `zadania_ip_24h` 60; `niepoprawne_ip_60min` 10; `presja_zadan_na_min` 120; `tryb_obnizony_s` 300; `tryb_obnizony_zadania_ip_10min` 3; `bez_origin_wspolczynnik` 0,5; `znacznik_max_wiek_s` 7200; `ipv6_prefiks` 64; `imie_max_znakow` 100; `email_max_znakow` 254; `telefon_max_znakow` 40; `logi_retencja_dni` 30. Dodatkowo: tryb SQLite (`journal_mode=DELETE`, `secure_delete`, `synchronous=FULL`), format dziennika.
+
+## Testy
+
+```
+php tests/run.php            # wszystkie
+php tests/run.php limity     # filtr po nazwie
+```
+
+Testy używają fikcyjnych danych, atrapy transportu oraz lokalnej atrapy SMTP na `127.0.0.1` (`tests/serwer-testowy-poczty.php`) – żadna wiadomość nie opuszcza komputera. Pliki tymczasowe: `tests/tmp/` (w `.gitignore`; można usuwać ręcznie).
+
+## Warunki przed wdrożeniem produkcyjnym (nierozstrzygnięte)
+
+Wersja PHP dla WWW na Hostido i `pdo_sqlite`; lokalny system plików i katalog poza publicznym; możliwość crona co minutę; uprawnienia plików; logi dostępu i kopie zapasowe Hostido; weryfikacja prawna retencji; RODO, Gmail, dane medyczne, umowy powierzenia, transfery poza EOG; konfiguracja poczty/DNS (niewykonana); akceptacja progów z listy propozycji; akceptacja wyglądu prototypu i moduł JS; przegląd licencji PHPMailer.
