@@ -69,6 +69,13 @@ Zasady wizualne, ruch i dostępność opisuje `DESIGN.md`. Poniżej tylko wymaga
 - Większe zmiany przygotowuj na **osobnej gałęzi**, nigdy bezpośrednio na `main`. Utworzenie i przełączenie na gałąź wymienioną w zatwierdzonym planie nie wymaga ponownej zgody.
 - Przed commitem sprawdź listę zmienionych plików, zakres diff, brak sekretów i brak plików niezwiązanych z zadaniem. Przy niezgodności zatrzymaj się. Push wykonuj tylko gałęzi zadania, bez `--force`.
 
+### Samodzielność techniczna (zadania z poleceniem „kontynuuj samodzielnie”)
+- Jeżeli właściciel zleca zadanie z wyraźnym poleceniem samodzielnej realizacji, Claude Code wykonuje bez pytań w trakcie: utworzenie gałęzi zadania (`feat/…`, `fix/…`, `docs/…`), zmiany plików kodu, testów i dokumentacji technicznej związanych z zadaniem, uruchamianie lokalnych testów, serwerów i przeglądarki na `127.0.0.1`, narzędzi już zainstalowanych w `kasiadent-narzedzia/`, `git add`, `git commit`, `git push` gałęzi zadania oraz otwarcie Pull Requesta (także stosu PR).
+- Drobne decyzje techniczne (nazwy, struktura testów, refaktoryzacja wewnątrz plików zadania, poprawki błędów w zakresie, sposób stabilizacji testów) Claude podejmuje sam i opisuje w raporcie końcowym.
+- Pliki generowane poza repozytorium (kandydaci wydań, raporty, kopie) zapisuje w **nowych** katalogach; nie nadpisuje istniejących wyników i nie usuwa plików.
+- Kwestie wymagające akceptacji Claude zbiera i przedstawia **zbiorczo z rekomendacjami** w raporcie końcowym, kontynuując pozostałe prace; nie zatrzymuje się przy każdej z nich.
+- Ta samodzielność **nie obejmuje** pozycji z listy „Zawsze osobna zgoda właściciela” (merge, wdrożenie, poczta/DNS, nowe zależności i narzędzia, zatwierdzone treści i wygląd, blokady D-154/D-259, zasady bezpieczeństwa, operacje destrukcyjne) ani danych osobowych (punkt 6). Nie zmienia też `docs/DECISIONS.md` ani `docs/REVIEW.md` bez polecenia.
+
 ### Bez zgody (analiza)
 - Czytanie plików i dokumentacji, `git status`, `git diff`, `git log`, `git fetch` i inne bezpieczne kontrole niezmieniające plików. Planowanie oraz zgłaszanie błędów, ryzyk i konfliktów.
 - To nie jest zgoda na instalowanie narzędzi, uruchamianie niezweryfikowanego kodu ani zmienianie plików.

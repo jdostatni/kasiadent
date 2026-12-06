@@ -2290,3 +2290,59 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Zamknięcie progów po przeglądzie PR #38 i PR #39; produkcyjna konfiguracja backendu wymaga jawnych, zatwierdzonych wartości.
 - **Źródło:** rozmowa właściciela z 2026-12-06 (zatwierdzenie parametrów i finalizacja dokumentacji P3)
 - **Status:** Zatwierdzona (17 parametrów; `cron_max_cisza_s` i `cron_start_tolerancja_s` warunkowo – cron co minutę na Hostido)
+
+### D-281 – Strona główna PL: meta description (kontrolowana aktualizacja D-154)
+- **Data:** 2026-12-06
+- **Obszar:** SEO / strona główna
+- **Opis:** (1) Do zablokowanej strony głównej `kasiadent-prototypy/podstrony/index.html` dodano element `<meta name="description">` z zatwierdzonym tekstem `metaDescription` z `content/strona-glowna_pl.md` (bez zmiany tekstu), bezpośrednio po `<title>`. (2) Kontrolowana aktualizacja (D-154, D-259): wersja poprzednia (SHA-256 `0f172fc67197842404fd15d0f62190b065b8a80b4e556594f99ecee9cfbc3412`) zarchiwizowana w `kasiadent-podstrony-raport/narzedzia/zaakceptowane-wersje/strona-glowna-pl-d257.html` i wpisana na listę „poprzednie”; nowa suma w `narzedzia/uslugi.json`: `d7e33e6e8ee8b473b19d5c0624c5c43cb37e8eb76c5c2d005085e0b14bacb70a`. (3) Treść widoczna, wygląd, HTML poza tym jednym elementem, CSS i JavaScript bez zmian; kontrola blokad `buduj-witryne.py` zgodna.
+- **Uzasadnienie:** Audyt SEO (PR #41, błąd B1) – brak meta description na stronie głównej przy istniejącym zatwierdzonym tekście.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (zatwierdzenie dalszych prac po audycie SEO)
+- **Status:** Zatwierdzona
+
+### D-282 – Przełącznik EN ukryty w wersji produkcyjnej (uzupełnia D-253)
+- **Data:** 2026-12-06
+- **Obszar:** nawigacja / wersje językowe / SEO
+- **Opis:** (1) W wersji produkcyjnej przełącznik języka (PL / EN) w nagłówku i w menu mobilnym jest ukryty do czasu uruchomienia wersji angielskiej (D-169). (2) Ukrycie realizuje generator wariantu produkcyjnego (D-286) wyłącznie w katalogu wynikowym; zatwierdzone prototypy i środowisko testowe `/test/` bez zmian (tymczasowy przełącznik z D-253 pozostaje w teście). (3) Ponowne włączenie przełącznika następuje razem z publikacją wersji EN.
+- **Uzasadnienie:** Brak odnośników do nieistniejących stron w produkcji (docs/SEO.md pkt 5.1; audyt SEO, błąd B2).
+- **Źródło:** rozmowa właściciela z 2026-12-06
+- **Status:** Zatwierdzona
+
+### D-283 – Dane strukturalne Schema.org `Dentist`
+- **Data:** 2026-12-06
+- **Obszar:** SEO / dane strukturalne
+- **Opis:** (1) Węzeł JSON-LD `Dentist` (`@id` `https://www.kasiadent.pl/#gabinet`) na stronie głównej (w `@graph` razem z `WebSite`, którego `publisher` wskazuje gabinet) i na stronie Kontakt. (2) Właściwości wyłącznie z zatwierdzonych danych `content/kontakt_pl.md`: `name` („dr KASIA DENT”), `url`, `address` (ulica, kod, miejscowość, kraj PL), `telephone` (+48505518718), `email`, `openingHoursSpecification` (poniedziałek 09:00–18:00, czwartek 13:00–19:00), `hasMap` (zatwierdzony odnośnik Google Maps), `paymentAccepted` (gotówka, karta, BLIK) oraz `logo` (zatwierdzony plik logo). (3) Bez ocen i opinii (`aggregateRating`, `review`), cen (`priceRange`, `offers`), współrzędnych, zdjęć (`image` – po akceptacji obrazu, D-285), `sameAs`, `areaServed`, `medicalSpecialty` i `availableService` (docs/SEO.md pkt 9.3). (4) Dane są odczytywane przez generator z pliku treści – zmiana danych kontaktowych w zatwierdzonym pliku zmienia JSON-LD bez ręcznej edycji. (5) `Person`, `WebPage` i `Service` pozostają propozycjami.
+- **Uzasadnienie:** Najsilniejszy sygnał lokalny dla wyszukiwarek i asystentów AI przy już zatwierdzonych danych NAP.
+- **Źródło:** rozmowa właściciela z 2026-12-06
+- **Status:** Zatwierdzona
+
+### D-284 – `robots.txt`: wariant B – pięć grup (docs/SEO.md pkt 5.2)
+- **Data:** 2026-12-06
+- **Obszar:** SEO / AEO / GEO / roboty
+- **Opis:** (1) Produkcyjny `robots.txt` w wariancie z pięcioma grupami: `*` – `Allow: /` (m.in. Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot, Meta-WebIndexer); `Google-Extended` – `Allow: /`; `GPTBot`, `ClaudeBot`, `meta-externalagent` – `Disallow: /`; linia `Sitemap: https://www.kasiadent.pl/sitemap.xml`. (2) Zasady dostawców zweryfikowano 2026-12-06 na oficjalnych stronach OpenAI, Anthropic, Perplexity, Meta i Google: blokada GPTBot nie wpływa na wyszukiwanie ChatGPT (OAI-SearchBot); Google-Extended jest tokenem kontrolnym bez własnego robota i nie wpływa na obecność ani pozycję w Wyszukiwarce Google; ClaudeBot – trening, Claude-SearchBot – wyszukiwanie; PerplexityBot – wyszukiwanie, nie trening; Meta-ExternalAgent – trening lub indeksowanie produktów, wyszukiwanie Meta AI obsługuje Meta-WebIndexer. (3) Roboty uruchamiane na żądanie użytkownika (ChatGPT-User, Claude-User, Perplexity-User, Meta-ExternalFetcher) mogą nie stosować `robots.txt`. (4) AIPREF (`__usage_ai-training`) nie jest dodawany (odroczenie wg SEO.md pkt 11.5; Google zapowiada obsługę na początek 2027 – do ponownej weryfikacji). (5) `robots.txt` nie gwarantuje niewykorzystania treści do treningu.
+- **Uzasadnienie:** Zachowanie widoczności w wyszukiwarkach i odpowiedziach AI przy ograniczeniu treningu tam, gdzie dostawcy rozdzielają te funkcje.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (wariant B po weryfikacji aktualnych zasad crawlerów)
+- **Status:** Zatwierdzona
+
+### D-285 – Obraz Open Graph: przygotowanie jednego wspólnego obrazu do akceptacji
+- **Data:** 2026-12-06
+- **Obszar:** SEO / udostępnianie / materiały graficzne
+- **Opis:** (1) Zlecono przygotowanie jednego wspólnego obrazu Open Graph dla wszystkich stron. (2) Kandydat: `kasiadent-witryna/og-kandydat-20261206/og-kasiadent.jpg` (1200 × 630 px, JPEG, 90 563 B, SHA-256 `be3d0f525cd662eb8d2c6154a56b4f1d3e63988ad2bdc6450325708408a34eb9`) – kompozycja z zatwierdzonej fotografii HERO 3 (D-257) i białego logo, z gradientem jak w sekcji hero; bez dodatkowych tekstów. (3) Obraz **nie jest zatwierdzony** – do czasu akceptacji strony nie mają `og:image`. Po akceptacji generator dołącza go opcją `--obraz-og` (`og:image`, wymiary, tekst alternatywny).
+- **Uzasadnienie:** Brak obrazu w podglądach linków (audyt SEO pkt 4).
+- **Źródło:** rozmowa właściciela z 2026-12-06
+- **Status:** Zatwierdzona (zlecenie przygotowania); obraz oczekuje na akceptację właściciela
+
+### D-286 – Generator wariantu produkcyjnego witryny PL z warstwą SEO
+- **Data:** 2026-12-06
+- **Obszar:** narzędzia / publikacja / SEO
+- **Opis:** (1) Nowy skrypt `kasiadent-podstrony-raport/narzedzia/buduj-witryne-produkcja.py` (lokalny, biblioteka standardowa) buduje kandydata wydania produkcyjnego w nowym katalogu `kasiadent-witryna/produkcja-RRRRMMDD-GGMMSS/public_html/` (z `manifest.sha256` i `raport.json`), korzystając z `buduj-witryne.py` (ta sama kontrola blokad D-259, te same źródła) z prefiksem `/`. (2) Bez elementów testowych: `noindex` usunięty (poza stroną 404 i polityką prywatności – zatwierdzone `noindex, follow`), przełącznik EN ukryty (D-282), szkic zastępczy mapy Google usunięty (osadzenie mapy – D-105/D-177, po weryfikacji prawnej), `.htaccess` bez hasła i `X-Robots-Tag`, z przekierowaniem 301 na `https://www.kasiadent.pl` jednym skokiem; bezpośrednie wejście na `/404` i `/404.html` zwraca status 404 (bez miękkiego 404, D-228); reguły sprawdzone na lokalnym Apache 2.4. (3) Warstwa SEO: canonical absolutny bez `.html`, Open Graph z zatwierdzonymi tekstami, JSON-LD `WebSite`, `Dentist` (D-283) i `BreadcrumbList` zgodny z widocznymi okruszkami (D-205), `sitemap.xml` (17 adresów, bez `lastmod`), `robots.txt` (D-284). (4) Samokontrola przed zapisem: brak śladów środowiska testowego, zgodność title i description z zatwierdzonymi metadanymi, linki wewnętrzne, jeden canonical. (5) Opcje po akceptacji: `--obraz-og` (D-285), `--modul-formularza` (moduł wysyłki P3.5 – wymaga wdrożonego backendu). (6) Wynik jest kandydatem; publikacja na Hostido wymaga osobnej zgody.
+- **Uzasadnienie:** Wymagane przed publikacją produkcyjną (audyt SEO, PR #41, pkt 6 poz. 6).
+- **Źródło:** rozmowa właściciela z 2026-12-06
+- **Status:** Zatwierdzona
+
+### D-287 – Scalenie PR #41 (audyt SEO/AEO/GEO) i PR #42 (CLAUDE.md – samodzielność techniczna)
+- **Data:** 2026-12-06
+- **Obszar:** dokumentacja / zasady pracy
+- **Opis:** (1) Scalono PR #41 (`docs/AUDYT_SEO_AEO_GEO.md`) i PR #42 (podsekcja „Samodzielność techniczna” w `CLAUDE.md` pkt 5). (2) Samodzielność dotyczy zadań zleconych do samodzielnej realizacji i nie obejmuje pozycji wymagających zawsze osobnej zgody (merge, wdrożenie, poczta i DNS, nowe zależności, zatwierdzone treści i wygląd, blokady, zasady bezpieczeństwa, operacje destrukcyjne, dane osobowe).
+- **Uzasadnienie:** Zgoda właściciela na merge obu PR.
+- **Źródło:** rozmowa właściciela z 2026-12-06
+- **Status:** Zatwierdzona
