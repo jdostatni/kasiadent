@@ -2,6 +2,8 @@
 
 **Status:** audyt techniczny i **kandydat** wdrożenia zatwierdzonych elementów SEO. Nic nie zostało wdrożone na Hostido, nie zmieniono zatwierdzonych treści, wyglądu, prototypów ani plików zablokowanych (D-154, D-259). Dokument nie jest decyzją – pozycje wymagające akceptacji zebrano w punkcie 6.
 
+**Aktualizacja 2026-12-06 (po decyzjach właściciela):** pozycje 1–6 z punktu 6 rozstrzygnięto decyzjami D-281–D-286: meta description strony głównej dodane w prototypie (kontrolowana aktualizacja, D-281); przełącznik EN ukryty w produkcji (D-282); `Dentist` (D-283); `robots.txt` wariant B po weryfikacji zasad robotów (D-284); obraz OG przygotowany i **oczekuje na akceptację** (D-285); generator wariantu produkcyjnego `buduj-witryne-produkcja.py` (D-286) – kandydat `kasiadent-witryna/produkcja-20261206-194910/` (19 stron, vnu 0 błędów, samokontrola zgodna). Pozycja 7 bez zmian. Katalogi `kandydat-seo-*` z punktu 3 są nieaktualne (zastąpione wariantem produkcyjnym).
+
 ## 1. Zakres i metoda
 - Źródło: wydanie `/test/` `kasiadent-witryna/wydanie-20261205-183747/test/` (19 stron PL; suma kontrolna wydania zgodna z `manifest.sha256` po audycie – wydanie nienaruszone).
 - Wzorzec: `docs/SEO.md` (pkt 1 – status pozycji), metaTitle/metaDescription z `content/*_pl.md`, NAP z `content/kontakt_pl.md`, decyzje D-142, D-205, D-206, D-228/D-231 (404), D-253 (przełącznik EN w teście), polityka prywatności (`noindex, follow`, poza sitemap).
