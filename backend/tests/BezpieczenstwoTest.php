@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace KasiaDent\Kontakt\Testy;
 
+use KasiaDent\Kontakt\Aplikacja;
 use KasiaDent\Kontakt\CronNieaktywny;
 use KasiaDent\Kontakt\Dziennik;
 use KasiaDent\Kontakt\Endpoint;
@@ -651,4 +652,113 @@ test('kod: nie używa X-Forwarded-For ani innych nagłówków pośredniczących 
             prawda(!str_contains($kod, $zakazane), basename($plik) . ' ' . $zakazane);
         }
     }
+});
+
+/* ---- Przegląd końcowy (2026-12-06): utrata / odtworzenie bazy SQLite i działanie crona ---- */
+
+test('baza: utrata pliku → nowa baza oznaczona („utworzono”), zdarzenie magazyn_utworzony w dzienniku, limity od zera', function () {
+    $katalog = katalogTmp();
+    $k = konfig([], $katalog);
+    $e1 = Aplikacja::endpoint($k, new AtrapaTransport());
+    $log = fn () => implode('', array_map('file_get_contents', glob($katalog . '/kontakt-*.log') ?: []));
+    rowne(1, substr_count($log(), ' magazyn_utworzony'), 'pierwsze utworzenie odnotowane');
+    $m = new Magazyn($k->baza);
+    prawda(!$m->utworzona(), 'istniejąca baza nie jest „nowa”');
+    (new Limity($m, $k->limity))->zarezerwujWysylke(['a'], time());
+    unset($m, $e1);
+    gc_collect_cycles();
+    prawda(@unlink($k->baza), 'usunięcie pliku bazy (symulacja utraty)');
+    Aplikacja::endpoint($k, new AtrapaTransport());
+    rowne(2, substr_count($log(), ' magazyn_utworzony'), 'odtworzenie odnotowane');
+    rowne(0, liczWpisy($k->baza), 'limity od zera – udokumentowane ryzyko');
+    prawda((new Magazyn($k->baza))->status(time())['utworzono'] !== null);
+});
+
+test('baza: plik 0 B (opróżniony) traktowany jak utrata – oznaczony i odnotowany', function () {
+    $katalog = katalogTmp();
+    file_put_contents($katalog . '/pusta.sqlite', '');
+    $m = new Magazyn($katalog . '/pusta.sqlite');
+    prawda($m->utworzona());
+    prawda($m->status(T0)['utworzono'] !== null);
+});
+
+test('baza: brak tabeli meta (częściowe uszkodzenie) → schemat odtworzony i oznaczony; stan crona od nowa', function () {
+    [$l, $m, $baza, $c] = limityCron();
+    $m->czyscTeraz(T0);
+    (new \PDO('sqlite:' . $baza))->exec('DROP TABLE meta');
+    $m2 = new Magazyn($baza);
+    prawda($m2->utworzona(), 'brak meta = baza odtworzona');
+    $l2 = new Limity($m2, $c);
+    prawda($l2->dopuscZadanie(['a'], T0 + 1000, false)->ok, 'nowe okno tolerancji startowej');
+    wyjatek(fn () => $l2->dopuscZadanie(['a'], T0 + 1301, false), CronNieaktywny::class, 'bez crona najwyżej 300 s');
+});
+
+test('baza: utrata bazy przy niedziałającym cronie → najwyżej 300 s działania, potem 503 bez wysyłki', function () {
+    $katalog = katalogTmp();
+    $k = konfig(['cron_wymagany' => true], $katalog);
+    $zegar = new Zegar();
+    $t = new AtrapaTransport();
+    $nowy = fn () => new Endpoint($k, new Limity(new Magazyn($k->baza), $k->limity), new Znacznik($k->tajneKlucze), $t, new Dziennik($k->dziennikKatalog), $zegar->fn());
+    (new Magazyn($k->baza))->czyscTeraz($zegar->t);
+    rowne(200, $nowy()->obsluz(zadanie(poprawnePola($k, $zegar->t)))->status);
+    gc_collect_cycles();
+    prawda(@unlink($k->baza), 'utrata bazy');
+    $zegar->t += 1000;                                   // cron nie działa od dawna
+    rowne(200, $nowy()->obsluz(zadanie(poprawnePola($k, $zegar->t, 10, ['email' => 'inny@example.invalid'])))->status, 'okno tolerancji po odtworzeniu');
+    $zegar->t += 301;
+    $r = $nowy()->obsluz(zadanie(poprawnePola($k, $zegar->t)));
+    rowne(503, $r->status, 'fail closed po 300 s');
+    rowne(2, count($t->wyslane), 'brak wysyłki po upływie tolerancji');
+});
+
+test('baza: odtworzenie ze starszej kopii → 503 do najbliższego crona; wpisy starsze niż 24 h usunięte przy pierwszym żądaniu', function () {
+    [$l, $m, $baza, $c] = limityCron();
+    $m->czyscTeraz(T0);
+    $l->zarezerwujWysylke(['a'], T0 + 10);
+    gc_collect_cycles();
+    $kopia = $baza . '.kopia';
+    prawda(copy($baza, $kopia), 'kopia zapasowa');
+    $teraz = T0 + 90000;                                 // kopia przywrócona po ponad dobie
+    (new Magazyn($baza))->czyscTeraz($teraz - 30);       // cron działał na „bieżącej” bazie
+    gc_collect_cycles();
+    prawda(copy($kopia, $baza), 'przywrócenie kopii');
+    $m2 = new Magazyn($baza);
+    prawda(!$m2->utworzona(), 'kopia ma schemat – nie jest „nowa”');
+    $l2 = new Limity($m2, $c);
+    wyjatek(fn () => $l2->dopuscZadanie(['b'], $teraz, false), CronNieaktywny::class, 'znacznik crona z kopii – fail closed');
+    $m2->czyscTeraz($teraz + 5);                         // najbliższe uruchomienie crona (≤ 60 s)
+    rowne(0, liczWpisy($baza), 'wpisy spoza okna 24 h usunięte');
+    prawda($l2->dopuscZadanie(['b'], $teraz + 6, false)->ok, 'po cronie działa');
+});
+
+test('cron: inna ścieżka bazy w cronie niż w aplikacji → aplikacja fail closed po tolerancji startowej', function () {
+    [$l] = limityCron();
+    $inna = new Magazyn(katalogTmp() . '/inna.sqlite');
+    prawda($l->dopuscZadanie(['a'], T0, false)->ok);
+    $inna->czyscTeraz(T0 + 60);
+    $inna->czyscTeraz(T0 + 120);
+    wyjatek(fn () => $l->dopuscZadanie(['a'], T0 + 301, false), CronNieaktywny::class);
+});
+
+test('dziennik: pliki dzienne; retencja 30 dni dotrzymana z dokładnością do doby (bez plików miesięcznych do ok. 61 dni)', function () {
+    $katalog = katalogTmp();
+    $d = new Dziennik($katalog);
+    $teraz = gmmktime(12, 0, 0, 3, 31, 2027);
+    foreach ([0, 29, 30, 31, 45] as $dni) {
+        $d->zdarzenie('test', $teraz - $dni * 86400);
+    }
+    $pliki = fn () => array_map('basename', glob($katalog . '/kontakt-*.log'));
+    rowne(5, count($pliki()), 'pięć plików dziennych');
+    prawda(in_array('kontakt-2027-03-31.log', $pliki(), true));
+    rowne(2, $d->czysc(30, $teraz), 'usunięte doby w całości starsze niż 30 dni (31 i 45 dni)');
+    rowne(['kontakt-2027-03-01.log', 'kontakt-2027-03-02.log', 'kontakt-2027-03-31.log'], $pliki());
+    foreach (glob($katalog . '/kontakt-*.log') as $p) {
+        foreach (file($p, FILE_IGNORE_NEW_LINES) as $wiersz) {
+            $wiek = $teraz - strtotime(substr($wiersz, 0, 20));
+            prawda($wiek <= 30 * 86400 + 86400, 'najstarszy wpis ≤ 30 dni + doba (cron co minutę)');
+        }
+    }
+    file_put_contents($katalog . '/kontakt-2027-01.log', "stary\n");
+    touch($katalog . '/kontakt-2027-01.log', $teraz - 40 * 86400);
+    rowne(1, $d->czysc(30, $teraz), 'dawny plik miesięczny – wg daty modyfikacji');
 });

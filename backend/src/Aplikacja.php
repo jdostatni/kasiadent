@@ -14,12 +14,17 @@ final class Aplikacja
     public static function endpoint(Konfiguracja $k, ?Transport $transport = null, ?\Closure $zegar = null): Endpoint
     {
         $zegar ??= static fn (): int => time();
+        $magazyn = new Magazyn($k->baza);
+        $dziennik = new Dziennik($k->dziennikKatalog);
+        if ($magazyn->utworzona()) {
+            $dziennik->zdarzenie('magazyn_utworzony', $zegar());   // nowa lub odtworzona baza – limity od zera (przegląd D-262)
+        }
         return new Endpoint(
             $k,
-            new Limity(new Magazyn($k->baza), $k->limity),
+            new Limity($magazyn, $k->limity),
             new Znacznik($k->tajneKlucze),
             $transport ?? new SmtpTransport($k->smtp),
-            new Dziennik($k->dziennikKatalog),
+            $dziennik,
             $zegar,
         );
     }

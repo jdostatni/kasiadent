@@ -27,12 +27,17 @@ try {
     $konf = KasiaDent\Kontakt\Konfiguracja::zPliku(getenv('KD_KONFIGURACJA') ?: $korzen . '/config/konfiguracja.php');
     $magazyn = new Magazyn($konf->baza);
     $teraz = time();
+    $dziennik = new Dziennik($konf->dziennikKatalog);
+    if ($magazyn->utworzona()) {
+        $dziennik->zdarzenie('magazyn_utworzony', $teraz);   // pierwsze uruchomienie albo utrata bazy – limity od zera
+        fwrite(STDERR, "czyszczenie: utworzono nowa baze limitow\n");
+    }
     if (in_array('--status', $argv, true)) {
         echo json_encode($magazyn->status($teraz), JSON_UNESCAPED_UNICODE) . "\n";
         exit(0);
     }
     $wynik = $magazyn->czyscTeraz($teraz);
-    $logi = (new Dziennik($konf->dziennikKatalog))->czysc((int) $konf->limity['logi_retencja_dni'], $teraz);
+    $logi = $dziennik->czysc((int) $konf->limity['logi_retencja_dni'], $teraz);
     echo 'usuniete=' . $wynik['usuniete'] . ' max_wiek_s=' . $wynik['max_wiek_s'] . ' logi_usuniete=' . $logi . "\n";
     exit(0);
 } catch (Throwable $e) {
