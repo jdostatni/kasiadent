@@ -6,7 +6,13 @@ declare(strict_types=1);
  *   * * * * * /ścieżka/do/php /ścieżka/do/aplikacji/bin/czyszczenie.php
  * Usuwa wpisy, które wyszły z pełnego okna 24 h, zapisuje pomiar największego wieku wpisu i czas czyszczenia,
  * a raz na uruchomienie usuwa stare pliki dziennika. Opcja --status wypisuje stan do przeglądu miesięcznego (D-262).
- * Wyjście zawiera wyłącznie liczby (bez danych osobowych). Kod wyjścia ≠ 0 = awaria czyszczenia.
+ * Wyjście zawiera wyłącznie liczby i kody (bez danych osobowych i ścieżek).
+ *
+ * Produkcja (tryb ścisły): cron NIE tworzy bazy. Świadoma interwencja administratora:
+ *   php bin/czyszczenie.php --inicjuj               – nowa instalacja (brak bazy i znacznika instalacji),
+ *   php bin/czyszczenie.php --inicjuj --po-utracie  – po utracie bazy (znacznik istnieje); stary plik bazy, jeśli jest, trzeba wcześniej
+ *                                                     usunąć lub przenieść poza aplikację (decyzja administratora).
+ * Kody wyjścia: 0 – OK; 1 – awaria; 3 – baza niedostępna (niezainicjowana, utracona lub obca – wysyłka zablokowana); 4 – odmowa inicjalizacji.
  */
 
 ini_set('display_errors', '0');
@@ -19,17 +25,34 @@ if (PHP_SAPI !== 'cli') {
 $korzen = dirname(__DIR__);
 require $korzen . '/vendor/autoload.php';
 
-use KasiaDent\Kontakt\Aplikacja;
 use KasiaDent\Kontakt\Dziennik;
 use KasiaDent\Kontakt\Magazyn;
+use KasiaDent\Kontakt\MagazynNiedostepny;
 
 try {
     $konf = KasiaDent\Kontakt\Konfiguracja::zPliku(getenv('KD_KONFIGURACJA') ?: $korzen . '/config/konfiguracja.php');
-    $magazyn = new Magazyn($konf->baza);
     $teraz = time();
     $dziennik = new Dziennik($konf->dziennikKatalog);
+    if (in_array('--inicjuj', $argv, true)) {
+        try {
+            $kod = Magazyn::inicjuj($konf->baza, in_array('--po-utracie', $argv, true), $teraz);
+        } catch (RuntimeException $e) {
+            fwrite(STDERR, 'czyszczenie: odmowa inicjalizacji (' . $e->getMessage() . ")\n");
+            exit(4);
+        }
+        $dziennik->zdarzenie($kod, $teraz);
+        echo $kod . "\n";
+        exit(0);
+    }
+    try {
+        $magazyn = new Magazyn($konf->baza, !$konf->jestTest());
+    } catch (MagazynNiedostepny $e) {
+        $dziennik->zdarzenie($e->getMessage(), $teraz);
+        fwrite(STDERR, 'czyszczenie: baza niedostepna (' . $e->getMessage() . ") – wysylka zablokowana, wymagana interwencja (--inicjuj)\n");
+        exit(3);
+    }
     if ($magazyn->utworzona()) {
-        $dziennik->zdarzenie('magazyn_utworzony', $teraz);   // pierwsze uruchomienie albo utrata bazy – limity od zera
+        $dziennik->zdarzenie('magazyn_utworzony', $teraz);   // środowisko testowe: pierwsze uruchomienie albo utrata bazy – limity od zera
         fwrite(STDERR, "czyszczenie: utworzono nowa baze limitow\n");
     }
     if (in_array('--status', $argv, true)) {

@@ -16,7 +16,8 @@ return [
         'ZASTAP-WLASNYM-KLUCZEM-BASE64-MIN-32-BAJTY-0000000000=',
     ],
 
-    // baza SQLite POZA katalogiem publicznym (katalog 0700, plik 0600)
+    // baza SQLite POZA katalogiem publicznym (katalog 0700, plik 0600); w produkcji tworzona wyłącznie przez
+    // `php bin/czyszczenie.php --inicjuj` (obok powstaje znacznik <baza>.instalacja) – osobny katalog ułatwia wyłączenie z kopii
     'baza' => '/sciezka/poza/public_html/kontakt/limity.sqlite',
     'dziennik_katalog' => '/sciezka/poza/public_html/kontakt/dziennik',
 
