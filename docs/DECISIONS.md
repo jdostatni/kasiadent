@@ -2187,3 +2187,42 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Doprecyzowanie zachowania wysyłki przed implementacją backendu, zgodnie z decyzjami D-214 i D-263.
 - **Źródło:** rozmowa właściciela z 2026-12-06 (raport P3.1; wymagania P3.2)
 - **Status:** Zatwierdzona
+### D-268 – Formularz: zatwierdzone teksty – brak JavaScriptu i informacja testowa (P3-T1-A, P3-T2-A)
+- **Data:** 2026-12-06
+- **Obszar:** formularz / teksty / testy
+- **Opis:** (1) **Komunikat przy wyłączonym JavaScripcie (P3-T1-A), dokładne brzmienie:** „Formularz jest obecnie niedostępny. Skontaktuj się z nami telefonicznie: 505 518 718 lub e-mailowo: drkasiadent@gmail.com.” Numer telefonu i adres e-mail są aktywnymi odnośnikami (`tel:` i `mailto:`). Brzmienia nie zmienia się i nie dodaje wyjaśnień technicznych. (2) **Informacja testowa (P3-T2-A), dokładne brzmienie:** „Formularz testowy. Prosimy nie wpisywać prawdziwych danych osobowych.” Zachowane dotychczasowe niebieskie tło i granatowa kreska po lewej stronie; wysokość wynika z długości tekstu i dotychczasowych odstępów. Informacja występuje wyłącznie w lokalnym prototypie i w środowisku testowym `/test/`; nie może występować w produkcji (D-264 pkt 2). (3) Pozostałe zatwierdzone teksty formularza bez zmian: ostrzeżenie dotyczące danych medycznych i klauzula informacyjna (D-213, D-260), etykiety pól, komunikaty walidacji, sukcesu, błędu wysyłki i limitu 2000 znaków. Checkbox polityki prywatności nie jest przywracany (D-260). (4) Wygląd lokalnego prototypu nie został jeszcze zatwierdzony; zatwierdzenie jest osobnym krokiem. (5) Realizuje wymóg „dokładny tekst wymaga osobnej akceptacji” z D-264 pkt 1–2; D-264 pozostaje bez zmian.
+- **Uzasadnienie:** Zatwierdzenie dokładnych tekstów wymaganych przed wdrożeniem formularza, bez zmiany układu i kolorystyki.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (P3-T1-A, P3-T2-A)
+- **Status:** Zatwierdzona
+
+### D-269 – Wiadomość e-mail z formularza: temat, treść i nadawca (P3-T3-A, P3-T4-A)
+- **Data:** 2026-12-06
+- **Obszar:** formularz / poczta
+- **Opis:** (1) **Temat (P3-T3-A):** środowisko testowe: `[TEST] Formularz kontaktowy – dr KASIA DENT`; środowisko produkcyjne: `Formularz kontaktowy – dr KASIA DENT`. Temat jest stały i nie zawiera imienia pacjenta ani innych danych osobowych. Oznaczenie TEST wynika z konfiguracji serwera, nie z parametru przeglądarki (D-264 pkt 2). (2) **Treść (P3-T4-A):** format plain text, bez HTML i załączników. Wzorzec: „Nowa wiadomość z formularza kontaktowego.” / „Imię: [imię]” / „E-mail: [adres e-mail]” / „Telefon: [numer telefonu]” / „Data: [DD.MM.RRRR, HH:MM]” / „Wiadomość:” / „[treść wiadomości]” / „Wiadomość wysłana z formularza na stronie kasiadent.pl.” – każdy blok oddzielony pustym wierszem. Data i godzina generowane przez serwer, strefa czasowa Europe/Warsaw. W środowisku testowym dodatkowe jednoznaczne oznaczenie TEST w treści; jego dokładne brzmienie zostanie przedstawione do akceptacji przed implementacją. (3) **From:** uwierzytelniony nadawca SMTP Hostido (zgodnie z D-267 pkt 1). **Reply-To:** adres e-mail podany przez użytkownika i poprawnie zwalidowany składniowo; walidacja składni nie oznacza potwierdzenia własności adresu. (4) Rzeczywista wysyłka nie jest implementowana na tym etapie. (5) Uzupełnia D-261, D-264 pkt 2 i D-267; D-058 (logi bez danych osobowych) bez zmian.
+- **Uzasadnienie:** Ustalenie dokładnego brzmienia wiadomości, aby backend nie wymagał kolejnych decyzji tekstowych, oraz jednoznaczne odróżnienie wiadomości testowych od zgłoszeń pacjentów.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (P3-T3-A, P3-T4-A)
+- **Status:** Zatwierdzona
+
+### D-270 – Semantyka liczników antyspamowych (uzupełnia D-263)
+- **Data:** 2026-12-06
+- **Obszar:** formularz / bezpieczeństwo
+- **Opis:** (1) Parametry D-263 pkt 1 bez zmian (3 s; 3 próby/60 min i 5 prób/24 h z jednego IP; 100 prób/24 h globalnie; retencja identyfikatorów IP i danych limitów do 24 godzin), przy czym limity dotyczą **prób przyjętych do wysyłki** w okresach ruchomych. (2) Błędy walidacji nie zużywają limitu wysyłek. (3) Poprawnie zwalidowana próba przyjęta do wysyłki zużywa limit. (4) Błąd SMTP po przyjęciu próby również zużywa limit. (5) Kontrola i rezerwacja limitu są atomowe i następują przed rozpoczęciem wysyłki SMTP. (6) Równoczesne żądania nie mogą przekroczyć zatwierdzonych limitów. (7) Nie utrzymuje się globalnej blokady pliku przez cały czas połączenia SMTP. (8) Awaria mechanizmu antyspamowego blokuje wysyłkę (fail closed); użytkownik otrzymuje zatwierdzony komunikat błędu wraz z alternatywnymi danymi kontaktowymi. (9) Zachowane wszystkie wymagania D-263 pkt 2. Identyfikatory pseudonimizowane nie są traktowane jako dane anonimowe. (10) **Przed implementacją backendu** należy przedstawić do akceptacji mechanizm automatycznego usuwania danych, zapewniający maksymalną retencję 24 godzin również przy braku ruchu (D-263 pkt 2); nie wchodzi on w skład tej decyzji.
+- **Uzasadnienie:** Zamknięcie punktu D-263 pkt 4 (semantyka liczników i zachowanie przy awarii) przed implementacją.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (zatwierdzenie semantyki liczników antyspamowych)
+- **Status:** Zatwierdzona
+
+### D-271 – Dodatkowa ochrona endpointu formularza (zasada; progi do ustalenia)
+- **Data:** 2026-12-06
+- **Obszar:** formularz / bezpieczeństwo
+- **Opis:** (1) Właściciel akceptuje **zasadę** dodatkowej ochrony endpointu przed nadużyciami, niezależnej od limitu poprawnych prób wysyłki (D-270). (2) Mechanizm powinien uwzględniać: żądania niepoprawne, błędy walidacji, nadmierną częstotliwość żądań, zbyt duże żądania i próby przeciążenia serwera. (3) **Architektura, konkretne progi i retencja danych tego mechanizmu nie są jeszcze zatwierdzone** – wymagają przedstawienia propozycji i osobnej akceptacji właściciela; progów nie ustala się samodzielnie. (4) Mechanizm nie jest implementowany na tym etapie. (5) Wymagania D-263 (minimalizacja danych, pseudonimizacja, retencja do 24 godzin) pozostają punktem odniesienia; ewentualna dłuższa retencja wymaga osobnej decyzji.
+- **Uzasadnienie:** Limit prób poprawnych nie chroni przed niepoprawnymi lub masowymi żądaniami obciążającymi serwer.
+- **Źródło:** rozmowa właściciela z 2026-12-06 (zatwierdzenie dodatkowej ochrony endpointu)
+- **Status:** Zatwierdzona (zasada); progi i architektura – oczekują na akceptację
+
+### D-272 – Zgoda na lokalną przenośną instalację PHP i Composer (realizuje D-265 pkt 2)
+- **Data:** 2026-12-06
+- **Obszar:** narzędzia / technologia
+- **Opis:** (1) Właściciel zatwierdził plan lokalnej, przenośnej instalacji PHP i Composer na Windows na poniższych warunkach. (2) Wersja PHP obsługującego WWW na Hostido musi zostać zweryfikowana (nie tylko wersja PHP CLI); jeżeli nie da się jej potwierdzić odczytem, zgłasza się to przed instalacją PHP i nie tworzy plików na Hostido bez zgody. (3) PHP x64 NTS w wersji zgodnej z rzeczywistym środowiskiem Hostido; Composer w aktualnej wspieranej wersji zgodnej z PHP. (4) Wyłącznie oficjalne źródła (windows.php.net, php.net, getcomposer.org) i weryfikacja sum kontrolnych lub podpisów. (5) Katalog narzędziowy poza repozytorium (preferowane `C:\Kuguar\Strona\kasiadent-narzedzia\`); bez zmian systemowego PATH, globalnej konfiguracji Windows i usług systemowych; dodatkowe komponenty systemowe tylko za osobną zgodą. (6) Sprawdzenie rozszerzeń PHP (SMTP, szyfrowanie, dane) i działania narzędzi. (7) Przed instalacją PHPMailer: ustalenie aktualnej wspieranej wersji, zgodności z PHP, licencji, znanych podatności i zależności; wersji nie narzuca się z góry; instalacja PHPMailer należy do etapu implementacji backendu, na który nie ma jeszcze zgody. (8) Zgoda dotyczy bieżącego zadania P3 i nie obejmuje konfiguracji poczty, DNS ani wdrożenia na Hostido.
+- **Uzasadnienie:** Umożliwienie lokalnego, powtarzalnego przygotowania i testów kodu PHP przy minimalnym wpływie na system (D-265).
+- **Źródło:** rozmowa właściciela z 2026-12-06 (zatwierdzenie planu lokalnej instalacji PHP i Composer)
+- **Status:** Zatwierdzona
