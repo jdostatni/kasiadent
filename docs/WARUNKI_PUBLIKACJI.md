@@ -1,4 +1,4 @@
-# Warunki uruchomienia produkcyjnego (stan: 2026-12-06)
+# Warunki uruchomienia produkcyjnego (stan: 2026-12-07)
 
 Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed publikacją. Nie zmienia zasad zgód z `CLAUDE.md`. Wdrożenie, poczta i DNS wymagają osobnej zgody właściciela.
 
@@ -27,17 +27,17 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Baza, dziennik, `src/`, `bin/`, `config/`, `vendor/` poza `public_html` (katalog 0700, pliki 0600); `KD_KORZEN` ustawiony (np. `SetEnv`).
 - [ ] `composer install --no-dev` i wgranie `vendor/`; jednorazowo `php bin/czyszczenie.php --inicjuj` (bez tego formularz zwraca 503).
 - [ ] `mod_rewrite` i `AllowOverride` dla `.htaccess`; `.htaccess` i pliki `.ht*` niedostępne z WWW; `ErrorDocument 404`.
-- [ ] Wymuszony HTTPS; kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/AUDYT_P5.md`, pkt 2–3).
+- [ ] Wymuszony HTTPS; kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/AUDYT_P5.md`, pkt 2–3). Przygotowane w `.htaccess` przez `wydanie/optymalizuj.py`; do sprawdzenia na Hostido.
 - [ ] Retencja i dostęp do logów hostingu (logi dostępu).
 
 ## 5. Kopie zapasowe
-- [ ] Odpowiedź Hostido na zapytanie (`docs/HOSTIDO_ZAPYTANIE_KOPIE.md`): wyłączenie katalogu bazy z JetBackup, kopie historyczne, okres i miejsce przechowywania.
+- [ ] Wysłanie zapytania (zatwierdzone 2026-12-07; brakuje danych konta) i odpowiedź Hostido na zapytanie (`docs/HOSTIDO_ZAPYTANIE_KOPIE.md`): wyłączenie katalogu bazy z JetBackup, kopie historyczne, okres i miejsce przechowywania.
 - [ ] Decyzja właściciela: wyłączenie katalogu (jeśli możliwe), akceptacja przechowywania w kopiach (14–56 dni według publicznych informacji Hostido) albo rotacja klucza HMAC (`backend/README.md`).
 
 ## 6. Wygląd, treść i wydajność – decyzje
-- [ ] Tekst alternatywny obrazu OG (przyjęty roboczo, D-289).
-- [ ] WOFF2 z podzbiorem i `srcset` hero (`docs/AUDYT_P5.md`, pkt 1).
-- [ ] Landmark dla paska CTA na mobile, usuwanie komentarzy wewnętrznych (pkt 4–5 audytu).
+- [x] Tekst alternatywny obrazu OG zatwierdzony przez właściciela (2026-12-07).
+- [ ] WOFF2 z podzbiorem i `srcset` hero – przygotowane i przetestowane (`docs/AUDYT_P5_OPTYMALIZACJA.md`); czeka na scalenie PR.
+- [ ] Landmark paska CTA i usuwanie komentarzy wewnętrznych – przygotowane i przetestowane; czeka na scalenie PR.
 - [ ] Wersja angielska: przełącznik EN ukryty do czasu jej uruchomienia (D-282).
 
 ## 7. Ryzyka otwarte
@@ -46,5 +46,6 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Plan wycofania wdrożenia i kopia poprzedniego stanu hostingu.
 
 ## 8. Proces
-- [ ] Akceptacja PR z dokumentacją (rejestr D-288–D-291, `docs/AUDYT_P5.md`, ten plik).
+- [x] Akceptacja PR z dokumentacją (rejestr D-288–D-291, `docs/AUDYT_P5.md`, ten plik) – scalony (#44).
+- [ ] Akceptacja PR z optymalizacjami.
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
