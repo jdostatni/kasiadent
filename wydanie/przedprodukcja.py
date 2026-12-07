@@ -17,7 +17,7 @@ import sys
 
 PREFIKS = "/pre/"
 HTPASSWD = "/home/host126812/.htpasswd-kasiadent-pre"
-KORZEN = "/home/host126812/kasiadent-pre"
+KORZEN = "/home/host126812/domains/host126812.xce.pl/kasiadent-pre"   # w open_basedir PHP (katalog domeny), poza public_html
 
 PRZEKIEROWANIE_PROD = ("RewriteCond %{HTTPS} !=on [OR]\n"
                        "RewriteCond %{HTTP_HOST} !^www\\.kasiadent\\.pl$ [NC]\n"

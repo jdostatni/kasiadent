@@ -65,5 +65,30 @@ class Naglowki(unittest.TestCase):
         self.assertFalse(re.search(wzorzec, "foto-start-hero3-4096.webp"))
 
 
+class Reguly404(unittest.TestCase):
+    WEJSCIE = ("ErrorDocument 404 /404.html\nRewriteEngine On\nRewriteCond %{ENV:REDIRECT_STATUS} !^$\nRewriteRule ^ - [L]\n"
+               "RewriteCond %{ENV:REDIRECT_STATUS} ^$\nRewriteRule ^404(\\.html)?$ - [R=404,L]\nRewriteRule ^(.+)/$ /$1 [R=301,L]\n")
+
+    def test_zamiana_dokladnie_raz(self):
+        w = o.reguly_404(self.WEJSCIE)
+        self.assertIn("RewriteRule ^404$ - [R=404,L]\n", w)
+        self.assertNotIn("^404(\\.html)?$", w)
+        self.assertEqual(w.count("RewriteRule ^ - [L]"), 1)
+        self.assertIn("ErrorDocument 404 /404.html", w)
+        with self.assertRaises(o.Blad):
+            o.reguly_404(w)   # drugi raz – reguł wejściowych już nie ma
+
+    def test_przebieg_wewnetrzny_rozpoznany_po_the_request(self):
+        warunek = o.REGULY_404[0][1].splitlines()[1]
+        wzorzec = re.search(r"!(\^.*)$", warunek).group(1)
+        zewnetrzny = lambda uri, zadanie: bool(re.search(wzorzec, f"{uri}::GET {zadanie} HTTP/1.1"))
+        self.assertTrue(zewnetrzny("/o-mnie", "/o-mnie"))
+        self.assertTrue(zewnetrzny("/o-mnie", "/o-mnie?x=1"))
+        self.assertTrue(zewnetrzny("/404.html", "/404.html"))
+        self.assertFalse(zewnetrzny("/404.html", "/nie-ma"))          # dokument błędu
+        self.assertFalse(zewnetrzny("/o-mnie.html", "/o-mnie"))       # przepisanie /nazwa -> nazwa.html
+        self.assertFalse(zewnetrzny("/a", "/ab"))
+
+
 if __name__ == "__main__":
     unittest.main()

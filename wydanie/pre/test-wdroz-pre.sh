@@ -49,7 +49,7 @@ export KD_PRE_ADRES=http://127.0.0.1:18401/
 # ścieżki serwerowe (atrapa) muszą trafić do .htaccess w postaci POSIX – bez konwersji argumentów Git Bash
 wariant() { MSYS_NO_PATHCONV=1 "$PY" ../przedprodukcja.py "$(cygpath -m "$WE")" "$(cygpath -m "$1")" --htpasswd "$H/.htpasswd-kasiadent-pre" --korzen "$2" \
   || { echo "nie powstał wariant $1"; exit 2; }; }
-wariant "$R/wariant" "$H/kasiadent-pre" >/dev/null
+wariant "$R/wariant" "$H/domains/host126812.xce.pl/kasiadent-pre" >/dev/null
 wariant "$R/wariant-obcy-korzen" /home/inny/kasiadent-pre >/dev/null
 cp -r "$R/wariant" "$R/wariant-bez-hasla"
 sed -i '1,4d' "$R/wariant-bez-hasla/pre/.htaccess"
@@ -98,11 +98,11 @@ mv "$H/wydania/pre-odlozone-20000101-000000" "$DOM/pre"
 
 echo "== aplikacja i konfiguracja"
 bash wdroz-pre.sh aplikacja > "$R/log-20.txt" 2>&1
-sprawdz "aplikacja wgrana poza katalogiem WWW" '[ $? -eq 0 ] && [ -f "$H/kasiadent-pre/src/TransportZablokowany.php" ] && [ -d "$H/kasiadent-pre/dane/dziennik" ]'
+sprawdz "aplikacja wgrana poza katalogiem WWW" '[ $? -eq 0 ] && [ -f "$H/domains/host126812.xce.pl/kasiadent-pre/src/TransportZablokowany.php" ] && [ -d "$H/domains/host126812.xce.pl/kasiadent-pre/dane/dziennik" ]'
 bash wdroz-pre.sh aplikacja > "$R/log-21.txt" 2>&1
 sprawdz "ponowne wgranie: poprzednia aplikacja w ~/wydania" '[ $? -eq 0 ] && [ -d "$(ls -d "$H"/wydania/aplikacja-poprzednia-* | tail -1)/src" ]'
 bash wdroz-pre.sh konfiguracja > "$R/log-22.txt" 2>&1
-sprawdz "konfiguracja: test, wysyłka zablokowana, klucz niewypisany" '[ $? -eq 0 ] && grep -q "wysylka_zablokowana=true" "$R/log-22.txt" && ! grep -q "__KLUCZ__" "$H/kasiadent-pre/config/konfiguracja.php" && ! grep -qE "[A-Za-z0-9+/]{60,}" "$R/log-22.txt"'
+sprawdz "konfiguracja: test, wysyłka zablokowana, klucz niewypisany" '[ $? -eq 0 ] && grep -q "wysylka_zablokowana=true" "$R/log-22.txt" && ! grep -q "__KLUCZ__" "$H/domains/host126812.xce.pl/kasiadent-pre/config/konfiguracja.php" && ! grep -qE "[A-Za-z0-9+/]{60,}" "$R/log-22.txt"'
 bash wdroz-pre.sh konfiguracja > "$R/log-23.txt" 2>&1
 sprawdz "konfiguracja nie jest nadpisywana" '[ $? -ne 0 ] && grep -q "bez nadpisywania" "$R/log-23.txt"'
 
@@ -111,14 +111,14 @@ bash wdroz-pre.sh cron-wlacz > "$R/log-30.txt" 2>&1
 sprawdz "cron włączony, inne wpisy zachowane" '[ $? -eq 0 ] && grep -q "# kasiadent-pre$" "$R/crontab.txt" && grep -q "inny wpis" "$R/crontab.txt"'
 bash wdroz-pre.sh cron-wlacz > "$R/log-31.txt" 2>&1
 sprawdz "ponowne włączenie nie dubluje wpisu" '[ $(grep -c "# kasiadent-pre$" "$R/crontab.txt") = 1 ]'
-HOME="$H" bash "$H/kasiadent-pre/cron-pre.sh"; KOD1=$?
-LINIE=$(wc -l < "$H/kasiadent-pre/dane/cron-bledy.log" 2>/dev/null || echo 0)
-HOME="$H" bash "$H/kasiadent-pre/cron-pre.sh"; KOD=$?
-sprawdz "uruchamiacz crona: pierwsze uruchomienie tworzy testową bazę (kod 0), kolejne bez wpisu" '[ $KOD1 -eq 0 ] && [ $KOD -eq 0 ] && [ -f "$H/kasiadent-pre/dane/limity.sqlite" ] && [ "$(wc -l < "$H/kasiadent-pre/dane/cron-bledy.log")" = "$LINIE" ]'
-mv "$H/kasiadent-pre/config/konfiguracja.php" "$R/konfiguracja.odlozona"
-HOME="$H" bash "$H/kasiadent-pre/cron-pre.sh"; KOD=$?
-sprawdz "awaria crona zapisana z czasem i kodem, bez danych osobowych" '[ $KOD -ne 0 ] && grep -qE "^[0-9T:-]+Z kod=[1-9]" "$H/kasiadent-pre/dane/cron-bledy.log" && ! grep -qE "@|example" "$H/kasiadent-pre/dane/cron-bledy.log"'
-mv "$R/konfiguracja.odlozona" "$H/kasiadent-pre/config/konfiguracja.php"
+HOME="$H" bash "$H/domains/host126812.xce.pl/kasiadent-pre/cron-pre.sh"; KOD1=$?
+LINIE=$(wc -l < "$H/domains/host126812.xce.pl/kasiadent-pre/dane/cron-bledy.log" 2>/dev/null || echo 0)
+HOME="$H" bash "$H/domains/host126812.xce.pl/kasiadent-pre/cron-pre.sh"; KOD=$?
+sprawdz "uruchamiacz crona: pierwsze uruchomienie tworzy testową bazę (kod 0), kolejne bez wpisu" '[ $KOD1 -eq 0 ] && [ $KOD -eq 0 ] && [ -f "$H/domains/host126812.xce.pl/kasiadent-pre/dane/limity.sqlite" ] && [ "$(wc -l < "$H/domains/host126812.xce.pl/kasiadent-pre/dane/cron-bledy.log")" = "$LINIE" ]'
+mv "$H/domains/host126812.xce.pl/kasiadent-pre/config/konfiguracja.php" "$R/konfiguracja.odlozona"
+HOME="$H" bash "$H/domains/host126812.xce.pl/kasiadent-pre/cron-pre.sh"; KOD=$?
+sprawdz "awaria crona zapisana z czasem i kodem, bez danych osobowych" '[ $KOD -ne 0 ] && grep -qE "^[0-9T:-]+Z kod=[1-9]" "$H/domains/host126812.xce.pl/kasiadent-pre/dane/cron-bledy.log" && ! grep -qE "@|example" "$H/domains/host126812.xce.pl/kasiadent-pre/dane/cron-bledy.log"'
+mv "$R/konfiguracja.odlozona" "$H/domains/host126812.xce.pl/kasiadent-pre/config/konfiguracja.php"
 bash wdroz-pre.sh cron-przelacz true > "$R/log-32.txt" 2>&1
 sprawdz "cron_wymagany=true, kopia konfiguracji w ~/wydania" '[ $? -eq 0 ] && grep -q "cron_wymagany=true" "$R/log-32.txt" && ls "$H/wydania" | grep -q "^konfiguracja-pre-"'
 bash wdroz-pre.sh diagnoza > "$R/log-33.txt" 2>&1
