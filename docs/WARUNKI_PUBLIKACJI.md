@@ -27,7 +27,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Baza, dziennik, `src/`, `bin/`, `config/`, `vendor/` poza `public_html` (katalog 0700, pliki 0600); `KD_KORZEN` ustawiony (np. `SetEnv`).
 - [ ] `composer install --no-dev` i wgranie `vendor/`; jednorazowo `php bin/czyszczenie.php --inicjuj` (bez tego formularz zwraca 503).
 - [ ] `mod_rewrite` i `AllowOverride` dla `.htaccess`; `.htaccess` i pliki `.ht*` niedostępne z WWW; `ErrorDocument 404`.
-- [ ] Wymuszony HTTPS; kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/AUDYT_P5.md`, pkt 2–3). Przygotowane w `.htaccess` przez `wydanie/optymalizuj.py`; do sprawdzenia na Hostido.
+- [ ] Wymuszony HTTPS; kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/AUDYT_P5.md`, pkt 2–3). Przygotowane w `.htaccess` przez `wydanie/optymalizuj.py`; na Hostido sprawdzić CSP, kompresję, cache i odpowiedzi 304.
 - [ ] Retencja i dostęp do logów hostingu (logi dostępu).
 
 ## 5. Kopie zapasowe
@@ -35,9 +35,10 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Decyzja właściciela: wyłączenie katalogu (jeśli możliwe), akceptacja przechowywania w kopiach (14–56 dni według publicznych informacji Hostido) albo rotacja klucza HMAC (`backend/README.md`).
 
 ## 6. Wygląd, treść i wydajność – decyzje
-- [x] Tekst alternatywny obrazu OG zatwierdzony przez właściciela (2026-12-07).
-- [ ] WOFF2 z podzbiorem i `srcset` hero – przygotowane i przetestowane (`docs/AUDYT_P5_OPTYMALIZACJA.md`); czeka na scalenie PR.
-- [ ] Landmark paska CTA i usuwanie komentarzy wewnętrznych – przygotowane i przetestowane; czeka na scalenie PR.
+- [x] Tekst alternatywny obrazu OG zatwierdzony (D-292).
+- [x] WOFF2 z podzbiorem i `srcset` hero – scalone (#45, D-293, D-294).
+- [x] Landmark paska CTA i usuwanie komentarzy wewnętrznych – scalone (#45).
+- [x] Lokalny etap optymalizacji wydajności zakończony (D-295).
 - [ ] Wersja angielska: przełącznik EN ukryty do czasu jej uruchomienia (D-282).
 
 ## 7. Ryzyka otwarte
@@ -47,5 +48,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 
 ## 8. Proces
 - [x] Akceptacja PR z dokumentacją (rejestr D-288–D-291, `docs/AUDYT_P5.md`, ten plik) – scalony (#44).
-- [ ] Akceptacja PR z optymalizacjami.
+- [x] Akceptacja PR z optymalizacjami – scalony (#45).
+- [ ] Akceptacja PR z decyzjami D-292–D-295.
+- [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; aktualny kandydat: `produkcja-opt-20261207-d`).
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
