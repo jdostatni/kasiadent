@@ -109,4 +109,70 @@ Wyniki:
 - Strażnik w `pre-serwer.sh` wymaga, aby aplikacja leżała w katalogu domeny i poza `public_html`.
 - Ten sam układ obowiązuje w produkcji (`~/domains/<domena>/…`).
 
-**Do powtórzenia po scaleniu poprawek:** formularz (znacznik, 405/415/403/413/422, 503 „wysylka” bez poczty), blokada po zatrzymaniu crona (503 „awaria”) i jej ustąpienie po wznowieniu, limit 429, strona 404 (pkt 9), test przeglądarki (`o-mnie`: jedno zdjęcie niezaładowane w pierwszym przebiegu – do ponownego sprawdzenia z listą adresów).
+**Do powtórzenia po scaleniu poprawek:** formularz (znacznik, 405/415/403/413/422, 503 „wysylka” bez poczty), blokada po zatrzymaniu crona (503 „awaria”) i jej ustąpienie po wznowieniu, limit 429, strona 404 (pkt 9), test przeglądarki (`o-mnie`: jedno zdjęcie niezaładowane w pierwszym przebiegu – do ponownego sprawdzenia z listą adresów). Wyniki powtórzenia: pkt 11.
+
+## 11. Z4–Z5 po scaleniu PR #49 (2026-12-07, wariant `pre-20261207-d`, kod `main` 6ecfa67)
+**Przeniesienie aplikacji**
+- Aplikacja działa w `~/domains/host126812.xce.pl/kasiadent-pre/` (700; konfiguracja i baza limitów 600), poza `public_html`, w zasięgu `open_basedir`.
+- Poprzedni katalog `~/kasiadent-pre` przeniesiono do `~/wydania/kasiadent-pre-stary-20261207-190144`; pod starą ścieżką nic nie istnieje.
+- Konfiguracja testowa bez zmian: `srodowisko_test=true`, `wysylka_zablokowana=true` (transport `smtp.zablokowana`), `cron_wymagany=true`. Do formularza trafiały wyłącznie fikcyjne dane testowe.
+
+**Cron**
+- Crontab zawiera dokładnie jeden wpis `/pre/`: `* * * * * /bin/bash "/home/host126812/domains/host126812.xce.pl/kasiadent-pre/cron-pre.sh" # kasiadent-pre`. Stara ścieżka występuje 0 razy.
+- Uruchamiacz używa PHP 8.3 przez ścieżkę bezwzględną (`/opt/alt/php83/usr/bin/php`).
+- `diagnoza`: brak błędów crona; znacznik `cron_ostatni` aktualizowany co minutę z nowego katalogu.
+
+**Kontrola z hasłem** (`kontrola-pre.py --php --diagnostyka`, hasło wpisane przez właściciela w ukrytym polu): 41/44.
+- Zaliczone:
+  - 401 bez hasła i ze złym hasłem;
+  - HTTP → HTTPS;
+  - treść wszystkich plików zgodna z wariantem;
+  - noindex, nagłówki bezpieczeństwa, brak HSTS, CSP tylko na stronach HTML;
+  - `font/woff2`, 304;
+  - przekierowania 301;
+  - 404 ze stroną witryny dla `/pre/nie-ma`, `/pre/uslugi/nie-ma`, `/pre/nie-ma.html`, `/pre/404`;
+  - `.htaccess` → 403.
+- PHP i formularz:
+  - punkty wejścia wykonywane, kod źródłowy nie jest wysyłany;
+  - znacznik 200 bez cache;
+  - kody 405, 415, 403 (obce pochodzenie), 413, 422;
+  - poprawne zgłoszenie → 503 „wysylka” – wiadomość nie została wysłana;
+  - pliki aplikacji niedostępne przez HTTP.
+- Diagnostyka PHP: 8.3.37, `litespeed`, `KD_KORZEN` w `getenv()`, autoload i konfiguracja dostępne, katalog aplikacji poza WWW, `display_errors` wyłączone, HTTPS, publiczny `REMOTE_ADDR` bez `X-Forwarded-For`. Diagnostykę wyłączono po kontroli (`kd-diagnostyka.php` przeniesiony z `/pre/` do `~/wydania`).
+- Niezaliczone (3) – szczegóły i rekomendacje niżej:
+  1. `polityka.css` (99 B): brak kompresji i niezgodne porównanie `Cache-Control`;
+  2. `/pre/404.html` → 200 zamiast 301.
+
+**Przeglądarka** (Playwright, Edge; desktop i mobile):
+- strona 404 (status 404, style, odnośniki `/pre/`): ok;
+- formularz → 503 „wysylka” z komunikatem formularza: ok;
+- brak naruszeń CSP i błędów konsoli: ok;
+- 9 stron z kodem 200 i stylami: ok. Zgłoszony „niezaładowany obraz” na `o-mnie` to element `<img class="lightbox-zdjecie">` powiększenia galerii, który do otwarcia galerii celowo nie ma `src` (`assets/js/galeria.js`). Jest to artefakt testu, a nie błąd strony; wszystkie zdjęcia z adresem załadowały się.
+
+**Cron – blokada i limit** (desktop):
+- cron zatrzymany o 19:24:31; po 210 s formularz → 503 „awaria”;
+- cron wznowiony o 19:28:09; po 100 s formularz → 503 „wysylka”;
+- kolejne zgłoszenie → 429 „limit” (3 na godzinę na IP, D-263).
+
+**Bez uwierzytelnienia po zapełnieniu cache** (`kontrola-bez-hasla.py`, 852 zapytania):
+- 401: 726, 301 w obrębie `/pre/`: 120, 403 (`.htaccess`): 6;
+- żadnej odpowiedzi 2xx ani 304, żadnej treści witryny;
+- `/pre/404.html` bez hasła → 301 `/pre/404` (wcześniej 500).
+
+**`/test/`**: odcisk przed i po wszystkich zmianach identyczny: `d6d42b26b2c01478`, treść `b76c8866f15fcdeb`, 108 plików, `.htaccess` `68315c010f09fb1d`, plik haseł `644:1796470569`.
+
+**Uwagi wymagające decyzji**
+
+1. `/pre/404.html` → 200 (próba w katalogu `/pre/kd-proba-kol/`, jednorazowe hasło, po próbie przeniesiony do `~/wydania`):
+   - Zanim serwer poda stronę błędu, `/404.html` daje 301 → `/404`.
+   - Po dowolnym 404 (podanie dokumentu błędu `/404.html`) bezpośrednie `/404.html` daje 200 ze stroną 404 – niezależnie od nagłówka `Accept-Encoding`.
+   - LiteSpeed krótko zapamiętuje wynik dla tej ścieżki i wtedy pomija reguły przepisywania. Próba czasowa w `/pre/kd-proba-czas/`: 200 bezpośrednio po 404, a już po 20 s i później (do 240 s) 301.
+   - Skutek: przez kilkanaście sekund po dowolnym 404 adres `/404.html` zwraca 200 ze stroną 404 zamiast 301. Strona ma `noindex, follow`, a odpowiedź nie ujawnia niczego poza stroną 404. Bez hasła `/pre/404.html` daje 301.
+   - Odchylenie od D-228 dotyczy tylko tego jednego adresu i dotyczyłoby także produkcji.
+   - Rekomendacja: przyjąć jako ograniczenie serwera. Zamknięcie wymagałoby zmiany adresu dokumentu błędu (np. plik o innej nazwie), czyli zmiany generatora i D-228, nieproporcjonalnej do skutku.
+2. `polityka.css` (99 B) – **nie jest błędem strony, poprawiono kontrolę**:
+   - Przez HTTP/1.1 LiteSpeed wysyła `Cache-Control: no-cache` z dopełnieniem spacjami; HTTP/2 – bez nich. Wartość jest prawidłowa, a spacje końcowe nie mają znaczenia (RFC 9110). `kontrola-pre.py` porównywał je dosłownie, teraz obcina wartości nagłówków.
+   - LiteSpeed nie kompresuje bardzo małych plików: 99 B bez kompresji, `robots.txt` 219 B z kompresją. `kontrola-pre.py` traktuje brak kompresji poniżej 200 B jako informację; większe pliki nadal muszą być skompresowane.
+   - Poprawionej kontroli nie uruchomiono ponownie na serwerze, bo wymaga to hasła właściciela. Poprawkę sprawdzono lokalnie (składnia; obcinanie wartości przez `http.client`).
+3. Test przeglądarki (`przegladarka-pre.cjs`, poza repozytorium) zgłaszał element powiększenia galerii bez `src`; teraz pomija `.lightbox-zdjecie` (poprzednia wersja zachowana jako `przegladarka-pre-v2.cjs`).
+4. Kontrola crona po dobie (`status`, `diagnoza`) – do wykonania 2026-12-08.

@@ -18,6 +18,7 @@ import urllib.parse
 
 NIEDOZWOLONE_HSTS = "strict-transport-security"
 CACHE_HASH = re.compile(r"\.[0-9a-f]{8}\.(woff2|webp)$")
+PROG_KOMPRESJI = 200   # LiteSpeed nie kompresuje bardzo małych plików (Hostido: 99 B bez, 219 B z kompresją); poniżej progu tylko informacja
 
 
 class Klient:
@@ -38,7 +39,7 @@ class Klient:
         k.request(metoda, sciezka, body=cialo, headers=h)
         r = k.getresponse()
         tresc = r.read()
-        naglowki = {a.lower(): b for a, b in r.getheaders()}
+        naglowki = {a.lower(): b.strip() for a, b in r.getheaders()}   # LiteSpeed (HTTP/1.1) dopełnia wartości spacjami
         k.close()
         return r.status, naglowki, tresc
 
@@ -78,6 +79,7 @@ def main():
     # 2. każdy plik wariantu
     zle = {k: [] for k in ("kod", "tresc", "noindex", "bezp", "hsts", "csp", "cache", "kompresja", "mime", "304")}
     kompr = set()
+    male = []   # pliki poniżej progu kompresji serwera
     for rel in manifest:
         if rel == ".htaccess" or rel.endswith(".php"):
             continue
@@ -106,7 +108,10 @@ def main():
         if oczek and h.get("cache-control") != oczek:
             zle["cache"].append(f"{sc}: {h.get('cache-control')}")
         if ext in ("html", "css", "js", "xml", "txt", "svg") and rel != "404.html" and kodowanie not in ("gzip", "br"):
-            zle["kompresja"].append(sc)
+            if len(tresc) < PROG_KOMPRESJI:
+                male.append(f"{sc} ({len(tresc)} B)")
+            else:
+                zle["kompresja"].append(sc)
         if ext == "woff2" and h.get("content-type") != "font/woff2":
             zle["mime"].append(f"{sc}: {h.get('content-type')}")
         if rel != "404.html":
@@ -124,6 +129,8 @@ def main():
             "304": "ponowne sprawdzenie daje 304"}
     for k, v in zle.items():
         ok(opis[k], not v, f"{len(v)}: " + " | ".join(v[:5]))
+    if male:
+        print(f"  info bez kompresji poniżej {PROG_KOMPRESJI} B (próg serwera): " + " | ".join(male))
     _, h, _ = K.zadanie("GET", P + "d/style.css", {"Accept-Encoding": "br"})
     print(f"  info brotli dla CSS: {h.get('content-encoding') or 'brak'}; serwer: {h.get('server', '?')}")
 

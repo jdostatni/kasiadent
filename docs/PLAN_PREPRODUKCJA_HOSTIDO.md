@@ -122,11 +122,12 @@ Prawdziwej poczty i dostarczalności, trybu `produkcja` ze świadomą inicjaliza
 
 | Etap | Stan |
 |---|---|
-| Z1 – rozpoznanie | **wstrzymane**: klucz SSH nie jest załadowany w agencie (`Permission denied (publickey)`); ładuje go właściciel |
+| Z1 – rozpoznanie | **wykonane** – `docs/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 8 |
 | Z2 – narzędzia | **wykonane lokalnie**, w PR do akceptacji: `wydanie/przedprodukcja.py`, `wydanie/pre/wdroz-pre.sh` z `pre-serwer.sh`, `kontrola-pre.py`, `konfiguracja-pre.wzor.php`, `kd-diagnostyka.php`, `test-wdroz-pre.sh`; testy 23 (22 zaliczone, 1 pominięty na Windows), próba wdrożenia 25/25 |
 | Przegląd bezpieczeństwa | **wykonany** – `docs/AUDYT_PRE_BEZPIECZENSTWO.md` (cron, wycofanie, strażnicy ścieżek, ochrona `/test/`, blokada wysyłki `smtp.zablokowana`, diagnostyka PHP); backend 104/104 |
 | Próba lokalna (Apache, hasło, PHP przez proxy) | 40/40 kontroli HTTP (z `--diagnostyka`); przeglądarka 10/10: strona 404 i formularz z prefiksem `/pre/`, wysyłka kończy się zatwierdzonym komunikatem błędu, bez naruszeń CSP; dziennik bez danych z formularza |
-| Z3–Z5 | czekają na: klucz SSH, plik haseł `/pre/` (właściciel) i scalenie PR z narzędziami (niescalony kod nie jest wdrażany) |
+| Z3–Z5 | **wykonane** na wariancie `pre-20261207-d` (kod `main` 6ecfa67, aplikacja w `~/domains/host126812.xce.pl/kasiadent-pre/`) – `docs/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 10–11; otwarte: kontrola crona po dobie, decyzje z pkt 11 |
+| Z6 – raport i porządek | **niewykonane** – wymaga osobnej zgody |
 
 Kolejność po spełnieniu warunków (wszystkie polecenia w `wydanie/pre/wdroz-pre.sh`):
 
