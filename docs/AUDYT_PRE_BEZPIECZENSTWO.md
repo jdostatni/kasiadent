@@ -63,3 +63,50 @@ Lokalnie nie sprawdzono testu odrzucania dowiązań (Windows) ani zachowania Lit
 - Crontab zawiera tylko zmienne `MAILTO=""` i `PATH`. `PATH` zaczyna się od `/usr/local/php74/bin`, więc cron musi używać bezwzględnej ścieżki PHP 8.3 (`KD_PHP_CLI=/opt/alt/php83/usr/bin/php`).
 - Serwer ma bash 4.4 (CageFS) **bez `/dev/fd`**. Podstawianie procesów `<(…)` nie działa. Pierwsza próba `strona --bez-php` zatrzymała się bezpiecznie na kontroli kompletności: `/pre/` nie powstało, a pakiet został w `~/wydania`. Poprawka zastępuje `<(…)` zmiennymi i here-stringiem; test pilnuje, by `<(…)` nie wróciło.
 - Plik haseł `/pre/` ma uprawnienia 600, a działający plik `/test/` ma 644. To, czy LiteSpeed odczyta plik 600, sprawdzi kontrola 401; jeśli nie odczyta, wdrożenie wycofa się samo.
+
+## 9. Strona 404 na LiteSpeed – diagnoza i poprawka (2026-12-07)
+Diagnozę wykonano w katalogu próbnym `/pre/kd-proba-404/` z jednorazowym hasłem; po próbie katalog przeniesiono do `~/wydania`.
+
+**Przyczyna.** LiteSpeed nie udostępnia regułom przepisywania zmiennej `%{ENV:REDIRECT_STATUS}` (PHP ją widzi: `REDIRECT_STATUS=404`), a podczas obsługi dokumentu błędu ponownie przetwarza reguły. Z regułami z generatora:
+
+| Adres | Obecne reguły | Po poprawce |
+|---|---|---|
+| `/nie-ma`, `/nie-ma.html`, `/x/nie-ma` | 404, ale domyślna strona serwera zamiast strony witryny | 404 ze stroną witryny |
+| `/404` | 404 ze stroną witryny | bez zmian |
+| `/404.html` | **500** (pętla `R=404` ↔ `ErrorDocument`) | 301 → `/404` → 404 (D-228: bez przekierowania na stronę główną) |
+| `/a.html`, `/a`, `/a?x=1` | 301 / 200 / 200 | bez zmian |
+
+**Poprawka** (`wydanie/optymalizuj.py`, `REGULY_404`):
+- Przebieg wewnętrzny rozpoznawany jest także po różnicy ścieżki bieżącej i żądanej: `RewriteCond %{REQUEST_URI}::%{THE_REQUEST} !^([^:]*)::\S+\s\1[\s?]`. Działa w LiteSpeed i Apache.
+- Wymuszone 404 dotyczy tylko adresu `/404`.
+
+Dotyczy także produkcyjnego `.htaccess`. Generator `buduj-witryne-produkcja.py` nie jest zmieniany (D-228 pkt 7); poprawkę wykonuje krok wydania `optymalizuj.py`, który już uzupełnia `.htaccess`.
+
+Wyniki:
+- Kandydaci `produkcja-opt-20261207-e` i `pre-20261207-c` różnią się od poprzednich (`-d`, `-b`) wyłącznie `.htaccess`.
+- Lokalny Apache: `kontrola-pre.py` 41/41 (wzmocnione kontrole 404 porównują treść ze stroną witryny), przeglądarka 10/10.
+- LiteSpeed: wynik wariantu V4 z katalogu próbnego jak w tabeli.
+
+## 10. Testy Z3–Z5 na Hostido (2026-12-07, wariant `pre-20261207-b`, kod `main` dd0a220)
+**Wyniki potwierdzone**
+- Logowanie z hasłem bcrypt przy 644 działa (HTTP 200); bez hasła i ze złym hasłem odpowiedź 401.
+- HTTP przekierowuje na HTTPS (301). Wszystkie pliki odpowiadają kodem 200 z treścią zgodną z wariantem.
+- Na wszystkich plikach: `X-Robots-Tag: noindex`, `nosniff`, `Referrer-Policy`, `X-Frame-Options`, brak HSTS. CSP tylko na stronach HTML.
+- Kompresja: gzip i brotli (LiteSpeed). Pliki poniżej progu serwera (`polityka.css`, 99 B) wysyłane są bez kompresji.
+- `Cache-Control` zgodny z regułami; ponowne zapytania warunkowe dają 304.
+- Przekierowania 301 `.html` i ukośnika działają; `.htaccess` → 403.
+- PHP: wykonywany (kod źródłowy nie jest wysyłany), SAPI `litespeed`, PHP 8.3.37 z `pdo_sqlite`, `mbstring`, `openssl`, `display_errors` wyłączone.
+- `KD_KORZEN` dociera do `getenv()`; HTTPS widoczny w PHP; `REMOTE_ADDR` to publiczny adres odwiedzającego, bez nagłówka `X-Forwarded-For`.
+- Pliki aplikacji i konfiguracji niedostępne przez HTTP.
+- Bez uwierzytelnienia (`wydanie/pre/kontrola-bez-hasla.py`; 852 zapytania: pliki, adresy kanoniczne, warunkowe, Range, gzip/br, złe hasło), przed i po zapełnieniu cache kontrolą z hasłem:
+  - żadnej treści witryny, odpowiedzi 2xx ani 304;
+  - 401, 301 w obrębie `/pre/`, 403 dla `.htaccess`, 500 dla `/pre/404.html` (pkt 9).
+- Cron: co minutę od 14:21 do 18:45 UTC z PHP 8.3 (ścieżka bezwzględna), bez błędów; `cron_wymagany=true`.
+- `/test/`: odcisk bez zmian przy każdej operacji; 401 bez hasła.
+
+**Problem: `open_basedir` PHP strony.** Wartość obejmuje katalog domeny `~/domains/host126812.xce.pl/` oraz ścieżki systemowe; `~/kasiadent-pre` jest dla PHP niedostępny. Punkty wejścia kończą się więc bezpiecznie kodem 503 „awaria” – bez wysyłki i bez ujawnienia danych; formularz w tym stanie nie działa.
+- Poprawka: aplikacja w `~/domains/host126812.xce.pl/kasiadent-pre/` – poza `public_html`, w zasięgu `open_basedir`, bez zmiany ustawień konta.
+- Strażnik w `pre-serwer.sh` wymaga, aby aplikacja leżała w katalogu domeny i poza `public_html`.
+- Ten sam układ obowiązuje w produkcji (`~/domains/<domena>/…`).
+
+**Do powtórzenia po scaleniu poprawek:** formularz (znacznik, 405/415/403/413/422, 503 „wysylka” bez poczty), blokada po zatrzymaniu crona (503 „awaria”) i jej ustąpienie po wznowieniu, limit 429, strona 404 (pkt 9), test przeglądarki (`o-mnie`: jedno zdjęcie niezaładowane w pierwszym przebiegu – do ponownego sprawdzenia z listą adresów).

@@ -34,9 +34,9 @@ Osobne katalogi; `/test/` i katalog główny domeny pozostają bez zmian.
 | Element | Ścieżka |
 |---|---|
 | Strona | `~/domains/host126812.xce.pl/public_html/pre/` → `https://host126812.xce.pl/pre/` |
-| Aplikacja (poza WWW, 0700) | `~/kasiadent-pre/` (`src/`, `bin/`, `config/`, `vendor/`) |
-| Testowa baza i dziennik (0700 / 0600) | `~/kasiadent-pre/dane/` |
-| Plik haseł | `~/.htpasswd-kasiadent-pre` |
+| Aplikacja (poza WWW, w katalogu domeny – `open_basedir` PHP; 0700) | `~/domains/host126812.xce.pl/kasiadent-pre/` (`src/`, `bin/`, `config/`, `vendor/`) |
+| Testowa baza i dziennik (0700 / 0600) | `~/domains/host126812.xce.pl/kasiadent-pre/dane/` |
+| Plik haseł (644, bcrypt – D-298) | `~/.htpasswd-kasiadent-pre` |
 
 Odrzucone: subdomena (wymaga konfiguracji domeny) i katalog główny domeny technicznej (koliduje z `/test/`).
 
@@ -81,7 +81,7 @@ Reszta (strony, czcionki, zdjęcia, nagłówki, kompresja, cache) identyczna z p
 - Jeśli LiteSpeed zachowa się inaczej niż Apache: poprawka w skrypcie, nowy PR, ponowne wgranie.
 
 ### Etap 3 – PHP i formularz bez poczty (zgoda Z4)
-- [ ] Wgranie aplikacji i `vendor/` do `~/kasiadent-pre/`; dwa pliki PHP do `/pre/`.
+- [ ] Wgranie aplikacji i `vendor/` do `~/domains/host126812.xce.pl/kasiadent-pre/`; dwa pliki PHP do `/pre/`.
 - [ ] Właściciel tworzy `config/konfiguracja.php` i losowy klucz na serwerze (klucz nie trafia do czatu ani repozytorium).
 - [ ] Tymczasowy plik diagnostyczny za hasłem (wersja PHP, rozszerzenia, `KD_KORZEN`, `REMOTE_ADDR`); po odczycie przeniesiony poza `public_html`.
 - Kryteria zaliczenia (tylko fikcyjne dane):
@@ -99,7 +99,7 @@ Reszta (strony, czcionki, zdjęcia, nagłówki, kompresja, cache) identyczna z p
 - [ ] Raport z wynikami i listą różnic względem produkcji.
 - [ ] Wyłączenie crona; decyzja, czy `/pre/` zostaje (z hasłem), czy zostaje przeniesione poza `public_html`.
 
-**Wycofanie na każdym etapie:** przeniesienie `/pre/` i `~/kasiadent-pre/` do `~/wydania/` i usunięcie wpisu crona. Nic nie jest kasowane; `/test/` nie jest dotykane.
+**Wycofanie na każdym etapie:** przeniesienie `/pre/` i katalogu aplikacji do `~/wydania/` i usunięcie wpisu crona. Nic nie jest kasowane; `/test/` nie jest dotykane.
 
 ## 6. Czynności wymagające zgody właściciela
 

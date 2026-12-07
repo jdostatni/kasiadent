@@ -2426,3 +2426,11 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Sprawdzenie infrastruktury na prawdziwym serwerze przed publikacją (D-296 pkt 1).
 - **Źródło:** rozmowa właściciela z 2026-12-07
 - **Status:** Zatwierdzona
+
+### D-298 – Plik haseł środowiska /pre/: uprawnienia 644 i hash bcrypt (wariant A)
+- **Data:** 2026-12-07
+- **Obszar:** hosting / bezpieczeństwo / środowisko przedprodukcyjne
+- **Opis:** (1) Plik `~/.htpasswd-kasiadent-pre` (poza `public_html`) ma uprawnienia 644; hasło użytkownika `kasiadent` zmienione przez właściciela i zapisane jako hash bcrypt (koszt 12). (2) Dotyczy wyłącznie tego pliku; konfiguracja, baza testowa, klucze i katalogi aplikacji zachowują uprawnienia 600/700. (3) Powód: LiteSpeed na Hostido odczytuje plik haseł tylko przy 644 – próba na jednorazowym pliku: 644 → 200, 640 → 401, 600 → 401; konto należy wyłącznie do własnej grupy, więc wariant 640 z grupą serwera jest niemożliwy. (4) Katalog domowy 710 i izolacja CageFS; plik niedostępny przez HTTP (403/400). (5) Uprawnienie 644 dla innych plików wymaga osobnej zgody.
+- **Uzasadnienie:** Bez odczytu pliku haseł logowanie do `/pre/` było niemożliwe (D-297, testy Z3–Z5).
+- **Źródło:** rozmowa właściciela z 2026-12-07 (zatwierdzenie wariantu A)
+- **Status:** Zatwierdzona

@@ -6,7 +6,8 @@ Czyta gotowy katalog public_html i zapisuje NOWY, zoptymalizowany katalog. Wejś
   2. responsywne warianty zdjęcia HERO strony głównej (srcset/sizes) – ten sam kadr i proporcje;
   3. dolny pasek CTA jako landmark <nav> (bez zmiany wyglądu i działania);
   4. usunięcie komentarzy z HTML, CSS, JS, SVG, PHP, robots.txt i .htaccess (licencje OFL bez zmian);
-  5. nagłówki bezpieczeństwa, kompresja i cache w .htaccess (bez HSTS – do potwierdzenia HTTPS na hostingu).
+  5. nagłówki bezpieczeństwa, kompresja i cache w .htaccess (bez HSTS – do potwierdzenia HTTPS na hostingu);
+  6. reguły strony 404 i przebiegu wewnętrznego zgodne z LiteSpeed (REGULY_404).
 
 Narzędzia (już zainstalowane w kasiadent-narzedzia, bez nowych instalacji): Pillow (venv-pillow – tym interpreterem
 uruchamiać skrypt), biblioteka fontTools z venv/Lib/site-packages, Node (Brotli i parser oxc-parser), PHP (tokenizer).
@@ -69,8 +70,30 @@ AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javasc
 """
 
 
+# LiteSpeed (Hostido) nie udostępnia regułom %{ENV:REDIRECT_STATUS}, a przy dokumencie błędu ponownie przetwarza reguły.
+# Skutek reguł z generatora: zwykłe 404 bez strony witryny (domyślna strona serwera), /404.html -> 500 (pętla).
+# Przebieg wewnętrzny rozpoznajemy dodatkowo po różnicy ścieżki bieżącej i żądanej (THE_REQUEST) – działa też w Apache.
+# Wymuszone 404 tylko dla /404; /404.html przechodzi zwykłym 301 na /404 (D-228: kod 404, bez przekierowania na stronę główną).
+# Sprawdzone na Hostido w katalogu próbnym 2026-12-07 (docs/AUDYT_PRE_BEZPIECZENSTWO.md, pkt 9).
+REGULY_404 = [
+    ("RewriteCond %{ENV:REDIRECT_STATUS} !^$\nRewriteRule ^ - [L]\n",
+     "RewriteCond %{ENV:REDIRECT_STATUS} !^$ [OR]\nRewriteCond %{REQUEST_URI}::%{THE_REQUEST} !^([^:]*)::\\S+\\s\\1[\\s?]\nRewriteRule ^ - [L]\n"),
+    ("RewriteCond %{ENV:REDIRECT_STATUS} ^$\nRewriteRule ^404(\\.html)?$ - [R=404,L]\n",
+     "RewriteRule ^404$ - [R=404,L]\n"),
+]
+
+
 class Blad(Exception):
     pass
+
+
+def reguly_404(t):
+    """Reguły przebiegu wewnętrznego i strony 404 zgodne z LiteSpeed i Apache (REGULY_404); każda dokładnie raz."""
+    for stare, nowe in REGULY_404:
+        if t.count(stare) != 1:
+            raise Blad(".htaccess: nie znaleziono reguły do poprawki 404: " + stare.splitlines()[-1])
+        t = t.replace(stare, nowe)
+    return t
 
 
 def skrot(dane):
@@ -328,7 +351,7 @@ def optymalizuj(wejscie, wynik):
                 raise Blad("index.html: nie znaleziono zdjęcia HERO")
             t = t.replace(stary, f'src="{HERO}" srcset="{", ".join(srcset)}" sizes="{HERO_SIZES}"')
         if rel == ".htaccess":
-            t = t.rstrip("\r\n") + "\n" + HTACCESS_NAGLOWKI
+            t = reguly_404(t).rstrip("\r\n") + "\n" + HTACCESS_NAGLOWKI
         if rel.endswith((".html", ".css", ".js")):
             uzyte |= {ord(c) for c in t if ord(c) > 31}
         zapisz(p, t.encode("utf-8"))

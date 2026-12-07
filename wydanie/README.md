@@ -40,6 +40,7 @@ Wariant: podkatalog `/pre/`, hasło (Basic Auth), `X-Robots-Tag: noindex`, przek
 - `pre/wdroz-pre.sh` (Git Bash, klucz SSH w agencie): polecenia `rozpoznanie`, `strona`, `wycofaj`, `aplikacja`, `konfiguracja`, `cron-wlacz|cron-wylacz|cron-przelacz`, `status`, `diagnoza`, `diagnostyka-wlacz|diagnostyka-wylacz`, `lista`. Logikę serwerową wykonuje `pre/pre-serwer.sh` (przesyłany przez SSH na standardowe wejście): strażnicy ścieżek i dowiązań, kontrola sum i kompletności, podmiana z przywróceniem, odcisk `/test/`. Niczego nie usuwa; `/test/` jest tylko odczytywany.
 - `pre/test-wdroz-pre.sh`: lokalna próba wszystkich poleceń z udawanym katalogiem domowym i crontabem, z wstrzykniętymi awariami (`KD_PYTHON=… KD_PHP_CLI=… bash wydanie/pre/test-wdroz-pre.sh <wynik-optymalizacji>/public_html <nowy-katalog>`).
 - `pre/kontrola-pre.py <wariant> [--php] [--diagnostyka]`: kontrola przez HTTPS (hasło: `KD_PRE_HASLO` albo pytanie w terminalu); sprawdza też, czy PHP nie jest serwowany jako źródło.
+- `pre/kontrola-bez-hasla.py <wariant>`: bez hasła – żaden plik ani adres `/pre/` (także zapytania warunkowe, Range, błędne hasło) nie może zwrócić treści; uruchamiać także po kontroli z hasłem (zapełniony cache).
 - `pre/kd-diagnostyka.php`: tymczasowa diagnostyka PHP/LiteSpeed (tylko wartości logiczne i wersje), włączana i wyłączana przez `wdroz-pre.sh`.
 - `pre/konfiguracja-pre.wzor.php`: konfiguracja środowiska testowego bez sekretów; `smtp.zablokowana => true` (żadne połączenie SMTP) i adresy `.invalid`, więc żadna wiadomość nie wychodzi.
 

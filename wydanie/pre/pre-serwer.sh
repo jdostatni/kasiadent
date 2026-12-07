@@ -14,10 +14,13 @@ umask 077
 export LC_ALL=C
 
 H=$(cd "$HOME" && pwd -P)
-DOM="$H/domains/host126812.xce.pl/public_html"
+DOMKAT="$H/domains/host126812.xce.pl"
+DOM="$DOMKAT/public_html"
 LIVE="$DOM/pre"
 TEST="$DOM/test"
-APP="$H/kasiadent-pre"
+# Aplikacja poza public_html, ale w katalogu domeny: PHP strony (LiteSpeed) ma open_basedir ograniczony do katalogu domeny
+# (rozpoznanie Hostido 2026-12-07); ~/kasiadent-pre byłby dla PHP niedostępny.
+APP="$DOMKAT/kasiadent-pre"
 W="$H/wydania"
 HTP="$H/.htpasswd-kasiadent-pre"
 CZAS=$(date +%Y%m%d-%H%M%S)
@@ -39,6 +42,7 @@ straznik() {
   done
   case "$LIVE/" in "$TEST"/*) stop "cel w /test/" ;; esac
   case "$APP/" in "$DOM"/*) stop "aplikacja w katalogu WWW" ;; esac
+  case "$APP/" in "$DOMKAT"/*) ;; *) stop "aplikacja poza katalogiem domeny (open_basedir PHP)" ;; esac
   mkdir -p "$W"
   chmod 700 "$W"
   [ "$(stat -c %d "$W")" = "$(stat -c %d "$DOM")" ] || stop "~/wydania i katalog WWW na różnych systemach plików – zamiana nie byłaby atomowa"
@@ -89,7 +93,7 @@ sprawdz_strone() {   # wymagania bezpieczeństwa wariantu /pre/
   grep -Fxq "AuthUserFile \"$HTP\"" "$h" || stop "AuthUserFile nie wskazuje ~/.htpasswd-kasiadent-pre"
   grep -Fxq "Require valid-user" "$h" || stop "brak Require valid-user"
   grep -Fq 'X-Robots-Tag "noindex, nofollow"' "$h" || stop "brak noindex"
-  grep -Fxq "SetEnv KD_KORZEN \"$APP\"" "$h" || stop "KD_KORZEN nie wskazuje ~/kasiadent-pre"
+  grep -Fxq "SetEnv KD_KORZEN \"$APP\"" "$h" || stop "KD_KORZEN nie wskazuje katalogu aplikacji (~/domains/host126812.xce.pl/kasiadent-pre)"
   ! grep -qi 'Strict-Transport-Security' "$h" || stop "HSTS w .htaccess"
   [ -z "$(find "$D" -type l -print -quit)" ] || stop "dowiązania symboliczne w wariancie"
   [ -f "$HTP" ] && [ -s "$HTP" ] || stop "brak pliku haseł ~/.htpasswd-kasiadent-pre"

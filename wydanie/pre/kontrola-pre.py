@@ -132,9 +132,13 @@ def main():
         kod, h, _ = K.zadanie("GET", P + z)
         loc = urllib.parse.urlsplit(h.get("location", "")).path
         ok(f"301 {P}{z} → {P}{do}", kod == 301 and loc == P + do, f"{kod} {h.get('location')}")
-    for z in ("nie-ma", "uslugi/nie-ma", "404", "404.html"):
+    strona404 = open(os.path.join(katalog, "404.html"), "rb").read()   # strona witryny, nie domyślna strona serwera
+    for z in ("nie-ma", "uslugi/nie-ma", "nie-ma.html", "404"):
         kod, h, t = K.zadanie("GET", P + z, {"Accept-Encoding": "identity"})
-        ok(f"404 dla {P}{z} (strona witryny)", kod == 404 and b"<html" in t[:500].lower() + t.lower()[:2000], kod)
+        ok(f"404 dla {P}{z} (strona witryny)", kod == 404 and t == strona404, f"{kod}, strona witryny: {t == strona404}")
+    kod, h, _ = K.zadanie("GET", P + "404.html")
+    ok(f"{P}404.html → 301 {P}404 (D-228: dalej 404)", kod == 301 and urllib.parse.urlsplit(h.get("location", "")).path == P + "404",
+       f"{kod} {h.get('location')}")
     kod, _, _ = K.zadanie("GET", P + ".htaccess")
     ok(".htaccess niedostępny", kod in (403, 404), kod)
 

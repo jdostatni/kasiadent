@@ -2,7 +2,7 @@
 # Środowisko przedprodukcyjne /pre/ na Hostido (docs/PLAN_PREPRODUKCJA_HOSTIDO.md). Git Bash; klucz SSH w agencie (ładuje właściciel).
 #   bash wdroz-pre.sh rozpoznanie                 odczyt konfiguracji serwera (bez zapisu)
 #   bash wdroz-pre.sh strona KATALOG [--bez-php]  wariant z przedprodukcja.py: pakiet obok, kontrola, podmiana, kontrola 401 (błąd = wycofanie)
-#   bash wdroz-pre.sh aplikacja                   kod backendu do ~/kasiadent-pre (config/ i dane/ zostają; błąd = przywrócenie)
+#   bash wdroz-pre.sh aplikacja                   kod backendu do ~/domains/host126812.xce.pl/kasiadent-pre (config/ i dane/ zostają; błąd = przywrócenie)
 #   bash wdroz-pre.sh konfiguracja [cron]         konfiguracja testowa z zablokowaną wysyłką (klucz losowany na serwerze); bez nadpisywania
 #   bash wdroz-pre.sh cron-wlacz | cron-wylacz | cron-przelacz true|false
 #   bash wdroz-pre.sh status | diagnoza           stan czyszczenia / crona, konfiguracji i uprawnień (bez danych osobowych)
@@ -47,7 +47,7 @@ case "${1:-}" in
       echo "== ini cli"; php -r "echo \"open_basedir=\", ini_get(\"open_basedir\") === \"\" ? \"nie\" : \"tak\", \" disable_functions=\", ini_get(\"disable_functions\"), PHP_EOL;"
       echo "== narzędzia"; for n in flock crontab sha256sum tar readlink stat; do printf "%s=%s " $n "$(command -v $n >/dev/null && echo tak || echo NIE)"; done; echo
       echo "== cron (liczba wpisów)"; crontab -l 2>/dev/null | grep -vc "^#"
-      echo "== katalogi"; ls -ld "$HOME" "$HOME/domains/host126812.xce.pl/public_html" "$HOME/domains/host126812.xce.pl/public_html/"* "$HOME/wydania" "$HOME/kasiadent-pre" 2>&1 | cut -c1-120
+      echo "== katalogi"; ls -ld "$HOME" "$HOME/domains/host126812.xce.pl/public_html" "$HOME/domains/host126812.xce.pl/public_html/"* "$HOME/wydania" "$HOME/domains/host126812.xce.pl/kasiadent-pre" 2>&1 | cut -c1-120
       echo "== dowiązania na ścieżce"; readlink -f "$HOME/domains/host126812.xce.pl/public_html"
       echo "== plik haseł /pre/"; test -s "$HOME/.htpasswd-kasiadent-pre" && echo jest || echo brak
       echo "== miejsce"; df -h "$HOME" 2>/dev/null | tail -1; echo "== umask"; umask' ;;
