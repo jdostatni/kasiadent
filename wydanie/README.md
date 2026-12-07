@@ -32,7 +32,7 @@ Narzędzia już zainstalowane w `kasiadent-narzedzia/` (bez nowych instalacji): 
 ## Środowisko przedprodukcyjne /pre/ (D-297)
 
 ```powershell
-C:\Kuguar\Strona\kasiadent-narzedziaenv-pillow\Scripts\python.exe wydanie\przedprodukcja.py <wynik-optymalizacji>\public_html <nowy-katalog>
+C:\Kuguar\Strona\kasiadent-narzedzia\venv-pillow\Scripts\python.exe wydanie\przedprodukcja.py <wynik-optymalizacji>\public_html <nowy-katalog>
 ```
 
 Wariant: podkatalog `/pre/`, hasło (Basic Auth), `X-Robots-Tag: noindex`, przekierowanie tylko na HTTPS, `SetEnv KD_KORZEN`; zmienia wyłącznie `.htaccess`, `404.html` i `kontakt.html` (ścieżki od katalogu głównego). Reszta identyczna z wynikiem optymalizacji.
