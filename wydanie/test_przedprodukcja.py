@@ -1,5 +1,6 @@
 """Testy wariantu /pre/. Użycie:  <narzedzia>/venv-pillow/Scripts/python.exe -m unittest discover -s wydanie"""
 import os
+import re
 import tempfile
 import unittest
 
@@ -55,6 +56,69 @@ class Bezpieczenstwo(unittest.TestCase):
             with self.assertRaises(p.Blad):
                 p.przedprodukcja(we, os.path.join(we, "wynik"), **kw)
         self.assertFalse(os.path.exists(os.path.join(we, "wynik")))
+
+
+PRE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pre")
+
+
+def czytaj(nazwa):
+    return open(os.path.join(PRE, nazwa), encoding="utf-8").read()
+
+
+class SkryptyPre(unittest.TestCase):
+    def test_nic_nie_jest_usuwane(self):
+        for n in ("pre-serwer.sh", "wdroz-pre.sh"):
+            kod = "\n".join(l for l in czytaj(n).splitlines() if not l.lstrip().startswith("#"))
+            self.assertIsNone(re.search(r"\brm\b|\brmdir\b|--force|\bunlink\b|find [^|]*-delete", kod), n)
+
+    def test_cel_poza_test_i_straznicy(self):
+        s = czytaj("pre-serwer.sh")
+        self.assertIn('LIVE="$DOM/pre"', s)
+        self.assertIn('stop "cel w /test/"', s)
+        self.assertIn("odcisk_test", s)
+        self.assertIn('stop "dowiązanie symboliczne', s)
+        self.assertIn("--no-same-owner --no-same-permissions", s)
+        self.assertNotRegex(s, r'"\$TEST"/[^*]|mv [^\n]*"\$TEST"')   # /test/ tylko odczytywany (odcisk)
+        for wymog in ("AuthType Basic", "AuthUserFile", "Require valid-user", "noindex", "SetEnv KD_KORZEN", "Strict-Transport-Security"):
+            self.assertIn(wymog, s)
+
+    def test_wysylka_zablokowana_w_konfiguracji(self):
+        w = czytaj("konfiguracja-pre.wzor.php")
+        self.assertIn("'srodowisko' => 'test'", w)
+        self.assertIn("'zablokowana' => true", w)
+        for k in ("host", "od", "do"):
+            self.assertRegex(w, rf"'{k}' => '[^']*\.invalid'")
+        self.assertIn('str_ends_with($k->smtp["do"], ".invalid")', czytaj("pre-serwer.sh"))
+
+    def test_diagnostyka_bez_danych(self):
+        d = czytaj("kd-diagnostyka.php")
+        self.assertEqual(re.findall(r"\$ip\b", d).count("$ip"), 4)   # przypisanie + trzy filter_var – adres nie jest wypisywany
+        self.assertNotRegex(d, r"=>\s*\$(korzen|rk|dok|env|ip)\s*[,\])]")   # zmienna nie jest wypisywana wprost (tylko w wyrażeniach logicznych)
+        self.assertNotRegex(d, r"\b(echo|print|var_dump|print_r)\b(?!\s+json_encode)")
+        self.assertNotIn("HTTP_AUTHORIZATION", d)
+
+    def test_konce_wierszy_lf(self):
+        self.assertIn("tr -d '\\r' < pre-serwer.sh", czytaj("wdroz-pre.sh"))
+        atr = open(os.path.join(PRE, "..", "..", ".gitattributes"), encoding="utf-8").read()
+        self.assertIn("*.sh text eol=lf", atr)
+
+    def test_cron_bez_danych_osobowych(self):
+        s = czytaj("pre-serwer.sh")
+        self.assertIn("s/[^ @<>]+@[^ @<>]+/<email>/g", s)
+        self.assertIn("flock -n", s)
+        self.assertIn("cron-bledy.log", s)
+
+
+class Dowiazania(unittest.TestCase):
+    def test_wejscie_z_dowiazaniem_odrzucone(self):
+        we = tempfile.mkdtemp()
+        open(os.path.join(we, "a.txt"), "w").close()
+        try:
+            os.symlink(os.path.join(we, "a.txt"), os.path.join(we, "b.txt"))
+        except (OSError, NotImplementedError):
+            self.skipTest("system nie pozwala tworzyć dowiązań")
+        with self.assertRaises(p.Blad):
+            p.przedprodukcja(we, os.path.join(we, "wynik"))
 
 
 if __name__ == "__main__":

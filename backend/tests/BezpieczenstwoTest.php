@@ -11,7 +11,10 @@ use KasiaDent\Kontakt\Konfiguracja;
 use KasiaDent\Kontakt\Limity;
 use KasiaDent\Kontakt\Magazyn;
 use KasiaDent\Kontakt\MagazynNiedostepny;
+use KasiaDent\Kontakt\BladWysylki;
 use KasiaDent\Kontakt\Transport;
+use KasiaDent\Kontakt\TransportZablokowany;
+use KasiaDent\Kontakt\Zadanie;
 use KasiaDent\Kontakt\Znacznik;
 
 /** Konfiguracja produkcyjna (fikcyjna) w tablicy: wszystkie propozycje ustawione jawnie. */
@@ -956,4 +959,34 @@ test('tryb ścisły: punkt wejścia (produkcja) – brak lub utrata bazy → 503
     rowne('{"ok":false,"blad":"awaria"}', $post(), 'po utracie');
     prawda(!file_exists($w['baza']), 'baza nie odtworzona automatycznie');
     prawda(str_contains(dziennikTekst($katalog . '/prywatne'), 'magazyn_utracony'));
+});
+
+test('blokada wysyłki (D-297): tylko test; produkcja odrzuca; transport bez połączenia', function () {
+    $z = konfigTablicaTest();
+    $z['smtp']['zablokowana'] = 'tak';
+    odrzuca($z, 'smtp.zablokowana');
+    $katalog = katalogTmp();
+    $p = tablicaProdukcyjna($katalog);
+    $p['smtp']['zablokowana'] = true;
+    odrzuca($p, 'smtp.zablokowana');
+    $p['smtp']['zablokowana'] = false;
+    prawda(Konfiguracja::z($p, fn () => true)->smtp['zablokowana'] === false, 'produkcja z jawnym false');
+    rowne(false, konfig()->smtp['zablokowana'], 'domyślnie wyłączona');
+    // serwer nasłuchujący: zablokowany transport nie może się z nim połączyć
+    $gniazdo = stream_socket_server('tcp://127.0.0.1:0', $nr, $opis);
+    $port = (int) substr(strrchr(stream_socket_get_name($gniazdo, false), ':'), 1);
+    $k = konfig(['smtp' => ['port' => $port, 'zablokowana' => true]]);
+    $e = Aplikacja::endpoint($k);
+    wyjatek(fn () => (new TransportZablokowany())->wyslij('t', 'x', 'a@example.invalid'), BladWysylki::class);
+    $z = new Zegar();
+    $e = Aplikacja::endpoint($k, null, $z->fn());
+    $zn = (new Znacznik($k->tajneKlucze))->wystaw($z->t);
+    $z->t += 10;
+    $cialo = http_build_query(['imie' => 'Jan Testowy', 'email' => 'jan@example.invalid', 'telefon' => '500 000 000',
+        'wiadomosc' => 'Test blokady – dane fikcyjne.', 'znacznik' => $zn, 'adres_www' => '']);
+    $o = $e->obsluz(new Zadanie('POST', 'application/x-www-form-urlencoded', strlen($cialo), $cialo, 'http://127.0.0.1', null, '192.0.2.10'));
+    rowne(503, $o->status, 'zgłoszenie kończy się błędem wysyłki');
+    stream_set_blocking($gniazdo, false);
+    prawda(@stream_socket_accept($gniazdo, 0) === false, 'brak próby połączenia z serwerem SMTP');
+    fclose($gniazdo);
 });

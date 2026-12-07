@@ -1,95 +1,111 @@
 #!/usr/bin/env bash
 # Środowisko przedprodukcyjne /pre/ na Hostido (docs/PLAN_PREPRODUKCJA_HOSTIDO.md). Git Bash; klucz SSH w agencie (ładuje właściciel).
-#   bash wdroz-pre.sh rozpoznanie                odczyt konfiguracji serwera (bez zapisu)
-#   bash wdroz-pre.sh strona KATALOG [--bez-php] wariant z przedprodukcja.py: wysyłka poza public_html, sumy, zamiana katalogów
-#   bash wdroz-pre.sh aplikacja                  kod backendu (src, bin, vendor) do ~/kasiadent-pre; config/ i dane/ zostają
-#   bash wdroz-pre.sh konfiguracja [cron]        config/konfiguracja.php ze wzoru (klucz losowany na serwerze, 0600); bez nadpisywania
-#   bash wdroz-pre.sh cron-wlacz | cron-wylacz   wpis crona czyszczenia (co minutę); wyłączenie zachowuje kopię crontaba
-#   bash wdroz-pre.sh status                     bin/czyszczenie.php --status
-#   bash wdroz-pre.sh lista | wycofaj NAZWA      poprzednie wersje / przywrócenie wersji z ~/wydania
-# Niczego nie usuwa: zastępowane wersje trafiają do ~/wydania/ (poza public_html). Haseł nie odczytuje ani nie zmienia.
-# Katalog /test/ nie jest używany.
+#   bash wdroz-pre.sh rozpoznanie                 odczyt konfiguracji serwera (bez zapisu)
+#   bash wdroz-pre.sh strona KATALOG [--bez-php]  wariant z przedprodukcja.py: pakiet obok, kontrola, podmiana, kontrola 401 (błąd = wycofanie)
+#   bash wdroz-pre.sh aplikacja                   kod backendu do ~/kasiadent-pre (config/ i dane/ zostają; błąd = przywrócenie)
+#   bash wdroz-pre.sh konfiguracja [cron]         konfiguracja testowa z zablokowaną wysyłką (klucz losowany na serwerze); bez nadpisywania
+#   bash wdroz-pre.sh cron-wlacz | cron-wylacz | cron-przelacz true|false
+#   bash wdroz-pre.sh status | diagnoza           stan czyszczenia / crona, konfiguracji i uprawnień (bez danych osobowych)
+#   bash wdroz-pre.sh diagnostyka-wlacz | diagnostyka-wylacz   tymczasowy kd-diagnostyka.php (PHP, KD_KORZEN, LiteSpeed)
+#   bash wdroz-pre.sh lista | wycofaj NAZWA       wersje w ~/wydania / przywrócenie wersji /pre/
+# Logika serwera: pre-serwer.sh (strażnicy ścieżek, ochrona /test/, podmiana z przywróceniem). Niczego nie usuwa.
+# Zmienne: KD_PHP_CLI (PHP CLI na serwerze, domyślnie „php”), KD_PRE_ADRES (adres kontroli 401).
+# Próba lokalna (test-wdroz-pre.sh): KD_PRE_LOKALNIE=<katalog-domowy-atrapa> – polecenia bez SSH, w atrapie katalogu domowego.
 set -euo pipefail
 cd "$(dirname "$0")"
 SSH=/c/Windows/System32/OpenSSH/ssh.exe
 [ -x "$SSH" ] || SSH=ssh
-zdalnie() { "$SSH" -o BatchMode=yes -o ConnectTimeout=30 hostido "$@"; }
-DOM='$HOME/domains/host126812.xce.pl/public_html'
-LIVE="$DOM/pre"
-APP='$HOME/kasiadent-pre'
-HTPASSWD='$HOME/.htpasswd-kasiadent-pre'
-ADRES=https://host126812.xce.pl/pre/
+if [ -n "${KD_PRE_LOKALNIE:-}" ]; then
+  zdalnie() { HOME="$KD_PRE_LOKALNIE" PATH="$KD_PRE_LOKALNIE/../bin:$PATH" bash -c "$*"; }
+else
+  zdalnie() { "$SSH" -o BatchMode=yes -o ConnectTimeout=30 hostido "$@"; }
+fi
+ADRES=${KD_PRE_ADRES:-https://host126812.xce.pl/pre/}
 PHP_CLI=${KD_PHP_CLI:-php}
-CZAS=$(date +%Y%m%d-%H%M%S)
+HOST=host126812.xce.pl
 BACKEND=../../backend
-CRON_LINIA="* * * * * $PHP_CLI \$HOME/kasiadent-pre/bin/czyszczenie.php >/dev/null 2>&1 # kasiadent-pre"
+CZAS=$(date +%Y%m%d-%H%M%S)
 
-kontrola() {
-  local kod
-  kod=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$ADRES")
-  [ "$kod" = 401 ] || { echo "UWAGA: bez logowania HTTP $kod (oczekiwano 401)"; exit 1; }
-  echo "bez logowania: 401"
+argument() { [[ "$1" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "niedozwolony argument: $1"; exit 2; }; }
+serwer() {   # końce wierszy CRLF (checkout z core.autocrlf) usuwane przed wysłaniem – inaczej bash na serwerze przerwie
+  local a; for a in "$@"; do argument "$a"; done
+  tr -d '\r' < pre-serwer.sh | zdalnie "bash -s -- $*"
 }
+wyslij_plik() {   # stdin -> ~/wydania/$1 (0600)
+  [[ "$1" =~ ^[a-z0-9-]+\.(tgz|sha256|php)$ ]] || exit 2
+  zdalnie "umask 077; test ! -L \"\$HOME/wydania\" && mkdir -p \"\$HOME/wydania\" && chmod 700 \"\$HOME/wydania\" && test ! -e \"\$HOME/wydania/$1\" && cat > \"\$HOME/wydania/$1\""
+}
+kontrola_401() { curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$ADRES" 2>/dev/null || true; }
+sumy() { sed -E 's/^([0-9a-f]{64}) \*/\1  /'; }   # sha256sum w Git Bash zapisuje „hash *plik”
+bez_dowiazan() { [ -z "$(find "$@" -type l -print -quit)" ] || { echo "STOP: dowiązania symboliczne w $*"; exit 2; }; }
 
 case "${1:-}" in
   rozpoznanie)
-    zdalnie 'set +e; echo "== php (cli)"; command -v php; php -v | head -1; php -m | grep -iE "^(pdo_sqlite|sqlite3|mbstring|openssl|ctype|filter|hash)$" | tr "\n" " "; echo
-      echo "== inne php"; ls -d /opt/alt/php8*/usr/bin/php /usr/local/bin/php* /usr/bin/php* 2>/dev/null | tr "\n" " "; echo
-      echo "== ini"; php -r "echo \"open_basedir=\", ini_get(\"open_basedir\"), \" disable_functions=\", ini_get(\"disable_functions\"), PHP_EOL;"
-      echo "== cron"; crontab -l 2>&1 | grep -v "^#" | sed "s/[^ ]*@[^ ]*/<adres>/g" | head; echo "== katalogi"; ls -ld ~ ~/domains/host126812.xce.pl/public_html ~/domains/host126812.xce.pl/public_html/* ~/wydania ~/kasiadent-pre 2>&1 | cut -c1-120
-      echo "== htpasswd pre"; test -s ~/.htpasswd-kasiadent-pre && echo jest || echo brak; echo "== miejsce"; df -h ~ 2>/dev/null | tail -1; quota -s 2>/dev/null | tail -2; echo "== umask"; umask' ;;
+    zdalnie 'set +e; echo "== powłoka: $SHELL"; echo "== php (cli)"; command -v php; php -v | head -1
+      php -m | grep -iE "^(pdo_sqlite|sqlite3|mbstring|openssl|ctype|filter|hash)$" | tr "\n" " "; echo
+      echo "== inne php"; ls -d /opt/alt/php8*/usr/bin/php /usr/local/bin/php8* /usr/bin/php8* 2>/dev/null | tr "\n" " "; echo
+      echo "== ini cli"; php -r "echo \"open_basedir=\", ini_get(\"open_basedir\") === \"\" ? \"nie\" : \"tak\", \" disable_functions=\", ini_get(\"disable_functions\"), PHP_EOL;"
+      echo "== narzędzia"; for n in flock crontab sha256sum tar readlink stat; do printf "%s=%s " $n "$(command -v $n >/dev/null && echo tak || echo NIE)"; done; echo
+      echo "== cron (liczba wpisów)"; crontab -l 2>/dev/null | grep -vc "^#"
+      echo "== katalogi"; ls -ld "$HOME" "$HOME/domains/host126812.xce.pl/public_html" "$HOME/domains/host126812.xce.pl/public_html/"* "$HOME/wydania" "$HOME/kasiadent-pre" 2>&1 | cut -c1-120
+      echo "== dowiązania na ścieżce"; readlink -f "$HOME/domains/host126812.xce.pl/public_html"
+      echo "== plik haseł /pre/"; test -s "$HOME/.htpasswd-kasiadent-pre" && echo jest || echo brak
+      echo "== miejsce"; df -h "$HOME" 2>/dev/null | tail -1; echo "== umask"; umask' ;;
+
   strona)
     W=${2:?podaj katalog wariantu z przedprodukcja.py}
-    [ -f "$W/pre/.htaccess" ] && [ -f "$W/manifest.sha256" ] && grep -q '^AuthType Basic' "$W/pre/.htaccess" && grep -q 'X-Robots-Tag "noindex' "$W/pre/.htaccess" \
-      || { echo "to nie jest wariant /pre/ z hasłem i noindex: $W"; exit 2; }
-    zdalnie "test -s $HTPASSWD" || { echo "brak pliku haseł ~/.htpasswd-kasiadent-pre – najpierw hasło (właściciel)"; exit 2; }
+    [ -f "$W/manifest.sha256" ] && [ -f "$W/pre/.htaccess" ] || { echo "to nie jest wariant /pre/: $W"; exit 2; }
+    bez_dowiazan "$W/pre"
+    (cd "$W/pre" && sha256sum -c --quiet ../manifest.sha256) || { echo "STOP: wariant niezgodny z manifestem"; exit 2; }
     WYKL=(); FILTR='^$'
-    if [ "${3:-}" = --bez-php ]; then WYKL=(--exclude='*.php'); FILTR=' [^ ]*\.php$'; fi
+    if [ "${3:-}" = --bez-php ]; then WYKL=(--exclude='*.php'); FILTR='  [^ ]*\.php$'; fi
     N="pre-nowe-$CZAS"
-    zdalnie "mkdir -p \$HOME/wydania && chmod 700 \$HOME/wydania && mkdir -m 755 \$HOME/wydania/$N"
-    tar -czf - -C "$W/pre" "${WYKL[@]}" . | zdalnie "tar -xzf - -C \$HOME/wydania/$N --no-same-permissions"
-    zdalnie "cd \$HOME/wydania/$N && find . -type d -exec chmod 755 {} + && find . -type f -exec chmod 644 {} +"
-    grep -v "$FILTR" "$W/manifest.sha256" | zdalnie "cd \$HOME/wydania/$N && sha256sum -c --quiet -"
-    echo "sumy zgodne ($(grep -vc "$FILTR" "$W/manifest.sha256") plików)"
-    zdalnie "set -e; if [ -e $LIVE ]; then mv $LIVE \$HOME/wydania/pre-poprzednie-$CZAS; fi; mv \$HOME/wydania/$N $LIVE"
-    echo "wdrożone do /pre/"
-    kontrola ;;
+    tar -czf - -C "$W/pre" "${WYKL[@]}" . | wyslij_plik "$N.tgz"
+    grep -v "$FILTR" "$W/manifest.sha256" | sumy | wyslij_plik "$N.sha256"
+    serwer strona-rozpakuj "$N"
+    WYNIK=$(serwer strona-zamien "$N"); echo "$WYNIK"
+    P=${WYNIK##*zastapiona=}
+    KOD=$(kontrola_401)
+    if [ "$KOD" != 401 ]; then
+      echo "AWARIA: bez hasła HTTP $KOD (oczekiwano 401) – wycofanie do: $P"
+      serwer strona-przywroc "$P"
+      exit 1
+    fi
+    echo "wdrożone do /pre/; bez hasła: 401" ;;
+
+  wycofaj)
+    P=${2:?podaj nazwę katalogu pre-… z ~/wydania}
+    [[ "$P" =~ ^pre-[a-z]+-[0-9]{8}-[0-9]{6}$ ]] || { echo "nieprawidłowa nazwa"; exit 2; }
+    serwer strona-przywroc "$P"
+    KOD=$(kontrola_401)
+    [ "$KOD" = 401 ] || { echo "UWAGA: bez hasła HTTP $KOD (oczekiwano 401)"; exit 1; }
+    echo "bez hasła: 401" ;;
+
   aplikacja)
-    for k in src bin vendor composer.json composer.lock; do [ -e "$BACKEND/$k" ] || { echo "brak $BACKEND/$k"; exit 2; }; done
+    ELEM=(src bin vendor composer.json composer.lock)
+    for k in "${ELEM[@]}"; do [ -e "$BACKEND/$k" ] || { echo "brak $BACKEND/$k"; exit 2; }; done
+    (cd "$BACKEND" && bez_dowiazan "${ELEM[@]}")
     N="aplikacja-nowa-$CZAS"
-    zdalnie "set -e; mkdir -p \$HOME/wydania && chmod 700 \$HOME/wydania; mkdir -m 700 \$HOME/wydania/$N; mkdir -p -m 700 $APP $APP/config $APP/dane $APP/dane/dziennik"
-    tar -czf - -C "$BACKEND" src bin vendor composer.json composer.lock | zdalnie "tar -xzf - -C \$HOME/wydania/$N --no-same-permissions"
-    zdalnie "set -e; cd \$HOME/wydania/$N; find . -type d -exec chmod 700 {} +; find . -type f -exec chmod 600 {} +
-      mkdir -m 700 \$HOME/wydania/aplikacja-poprzednia-$CZAS
-      for k in src bin vendor composer.json composer.lock; do if [ -e $APP/\$k ]; then mv $APP/\$k \$HOME/wydania/aplikacja-poprzednia-$CZAS/; fi; mv \$k $APP/; done
-      $PHP_CLI -l $APP/bin/czyszczenie.php >/dev/null && echo 'aplikacja: kod wgrany, składnia OK'" ;;
+    (cd "$BACKEND" && find "${ELEM[@]}" -type f -print0 | sort -z | xargs -0 sha256sum) | sumy | wyslij_plik "$N.sha256"
+    tar -czf - -C "$BACKEND" "${ELEM[@]}" | wyslij_plik "$N.tgz"
+    serwer aplikacja "$N" "$PHP_CLI" ;;
+
   konfiguracja)
     CRON=false; [ "${2:-}" = cron ] && CRON=true
-    zdalnie "test ! -e $APP/config/konfiguracja.php" || { echo "konfiguracja już istnieje – bez nadpisywania"; exit 2; }
-    sed -e "s#__KORZEN__#/home/host126812/kasiadent-pre#g" -e "s#__PUBLICZNY__#/home/host126812/domains/host126812.xce.pl/public_html#" \
-        -e "s#__HOST__#host126812.xce.pl#" -e "s#__CRON__#$CRON#" konfiguracja-pre.wzor.php \
-      | zdalnie "set -e; umask 077; cat > $APP/config/konfiguracja.nowa; \
-          $PHP_CLI -r '\$p=\$argv[1]; \$t=file_get_contents(\$p); \$k=base64_encode(random_bytes(48)); file_put_contents(\$p, str_replace(\"__KLUCZ__\", \$k, \$t));' $APP/config/konfiguracja.nowa; \
-          ! grep -q __KLUCZ__ $APP/config/konfiguracja.nowa; chmod 600 $APP/config/konfiguracja.nowa; mv $APP/config/konfiguracja.nowa $APP/config/konfiguracja.php; echo 'konfiguracja utworzona (0600, klucz nie był wypisywany)'" ;;
-  cron-przelacz)
-    # zmiana cron_wymagany w istniejącej konfiguracji (bez odczytu klucza); kopia poprzedniej wersji w ~/wydania
-    W=${2:?true lub false}; [[ "$W" =~ ^(true|false)$ ]] || exit 2
-    zdalnie "set -e; umask 077; cp -p $APP/config/konfiguracja.php \$HOME/wydania/konfiguracja-pre-$CZAS.php; sed -i \"s/'cron_wymagany' => [a-z]*,/'cron_wymagany' => $W,/\" $APP/config/konfiguracja.php; grep -c \"'cron_wymagany' => $W,\" $APP/config/konfiguracja.php" ;;
-  cron-wlacz)
-    zdalnie "set -e; (crontab -l 2>/dev/null || true) > \$HOME/wydania/crontab-$CZAS.txt; chmod 600 \$HOME/wydania/crontab-$CZAS.txt
-      if grep -q '# kasiadent-pre\$' \$HOME/wydania/crontab-$CZAS.txt; then echo 'wpis już istnieje'; else { cat \$HOME/wydania/crontab-$CZAS.txt; echo '$CRON_LINIA'; } | crontab -; echo 'cron włączony'; fi" ;;
-  cron-wylacz)
-    zdalnie "set -e; crontab -l > \$HOME/wydania/crontab-$CZAS.txt; chmod 600 \$HOME/wydania/crontab-$CZAS.txt; grep -v '# kasiadent-pre\$' \$HOME/wydania/crontab-$CZAS.txt | crontab -; echo 'cron wyłączony (kopia: ~/wydania/crontab-$CZAS.txt)'" ;;
-  status)
-    zdalnie "$PHP_CLI $APP/bin/czyszczenie.php --status; echo kod \$?" ;;
-  lista)
-    zdalnie 'ls -l $HOME/wydania' ;;
-  wycofaj)
-    P=${2:?podaj nazwę katalogu z ~/wydania}
-    [[ "$P" =~ ^pre-[A-Za-z0-9-]+$ ]] || { echo "nieprawidłowa nazwa (oczekiwano pre-…)"; exit 2; }
-    zdalnie "set -e; test -f \$HOME/wydania/$P/.htaccess; grep -q '^AuthType Basic' \$HOME/wydania/$P/.htaccess; mv $LIVE \$HOME/wydania/pre-wycofane-$CZAS; mv \$HOME/wydania/$P $LIVE"
-    echo "przywrócono $P"
-    kontrola ;;
-  *)
-    sed -n '2,11p' "$0"; exit 2 ;;
+    F="konfiguracja-wzor-$CZAS.php"
+    wyslij_plik "$F" < konfiguracja-pre.wzor.php
+    serwer konfiguracja "$F" "$CRON" "$PHP_CLI" "$HOST" ;;
+
+  cron-przelacz) serwer cron-przelacz "${2:?true lub false}" "$PHP_CLI" ;;
+  cron-wlacz) serwer cron-wlacz "$PHP_CLI" ;;
+  cron-wylacz) serwer cron-wylacz ;;
+  status) serwer status "$PHP_CLI" ;;
+  diagnoza) serwer diagnoza "$PHP_CLI" ;;
+  diagnostyka-wlacz)
+    F="kd-diagnostyka-$CZAS.php"
+    wyslij_plik "$F" < kd-diagnostyka.php
+    serwer diagnostyka-wlacz "$F" ;;
+  diagnostyka-wylacz) serwer diagnostyka-wylacz ;;
+  lista) serwer lista ;;
+  *) sed -n '2,13p' "$0"; exit 2 ;;
 esac

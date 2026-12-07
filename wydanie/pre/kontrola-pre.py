@@ -51,6 +51,7 @@ def main():
     a.add_argument("--login", default="kasiadent")
     a.add_argument("--php", action="store_true")
     a.add_argument("--bez-https", action="store_true", help="tylko lokalnie: pomija kontrolę przekierowania na HTTPS")
+    a.add_argument("--diagnostyka", action="store_true", help="odczyt kd-diagnostyka.php (musi być włączony)")
     x = a.parse_args()
     haslo = os.environ.get("KD_PRE_HASLO") or getpass.getpass("Hasło do /pre/: ")
     K = Klient(x.adres, x.login, haslo)
@@ -141,7 +142,12 @@ def main():
     if x.php:
         poch = {"Origin": f"{K.schemat}://{K.host}"}
         kod, h, t = K.zadanie("GET", P + "kontakt-znacznik.php")
-        znacznik = json.loads(t or b"{}").get("znacznik") if kod == 200 else None
+        ok("PHP wykonywane – kod źródłowy punktów wejścia nie jest wysyłany", b"<?php" not in t and b"<?php" not in K.zadanie("GET", P + "kontakt-wyslij.php")[2],
+           "serwer zwraca kod źródłowy PHP – brak obsługi PHP w /pre/")
+        try:
+            znacznik = json.loads(t or b"{}").get("znacznik") if kod == 200 else None
+        except ValueError:
+            znacznik = None
         ok("znacznik: 200, JSON, bez cache", kod == 200 and znacznik and "no-store" in h.get("cache-control", ""), f"{kod} {t[:120]}")
         for nazwa, met, typ, cialo, extra, oczek in (
                 ("GET zamiast POST → 405", "GET", None, None, {}, 405),
@@ -163,9 +169,35 @@ def main():
             ok("formularz: poprawne zgłoszenie → 503 wysylka (poczta celowo niedostępna)", kod == 503 and '"wysylka"' in odp, f"{kod} {odp[:160]}")
             if kod == 429:
                 print("  info limit wysyłek osiągnięty (429) – kontrola zaliczy się po upływie okna")
+            if kod == 503 and '"awaria"' in odp:
+                print("  info 503 „awaria”: backend nie wystartował – sprawdź KD_KORZEN (--diagnostyka), konfigurację i cron (wdroz-pre.sh diagnoza)")
         for sc in ("../kasiadent-pre/config/konfiguracja.php", "vendor/autoload.php", "src/Endpoint.php"):
             kod, _, _ = K.zadanie("GET", P + sc)
             ok(f"brak dostępu do {sc}", kod in (400, 403, 404), kod)
+
+    # 5. diagnostyka PHP i LiteSpeed (tymczasowy kd-diagnostyka.php; wdroz-pre.sh diagnostyka-wlacz / diagnostyka-wylacz)
+    if x.diagnostyka:
+        kod, h, t = K.zadanie("GET", P + "kd-diagnostyka.php", auth=False)
+        ok("diagnostyka bez hasła 401", kod == 401, kod)
+        kod, h, t = K.zadanie("GET", P + "kd-diagnostyka.php")
+        ok("PHP wykonywane – kod źródłowy diagnostyki nie jest wysyłany", b"<?php" not in t, "serwer zwraca kod źródłowy PHP")
+        try:
+            d = json.loads(t) if kod == 200 else {}
+        except ValueError:
+            d = {}
+        ok("diagnostyka dostępna (200, JSON)", kod == 200 and d, f"{kod} {t[:80]!r}")
+        if d:
+            print("  info " + json.dumps(d, ensure_ascii=False))
+            ok("PHP ≥ 8.3 z pdo_sqlite, mbstring, openssl", d["php_8_3"] and all(d["rozszerzenia"].values()), d["rozszerzenia"])
+            ok("KD_KORZEN przekazany do PHP (getenv)", d["kd_korzen_getenv"],
+               f"$_SERVER: {d['kd_korzen_w_server']}, REDIRECT_: {d['kd_korzen_redirect']} – SetEnv nie dociera do getenv()")
+            ok("katalog aplikacji z autoload i konfiguracją, poza katalogiem WWW", d["korzen_autoload"] and d["korzen_konfiguracja"] and d["korzen_poza_katalogiem_www"])
+            if d["display_errors"]:
+                print("  info display_errors włączone globalnie – punkty wejścia formularza wyłączają je same (ini_set)")
+            if not x.bez_https:
+                ok("PHP widzi HTTPS", d["https"])
+                ok("REMOTE_ADDR to publiczny adres odwiedzającego (limity per IP)", d["remote_addr_publiczny"],
+                   "adres prywatny – serwer za pośrednikiem; limity per IP byłyby wspólne")
 
     n_ok = sum(1 for _, w in wyniki if w)
     print(f"\nZaliczone: {n_ok}, niezaliczone: {len(wyniki) - n_ok}; skompresowane typy: {sorted(kompr)}")

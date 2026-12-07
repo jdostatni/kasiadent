@@ -29,7 +29,7 @@ final class Aplikacja
             $k,
             new Limity($magazyn, $k->limity),
             new Znacznik($k->tajneKlucze),
-            $transport ?? new SmtpTransport($k->smtp),
+            $transport ?? ($k->smtp['zablokowana'] ? new TransportZablokowany() : new SmtpTransport($k->smtp)),
             $dziennik,
             $zegar,
         );

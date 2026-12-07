@@ -61,10 +61,13 @@ def przedprodukcja(we, wy, prefiks=PREFIKS, htpasswd=HTPASSWD, korzen=KORZEN):
     if not re.fullmatch(r"/[a-z0-9-]+/", prefiks):
         raise Blad("prefiks w postaci /nazwa/")
     for s in (htpasswd, korzen):
-        if not s.startswith("/home/") or "public_html" in s or '"' in s or ".." in s:
+        if not s.startswith("/") or "public_html" in s or re.search(r'["\s\\]|\.\.', s):
             raise Blad("ścieżki htpasswd i korzenia: bezwzględne, poza public_html")
     if os.path.exists(wy):
         raise Blad("katalog wyniku już istnieje: " + wy)
+    for d, katalogi, pliki in os.walk(we):
+        if any(os.path.islink(os.path.join(d, n)) for n in katalogi + pliki):
+            raise Blad("wejście zawiera dowiązania symboliczne")
     cel = os.path.join(wy, prefiks.strip("/"))
     shutil.copytree(we, cel)
     zmiany = {}

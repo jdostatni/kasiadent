@@ -123,15 +123,19 @@ Prawdziwej poczty i dostarczalności, trybu `produkcja` ze świadomą inicjaliza
 | Etap | Stan |
 |---|---|
 | Z1 – rozpoznanie | **wstrzymane**: klucz SSH nie jest załadowany w agencie (`Permission denied (publickey)`); ładuje go właściciel |
-| Z2 – narzędzia | **wykonane lokalnie**, w PR do akceptacji: `wydanie/przedprodukcja.py`, `wydanie/pre/wdroz-pre.sh`, `wydanie/pre/kontrola-pre.py`, `wydanie/pre/konfiguracja-pre.wzor.php`, testy 16/16 |
-| Próba lokalna (Apache, hasło, PHP przez proxy) | 33/33 kontroli HTTP; przeglądarka: strona 404 i formularz z prefiksem `/pre/`, wysyłka kończy się zatwierdzonym komunikatem błędu, bez naruszeń CSP; dziennik bez danych z formularza |
+| Z2 – narzędzia | **wykonane lokalnie**, w PR do akceptacji: `wydanie/przedprodukcja.py`, `wydanie/pre/wdroz-pre.sh` z `pre-serwer.sh`, `kontrola-pre.py`, `konfiguracja-pre.wzor.php`, `kd-diagnostyka.php`, `test-wdroz-pre.sh`; testy 23 (22 zaliczone, 1 pominięty na Windows), próba wdrożenia 25/25 |
+| Przegląd bezpieczeństwa | **wykonany** – `docs/AUDYT_PRE_BEZPIECZENSTWO.md` (cron, wycofanie, strażnicy ścieżek, ochrona `/test/`, blokada wysyłki `smtp.zablokowana`, diagnostyka PHP); backend 104/104 |
+| Próba lokalna (Apache, hasło, PHP przez proxy) | 40/40 kontroli HTTP (z `--diagnostyka`); przeglądarka 10/10: strona 404 i formularz z prefiksem `/pre/`, wysyłka kończy się zatwierdzonym komunikatem błędu, bez naruszeń CSP; dziennik bez danych z formularza |
 | Z3–Z5 | czekają na: klucz SSH, plik haseł `/pre/` (właściciel) i scalenie PR z narzędziami (niescalony kod nie jest wdrażany) |
 
 Kolejność po spełnieniu warunków (wszystkie polecenia w `wydanie/pre/wdroz-pre.sh`):
 
 1. `rozpoznanie` – zapis wyników w raporcie; przy braku PHP ≥ 8.3, `pdo_sqlite` lub crona co minutę – stop.
 2. `strona <wariant> --bez-php`, potem `kontrola-pre.py <wariant>` (HTTPS, LiteSpeed, nagłówki, kompresja, cache, 304).
-3. `aplikacja`, `konfiguracja`, `strona <wariant>` (z PHP), `kontrola-pre.py <wariant> --php`; test w przeglądarce.
-4. `cron-wlacz`, po 15 min `status`; `cron-przelacz true`; próba zatrzymania crona (`cron-wylacz`, po ok. 180 s formularz 503 „awaria”) i wznowienia; po dobie ponownie `status`.
+3. `aplikacja`, `konfiguracja`, `strona <wariant>` (z PHP).
+4. `diagnostyka-wlacz`, `kontrola-pre.py <wariant> --php --diagnostyka`, `diagnostyka-wylacz` (wymagane: PHP wykonywany, `KD_KORZEN` w `getenv()`, publiczny `REMOTE_ADDR`; inaczej stop i decyzja); test w przeglądarce.
+5. `cron-wlacz`, po 15 min `status` i `diagnoza`; `cron-przelacz true`; próba zatrzymania crona (`cron-wylacz`, po ok. 180 s formularz 503 „awaria”) i wznowienia; po dobie ponownie `status`.
+
+Każde polecenie sprawdza odcisk `/test/` i kończy się błędem, gdy się zmienił. Wycofanie: `wycofaj` (przeniesienie do `~/wydania`); listę kopii daje `lista`. Testy wymagające Hostido: `docs/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 7.
 
 Wariant budowany jest z wyniku optymalizacji: `wydanie/przedprodukcja.py <produkcja-opt>/public_html <nowy-katalog>` (lokalnie sprawdzony: `kasiadent-witryna/pre-20261207-a`).

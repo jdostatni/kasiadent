@@ -202,6 +202,11 @@ final class Konfiguracja
             || $smtp['limit_czasu'] < 1 || $smtp['limit_czasu'] > 60) {
             throw new \InvalidArgumentException('smtp.secure');
         }
+        // Blokada wysyłki (środowisko przedprodukcyjne, D-297): żadne połączenie SMTP nie jest nawiązywane. Tylko test.
+        $smtp['zablokowana'] = $smtp['zablokowana'] ?? false;
+        if (!is_bool($smtp['zablokowana']) || ($prod && $smtp['zablokowana'])) {
+            throw new \InvalidArgumentException('smtp.zablokowana');
+        }
         // Produkcja: wyłącznie uwierzytelniony, szyfrowany SMTP na zdalnym hoście (D-214, D-261).
         if ($prod) {
             $h = strtolower($smtp['host']);
