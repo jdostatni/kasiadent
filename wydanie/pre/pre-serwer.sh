@@ -75,8 +75,11 @@ rozpakuj() {   # $1 nazwa katalogu, $2 archiwum, $3 sumy
   [ -z "$(find "$D" -type l -print -quit)" ] || stop "pakiet zawiera dowiązania symboliczne"
   [ -z "$(find "$D" ! -type f ! -type d -print -quit)" ] || stop "pakiet zawiera pliki specjalne"
   (cd "$D" && sha256sum -c --quiet "$W/$3") || stop "sumy kontrolne niezgodne"
-  diff <(cd "$D" && find . -type f | sed 's#^\./##' | sort) <(sed -E 's/^[0-9a-f]{64} [ *]//' "$W/$3" | sort) >/dev/null \
-    || stop "pakiet niekompletny lub z nadmiarowymi plikami"
+  # bez podstawiania procesów <(…): na Hostido (CageFS) nie ma /dev/fd
+  local pliki manifest
+  pliki=$(cd "$D" && find . -type f | sed 's#^\./##' | sort)
+  manifest=$(sed -E 's/^[0-9a-f]{64} [ *]//' "$W/$3" | sort)
+  [ -n "$pliki" ] && [ "$pliki" = "$manifest" ] || stop "pakiet niekompletny lub z nadmiarowymi plikami"
 }
 
 sprawdz_strone() {   # wymagania bezpieczeństwa wariantu /pre/
@@ -149,7 +152,9 @@ case "$POL" in
     PHP=$(php_cli "${2:-}")
     rozpakuj "$1" "$1.tgz" "$1.sha256"
     D="$W/$1"
-    while IFS= read -r -d '' f; do "$PHP" -l "$(dla_php "$f")" >/dev/null || stop "błąd składni PHP"; done < <(find "$D/src" "$D/bin" -name '*.php' -print0)
+    LISTA=$(find "$D/src" "$D/bin" -name '*.php')   # bez <(…) – brak /dev/fd na serwerze
+    [ -n "$LISTA" ] || stop "brak plików PHP aplikacji"
+    while IFS= read -r f; do "$PHP" -l "$(dla_php "$f")" >/dev/null || stop "błąd składni PHP"; done <<< "$LISTA"
     find "$D" -type d -exec chmod 700 {} +; find "$D" -type f -exec chmod 600 {} +
     mkdir -p "$APP/config" "$APP/dane/dziennik"
     chmod 700 "$APP" "$APP/config" "$APP/dane" "$APP/dane/dziennik"
