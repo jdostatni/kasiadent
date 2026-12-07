@@ -2378,3 +2378,35 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Przygotowanie kompletnego wydania do oceny przed publikacją.
 - **Źródło:** rozmowa właściciela z 2026-12-06
 - **Status:** Zatwierdzona
+
+### D-292 – Zatwierdzenie tekstu alternatywnego obrazu Open Graph (uzupełnia D-289 pkt 3)
+- **Data:** 2026-12-07
+- **Obszar:** SEO / treść
+- **Opis:** Zatwierdzono tekst alternatywny obrazu OG: „Gabinet stomatologiczny dr KASIA DENT w Redzie”. Warunek dotyczący praw do fotografii (D-255, D-289 pkt 4) pozostaje bez zmian.
+- **Uzasadnienie:** D-289 przyjmował ten tekst roboczo, do potwierdzenia.
+- **Źródło:** rozmowa właściciela z 2026-12-07
+- **Status:** Zatwierdzona
+
+### D-293 – Optymalizacja przedpublikacyjna wydania – zakres i sposób
+- **Data:** 2026-12-07
+- **Obszar:** wydajność / bezpieczeństwo / narzędzia
+- **Opis:** (1) Osobny krok `wydanie/optymalizuj.py` po generatorze produkcyjnym (D-286) zapisuje nowy katalog wydania; źródeł strony, zatwierdzonych treści i wyglądu ani blokad (D-154, D-259) nie zmienia. (2) Czcionki: pełne TTF zastąpione w wydaniu podzbiorami WOFF2 z kompletem polskich znaków, te same kroje, grubości i osie; nazwy wewnętrzne „KD Sans 3” i „KD Serif 4” (SIL OFL, zastrzeżona nazwa „Source”). (3) HERO: warianty 640–2560 px i oryginał 4096 px (`srcset`/`sizes`), bez zmiany zatwierdzonego kadru. (4) `.htaccess`: CSP, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, cache i kompresja. HSTS odłożony do potwierdzenia HTTPS na Hostido. (5) Mobilny pasek CTA jako landmark `nav` z etykietą „Umów wizytę”, bez zmiany wyglądu i funkcji. (6) Komentarze wewnętrzne usuwane wyłącznie z generowanego wydania produkcyjnego (z plików publicznych).
+- **Uzasadnienie:** Realizacja rekomendacji audytu przedpublikacyjnego P5 (`docs/AUDYT_P5.md`).
+- **Źródło:** rozmowa właściciela z 2026-12-07
+- **Status:** Zatwierdzona
+
+### D-294 – Wyniki testów optymalizacji, poprawka cache i scalenie PR #45
+- **Data:** 2026-12-07
+- **Obszar:** testy / bezpieczeństwo / proces
+- **Opis:** (1) Porównanie przed i po (lokalnie, `docs/AUDYT_P5_OPTYMALIZACJA.md`): Lighthouse strona główna mobile 75 → 93 (LCP 13,0 → 3,3 s), desktop 80 → 100; axe 0 naruszeń; zrzuty 36/38 identycznych (różnica tylko w przeskalowaniu HERO); blokady 31/31; formularz w środowisku testowym z atrapą poczty zaliczony. (2) Kontrola końcowa wykryła, że 41 skompresowanych plików wracało w całości zamiast odpowiedzi 304 (Apache dopisuje `-gzip` do ETag). Poprawka: reguła `RequestHeader edit "If-None-Match"` w generowanym `.htaccess` (commit 4942778); po niej 116/116 odpowiedzi 304, kontrole przez Apache 22/22, testy `wydanie/` 9/9. Po tej poprawce nie powtarzano zrzutów, axe i Lighthouse (zmienił się tylko `.htaccess`). (3) PR #45 w wersji 4942778 zatwierdzony i scalony do `main` (merge 4426d1b). (4) Nie sprawdzono: Hostido, HTTPS, Safari, Firefox, urządzeń fizycznych i prawdziwej poczty.
+- **Uzasadnienie:** Zgoda właściciela na scalenie po kontroli wyniku działania skryptu.
+- **Źródło:** rozmowa właściciela z 2026-12-07
+- **Status:** Zatwierdzona
+
+### D-295 – Zakończenie lokalnego etapu optymalizacji wydajności
+- **Data:** 2026-12-07
+- **Obszar:** proces / wydajność
+- **Opis:** (1) Lokalny etap optymalizacji wydajności jest zakończony. Kolejne zmiany wydajnościowe wymagają wykazania istotnego problemu i zgody właściciela. (2) LCP około 3,3 s na emulowanym telefonie (strona główna, usługa) pozostaje znanym wynikiem i nie jest samo w sobie zleceniem dalszych zmian. (3) Wdrożenie na Hostido, konfiguracja prawdziwej poczty i zmiany DNS nadal wymagają osobnej zgody.
+- **Uzasadnienie:** Osiągnięte wyniki są wystarczające na tym etapie.
+- **Źródło:** rozmowa właściciela z 2026-12-07
+- **Status:** Zatwierdzona
