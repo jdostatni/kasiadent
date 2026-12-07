@@ -97,6 +97,11 @@ class SkryptyPre(unittest.TestCase):
         self.assertNotRegex(d, r"\b(echo|print|var_dump|print_r)\b(?!\s+json_encode)")
         self.assertNotIn("HTTP_AUTHORIZATION", d)
 
+    def test_bez_podstawiania_procesow(self):   # Hostido (CageFS): brak /dev/fd, bash 4.4
+        for n in ("pre-serwer.sh", "wdroz-pre.sh"):
+            kod = "\n".join(re.sub(r"(^|\s)#.*", "", l) for l in czytaj(n).splitlines())   # bez komentarzy
+            self.assertNotRegex(kod, r"[<>]\(", n)
+
     def test_konce_wierszy_lf(self):
         self.assertIn("tr -d '\\r' < pre-serwer.sh", czytaj("wdroz-pre.sh"))
         atr = open(os.path.join(PRE, "..", "..", ".gitattributes"), encoding="utf-8").read()

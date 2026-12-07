@@ -56,3 +56,10 @@ Lokalnie nie sprawdzono testu odrzucania dowiązań (Windows) ani zachowania Lit
 - [ ] PHP wykonywany w `/pre/` (brak ujawnienia źródła); `display_errors` wyłączone; `REMOTE_ADDR` publiczny (od tego zależy limit wysyłek).
 - [ ] Cron: wpis działa, `diagnoza` i `status` po 15 min i po dobie, dziennik błędów bez danych.
 - [ ] Po każdej operacji odcisk `/test/` bez zmian.
+
+## 8. Hostido – rozpoznanie Z1 (2026-12-07) i poprawka
+- PHP CLI 8.3.37 (`/usr/local/bin/php8.3` → `/opt/alt/php83/usr/bin/php`) z `pdo_sqlite`, `mbstring`, `openssl`. W CLI `open_basedir` nie jest ustawione, a `disable_functions` jest puste.
+- Dostępne są `flock`, `crontab`, `sha256sum`, `tar`, `readlink` i `stat`. `~/wydania` i `public_html` leżą na jednym systemie plików, a na ścieżce nie ma dowiązań.
+- Crontab zawiera tylko zmienne `MAILTO=""` i `PATH`. `PATH` zaczyna się od `/usr/local/php74/bin`, więc cron musi używać bezwzględnej ścieżki PHP 8.3 (`KD_PHP_CLI=/opt/alt/php83/usr/bin/php`).
+- Serwer ma bash 4.4 (CageFS) **bez `/dev/fd`**. Podstawianie procesów `<(…)` nie działa. Pierwsza próba `strona --bez-php` zatrzymała się bezpiecznie na kontroli kompletności: `/pre/` nie powstało, a pakiet został w `~/wydania`. Poprawka zastępuje `<(…)` zmiennymi i here-stringiem; test pilnuje, by `<(…)` nie wróciło.
+- Plik haseł `/pre/` ma uprawnienia 600, a działający plik `/test/` ma 644. To, czy LiteSpeed odczyta plik 600, sprawdzi kontrola 401; jeśli nie odczyta, wdrożenie wycofa się samo.
