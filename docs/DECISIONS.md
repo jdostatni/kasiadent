@@ -2410,3 +2410,19 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Osiągnięte wyniki są wystarczające na tym etapie.
 - **Źródło:** rozmowa właściciela z 2026-12-07
 - **Status:** Zatwierdzona
+
+### D-296 – Kolejność prac do publikacji: publiczne uruchomienie dopiero z kompletną wersją PL i EN
+- **Data:** 2026-12-07
+- **Obszar:** proces / publikacja / wersje językowe
+- **Opis:** (1) Kolejność: przygotowanie i przetestowanie infrastruktury Hostido; wstrzymanie publicznego uruchomienia strony; przygotowanie kompletnej wersji angielskiej; końcowe testy witryny PL + EN; jednoczesna publikacja obu wersji językowych po osobnej zgodzie właściciela. (2) Witryna nie zostanie udostępniona publicznie w samej wersji polskiej. (3) D-282 (przełącznik EN ukryty w wydaniu produkcyjnym) pozostaje zapisem dotychczasowym; widoczność przełącznika przy jednoczesnej publikacji zostanie ustalona w etapie wersji angielskiej.
+- **Uzasadnienie:** Decyzja właściciela po zakończeniu etapu P5.
+- **Źródło:** rozmowa właściciela z 2026-12-07
+- **Status:** Zatwierdzona
+
+### D-297 – Środowisko przedprodukcyjne /pre/ na Hostido – plan i zgody Z1–Z5
+- **Data:** 2026-12-07
+- **Obszar:** hosting / testy / bezpieczeństwo
+- **Opis:** (1) Zatwierdzono plan `docs/PLAN_PREPRODUKCJA_HOSTIDO.md` i środowisko `https://host126812.xce.pl/pre/` (hasło Basic Auth, `noindex`, przekierowanie na HTTPS, backend poza `public_html` w trybie testowym z osobną bazą testową). (2) Zatwierdzono etapy: Z1 odczyt konfiguracji Hostido przez SSH; Z2 wariant `/pre/` i skrypty kontrolne; Z3 wdrożenie statycznej strony z hasłem i blokadą indeksowania; Z4 PHP i formularz z osobną testową bazą, bez wysyłania prawdziwych wiadomości; Z5 konfiguracja i testy crona; testy HTTPS, LiteSpeed, CSP, kompresji, cache i odpowiedzi 304. (3) Istniejące środowisko `/test/` pozostaje bez zmian; zatwierdzone treści, wygląd i blokady bez zmian. (4) Osobnej zgody nadal wymagają: scalenie PR, wdrożenie niescalonego kodu, prawdziwa poczta i SMTP, zmiany DNS, HSTS, inicjalizacja produkcyjnej bazy, rozstrzygnięcia prawne i publiczne udostępnienie witryny. (5) Praca samodzielna w zatwierdzonym zakresie; zatrzymanie przy istotnym problemie technicznym, ryzyku bezpieczeństwa lub konieczności zmiany zatwierdzonych decyzji.
+- **Uzasadnienie:** Sprawdzenie infrastruktury na prawdziwym serwerze przed publikacją (D-296 pkt 1).
+- **Źródło:** rozmowa właściciela z 2026-12-07
+- **Status:** Zatwierdzona

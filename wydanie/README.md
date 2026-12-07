@@ -28,3 +28,17 @@ C:\Kuguar\Strona\kasiadent-narzedzia\venv-pillow\Scripts\python.exe -m unittest 
 ```
 
 Narzędzia już zainstalowane w `kasiadent-narzedzia/` (bez nowych instalacji): Pillow, biblioteka fontTools z `venv/Lib/site-packages` (samo środowisko `venv` nie działa – brak Pythona 3.10), Node (Brotli, `oxc-parser`), PHP.
+
+## Środowisko przedprodukcyjne /pre/ (D-297)
+
+```powershell
+C:\Kuguar\Strona\kasiadent-narzedziaenv-pillow\Scripts\python.exe wydanie\przedprodukcja.py <wynik-optymalizacji>\public_html <nowy-katalog>
+```
+
+Wariant: podkatalog `/pre/`, hasło (Basic Auth), `X-Robots-Tag: noindex`, przekierowanie tylko na HTTPS, `SetEnv KD_KORZEN`; zmienia wyłącznie `.htaccess`, `404.html` i `kontakt.html` (ścieżki od katalogu głównego). Reszta identyczna z wynikiem optymalizacji.
+
+- `pre/wdroz-pre.sh` (Git Bash, klucz SSH w agencie): rozpoznanie, wysyłka strony i aplikacji, konfiguracja testowa (klucz losowany na serwerze), cron, wycofanie. Niczego nie usuwa; `/test/` nie jest używany.
+- `pre/kontrola-pre.py <wariant> [--php]`: kontrola przez HTTPS (hasło: `KD_PRE_HASLO` albo pytanie w terminalu).
+- `pre/konfiguracja-pre.wzor.php`: konfiguracja środowiska testowego bez sekretów; poczta na adresy `.invalid`, więc żadna wiadomość nie wychodzi.
+
+Plan i stan: `docs/PLAN_PREPRODUKCJA_HOSTIDO.md`.
