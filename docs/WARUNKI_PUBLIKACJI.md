@@ -29,6 +29,10 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] `mod_rewrite` i `AllowOverride` dla `.htaccess`; `.htaccess` i pliki `.ht*` niedostępne z WWW; `ErrorDocument 404`.
 - [ ] Wymuszony HTTPS (sprawdzany na `/pre/`); kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/AUDYT_P5.md`, pkt 2–3). Przygotowane w `.htaccess` przez `wydanie/optymalizuj.py`; na Hostido sprawdzić CSP, kompresję, cache i odpowiedzi 304.
 - [ ] Retencja i dostęp do logów hostingu (logi dostępu).
+- [ ] Odstępstwo LiteSpeed dla `/404.html` (D-299): przez kilkanaście sekund po obsłużeniu 404 adres może zwracać 200 zamiast 301 → `/404`. Przed publiczną publikacją sprawdzić na docelowej domenie:
+  - kody odpowiedzi `/404.html`, `/404` i nieistniejących adresów;
+  - indeksowanie: `noindex, follow`, brak `/404.html` w `sitemap.xml` i w raportach Search Console po uruchomieniu.
+  Jeżeli odstępstwo obejmie inne adresy albo wpłynie na działanie strony, przedstawić rozwiązanie do akceptacji. D-228 bez zmian.
 
 ## 5. Kopie zapasowe
 - [ ] Wysłanie zapytania (zatwierdzone 2026-12-07; brakuje danych konta) i odpowiedź Hostido na zapytanie (`docs/HOSTIDO_ZAPYTANIE_KOPIE.md`): wyłączenie katalogu bazy z JetBackup, kopie historyczne, okres i miejsce przechowywania.
@@ -52,7 +56,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] Akceptacja PR z optymalizacjami – scalony (#45).
 - [x] Akceptacja PR z decyzjami D-292–D-295 – scalony (#46); etap P5 zamknięty.
 - [x] Plan środowiska przedprodukcyjnego zatwierdzony (D-297).
-- [ ] Środowisko `/pre/`: etapy Z1–Z5 (stan w `docs/PLAN_PREPRODUKCJA_HOSTIDO.md`, pkt 8); wymaga klucza SSH, pliku haseł i scalenia PR z narzędziami.
-- [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; aktualny kandydat: `produkcja-opt-20261207-d`).
+- [x] Środowisko `/pre/`: etapy Z1–Z5 wykonane (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`, D-299); otwarta kontrola crona po dobie (2026-12-08). Z6 – osobna zgoda.
+- [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; aktualny kandydat PL: `produkcja-opt-20261207-e`, z poprawką 404 dla LiteSpeed; docelowo wydanie PL + EN).
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
 - [ ] Osobna zgoda na jednoczesną publiczną publikację PL + EN (D-296).
