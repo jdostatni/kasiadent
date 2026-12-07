@@ -53,6 +53,12 @@ class Naglowki(unittest.TestCase):
         for d in ("default-src 'self'", "frame-ancestors 'none'", "object-src 'none'"):
             self.assertIn(d, o.CSP)
 
+    def test_rewalidacja_skompresowanych_i_brak_komentarzy_w_wydaniu(self):
+        linia = next(l for l in o.HTACCESS_NAGLOWKI.splitlines() if l.startswith('RequestHeader edit "If-None-Match"'))
+        wzorzec = re.findall(r"'([^']*)'", linia)[0]
+        self.assertEqual(re.sub(wzorzec, r'"\1", "\2"', '"2d7-abc-gzip"'), '"2d7-abc-gzip", "2d7-abc"')
+        self.assertFalse([l for l in o.HTACCESS_NAGLOWKI.splitlines() if l.startswith("#")])
+
     def test_cache_immutable_tylko_dla_nazw_ze_skrotem(self):
         wzorzec = re.search(r'<FilesMatch "(\\\.\[0-9a-f\][^"]*)">', o.HTACCESS_NAGLOWKI).group(1)
         self.assertTrue(re.search(wzorzec, "kd-sans.0218a979.woff2"))

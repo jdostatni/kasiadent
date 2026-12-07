@@ -37,12 +37,18 @@ LCP 3,3 s na emulowanym telefonie (strona główna, usługa) pozostaje powyżej 
 | Walidacja HTML (vnu) | bez błędów; 22 te same ostrzeżenia przed i po |
 | Formularz (środowisko testowe, atrapa SMTP, CSP z `.htaccess` dodane do strony Kontakt) | 14/14; wstrzyknięty skrypt zablokowany |
 | Naruszenia CSP i błędy konsoli | brak |
-| Nagłówki, kompresja, cache | zgodne z założeniem, także na 404; bez HSTS |
+| Nagłówki, kompresja, cache | 117 plików: zgodne z założeniem, bez HSTS; strona 404 ma nagłówki, ale nie jest kompresowana (domyślne zachowanie Apache dla stron błędów) |
+| Ponowne sprawdzenie pliku z pamięci podręcznej | 116/116 odpowiedzi 304 po poprawce (przed poprawką 41 skompresowanych plików wracało w całości) |
+| Formularz przez Apache (nagłówki od serwera, PHP przez proxy), blokada ramek | zaliczone |
 | Blokady D-154/D-259 | 31/31 bez błędów |
 | Treści, telefon, e-mail, godziny, adres | zgodne (jedyne zgłoszenie to znany fałszywy alarm – notatka redakcyjna w `uslugi_pl.md`) |
-| Testy `wydanie/` | 8/8 |
+| Testy `wydanie/` | 9/9 |
 
 Testów jednostkowych backendu nie powtarzano – kod `backend/` się nie zmienił.
+
+## Poprawka po kontroli końcowej
+
+Apache dopisuje `-gzip` do ETag skompresowanej odpowiedzi i nie rozpoznaje go przy kolejnym zapytaniu. Dodana reguła `RequestHeader edit "If-None-Match"` w `.htaccess` to naprawia. Na Hostido trzeba to potwierdzić (serwer może być inny niż lokalny Apache).
 
 ## Nie sprawdzono
 

@@ -38,11 +38,13 @@ HERO_SIZES = "(max-width: 599px) 240vw, (max-width: 1023px) 125vw, max(100vw, 16
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
        "frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
 
+# RequestHeader: Apache dopisuje „-gzip” do ETag skompresowanej odpowiedzi i sam go potem nie rozpoznaje (200 zamiast 304).
 HTACCESS_NAGLOWKI = f"""
 <IfModule mod_headers.c>
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "DENY"
+RequestHeader edit "If-None-Match" '^"((.*)-gzip)"$' '"$1", "$2"'
 <FilesMatch "\\.html$">
 Header always set Content-Security-Policy "{CSP}"
 </FilesMatch>
