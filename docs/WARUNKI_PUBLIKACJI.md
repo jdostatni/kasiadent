@@ -1,6 +1,6 @@
 # Warunki uruchomienia produkcyjnego (stan: 2026-12-07)
 
-Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed publikacją. Nie zmienia zasad zgód z `CLAUDE.md`. Wdrożenie, poczta i DNS wymagają osobnej zgody właściciela.
+Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed publikacją. Nie zmienia zasad zgód z `CLAUDE.md`. Wdrożenie, poczta i DNS wymagają osobnej zgody właściciela. Publikacja nastąpi jednocześnie w wersji PL i EN (D-296).
 
 ## 1. RODO i prawo
 - [ ] Weryfikacja prawna retencji: logi 30 dni (`logi_retencja_dni`) i dane limitów (pseudonimy IP HMAC, okno 24 h).
@@ -27,7 +27,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Baza, dziennik, `src/`, `bin/`, `config/`, `vendor/` poza `public_html` (katalog 0700, pliki 0600); `KD_KORZEN` ustawiony (np. `SetEnv`).
 - [ ] `composer install --no-dev` i wgranie `vendor/`; jednorazowo `php bin/czyszczenie.php --inicjuj` (bez tego formularz zwraca 503).
 - [ ] `mod_rewrite` i `AllowOverride` dla `.htaccess`; `.htaccess` i pliki `.ht*` niedostępne z WWW; `ErrorDocument 404`.
-- [ ] Wymuszony HTTPS; kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/AUDYT_P5.md`, pkt 2–3). Przygotowane w `.htaccess` przez `wydanie/optymalizuj.py`; na Hostido sprawdzić CSP, kompresję, cache i odpowiedzi 304.
+- [ ] Wymuszony HTTPS (sprawdzany na `/pre/`); kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/AUDYT_P5.md`, pkt 2–3). Przygotowane w `.htaccess` przez `wydanie/optymalizuj.py`; na Hostido sprawdzić CSP, kompresję, cache i odpowiedzi 304.
 - [ ] Retencja i dostęp do logów hostingu (logi dostępu).
 
 ## 5. Kopie zapasowe
@@ -39,7 +39,8 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] WOFF2 z podzbiorem i `srcset` hero – scalone (#45, D-293, D-294).
 - [x] Landmark paska CTA i usuwanie komentarzy wewnętrznych – scalone (#45).
 - [x] Lokalny etap optymalizacji wydajności zakończony (D-295).
-- [ ] Wersja angielska: przełącznik EN ukryty do czasu jej uruchomienia (D-282).
+- [ ] Kompletna wersja angielska (D-296) – warunek publikacji; widoczność przełącznika EN do ustalenia w tym etapie (D-282).
+- [ ] Końcowe testy witryny PL + EN (na `/pre/`).
 
 ## 7. Ryzyka otwarte
 - [ ] Globalny limit 100 wysyłek / 24 h (D-263) może zostać wyczerpany przez rozproszonych nadawców; zabezpieczenie wymaga decyzji (rezerwa, alert, dodatkowa weryfikacja).
@@ -49,6 +50,9 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 ## 8. Proces
 - [x] Akceptacja PR z dokumentacją (rejestr D-288–D-291, `docs/AUDYT_P5.md`, ten plik) – scalony (#44).
 - [x] Akceptacja PR z optymalizacjami – scalony (#45).
-- [ ] Akceptacja PR z decyzjami D-292–D-295.
+- [x] Akceptacja PR z decyzjami D-292–D-295 – scalony (#46); etap P5 zamknięty.
+- [x] Plan środowiska przedprodukcyjnego zatwierdzony (D-297).
+- [ ] Środowisko `/pre/`: etapy Z1–Z5 (stan w `docs/PLAN_PREPRODUKCJA_HOSTIDO.md`, pkt 8); wymaga klucza SSH, pliku haseł i scalenia PR z narzędziami.
 - [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; aktualny kandydat: `produkcja-opt-20261207-d`).
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
+- [ ] Osobna zgoda na jednoczesną publiczną publikację PL + EN (D-296).

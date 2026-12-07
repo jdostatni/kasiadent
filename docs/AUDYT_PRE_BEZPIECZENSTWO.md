@@ -1,0 +1,58 @@
+# Przegląd bezpieczeństwa skryptów /pre/ (2026-12-07, PR #47)
+
+Zakres: `wydanie/pre/` (wdrożenie, wycofanie, cron, diagnostyka, kontrola), `wydanie/przedprodukcja.py`, blokada wysyłki w backendzie. Bez połączenia z Hostido; testy serwerowe są w punkcie 7 jako otwarte.
+
+## 1. Cron: awarie i diagnostyka bez danych osobowych
+- Cron uruchamia skrypt `~/kasiadent-pre/cron-pre.sh`, a nie bezpośrednio PHP. Skrypt jest generowany przez `cron-wlacz`, a wpis w crontabie oznacza komentarz `# kasiadent-pre`. Przed każdą zmianą zapisywana jest kopia crontabu; wpisy właściciela zostają.
+- Blokada `flock -n` (jeśli jest dostępna) zapobiega nakładaniu się uruchomień.
+- Błędy (kod ≠ 0 albo wyjście na stderr) trafiają do `dane/cron-bledy.log` (0600). Wpis zawiera czas UTC, kod i komunikat do 300 znaków. Adresy e-mail i IP są w nim maskowane, a sam formularz nie zapisuje danych w komunikatach. Plik powyżej 256 KB przechodzi do `.1`.
+- `diagnoza` pokazuje stan crona (`--status`), ostatnie wpisy dziennika błędów (ponownie maskowane), uprawnienia oraz to, czy wpis crona istnieje. `status` zwraca wyłącznie wartości liczbowe i logiczne.
+
+## 2. Wdrażanie i wycofywanie bez niekompletnego /pre/
+- Pakiet jest rozpakowywany do katalogu tymczasowego w `~/wydania`, na tym samym systemie plików. Przed podmianą sprawdzane są: odrzucenie dowiązań i plików specjalnych, `sha256sum -c`, kompletność względem manifestu oraz `.htaccess` (hasło na początku, noindex, `SetEnv KD_KORZEN`, brak HSTS i istniejący plik haseł).
+- Podmiana to dwie operacje `mv` (stary katalog trafia do `~/wydania/pre-…-CZAS`). Jeśli druga się nie powiedzie, stary katalog wraca na miejsce. Gdy po wgraniu zapytanie bez hasła nie zwraca 401, wykonywane jest automatyczne `strona-przywroc`.
+- Aplikacja jest podmieniana element po elemencie (`src`, `bin`, `vendor`) z wycofaniem całości przy błędzie. Wcześniej wykonywane są `php -l` i próba wczytania klasy.
+- Konfiguracja nigdy nie jest nadpisywana. Nowa powstaje obok, jest walidowana (tryb test, blokada wysyłki, adres `.invalid`) i dopiero wtedy przenoszona.
+- `pre-serwer.sh` jest wysyłany na serwer po usunięciu znaków CR. `.gitattributes` wymusza LF dla `*.sh`, więc checkout na Windows z `core.autocrlf` nie psuje skryptów.
+- Skrypty nie usuwają plików: test sprawdza brak `rm`, `rmdir`, `unlink`, `--force` i `find -delete`. Wycofanie to przeniesienie do `~/wydania`.
+
+## 3. Ścieżki, dowiązania, uprawnienia, ochrona /test/
+- Katalog domowy jest ustalany przez `pwd -P`. Sprawdzane jest, że `readlink -f` katalogu `public_html` wskazuje na niego samego.
+- Dowiązaniem symbolicznym nie może być żaden z elementów: `/pre/`, `~/kasiadent-pre`, `~/wydania`, plik haseł, `config`, `dane`, `dziennik`.
+- Cel nigdy nie leży w `/test/`, a aplikacja nigdy w `public_html`. Argumenty poleceń są ograniczone do znaków `[A-Za-z0-9._/-]`. Nazwy kopii są sprawdzane wyrażeniem regularnym.
+- `przedprodukcja.py` odrzuca wejście zawierające dowiązania, a archiwum jest rozpakowywane z `--no-same-owner --no-same-permissions`.
+- Uprawnienia: strona 755/644, aplikacja 700/600, `umask 077`.
+- `/test/` jest tylko odczytywany. Każde polecenie liczy jego odcisk (ścieżki, typy, rozmiary, czasy, uprawnienia) przed i po operacji. Każda zmiana kończy się kodem 8 i komunikatem.
+
+## 4. Testowa konfiguracja SMTP nie może wysłać wiadomości
+Zastosowano podwójne zabezpieczenie:
+1. Nowa opcja `smtp.zablokowana`. Gdy ma wartość `true`, backend używa `TransportZablokowany`, który nie otwiera żadnego połączenia i zawsze zgłasza błąd wysyłki (503, zatwierdzony komunikat). Opcja jest dopuszczalna tylko w trybie `test`; w trybie `produkcja` konfiguracja jest odrzucana.
+2. Host SMTP, nadawca i odbiorca mają domenę `.invalid` (RFC 6761), która nie jest rozwiązywana.
+
+`pre-serwer.sh` po zapisaniu konfiguracji wczytuje ją przez klasę `Konfiguracja` i przerywa, jeśli nie ma trybu test, `zablokowana === true` i adresu `.invalid`. Test backendu sprawdza, że przy nasłuchującym serwerze TCP punkt wejścia zwraca 503, a połączenie nie zostaje przyjęte.
+
+## 5. KD_KORZEN i PHP przez LiteSpeed
+- `KD_KORZEN` jest przekazywany przez `SetEnv` w `.htaccess` (`/pre/`). Punkt wejścia odczytuje go przez `getenv()`. Gdy zmienna nie dotrze, PHP szuka aplikacji obok `public_html`, nie znajdzie jej i zwraca 503 bez szczegółów (zamknięcie bezpieczne).
+- Tymczasowy `kd-diagnostyka.php` (za hasłem /pre/, `no-store`, `noindex`) zwraca wyłącznie wartości logiczne i wersje. Obejmuje to wersję PHP i SAPI, LiteSpeed, rozszerzenia, `KD_KORZEN` (getenv, `$_SERVER`, `REDIRECT_`), korzeń poza katalogiem WWW, `display_errors`, HTTPS oraz rodzaj i publiczność `REMOTE_ADDR` (bez samego adresu).
+- Plik jest włączany poleceniem `diagnostyka-wlacz` i po odczycie przenoszony do `~/wydania` poleceniem `diagnostyka-wylacz`.
+- `kontrola-pre.py --diagnostyka` ocenia wynik. Wszystkie punkty wejścia są dodatkowo sprawdzane pod kątem ujawnienia źródła (`<?php` w odpowiedzi), czyli tego, czy PHP jest wykonywany.
+
+## 6. Testy lokalne (2026-12-07, stan końcowy)
+| Zestaw | Wynik |
+|---|---|
+| Backend (`backend/tests/run.php`), w tym nowy test blokady wysyłki | 104/104 |
+| `wydanie/test_przedprodukcja.py` (htaccess, HTML, ścieżki, skrypty: brak usuwania, strażnicy, /test/ tylko do odczytu, blokada w konfiguracji, diagnostyka bez danych, cron, końce wierszy LF) | 22 zaliczone, 1 pominięty (dowiązania na Windows niedostępne) |
+| `wydanie/pre/test-wdroz-pre.sh`: próba z udawanym katalogiem domowym, crontabem i serwerami 401/200, z wstrzykniętymi awariami (zła suma, niekompletny pakiet, brak hasła, brak 401 → przywrócenie, zła konfiguracja, cron z błędem, maskowanie danych, ochrona /test/) | 25/25 (`kasiadent-witryna/test-wdroz-pre-20261207-g`) |
+| Lokalny Apache z wariantem `/pre/` i PHP: `kontrola-pre.py --php --diagnostyka` | 40/40 kontroli HTTP |
+| Przeglądarka (Edge, desktop i mobile): 404, formularz, 503 bez poczty, CSP, dziennik bez danych | 10/10 bloków |
+| `bash -n` skryptów, `php -l` nowych plików PHP | bez błędów |
+
+Lokalnie nie sprawdzono testu odrzucania dowiązań (Windows) ani zachowania LiteSpeed.
+
+## 7. Otwarte – do wykonania na serwerze (po kluczu SSH, pliku haseł i scaleniu PR)
+- [ ] `rozpoznanie`: PHP ≥ 8.3, `pdo_sqlite`, `flock`, `crontab`, `readlink`, ten sam system plików `~/wydania` i `public_html`.
+- [ ] LiteSpeed czyta `.htaccess`: 401 bez hasła, noindex, plik haseł czytelny dla serwera.
+- [ ] `diagnostyka-wlacz` → `kontrola-pre.py --php --diagnostyka` → `diagnostyka-wylacz`. Sprawdzić, czy `SetEnv KD_KORZEN` dociera do `getenv()`. Jeśli nie, potrzebna decyzja co do alternatywy (np. `.user.ini` / `auto_prepend_file` albo stała ścieżka w punkcie wejścia) i osobna zgoda.
+- [ ] PHP wykonywany w `/pre/` (brak ujawnienia źródła); `display_errors` wyłączone; `REMOTE_ADDR` publiczny (od tego zależy limit wysyłek).
+- [ ] Cron: wpis działa, `diagnoza` i `status` po 15 min i po dobie, dziennik błędów bez danych.
+- [ ] Po każdej operacji odcisk `/test/` bez zmian.

@@ -1,0 +1,2 @@
+# Skrypty powłoki zawsze z końcami wierszy LF (bash na serwerze i w Git Bash nie akceptuje CRLF)
+*.sh text eol=lf

@@ -28,3 +28,21 @@ C:\Kuguar\Strona\kasiadent-narzedzia\venv-pillow\Scripts\python.exe -m unittest 
 ```
 
 Narzędzia już zainstalowane w `kasiadent-narzedzia/` (bez nowych instalacji): Pillow, biblioteka fontTools z `venv/Lib/site-packages` (samo środowisko `venv` nie działa – brak Pythona 3.10), Node (Brotli, `oxc-parser`), PHP.
+
+## Środowisko przedprodukcyjne /pre/ (D-297)
+
+```powershell
+C:\Kuguar\Strona\kasiadent-narzedzia\venv-pillow\Scripts\python.exe wydanie\przedprodukcja.py <wynik-optymalizacji>\public_html <nowy-katalog>
+```
+
+Wariant: podkatalog `/pre/`, hasło (Basic Auth), `X-Robots-Tag: noindex`, przekierowanie tylko na HTTPS, `SetEnv KD_KORZEN`; zmienia wyłącznie `.htaccess`, `404.html` i `kontakt.html` (ścieżki od katalogu głównego). Reszta identyczna z wynikiem optymalizacji.
+
+- `pre/wdroz-pre.sh` (Git Bash, klucz SSH w agencie): polecenia `rozpoznanie`, `strona`, `wycofaj`, `aplikacja`, `konfiguracja`, `cron-wlacz|cron-wylacz|cron-przelacz`, `status`, `diagnoza`, `diagnostyka-wlacz|diagnostyka-wylacz`, `lista`. Logikę serwerową wykonuje `pre/pre-serwer.sh` (przesyłany przez SSH na standardowe wejście): strażnicy ścieżek i dowiązań, kontrola sum i kompletności, podmiana z przywróceniem, odcisk `/test/`. Niczego nie usuwa; `/test/` jest tylko odczytywany.
+- `pre/test-wdroz-pre.sh`: lokalna próba wszystkich poleceń z udawanym katalogiem domowym i crontabem, z wstrzykniętymi awariami (`KD_PYTHON=… KD_PHP_CLI=… bash wydanie/pre/test-wdroz-pre.sh <wynik-optymalizacji>/public_html <nowy-katalog>`).
+- `pre/kontrola-pre.py <wariant> [--php] [--diagnostyka]`: kontrola przez HTTPS (hasło: `KD_PRE_HASLO` albo pytanie w terminalu); sprawdza też, czy PHP nie jest serwowany jako źródło.
+- `pre/kd-diagnostyka.php`: tymczasowa diagnostyka PHP/LiteSpeed (tylko wartości logiczne i wersje), włączana i wyłączana przez `wdroz-pre.sh`.
+- `pre/konfiguracja-pre.wzor.php`: konfiguracja środowiska testowego bez sekretów; `smtp.zablokowana => true` (żadne połączenie SMTP) i adresy `.invalid`, więc żadna wiadomość nie wychodzi.
+
+Przegląd bezpieczeństwa: `docs/AUDYT_PRE_BEZPIECZENSTWO.md`.
+
+Plan i stan: `docs/PLAN_PREPRODUKCJA_HOSTIDO.md`.
