@@ -39,7 +39,13 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
   - kody odpowiedzi `/404.html`, `/404` i nieistniejących adresów;
   - indeksowanie: `noindex, follow`, brak `/404.html` w `sitemap.xml` i w raportach Search Console po uruchomieniu.
   Jeżeli odstępstwo obejmie inne adresy albo wpłynie na działanie strony, przedstawić rozwiązanie do akceptacji. D-228 bez zmian.
-- [ ] Dokument błędu wersji EN (D-300): reguła `<If "%{REQUEST_URI} =~ m#^/en/#">ErrorDocument 404 /en/404.html</If>` sprawdzona tylko na lokalnym Apache. Na `/pre/` (LiteSpeed) potwierdzić: nieistniejące adresy pod `/en/` → 404 z treścią EN, pozostałe → 404 PL; `/en` i `/en/index.html` → 301 `/en/`; odstępstwo D-299 także dla `/en/404.html`. Kontrole są w `wydanie/pre/kontrola-pre.py`. Jeśli `<If>` nie działa na LiteSpeed, przedstawić rozwiązanie do akceptacji.
+- [ ] Dokument błędu wersji EN (D-300) – **błąd na LiteSpeed potwierdzony na `/pre/` (2026-12-08), wariant poprawki do akceptacji:**
+  - Obecna reguła `<If "%{REQUEST_URI} =~ m#^/en/#">ErrorDocument 404 /en/404.html</If>` działa na lokalnym Apache, ale LiteSpeed (Hostido) ją pomija: nieistniejące adresy pod `/pre/en/` dają 404 z **polską** stroną błędu.
+  - Próba w osobnym katalogu `/pre/kd-proba-404en/` z jednorazowym hasłem (`/pre/` i `/test/` bez zmian; po próbie katalog przeniesiony do `~/wydania`). Nie działają: `<If … =~ m#…#>`, `<If … =~ /…/>` ani `<If … -strmatch …>`. `RewriteOptions Inherit` w `en/.htaccess` psuje adresy przekierowań 301.
+  - **Wariant W3 (rekomendowany):** bez bloku `<If>`, osobny plik `en/.htaccess` wyłącznie z `ErrorDocument 404 /en/404.html`, bez dyrektyw `mod_rewrite`. Na LiteSpeed: 404 z treścią EN dla `/en/nie-ma`, `/en/nie-ma.html`, `/en/sub/nie-ma`, `/en/nie/ma/glebiej` i `/en/404`. Reguły 301 (`.html`, ukośnik, `/en`, `/en/index.html`) i adresy bez `.html` działają bez zmian. Bez hasła 401, `en/.htaccess` → 403, nagłówki (noindex, CSP, nosniff, cache) dziedziczone. Na lokalnym Apache wynik taki sam (54/54).
+  - Odstępstwo D-299 dla `/en/404.html` w wariancie W3: 200 ze stroną błędu EN zaobserwowano tuż po `/en/404`, ale nie po zwykłym nieistniejącym adresie EN. D-299 obejmuje dziś tylko `/404.html` – do decyzji właściciela.
+  - Implementacja: `wydanie/przedprodukcja.py` (odrzuca `<If>`, prefiks w `en/.htaccess`), `wydanie/pre/kontrola-pre.py`, testy. Generatory poza Git – propozycja zmiany do akceptacji. Kandydat `produkcja-opt-20261208-en-d` / `pre-20261208-en-d` (nie wdrożony).
+  - Po akceptacji: zmiana generatorów, przebudowa zgodna sumami z en-d, wdrożenie na `/pre/` i ponowna kontrola poziomu C (część 404 EN).
 
 ## 5. Kopie zapasowe
 - [ ] Wysłanie zapytania (zatwierdzone 2026-12-07; brakuje danych konta) i odpowiedź Hostido na zapytanie (`docs/HOSTIDO_ZAPYTANIE_KOPIE.md`): wyłączenie katalogu bazy z JetBackup, kopie historyczne, okres i miejsce przechowywania.
@@ -64,7 +70,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] Akceptacja PR z optymalizacjami – scalony (#45).
 - [x] Akceptacja PR z decyzjami D-292–D-295 – scalony (#46); etap P5 zamknięty.
 - [x] Plan środowiska przedprodukcyjnego zatwierdzony (D-297).
-- [x] Środowisko `/pre/`: etapy Z1–Z5 wykonane (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`, D-299); otwarta kontrola crona po dobie (2026-12-08). Z6 – osobna zgoda.
-- [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; kandydat PL: `produkcja-opt-20261207-e`; kandydat PL + EN: `produkcja-opt-20261208-en-c`, wariant /pre/ `pre-20261208-en-c` – do wdrożenia na `/pre/` dopiero po scaleniu PR-ów EN).
+- [x] Środowisko `/pre/`: etapy Z1–Z5 wykonane (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`, D-299); kontrola crona po dobie wykonana 2026-12-08 – wszystkie kryteria OK. Z6 – osobna zgoda.
+- [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; kandydat PL: `produkcja-opt-20261207-e`; kandydat PL + EN: `produkcja-opt-20261208-en-c`, wariant /pre/ `pre-20261208-en-c` – wdrożony na `/pre/` 2026-12-08; po akceptacji wariantu W3 dokumentu błędu EN: `produkcja-opt-20261208-en-d` / `pre-20261208-en-d`, różnica tylko `.htaccess` i `en/.htaccess`).
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
 - [ ] Osobna zgoda na jednoczesną publiczną publikację PL + EN (D-296).

@@ -30,10 +30,11 @@ REGULY = [("RewriteRule ^index\\.html$ / [R=301,L]", "RewriteRule ^index\\.html$
           ("RewriteRule ^(.+)/$ /$1 [R=301,L]", "RewriteRule ^(.+)/$ {p}$1 [R=301,L]"),
           ("ErrorDocument 404 /404.html", "ErrorDocument 404 {p}404.html")]
 # wersja angielska (D-300): reguły /en/ z generatora z flagą --en – obecne razem albo wcale
-REGULY_EN = [('<If "%{REQUEST_URI} =~ m#^/en/#">', '<If "%{{REQUEST_URI}} =~ m#^{p}en/#">'),
-             ("ErrorDocument 404 /en/404.html", "ErrorDocument 404 {p}en/404.html"),
-             ("RewriteRule ^en$ /en/ [R=301,L]", "RewriteRule ^en$ {p}en/ [R=301,L]"),
+REGULY_EN = [("RewriteRule ^en$ /en/ [R=301,L]", "RewriteRule ^en$ {p}en/ [R=301,L]"),
              ("RewriteRule ^en/index\\.html$ /en/ [R=301,L]", "RewriteRule ^en/index\\.html$ {p}en/ [R=301,L]")]
+# dokument błędu EN: osobny en/.htaccess wyłącznie z ErrorDocument (bez dyrektyw mod_rewrite – reguły katalogu głównego
+# obowiązują dalej). LiteSpeed (Hostido) ignoruje ErrorDocument w bloku <If> – próba na /pre/, 2026-12-08.
+HTACCESS_EN = "ErrorDocument 404 /en/404.html\n"
 ATRYBUT_OD_KORZENIA =re.compile(r'((?:href|src|action|data-endpoint|data-znacznik)=")/(?!/)')
 
 
@@ -57,10 +58,19 @@ def htaccess(t, prefiks, htpasswd, korzen):
         t = t.replace(stare, nowe.format(p=prefiks))
     if "Strict-Transport-Security" in t or "AuthType" in t:
         raise Blad(".htaccess: nieoczekiwany HSTS lub uwierzytelnianie w wejściu")
+    if re.search(r"^\s*<If\b", t, re.M):
+        raise Blad(".htaccess: blok <If> nie działa na LiteSpeed – dokument błędu EN w en/.htaccess")
     naglowek = (f'AuthType Basic\nAuthName "Wersja przedprodukcyjna"\nAuthUserFile "{htpasswd}"\nRequire valid-user\n'
                 f'<IfModule mod_headers.c>\nHeader always set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n'
                 f'SetEnv KD_KORZEN "{korzen}"\n')
     return naglowek + t
+
+
+def htaccess_en(t, prefiks):
+    """en/.htaccess: tylko dokument błędu EN; ścieżka z prefiksem. Inna zawartość przerywa (bez uwierzytelniania – dziedziczone)."""
+    if t.replace("\r\n", "\n") != HTACCESS_EN:
+        raise Blad("en/.htaccess: oczekiwano wyłącznie " + HTACCESS_EN.strip())
+    return f"ErrorDocument 404 {prefiks}en/404.html\n"
 
 
 def html_z_prefiksem(t, prefiks):
@@ -85,16 +95,20 @@ def przedprodukcja(we, wy, prefiks=PREFIKS, htpasswd=HTPASSWD, korzen=KORZEN):
         for f in pliki:
             p = os.path.join(d, f)
             rel = os.path.relpath(p, cel).replace("\\", "/")
-            if rel == ".htaccess" or rel.endswith(".html"):
+            if rel.endswith(".htaccess") and rel not in (".htaccess", "en/.htaccess"):
+                raise Blad("nieoczekiwany plik .htaccess: " + rel)
+            if rel.endswith((".htaccess", ".html")):
                 t = open(p, encoding="utf-8", newline="").read()
                 if rel == ".htaccess":
                     nowy, n = htaccess(t, prefiks, htpasswd, korzen), 1
+                elif rel == "en/.htaccess":
+                    nowy, n = htaccess_en(t, prefiks), 1
                 else:
                     nowy, n = html_z_prefiksem(t, prefiks)
                 if n:
                     open(p, "w", encoding="utf-8", newline="").write(nowy)
                     zmiany[rel] = n
-    oczekiwane = {".htaccess", "404.html", "kontakt.html"} | ({"en/404.html", "en/contact.html"} if os.path.isdir(os.path.join(cel, "en")) else set())
+    oczekiwane = {".htaccess", "404.html", "kontakt.html"} | ({"en/.htaccess", "en/404.html", "en/contact.html"} if os.path.isdir(os.path.join(cel, "en")) else set())
     if set(zmiany) != oczekiwane:
         raise Blad(f"nieoczekiwany zakres zmian: {sorted(zmiany)}")
     reszta = [os.path.relpath(os.path.join(d, f), cel).replace("\\", "/") for d, _, fs in os.walk(cel) for f in fs]

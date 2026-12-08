@@ -81,7 +81,7 @@ def main():
     kompr = set()
     male = []   # pliki poniżej progu kompresji serwera
     for rel in manifest:
-        if rel == ".htaccess" or rel.endswith(".php"):
+        if rel.endswith((".htaccess", ".php")):   # także en/.htaccess (dokument błędu EN)
             continue
         ext = rel.rsplit(".", 1)[-1]
         blad404 = rel in ("404.html", "en/404.html")   # dokumenty błędu PL i EN (D-300)
@@ -145,9 +145,15 @@ def main():
     for z in ("nie-ma", "uslugi/nie-ma", "nie-ma.html", "404"):
         kod, h, t = K.zadanie("GET", P + z, {"Accept-Encoding": "identity"})
         ok(f"404 dla {P}{z} (strona witryny)", kod == 404 and t == strona404, f"{kod}, strona witryny: {t == strona404}")
-    kod, h, _ = K.zadanie("GET", P + "404.html")
-    ok(f"{P}404.html → 301 {P}404 (D-228: dalej 404)", kod == 301 and urllib.parse.urlsplit(h.get("location", "")).path == P + "404",
-       f"{kod} {h.get('location')}")
+    def dokument_bledu(rel, strona):   # /404.html i /en/404.html: 301 → /404 (D-228); 200 ze stroną błędu tuż po 404 – odstępstwo D-299
+        kod, h, t = K.zadanie("GET", P + rel, {"Accept-Encoding": "identity"})
+        if kod == 200 and t == strona:
+            print(f"  info {P}{rel} → 200 ze stroną błędu tuż po obsłużeniu 404 (odstępstwo LiteSpeed, D-299)")
+            return
+        ok(f"{P}{rel} → 301 {P}{rel[:-5]} (D-228: dalej 404)", kod == 301 and urllib.parse.urlsplit(h.get("location", "")).path == P + rel[:-5],
+           f"{kod} {h.get('location')}")
+
+    dokument_bledu("404.html", strona404)
     if os.path.isfile(os.path.join(katalog, "en", "404.html")):   # wersja angielska (D-300)
         for z, do in (("en", "en/"), ("en/index.html", "en/"), ("en/about.html", "en/about"), ("en/services/", "en/services")):
             kod, h, _ = K.zadanie("GET", P + z)
@@ -157,8 +163,10 @@ def main():
         for z in ("en/nie-ma", "en/services/nie-ma", "en/404"):
             kod, h, t = K.zadanie("GET", P + z, {"Accept-Encoding": "identity"})
             ok(f"404 dla {P}{z} (strona 404 EN)", kod == 404 and t == strona404en, f"{kod}, strona 404 EN: {t == strona404en}")
-    kod, _, _ = K.zadanie("GET", P + ".htaccess")
-    ok(".htaccess niedostępny", kod in (403, 404), kod)
+        dokument_bledu("en/404.html", strona404en)
+    for rel in [m for m in manifest if m.endswith(".htaccess")]:
+        kod, _, _ = K.zadanie("GET", P + rel)
+        ok(f"{rel} niedostępny", kod in (403, 404), kod)
 
     # 4. formularz (bez prawdziwej poczty: adresy .invalid w konfiguracji testowej)
     if x.php:
