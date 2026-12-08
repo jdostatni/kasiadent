@@ -2434,3 +2434,24 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Bez odczytu pliku haseł logowanie do `/pre/` było niemożliwe (D-297, testy Z3–Z5).
 - **Źródło:** rozmowa właściciela z 2026-12-07 (zatwierdzenie wariantu A)
 - **Status:** Zatwierdzona
+
+### D-299 – Zakończenie Z4–Z5 na Hostido, poprawki kontroli i tymczasowe odstępstwo LiteSpeed dla `/404.html`
+- **Data:** 2026-12-07
+- **Obszar:** hosting / testy / SEO / środowisko przedprodukcyjne
+- **Opis:**
+  - (1) Scalono PR #50 (commit f99b5b7) z wynikami Z4–Z5 (`docs/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 11).
+  - (2) Zaakceptowano poprawki kontroli `wydanie/pre/kontrola-pre.py`:
+    - normalizacja wartości nagłówków (LiteSpeed przez HTTP/1.1 dopełnia `Cache-Control` spacjami);
+    - brak wymogu kompresji plików mniejszych niż 200 B (LiteSpeed nie kompresuje `polityka.css`, 99 B).
+  - (3) Tymczasowo zaakceptowano zachowanie LiteSpeed:
+    - przez kilkanaście sekund po obsłużeniu błędu 404 bezpośrednie żądanie `/404.html` może zwrócić 200 ze stroną 404 zamiast 301 → `/404`;
+    - poza tym oknem `/404.html` daje 301 → `/404` → 404;
+    - pomiar na `/pre/`: 200 bezpośrednio po 404, 301 po 20 s i później.
+  - (4) D-228 pozostaje bez zmian; jest to odstępstwo od jej pkt 5 wyłącznie dla adresu `/404.html` i wyłącznie w opisanym oknie czasowym.
+  - (5) Warunki:
+    - przed publiczną publikacją ponownie sprawdzić zachowanie na docelowej domenie, także pod kątem SEO i indeksowania;
+    - jeżeli odstępstwo obejmie inne adresy albo zacznie wpływać na działanie strony, przedstawić rozwiązanie do akceptacji.
+  - (6) Z6 (porządek po etapie) nie jest zatwierdzony.
+- **Uzasadnienie:** Strona 404 ma `noindex, follow` i nie ujawnia danych. Usunięcie zjawiska wymagałoby zmiany adresu dokumentu błędu, czyli generatora i D-228, co jest nieproporcjonalne do skutku.
+- **Źródło:** rozmowa właściciela z 2026-12-07 (zatwierdzenie merge PR #50)
+- **Status:** Zatwierdzona
