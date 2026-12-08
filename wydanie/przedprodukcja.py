@@ -29,7 +29,12 @@ REGULY = [("RewriteRule ^index\\.html$ / [R=301,L]", "RewriteRule ^index\\.html$
           ("RewriteRule ^(.+)\\.html$ /$1 [R=301,L]", "RewriteRule ^(.+)\\.html$ {p}$1 [R=301,L]"),
           ("RewriteRule ^(.+)/$ /$1 [R=301,L]", "RewriteRule ^(.+)/$ {p}$1 [R=301,L]"),
           ("ErrorDocument 404 /404.html", "ErrorDocument 404 {p}404.html")]
-ATRYBUT_OD_KORZENIA = re.compile(r'((?:href|src|action|data-endpoint|data-znacznik)=")/(?!/)')
+# wersja angielska (D-300): reguły /en/ z generatora z flagą --en – obecne razem albo wcale
+REGULY_EN = [('<If "%{REQUEST_URI} =~ m#^/en/#">', '<If "%{{REQUEST_URI}} =~ m#^{p}en/#">'),
+             ("ErrorDocument 404 /en/404.html", "ErrorDocument 404 {p}en/404.html"),
+             ("RewriteRule ^en$ /en/ [R=301,L]", "RewriteRule ^en$ {p}en/ [R=301,L]"),
+             ("RewriteRule ^en/index\\.html$ /en/ [R=301,L]", "RewriteRule ^en/index\\.html$ {p}en/ [R=301,L]")]
+ATRYBUT_OD_KORZENIA =re.compile(r'((?:href|src|action|data-endpoint|data-znacznik)=")/(?!/)')
 
 
 class Blad(Exception):
@@ -44,6 +49,11 @@ def htaccess(t, prefiks, htpasswd, korzen):
     for stare, nowe in REGULY:
         if t.count(stare) != 1:
             raise Blad(".htaccess: nie znaleziono reguły " + stare)
+        t = t.replace(stare, nowe.format(p=prefiks))
+    liczby = [t.count(stare) for stare, _ in REGULY_EN]
+    if set(liczby) not in ({0}, {1}):
+        raise Blad(".htaccess: niekompletne reguły wersji EN " + str(liczby))
+    for stare, nowe in REGULY_EN:
         t = t.replace(stare, nowe.format(p=prefiks))
     if "Strict-Transport-Security" in t or "AuthType" in t:
         raise Blad(".htaccess: nieoczekiwany HSTS lub uwierzytelnianie w wejściu")
@@ -84,7 +94,8 @@ def przedprodukcja(we, wy, prefiks=PREFIKS, htpasswd=HTPASSWD, korzen=KORZEN):
                 if n:
                     open(p, "w", encoding="utf-8", newline="").write(nowy)
                     zmiany[rel] = n
-    if set(zmiany) != {".htaccess", "404.html", "kontakt.html"}:
+    oczekiwane = {".htaccess", "404.html", "kontakt.html"} | ({"en/404.html", "en/contact.html"} if os.path.isdir(os.path.join(cel, "en")) else set())
+    if set(zmiany) != oczekiwane:
         raise Blad(f"nieoczekiwany zakres zmian: {sorted(zmiany)}")
     reszta = [os.path.relpath(os.path.join(d, f), cel).replace("\\", "/") for d, _, fs in os.walk(cel) for f in fs]
     with open(os.path.join(wy, "manifest.sha256"), "w", encoding="utf-8", newline="\n") as m:

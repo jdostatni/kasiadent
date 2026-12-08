@@ -8,6 +8,7 @@ use KasiaDent\Kontakt\Endpoint;
 use KasiaDent\Kontakt\Konfiguracja;
 use KasiaDent\Kontakt\Limity;
 use KasiaDent\Kontakt\Magazyn;
+use KasiaDent\Kontakt\Wiadomosc;
 use KasiaDent\Kontakt\Znacznik;
 
 /** @return array{0:Endpoint,1:AtrapaTransport,2:Zegar,3:\KasiaDent\Kontakt\Konfiguracja,4:string} */
@@ -29,6 +30,18 @@ test('endpoint: poprawne żądanie wysyła jedną wiadomość z oznaczeniem TEST
     rowne(1, count($t->wyslane));
     rowne('[TEST] Formularz kontaktowy – dr KASIA DENT', $t->wyslane[0]['temat']);
     rowne('jan.testowy@example.invalid', $t->wyslane[0]['replyTo']);
+});
+
+test('endpoint: pole jezyk=en oznacza wiadomość jako EN; inne wartości ignorowane', function () {
+    [$e, $t, $z, $k] = srodowisko();
+    rowne(200, $e->obsluz(zadanie(poprawnePola($k, $z->t, 10, ['jezyk' => 'en'])))->status);
+    rowne(200, $e->obsluz(zadanie(poprawnePola($k, $z->t, 10, ['jezyk' => 'xx'])))->status);
+    rowne(200, $e->obsluz(zadanie(poprawnePola($k, $z->t)))->status);
+    rowne(3, count($t->wyslane));
+    prawda(str_contains($t->wyslane[0]['tresc'], Wiadomosc::OZNACZENIE_EN));
+    prawda(!str_contains($t->wyslane[1]['tresc'], Wiadomosc::OZNACZENIE_EN));
+    rowne($t->wyslane[1]['tresc'], $t->wyslane[2]['tresc']);
+    rowne($t->wyslane[0]['temat'], $t->wyslane[2]['temat']);
 });
 
 test('endpoint: 405 dla GET, 415 dla multipart i JSON, 413 dla zbyt dużego ciała', function () {

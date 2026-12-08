@@ -247,11 +247,12 @@ def czcionka_woff2(dane, rodzina, ps):
 
 # --- HTML -------------------------------------------------------------------------------------------------------------
 
-CTA = re.compile(r'<div class="cta-bar">(\s*<a class="btn btn-primary btn-block" href="[^"]*">Umów wizytę</a>\s*)</div>')
+CTA = re.compile(r'<div class="cta-bar">(\s*<a class="btn btn-primary btn-block" href="[^"]*">(Umów wizytę|Book an appointment)</a>\s*)</div>')
 
 
 def cta_landmark(h):
-    return CTA.subn(r'<nav class="cta-bar" aria-label="Umów wizytę">\1</nav>', h)
+    """Pasek CTA jako landmark; etykieta = tekst przycisku (PL lub EN – wersja angielska, D-300)."""
+    return CTA.subn(r'<nav class="cta-bar" aria-label="\2">\1</nav>', h)
 
 
 # --- całość -----------------------------------------------------------------------------------------------------------
@@ -345,11 +346,13 @@ def optymalizuj(wejscie, wynik):
             if n == 0 and 'class="cta-bar"' in t:
                 raise Blad(f"{rel}: pasek CTA o nieoczekiwanej budowie")
             raport["cta_landmark"] += n
-        if rel == "index.html":
-            stary = f'src="{HERO}"'
+        if rel in ("index.html", "en/index.html"):   # strona główna PL i EN (ta sama fotografia; ścieżki względne)
+            pref = "../" * rel.count("/")
+            stary = f'src="{pref}{HERO}"'
             if t.count(stary) != 1:
-                raise Blad("index.html: nie znaleziono zdjęcia HERO")
-            t = t.replace(stary, f'src="{HERO}" srcset="{", ".join(srcset)}" sizes="{HERO_SIZES}"')
+                raise Blad(f"{rel}: nie znaleziono zdjęcia HERO")
+            t = t.replace(stary, f'src="{pref}{HERO}" srcset="{", ".join(pref + s for s in srcset)}" sizes="{HERO_SIZES}"')
+            raport.setdefault("hero_strony", []).append(rel)
         if rel == ".htaccess":
             t = reguly_404(t).rstrip("\r\n") + "\n" + HTACCESS_NAGLOWKI
         if rel.endswith((".html", ".css", ".js")):

@@ -26,7 +26,7 @@ Na serwerze katalogi `src/`, `bin/`, `config/`, `vendor/` oraz baza i dziennik m
 ## Kontrakt modułu JS (moduł: `klient/kontakt-wysylka.js`, P3.5 – lokalny, niewdrożony)
 
 - `GET kontakt-znacznik.php` → `{"ok":true,"znacznik":"<czas>.<podpis>"}` (bez cookies, bez stanu).
-- `POST kontakt-wyslij.php`, wyłącznie `application/x-www-form-urlencoded` (bez `multipart`, D-279), pola: `imie`, `email`, `telefon`, `wiadomosc`, `znacznik`, `adres_www` (honeypot – ukryte, musi być puste).
+- `POST kontakt-wyslij.php`, wyłącznie `application/x-www-form-urlencoded` (bez `multipart`, D-279), pola: `imie`, `email`, `telefon`, `wiadomosc`, `znacznik`, `adres_www` (honeypot – ukryte, musi być puste); opcjonalnie `jezyk=en` – wysyłane przez moduł JS na stronach z `<html lang="en">` (D-300). Dodaje w treści wiadomości do gabinetu wiersz „Wersja językowa formularza: angielska (EN).”; temat i pozostała treść bez zmian. Inne wartości są ignorowane.
 - Odpowiedzi JSON: `200 {"ok":true}`; błędy `{"ok":false,"blad":"…"}`: `405 metoda`, `415 typ`, `413 rozmiar`, `403 origin`, `422 walidacja` (z `pola`) lub `422 odrzucone`, `429 limit` (nagłówek `Retry-After`), `503 wysylka` (błąd SMTP), `503 awaria` (awaria mechanizmu – fail closed). Treści komunikatów dla użytkownika pozostają w zatwierdzonym JS formularza, nie w backendzie.
 
 ## Moduł JS i lokalna integracja (P3.5)

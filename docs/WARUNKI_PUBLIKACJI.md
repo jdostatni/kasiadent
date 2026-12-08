@@ -1,4 +1,4 @@
-# Warunki uruchomienia produkcyjnego (stan: 2026-12-07)
+# Warunki uruchomienia produkcyjnego (stan: 2026-12-08)
 
 Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed publikacją. Nie zmienia zasad zgód z `CLAUDE.md`. Wdrożenie, poczta i DNS wymagają osobnej zgody właściciela. Publikacja nastąpi jednocześnie w wersji PL i EN (D-296).
 
@@ -9,6 +9,12 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Polityka prywatności zgodna z faktycznym przetwarzaniem (formularz, logi, limity, hosting, poczta). Strona ma `noindex`.
 - [ ] Mapa Google na Kontakcie (D-105/D-177): ocena prawna i zgody przed osadzeniem; do tego czasu bez mapy.
 - [ ] Licencje i zgody do fotografii (D-255), w tym fotografia w obrazie Open Graph (D-289).
+- [ ] Polityka prywatności EN (D-300 D2): weryfikacja prawna tłumaczenia przed publikacją, razem z wersją PL. Wersja EN zawiera dopisek o pierwszeństwie wersji polskiej.
+- [ ] Polityka prywatności PL i EN a model poczty D-261 (formularz → SMTP Hostido → kontakt@kasiadent.pl → automatyczne przekierowanie do Gmaila). Niezgodności wykryte 2026-12-08, treści nie zmieniano (zmiany sekcji 4, 6 i 7 wymagają osobnej akceptacji – D-261 pkt 7):
+  - sekcja 4: wiadomości z formularza trafiają do skrzynki na Hostido i są przekierowywane do Gmaila; polityka wspomina tylko skrzynkę u dostawcy hostingu. Brak też informacji, czy na Hostido zostaje kopia (D-261 pkt 4 – do ustalenia);
+  - sekcja 6: Google jest wskazany jako odbiorca tylko „w przypadku kontaktu za pośrednictwem adresu Gmail gabinetu”, a po przekierowaniu otrzymuje także wiadomości z formularza;
+  - sekcja 7: przekazanie poza EOG dotyczy również wiadomości z formularza; podstawa i zabezpieczenia transferu do Google oraz zdanie o serwerach w Polsce (D-222 pkt 3) – do potwierdzenia;
+  - sekcje 5 i 9: backend przechowuje pseudonimy IP (HMAC) do limitów (okno 24 h) i dziennik zdarzeń 30 dni, bez danych osobowych w treści, a kopie zapasowe Hostido mogą obejmować bazę limitów (pkt 5). Polityka mówi ogólnie o danych technicznych „przez okres niezbędny” – do oceny prawnej, czy wystarcza.
 
 ## 2. Poczta i SMTP
 - [ ] Wybór dostawcy SMTP (szyfrowany, uwierzytelniony; produkcja nie przyjmie `secure: none` ani localhost).
@@ -33,6 +39,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
   - kody odpowiedzi `/404.html`, `/404` i nieistniejących adresów;
   - indeksowanie: `noindex, follow`, brak `/404.html` w `sitemap.xml` i w raportach Search Console po uruchomieniu.
   Jeżeli odstępstwo obejmie inne adresy albo wpłynie na działanie strony, przedstawić rozwiązanie do akceptacji. D-228 bez zmian.
+- [ ] Dokument błędu wersji EN (D-300): reguła `<If "%{REQUEST_URI} =~ m#^/en/#">ErrorDocument 404 /en/404.html</If>` sprawdzona tylko na lokalnym Apache. Na `/pre/` (LiteSpeed) potwierdzić: nieistniejące adresy pod `/en/` → 404 z treścią EN, pozostałe → 404 PL; `/en` i `/en/index.html` → 301 `/en/`; odstępstwo D-299 także dla `/en/404.html`. Kontrole są w `wydanie/pre/kontrola-pre.py`. Jeśli `<If>` nie działa na LiteSpeed, przedstawić rozwiązanie do akceptacji.
 
 ## 5. Kopie zapasowe
 - [ ] Wysłanie zapytania (zatwierdzone 2026-12-07; brakuje danych konta) i odpowiedź Hostido na zapytanie (`docs/HOSTIDO_ZAPYTANIE_KOPIE.md`): wyłączenie katalogu bazy z JetBackup, kopie historyczne, okres i miejsce przechowywania.
@@ -43,7 +50,8 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] WOFF2 z podzbiorem i `srcset` hero – scalone (#45, D-293, D-294).
 - [x] Landmark paska CTA i usuwanie komentarzy wewnętrznych – scalone (#45).
 - [x] Lokalny etap optymalizacji wydajności zakończony (D-295).
-- [ ] Kompletna wersja angielska (D-296) – warunek publikacji; widoczność przełącznika EN do ustalenia w tym etapie (D-282).
+- [ ] Kompletna wersja angielska (D-296) – warunek publikacji. Przygotowana lokalnie (D-300): 19 adresów EN, teksty robocze do akceptacji w `docs/EN_PAKIET_AKCEPTACJI.md`. Przełącznik widoczny i prowadzi do odpowiednika strony (D-300 D3).
+- [ ] Akceptacja zbiorczego pakietu tekstów EN (D-300 D1) i weryfikacja medyczna treści EN (jak dla PL).
 - [ ] Końcowe testy witryny PL + EN (na `/pre/`).
 
 ## 7. Ryzyka otwarte
@@ -57,6 +65,6 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] Akceptacja PR z decyzjami D-292–D-295 – scalony (#46); etap P5 zamknięty.
 - [x] Plan środowiska przedprodukcyjnego zatwierdzony (D-297).
 - [x] Środowisko `/pre/`: etapy Z1–Z5 wykonane (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`, D-299); otwarta kontrola crona po dobie (2026-12-08). Z6 – osobna zgoda.
-- [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; aktualny kandydat PL: `produkcja-opt-20261207-e`, z poprawką 404 dla LiteSpeed; docelowo wydanie PL + EN).
+- [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; kandydat PL: `produkcja-opt-20261207-e`; kandydat PL + EN: `produkcja-opt-20261208-en-c`, wariant /pre/ `pre-20261208-en-c` – do wdrożenia na `/pre/` dopiero po scaleniu PR-ów EN).
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
 - [ ] Osobna zgoda na jednoczesną publiczną publikację PL + EN (D-296).
