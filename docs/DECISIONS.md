@@ -2490,3 +2490,26 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Maksymalna samodzielność przy wersji EN przy zachowaniu zatwierdzonej wersji PL (D-296).
 - **Źródło:** rozmowa właściciela z 2026-12-08 (zatwierdzenie merge PR #51 i planu EN)
 - **Status:** Zatwierdzona
+
+### D-301 – Dokument błędu EN w `en/.htaccess` (wariant W3) i rozszerzenie odstępstwa D-299 na `/en/404.html`
+- **Data:** 2026-12-08
+- **Obszar:** hosting / wersje językowe / testy / SEO
+- **Opis:**
+  - (1) **Diagnoza.** Testy poziomu C na `/pre/` (LiteSpeed, Hostido) wykazały, że nieistniejące adresy pod `/en/` zwracały 404 z polską stroną błędu. LiteSpeed pomija `ErrorDocument` w bloku `<If>` w żadnej z badanych składni. Próba odbyła się w osobnym katalogu `/pre/kd-proba-404en/`, przeniesionym później do `~/wydania`.
+  - (2) Zatwierdzono **wariant W3** i scalono PR #55 (commit d9e2118, merge c1b9a72):
+    - główny `.htaccess` nie zawiera bloku `<If>`;
+    - osobny plik `en/.htaccess` zawiera wyłącznie `ErrorDocument 404 /en/404.html`, bez dyrektyw `mod_rewrite`; reguły katalogu głównego obowiązują dalej;
+    - `wydanie/przedprodukcja.py` odrzuca `<If>` i dodaje prefiks środowiska w `en/.htaccess`.
+  - (3) Zatwierdzono zmianę generatorów poza repozytorium (`buduj-witryne.py`, `buduj-witryne-produkcja.py`), wykonaną z kopiami i sumami kontrolnymi sprzed zmian.
+    - Wydanie PL + EN poza głównym `.htaccess` i nowym `en/.htaccess` pozostaje bajtowo identyczne z poprzednim kandydatem.
+    - D-228, D-300 i zatwierdzone treści bez zmian.
+  - (4) **Rozszerzenie D-299.** Tymczasowe odstępstwo LiteSpeed obejmuje także adres `/en/404.html`, na tych samych warunkach co `/404.html`:
+    - przez krótki czas po obsłużeniu błędu 404 bezpośrednie żądanie `/en/404.html` może zwrócić 200 z angielską stroną błędu (`noindex, follow`) zamiast 301 → `/en/404`;
+    - poza tym oknem obowiązuje 301 → `/en/404` → 404.
+  - (5) Rozszerzenie dotyczy wyłącznie `/en/404.html` i nie obejmuje innych adresów. Warunki D-299 pkt 5 obowiązują także dla tego adresu:
+    - ponowne sprawdzenie na docelowej domenie, także pod kątem SEO i indeksowania;
+    - rozwiązanie do akceptacji, jeżeli odstępstwo obejmie inne adresy albo zacznie wpływać na działanie strony.
+  - (6) Historyczny wpis D-299 pozostaje bez zmian. Z6 nadal nie jest zatwierdzony.
+- **Uzasadnienie:** Jedyny sprawdzony na LiteSpeed sposób na angielską stronę błędu bez zmiany adresów, treści i architektury. Odstępstwo dla `/en/404.html` ma ten sam charakter i skutek co zaakceptowane dla `/404.html`.
+- **Źródło:** rozmowa właściciela z 2026-12-08 (zatwierdzenie wariantu W3, merge PR #55 i rozszerzenia D-299)
+- **Status:** Zatwierdzona
