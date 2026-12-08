@@ -37,13 +37,61 @@ class Htaccess(unittest.TestCase):
 
     def test_reguly_en_z_prefiksem(self):   # wersja angielska (D-300)
         t = p.htaccess(PROD + "".join(stare + "\n" for stare, _ in p.REGULY_EN), "/pre/", p.HTPASSWD, p.KORZEN)
-        for r in ('<If "%{REQUEST_URI} =~ m#^/pre/en/#">', "ErrorDocument 404 /pre/en/404.html", "RewriteRule ^en$ /pre/en/ [R=301,L]",
-                  "RewriteRule ^en/index\\.html$ /pre/en/ [R=301,L]"):
+        for r in ("RewriteRule ^en$ /pre/en/ [R=301,L]", "RewriteRule ^en/index\\.html$ /pre/en/ [R=301,L]"):
             self.assertIn(r, t)
+        self.assertNotIn("en/404.html", t)   # dokument błędu EN tylko w en/.htaccess
 
     def test_niekompletne_reguly_en_przerywaja(self):
         with self.assertRaises(p.Blad):
             p.htaccess(PROD + p.REGULY_EN[0][0] + "\n", "/pre/", p.HTPASSWD, p.KORZEN)
+
+    def test_blok_if_przerywa(self):   # LiteSpeed ignoruje ErrorDocument w <If> (próba na /pre/, 2026-12-08)
+        with self.assertRaises(p.Blad):
+            p.htaccess(PROD + '<If "%{REQUEST_URI} =~ m#^/en/#">\nErrorDocument 404 /en/404.html\n</If>\n', "/pre/", p.HTPASSWD, p.KORZEN)
+
+    def test_htaccess_en_z_prefiksem(self):
+        self.assertEqual(p.htaccess_en(p.HTACCESS_EN, "/pre/"), "ErrorDocument 404 /pre/en/404.html\n")
+        self.assertEqual(p.htaccess_en(p.HTACCESS_EN.replace("\n", "\r\n"), "/pre/"), "ErrorDocument 404 /pre/en/404.html\n")
+
+    def test_htaccess_en_inna_tresc_przerywa(self):
+        for t in ("", "RewriteEngine On\n" + p.HTACCESS_EN, p.HTACCESS_EN + "RewriteOptions Inherit\n", "ErrorDocument 404 /404.html\n"):
+            with self.assertRaises(p.Blad):
+                p.htaccess_en(t, "/pre/")
+
+
+class Wariant(unittest.TestCase):   # cały przebieg na małym wejściu PL + EN
+    def wejscie(self, en_htaccess=True, dodatkowy=None):
+        we = os.path.join(tempfile.mkdtemp(), "public_html")
+        os.makedirs(os.path.join(we, "en"))
+        pliki = {".htaccess": PROD + "".join(stare + "\n" for stare, _ in p.REGULY_EN),
+                 "404.html": '<a href="/">S</a>', "kontakt.html": '<form action="/kontakt-wyslij.php">',
+                 "en/404.html": '<a href="/en/">H</a>', "en/contact.html": '<form action="/kontakt-wyslij.php">', "index.html": "<p>x</p>"}
+        if en_htaccess:
+            pliki["en/.htaccess"] = p.HTACCESS_EN
+        if dodatkowy:
+            pliki[dodatkowy] = p.HTACCESS_EN
+        for rel, t in pliki.items():
+            os.makedirs(os.path.dirname(os.path.join(we, rel)), exist_ok=True)
+            open(os.path.join(we, rel), "w", encoding="utf-8", newline="").write(t)
+        return we
+
+    def test_en_htaccess_z_prefiksem_w_manifeście(self):
+        we = self.wejscie()
+        wy = os.path.join(os.path.dirname(we), "wynik")
+        zmiany, n = p.przedprodukcja(we, wy)
+        self.assertIn("en/.htaccess", zmiany)
+        self.assertEqual(open(os.path.join(wy, "pre", "en", ".htaccess"), encoding="utf-8").read(), "ErrorDocument 404 /pre/en/404.html\n")
+        self.assertIn("  en/.htaccess\n", open(os.path.join(wy, "manifest.sha256"), encoding="utf-8").read())
+
+    def test_brak_en_htaccess_przerywa(self):
+        we = self.wejscie(en_htaccess=False)
+        with self.assertRaises(p.Blad):
+            p.przedprodukcja(we, os.path.join(os.path.dirname(we), "wynik"))
+
+    def test_nieoczekiwany_htaccess_przerywa(self):
+        we = self.wejscie(dodatkowy="uslugi/.htaccess")
+        with self.assertRaises(p.Blad):
+            p.przedprodukcja(we, os.path.join(os.path.dirname(we), "wynik"))
 
 
 class Html(unittest.TestCase):
