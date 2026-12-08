@@ -1402,7 +1402,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) **Decyzja:** najpierw przygotowuje się kompletną stronę internetową w języku polskim i publikuje ją na hostingu; prace nad wersją angielską rozpoczynają się dopiero po publikacji wersji PL. (2) **Kolejność dalszych prac:** 1. P2.4 – formalne zamknięcie zbiorczej strony „Usługi” PL i PR H; 2. P2.5 – zamknięcie i integracja kompletu stron usług PL; 3. Kontakt PL; 4. Cennik PL; 5. Blog PL; 6. O mnie PL; 7. pozostałe elementy wymagane do kompletności strony PL – po osobnym uzgodnieniu z właścicielem; 8. przygotowanie kompletnej strony PL do publikacji; 9. publikacja strony PL na hostingu; 10. dopiero po publikacji PL – rozpoczęcie prac nad wersją EN. Kolejność Kontakt → Cennik → Blog → O mnie jest zatwierdzona i nie podlega zmianie bez decyzji właściciela. (3) Zakładka „Pierwsza wizyta” pozostaje w zakresie kompletnej strony PL; jej miejsce w harmonogramie wymaga osobnej akceptacji właściciela. (4) **P2.5** obejmuje: kompletność i integrację ośmiu stron usług PL, integrację nawigacji, aktualizację odnośników prototypu D do zbiorczej strony „Usługi” oraz przygotowanie bezpiecznego przeniesienia stron zgodnie z D-155 (etap 1); testy – według strategii A/B/C (D-168), z wykorzystaniem istniejących wyników. (5) **Wersja EN:** etapy P2.6 (Endodoncja EN), P2.7 (pozostałe podstrony EN i „Services”) i P2.8 (testy końcowe i integracja PL/EN) zostają odłożone do czasu publikacji strony PL – nie są usuwane. Zachowane bez zmian: istniejące treści EN, mapa URL PL/EN, przygotowana architektura (w tym obsługa wersji EN w generatorze), zatwierdzone zasady nawigacji i wielojęzyczności. (6) Przed publikacją PL należy osobno uzgodnić sposób działania przełącznika języka, tak aby użytkownicy nie trafiali na niedokończone strony EN; decyzja o wyglądzie i funkcjonalności przełącznika nie jest podejmowana teraz. (7) Przed publikacją PL należy uwzględnić wszystkie obowiązkowe zadania odłożone (w tym D-161 i D-167), integracje, SEO, optymalizację, kwestie prawne i testy końcowe (poziom C, D-168); szczegółowy plan publikacji – osobno. Hosting i technologia kolejnych podstron nie są teraz wybierane. (8) **Częściowo zastąpione:** D-151 pkt 3 i pkt 5 – w zakresie terminu prac EN (dotychczas bezpośrednio po P2.5; obecnie po publikacji strony PL) i kolejności etapów P2.6–P2.8; D-155 pkt 2 i pkt 3 – etap 2 (przeniesienie podstron EN) i P2.8 (testy 16 podstron) odłożone do czasu po publikacji PL; etap 1 (po P2.5) bez zmian; dotychczasowe oznaczenia etapów kolejnych stron w prototypach i raporcie (P3–P7) nie wyznaczają kolejności prac – obowiązuje kolejność z pkt 2. Treść i statusy historycznych decyzji bez zmian; pozostałe wymagania jakościowe, architektura, zabezpieczenia i procedury akceptacji obowiązują.
 - **Uzasadnienie:** Priorytet szybszego uruchomienia kompletnej polskiej strony gabinetu.
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT)
-- **Status:** Zatwierdzona
+- **Status:** Zastąpiona przez D-296 (w zakresie kolejności publikacji; treść historyczna bez zmian, D-300 pkt 5)
 
 ### D-170 – Akceptacja mechanizmu integracji i przeniesienia stron Usług PL
 - **Data:** 2026-11-28
@@ -2454,4 +2454,39 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
   - (6) Z6 (porządek po etapie) nie jest zatwierdzony.
 - **Uzasadnienie:** Strona 404 ma `noindex, follow` i nie ujawnia danych. Usunięcie zjawiska wymagałoby zmiany adresu dokumentu błędu, czyli generatora i D-228, co jest nieproporcjonalne do skutku.
 - **Źródło:** rozmowa właściciela z 2026-12-07 (zatwierdzenie merge PR #50)
+- **Status:** Zatwierdzona
+
+### D-300 – Wersja angielska: akceptacja planu E0–E6, samodzielność tłumaczeń, hreflang i organizacja prac
+- **Data:** 2026-12-08
+- **Obszar:** wersje językowe / treść / SEO / proces
+- **Opis:**
+  - (1) Scalono PR #51 (commit dc0f5bb). Zatwierdzono plan `docs/PLAN_WERSJA_EN.md` (E0–E6) ze zmianami organizacyjnymi z pkt 6.
+  - (2) **D1 – tłumaczenia.**
+    - Claude samodzielnie przygotowuje naturalne tłumaczenia na brytyjski angielski, zachowując sens, zakres usług i poprawność medyczną.
+    - Brak akceptacji poszczególnych tekstów i brak zatrzymania po E1.
+    - Teksty EN pozostają robocze do końcowej oceny właściciela w jednym zbiorczym pakiecie.
+    - Zatwierdzone wcześniej teksty EN (D-141, `content/README.md`) pozostają; aktualizowane są tylko tam, gdzie PL zmieniło się później.
+  - (3) **D2 – polityka prywatności EN.**
+    - Tłumaczenie z dopiskiem „In case of any discrepancy, the Polish version prevails.”.
+    - Bez nowych zobowiązań i informacji, których nie ma w PL.
+    - Weryfikacja prawna przed publikacją.
+  - (4) **D3 – hreflang i dane strukturalne.**
+    - Wzajemne hreflang `pl`/`en` z odnośnikiem do siebie, bez `x-default`.
+    - Każda wersja ma własny canonical.
+    - Oznaczenie języka w danych strukturalnych.
+    - Widoczny przełącznik języka prowadzi do odpowiednika aktualnej strony. Realizuje D-282 pkt 3 razem z publikacją EN.
+  - (5) **D4.** D-169 otrzymuje status „Zastąpiona przez D-296” w zakresie kolejności publikacji; treść historyczna D-169 bez zmian.
+  - (6) **Organizacja prac.**
+    - Inwentaryzacja i uzupełnienie wszystkich brakujących i nieaktualnych tekstów EN; następnie bez przerw generatory, SEO, integracja formularza i testy.
+    - Wykorzystanie istniejących szablonów, zdjęć, CSS, JS i zatwierdzonej mapy URL.
+    - PL bez zmian, potwierdzone sumami kontrolnymi.
+    - Testy responsywności, SEO, dostępności, formularza i przełącznika języka.
+    - Jeden końcowy pakiet do oceny: teksty PL/EN, podgląd, wyniki testów, ryzyka, ewentualne decyzje.
+  - (7) **Zasady.**
+    - Claude samodzielnie tworzy gałęzie, commity, testy i PR-y (także zależne); merge wyłącznie za zgodą właściciela.
+    - Na Hostido wdraża się tylko scalony kod; wdrożenie PL + EN na `/pre/` po scaleniu odpowiednich PR-ów.
+    - Bez zmian zatwierdzonych treści PL, wyglądu i funkcjonalności. Dłuższe tłumaczenie, które nie mieści się w układzie, najpierw skraca się naturalnym sformułowaniem o tym samym znaczeniu; zmiany wizualne wymagają akceptacji.
+    - Bez zmian `/test/`, DNS, prawdziwej poczty i produkcyjnej bazy; bez publicznej publikacji.
+- **Uzasadnienie:** Maksymalna samodzielność przy wersji EN przy zachowaniu zatwierdzonej wersji PL (D-296).
+- **Źródło:** rozmowa właściciela z 2026-12-08 (zatwierdzenie merge PR #51 i planu EN)
 - **Status:** Zatwierdzona

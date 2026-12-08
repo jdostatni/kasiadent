@@ -1,6 +1,6 @@
-# Plan kompletnej wersji angielskiej (EN) – do akceptacji
+# Plan kompletnej wersji angielskiej (EN)
 
-**Stan:** propozycja z 2026-12-07; wymaga akceptacji właściciela (`CLAUDE.md` pkt 2). Plan nie zmienia zatwierdzonych decyzji. Publikacja PL + EN nastąpi razem, po osobnej zgodzie (D-296).
+**Stan:** zatwierdzony 2026-12-08 (D-300) ze zmianami organizacyjnymi: tłumaczenia bez akceptacji pośrednich, jeden końcowy pakiet do oceny (D-300 pkt 2 i 6). Plan nie zmienia zatwierdzonych decyzji. Publikacja PL + EN nastąpi razem, po osobnej zgodzie (D-296).
 
 ## 1. Cel i zasady
 - Kompletna wersja EN wszystkich stron PL pod `/en/`, według zatwierdzonej mapy `content/docs/URL_MAP_PL_EN.md`. Obejmuje 19 adresów: 17 stron, politykę prywatności i dokument błędu 404.
