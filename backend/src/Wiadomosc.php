@@ -12,9 +12,11 @@ final class Wiadomosc
     public const TEMAT = 'Formularz kontaktowy – dr KASIA DENT';
     public const TEMAT_TEST = '[TEST] ' . self::TEMAT;
     public const OZNACZENIE_TEST = '[TEST] Wiadomość z formularza testowego. To nie jest zgłoszenie pacjenta.';
+    /** Wersja angielska strony (D-300): treść wiadomości po polsku, z oznaczeniem języka formularza. */
+    public const OZNACZENIE_EN = 'Wersja językowa formularza: angielska (EN).';
 
     /** @param array{imie:string,email:string,telefon:string,wiadomosc:string} $dane już zwalidowane */
-    public static function zbuduj(bool $test, array $dane, int $czas): array
+    public static function zbuduj(bool $test, array $dane, int $czas, string $jezyk = 'pl'): array
     {
         $kiedy = (new \DateTimeImmutable('@' . $czas))->setTimezone(new \DateTimeZone('Europe/Warsaw'));
         $tresc = self::czysc($dane['wiadomosc']);
@@ -27,6 +29,12 @@ final class Wiadomosc
             $linie,
             'Nowa wiadomość z formularza kontaktowego.',
             '',
+        );
+        if ($jezyk === 'en') {
+            array_push($linie, self::OZNACZENIE_EN, '');
+        }
+        array_push(
+            $linie,
             'Imię: ' . self::jedenWiersz($dane['imie']),
             '',
             'E-mail: ' . self::jedenWiersz($dane['email']),

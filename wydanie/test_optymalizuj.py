@@ -45,6 +45,12 @@ class Landmark(unittest.TestCase):
         self.assertEqual(n, 1)
         self.assertEqual(w, '<nav class="cta-bar" aria-label="Umów wizytę">\n  <a class="btn btn-primary btn-block" href="kontakt">Umów wizytę</a>\n</nav>')
 
+    def test_pasek_cta_en(self):   # wersja angielska (D-300): etykieta landmarku = tekst przycisku
+        h = '<div class="cta-bar">\n  <a class="btn btn-primary btn-block" href="contact">Book an appointment</a>\n</div>'
+        w, n = o.cta_landmark(h)
+        self.assertEqual(n, 1)
+        self.assertIn('<nav class="cta-bar" aria-label="Book an appointment">', w)
+
 
 class Naglowki(unittest.TestCase):
     def test_bez_hsts_i_bez_unsafe(self):

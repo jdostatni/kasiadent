@@ -86,7 +86,8 @@ final class Endpoint
 
         // SMTP poza transakcją i bez blokady pliku; rezerwacja limitu zostaje także po błędzie SMTP (D-270 pkt 3).
         try {
-            [$temat, $tresc] = Wiadomosc::zbuduj($this->konf->jestTest(), $wartosci, $teraz);
+            $jezyk = ($dane['jezyk'] ?? '') === 'en' ? 'en' : 'pl';   // tylko oznaczenie w treści; inne wartości ignorowane
+            [$temat, $tresc] = Wiadomosc::zbuduj($this->konf->jestTest(), $wartosci, $teraz, $jezyk);
             $this->transport->wyslij($temat, $tresc, $wartosci['email']);
         } catch (\Throwable) {
             $this->dziennik->zdarzenie('smtp_blad', $teraz);

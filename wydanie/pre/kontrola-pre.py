@@ -84,9 +84,11 @@ def main():
         if rel == ".htaccess" or rel.endswith(".php"):
             continue
         ext = rel.rsplit(".", 1)[-1]
-        sc = P + ("" if rel == "index.html" else "nie-ma-takiej-strony" if rel == "404.html" else rel[:-5] if ext == "html" else rel)
+        blad404 = rel in ("404.html", "en/404.html")   # dokumenty błędu PL i EN (D-300)
+        sc = P + ("" if rel == "index.html" else "en/" if rel == "en/index.html" else rel[:-8] + "nie-ma-takiej-strony" if blad404
+                  else rel[:-5] if ext == "html" else rel)
         kod, h, tresc = K.zadanie("GET", urllib.parse.quote(sc), {"Accept-Encoding": "gzip"})
-        if kod != (404 if rel == "404.html" else 200):
+        if kod != (404 if blad404 else 200):
             zle["kod"].append(f"{sc} {kod}")
             continue
         kodowanie = h.get("content-encoding", "")
@@ -107,14 +109,14 @@ def main():
                  else "public, max-age=604800" if ext in ("webp", "jpg", "jpeg", "png", "svg", "ico") else None)
         if oczek and h.get("cache-control") != oczek:
             zle["cache"].append(f"{sc}: {h.get('cache-control')}")
-        if ext in ("html", "css", "js", "xml", "txt", "svg") and rel != "404.html" and kodowanie not in ("gzip", "br"):
+        if ext in ("html", "css", "js", "xml", "txt", "svg") and not blad404 and kodowanie not in ("gzip", "br"):
             if len(tresc) < PROG_KOMPRESJI:
                 male.append(f"{sc} ({len(tresc)} B)")
             else:
                 zle["kompresja"].append(sc)
         if ext == "woff2" and h.get("content-type") != "font/woff2":
             zle["mime"].append(f"{sc}: {h.get('content-type')}")
-        if rel != "404.html":
+        if not blad404:
             war = {"Accept-Encoding": "gzip"}
             if "etag" in h:
                 war["If-None-Match"] = h["etag"]
@@ -146,6 +148,15 @@ def main():
     kod, h, _ = K.zadanie("GET", P + "404.html")
     ok(f"{P}404.html → 301 {P}404 (D-228: dalej 404)", kod == 301 and urllib.parse.urlsplit(h.get("location", "")).path == P + "404",
        f"{kod} {h.get('location')}")
+    if os.path.isfile(os.path.join(katalog, "en", "404.html")):   # wersja angielska (D-300)
+        for z, do in (("en", "en/"), ("en/index.html", "en/"), ("en/about.html", "en/about"), ("en/services/", "en/services")):
+            kod, h, _ = K.zadanie("GET", P + z)
+            loc = urllib.parse.urlsplit(h.get("location", "")).path
+            ok(f"301 {P}{z} → {P}{do}", kod == 301 and loc == P + do, f"{kod} {h.get('location')}")
+        strona404en = open(os.path.join(katalog, "en", "404.html"), "rb").read()
+        for z in ("en/nie-ma", "en/services/nie-ma", "en/404"):
+            kod, h, t = K.zadanie("GET", P + z, {"Accept-Encoding": "identity"})
+            ok(f"404 dla {P}{z} (strona 404 EN)", kod == 404 and t == strona404en, f"{kod}, strona 404 EN: {t == strona404en}")
     kod, _, _ = K.zadanie("GET", P + ".htaccess")
     ok(".htaccess niedostępny", kod in (403, 404), kod)
 

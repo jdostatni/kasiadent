@@ -75,6 +75,7 @@
         POLA.forEach(function (n) { tresc.set(n, String(dane.get(n) == null ? "" : dane.get(n))); });
         tresc.set("adres_www", String(dane.get("adres_www") == null ? "" : dane.get("adres_www")));
         tresc.set("znacznik", znacznik);
+        if (document.documentElement.lang === "en") tresc.set("jezyk", "en");   // wersja EN (D-300): oznaczenie w wiadomości do gabinetu
         return zadanie(ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", Accept: "application/json" },

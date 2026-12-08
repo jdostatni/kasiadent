@@ -151,6 +151,16 @@ test('wiadomość: temat stały, oznaczenie TEST tylko w środowisku testowym', 
     prawda(!str_contains($t, 'Jan'), 'temat bez danych osobowych');
 });
 
+test('wiadomość: oznaczenie wersji EN tylko dla formularza angielskiego, treść PL bez zmian', function () {
+    $d = ['imie' => 'Jan', 'email' => 'jan@example.invalid', 'telefon' => '123456789', 'wiadomosc' => 'x'];
+    [$t, $pl] = Wiadomosc::zbuduj(false, $d, 1_800_000_000);
+    rowne([$t, $pl], Wiadomosc::zbuduj(false, $d, 1_800_000_000, 'pl'));
+    prawda(!str_contains($pl, 'EN'));
+    [$t2, $en] = Wiadomosc::zbuduj(false, $d, 1_800_000_000, 'en');
+    rowne($t, $t2, 'temat bez zmian');
+    rowne(str_replace("kontaktowego.\n\n", "kontaktowego.\n\n" . Wiadomosc::OZNACZENIE_EN . "\n\n", $pl), $en);
+});
+
 test('wiadomość: znaki sterujące nie tworzą nowych wierszy nagłówkowych w polach jednowierszowych', function () {
     $d = ['imie' => "Jan\r\nBcc: x@example.invalid", 'email' => 'jan@example.invalid', 'telefon' => '1', 'wiadomosc' => 'x'];
     [, $tr] = Wiadomosc::zbuduj(false, $d, 1_800_000_000);

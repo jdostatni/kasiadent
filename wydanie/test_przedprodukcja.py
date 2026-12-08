@@ -35,6 +35,16 @@ class Htaccess(unittest.TestCase):
         with self.assertRaises(p.Blad):
             p.htaccess("RewriteEngine On\n", "/pre/", p.HTPASSWD, p.KORZEN)
 
+    def test_reguly_en_z_prefiksem(self):   # wersja angielska (D-300)
+        t = p.htaccess(PROD + "".join(stare + "\n" for stare, _ in p.REGULY_EN), "/pre/", p.HTPASSWD, p.KORZEN)
+        for r in ('<If "%{REQUEST_URI} =~ m#^/pre/en/#">', "ErrorDocument 404 /pre/en/404.html", "RewriteRule ^en$ /pre/en/ [R=301,L]",
+                  "RewriteRule ^en/index\\.html$ /pre/en/ [R=301,L]"):
+            self.assertIn(r, t)
+
+    def test_niekompletne_reguly_en_przerywaja(self):
+        with self.assertRaises(p.Blad):
+            p.htaccess(PROD + p.REGULY_EN[0][0] + "\n", "/pre/", p.HTPASSWD, p.KORZEN)
+
 
 class Html(unittest.TestCase):
     def test_tylko_sciezki_od_katalogu_glownego(self):
