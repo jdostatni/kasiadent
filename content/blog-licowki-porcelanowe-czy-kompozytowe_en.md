@@ -1,10 +1,14 @@
 ---
 title: "Porcelain or composite veneers? How to choose an approach to improving your smile"
 slug: "/en/blog/porcelain-vs-composite-veneers"
-metaTitle: "Porcelain or composite veneers? A comparison"
+metaTitle: "Porcelain or composite veneers? | dr KASIA DENT"
+metaDescription: "Porcelain and composite veneers compared: material, how they are made, durability, repair options and cost. Do veneers require tooth preparation?"
 focus_keyword: "porcelain vs composite veneers"
-author: "Katarzyna Dostatnia, dentist"
-status: "English translation approved by practice owner; medical review before publication remains pending"
+author: "dr KASIA DENT"
+datePublished: ""
+kolejnosc: "1"
+zdjecie: "/en/services/cosmetic-dentistry"
+status: "English translation – working version (D-300); medical review before publication remains pending"
 ---
 
 # Porcelain or composite veneers? How to choose an approach to improving your smile

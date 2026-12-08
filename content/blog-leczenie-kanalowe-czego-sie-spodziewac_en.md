@@ -1,10 +1,14 @@
 ---
 title: "Root canal treatment without unnecessary stress. What should you know before your appointment?"
 slug: "/en/blog/what-to-expect-from-root-canal-treatment"
-metaTitle: "Does root canal treatment hurt? What to expect"
+metaTitle: "Does root canal treatment hurt? What to expect | dr KASIA DENT"
+metaDescription: "Does root canal treatment hurt and what is it like under a microscope? Anaesthesia, the procedure, discomfort afterwards and the number of visits."
 focus_keyword: "does root canal treatment hurt"
-author: "Katarzyna Dostatnia, dentist"
-status: "English translation approved by practice owner; medical review before publication remains pending"
+author: "dr KASIA DENT"
+datePublished: ""
+kolejnosc: "2"
+zdjecie: "/en/services/root-canal-treatment"
+status: "English translation – working version (D-300); medical review before publication remains pending"
 ---
 
 # Root canal treatment without unnecessary stress. What should you know before your appointment?
