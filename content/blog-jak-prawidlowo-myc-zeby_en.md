@@ -1,10 +1,14 @@
 ---
 title: "Brushing is not enough. How can you really look after a healthy smile?"
 slug: "/en/blog/how-to-brush-your-teeth-properly"
-metaTitle: "How to brush your teeth properly | Dentist's advice"
+metaTitle: "How to brush your teeth properly – dentist's advice | dr KASIA DENT"
+metaDescription: "How to brush your teeth properly: brushing technique, cleaning between teeth, acidic drinks, mouthwash and tartar – advice from a dentist."
 focus_keyword: "how to brush your teeth properly"
-author: "Katarzyna Dostatnia, dentist"
-status: "English translation approved by practice owner; medical review before publication remains pending"
+author: "dr KASIA DENT"
+datePublished: ""
+kolejnosc: "3"
+zdjecie: "/en/services/preventive-dentistry"
+status: "English translation – working version (D-300); medical review before publication remains pending"
 ---
 
 # Brushing is not enough. How can you really look after a healthy smile?

@@ -1,6 +1,11 @@
-# Dental treatment price list
+---
+metaTitle: "Dental price list – dentist in Reda | dr KASIA DENT"
+metaDescription: "Indicative prices of dental services at dr KASIA DENT in Reda: general dentistry, root canal treatment, prosthetics, preventive and cosmetic dentistry, and X-rays."
+---
 
-[General dentistry](#general-dentistry) · [Microscope-assisted endodontics](#microscope-assisted-endodontics) · [Prosthetic dentistry](#prosthetic-dentistry) · [Cosmetic dentistry](#cosmetic-dentistry) · [Preventive dentistry](#preventive-dentistry) · [Children's dentistry](#childrens-dentistry) · [Dental X-ray diagnostics](#dental-x-ray-diagnostics)
+# Pricing
+
+[General dentistry](#general-dentistry) · [Microscope-assisted root canal treatment](#microscope-assisted-root-canal-treatment) · [Prosthetic dentistry](#prosthetic-dentistry) · [Cosmetic dentistry](#cosmetic-dentistry) · [Preventive dentistry](#preventive-dentistry) · [Children's dentistry](#childrens-dentistry) · [Dental X-ray diagnostics](#dental-x-ray-diagnostics)
 
 ## General dentistry
 
@@ -12,7 +17,7 @@
 | Extensive composite tooth restoration | PLN 450–500 |
 | Aesthetic filling of a front tooth | PLN 460–580 |
 
-## Microscope-assisted endodontics
+## Microscope-assisted root canal treatment
 
 | Service | Price |
 |---|---:|
@@ -48,7 +53,6 @@
 | Composite bonding (per tooth/point) | PLN 890 |
 | Take-home tray whitening (overnight) | PLN 1,500 |
 | Lamp-assisted whitening and take-home trays | PLN 1,800 |
-| Whitening of a non-vital tooth – first and last visit | PLN 360 |
 | Polishing and refreshing bonding performed at our practice | PLN 260 |
 
 ## Preventive dentistry
@@ -57,7 +61,7 @@
 |---|---:|
 | Scaling and air polishing – regular patients (visits no more than 9 months apart) | PLN 340 |
 | Scaling and air polishing – new patients | PLN 360–380 |
-| Application of chlorhexidine or fluoride dental varnish | PLN 150 |
+| Fluoride treatment or application of chlorhexidine dental varnish | PLN 150 |
 
 ## Children's dentistry
 
@@ -65,7 +69,7 @@
 |---|---:|
 | Introductory visit, check-up and oral hygiene instructions | PLN 150 |
 | Filling of a baby tooth | PLN 250 |
-| Fluoride varnish application (Duraphat / Fluor Protector) | PLN 220 |
+| Fluoride treatment | PLN 220 |
 | Fissure sealing of a permanent tooth (per tooth) | PLN 150 |
 | Extraction of a baby tooth with topical anaesthesia | PLN 220 |
 | Extraction of a baby tooth with local infiltration anaesthesia | PLN 260 |
@@ -78,5 +82,7 @@
 | Service | Price |
 |---|---:|
 | Intraoral X-ray of a tooth | PLN 50 |
+
+We provide private dental treatment only (we do not offer services funded by Poland's National Health Fund, NFZ). We accept cash, card and BLIK payments.
 
 *All prices are indicative. The final cost in each individual case is determined by the dentist after examining the patient. [Book a consultation](/en/contact) or call: [+48 505 518 718](tel:+48505518718).*
