@@ -10,6 +10,11 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Mapa Google na Kontakcie (D-105/D-177): ocena prawna i zgody przed osadzeniem; do tego czasu bez mapy.
 - [ ] Licencje i zgody do fotografii (D-255), w tym fotografia w obrazie Open Graph (D-289).
 - [ ] Polityka prywatności EN (D-300 D2): weryfikacja prawna tłumaczenia przed publikacją, razem z wersją PL. Wersja EN zawiera dopisek o pierwszeństwie wersji polskiej.
+- [ ] Polityka prywatności PL i EN a model poczty D-261 (formularz → SMTP Hostido → kontakt@kasiadent.pl → automatyczne przekierowanie do Gmaila). Niezgodności wykryte 2026-12-08, treści nie zmieniano (zmiany sekcji 4, 6 i 7 wymagają osobnej akceptacji – D-261 pkt 7):
+  - sekcja 4: wiadomości z formularza trafiają do skrzynki na Hostido i są przekierowywane do Gmaila; polityka wspomina tylko skrzynkę u dostawcy hostingu. Brak też informacji, czy na Hostido zostaje kopia (D-261 pkt 4 – do ustalenia);
+  - sekcja 6: Google jest wskazany jako odbiorca tylko „w przypadku kontaktu za pośrednictwem adresu Gmail gabinetu”, a po przekierowaniu otrzymuje także wiadomości z formularza;
+  - sekcja 7: przekazanie poza EOG dotyczy również wiadomości z formularza; podstawa i zabezpieczenia transferu do Google oraz zdanie o serwerach w Polsce (D-222 pkt 3) – do potwierdzenia;
+  - sekcje 5 i 9: backend przechowuje pseudonimy IP (HMAC) do limitów (okno 24 h) i dziennik zdarzeń 30 dni, bez danych osobowych w treści, a kopie zapasowe Hostido mogą obejmować bazę limitów (pkt 5). Polityka mówi ogólnie o danych technicznych „przez okres niezbędny” – do oceny prawnej, czy wystarcza.
 
 ## 2. Poczta i SMTP
 - [ ] Wybór dostawcy SMTP (szyfrowany, uwierzytelniony; produkcja nie przyjmie `secure: none` ani localhost).
@@ -60,6 +65,6 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] Akceptacja PR z decyzjami D-292–D-295 – scalony (#46); etap P5 zamknięty.
 - [x] Plan środowiska przedprodukcyjnego zatwierdzony (D-297).
 - [x] Środowisko `/pre/`: etapy Z1–Z5 wykonane (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`, D-299); otwarta kontrola crona po dobie (2026-12-08). Z6 – osobna zgoda.
-- [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; kandydat PL: `produkcja-opt-20261207-e`; kandydat PL + EN: `produkcja-opt-20261208-en-b`, wariant /pre/ `pre-20261208-en-b` – do wdrożenia na `/pre/` dopiero po scaleniu PR-ów EN).
+- [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; kandydat PL: `produkcja-opt-20261207-e`; kandydat PL + EN: `produkcja-opt-20261208-en-c`, wariant /pre/ `pre-20261208-en-c` – do wdrożenia na `/pre/` dopiero po scaleniu PR-ów EN).
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
 - [ ] Osobna zgoda na jednoczesną publiczną publikację PL + EN (D-296).

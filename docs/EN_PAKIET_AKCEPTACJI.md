@@ -1,6 +1,6 @@
 # Wersja angielska – pakiet do oceny właściciela (D-300)
 
-**Stan:** 2026-12-08. **Teksty EN są robocze** (D-300 D1). Do akceptacji właściciela nie trafiają do publikacji. Dokument zbiera w jednym miejscu teksty, podgląd, wyniki testów, ryzyka i decyzje. Nie zmienia zatwierdzonych decyzji ani zasad zgód z `CLAUDE.md`.
+**Stan:** 2026-12-08, po kontrolach warunkowej akceptacji E-1 (pkt 8). **Teksty EN są robocze** (D-300 D1). Do akceptacji właściciela nie trafiają do publikacji. Dokument zbiera w jednym miejscu teksty, podgląd, wyniki testów, ryzyka i decyzje. Nie zmienia zatwierdzonych decyzji ani zasad zgód z `CLAUDE.md`.
 
 ## 1. Jak ocenić pakiet
 
@@ -9,7 +9,7 @@
 3. **Podgląd stron:**
    - prototypy EN: `kasiadent-prototypy/podstrony/en/` (otwierane jak strony PL, np. `en/index.html`);
    - zrzuty pełnych stron EN przy 390 i 1440 px: `kasiadent-witryna/en-20261208/zrzuty-a/` (38 plików);
-   - kandydat wydania PL + EN: `kasiadent-witryna/produkcja-opt-20261208-en-b/public_html`. Lokalnie można go uruchomić na Apache (`en-20261208/skrypty/stanowisko-en.py`).
+   - kandydat wydania PL + EN: `kasiadent-witryna/produkcja-opt-20261208-en-c/public_html` (wariant `/pre/`: `pre-20261208-en-c`). Lokalnie można go uruchomić na Apache (`en-20261208/skrypty/stanowisko-en.py`).
 4. **Poprawki** proszę przesłać w jednej wiadomości (rekomendacja D1 z `docs/PLAN_WERSJA_EN.md`). Wprowadzę je w gałęzi `content/en-teksty` i ponownie zbuduję strony.
 
 ## 2. Teksty
@@ -22,7 +22,7 @@ Język: angielski brytyjski (en-GB). Tłumaczenie zachowuje sens, zakres usług 
 | 7 usług (`stomatologia-zachowawcza`, `leczenie-kanalowe-pod-mikroskopem`, `protetyka`, `stomatologia-estetyczna`, `profilaktyka`, `stomatologia-dziecieca`, `diagnostyka-rtg`) | `/en/services/…` | bez zmian – zatwierdzone (D-141); PL od tego czasu bez zmian treści |
 | `kontakt` | `/en/contact` | bez zmian – zatwierdzony; etykiety formularza i godzin – sekcja „Do akceptacji” w `UI_LABELS_PL_EN.md` |
 | `cennik` | `/en/pricing` | **zaktualizowany:** metadane; nazwa kategorii „Microscope-assisted root canal treatment” (jak w menu); pozycje fluoryzacji i usunięta pozycja wybielania – zgodnie z aktualnym PL; zdanie o leczeniu prywatnym i płatnościach |
-| `o-mnie` | `/en/about` | **zaktualizowany:** układ sekcji jak w PL, linki do usług, teksty alternatywne zdjęć, galeria |
+| `o-mnie` | `/en/about` | **zaktualizowany:** układ sekcji jak w PL, linki do usług, teksty alternatywne zdjęć, galeria; historyczna nazwa uczelni „Medical Academy of Gdańsk (now the Medical University of Gdańsk)” (polecenie właściciela) |
 | `pierwsza-wizyta` | `/en/first-visit` | **zaktualizowany:** metadane, linki w treści jak w PL, doprecyzowanie NFZ |
 | 3 artykuły blogu | `/en/blog/…` | **zaktualizowane:** metadane, autor i pola techniczne jak w PL; status „working version (D-300)” |
 | `uslugi` | `/en/services` | **nowy** |
@@ -114,6 +114,17 @@ Język: angielski brytyjski (en-GB). Tłumaczenie zachowuje sens, zakres usług 
 
 | Nr | Kwestia | Rekomendacja |
 |---|---|---|
-| E-1 | Akceptacja pakietu tekstów EN i etykiet (D1) | Akceptacja zbiorcza, poprawki w jednej wiadomości |
-| E-2 | Model JSON-LD. Plan (rekomendacja D3) zakładał brak osobnych `WebPage`, a `docs/SEO.md` (propozycja SEO-D6-B, niezatwierdzona) – `WebPage` z `inLanguage` dla każdej strony oraz brak `inLanguage` w `WebSite` | Zostawić wariant z planu (wdrożony). Wariant `WebPage` jest gotowy w generatorze do przywrócenia jedną zmianą, jeśli właściciel go wybierze |
+| E-1 | Akceptacja pakietu tekstów EN i etykiet (D1) | **Warunkowa akceptacja 2026-12-08**; kontrole warunków wykonane (pkt 8). Do końcowej akceptacji |
+| E-2 | Model JSON-LD | **Rozstrzygnięte 2026-12-08:** właściciel zaakceptował model z planu D-300 (bez osobnych węzłów `WebPage`) |
 | E-3 | Scalenie PR-ów EN, a następnie wdrożenie PL + EN na `/pre/` (D-296, D-297) | Po akceptacji E-1: scalić, wdrożyć na `/pre/`, sprawdzić LiteSpeed i testy poziomu C |
+
+## 8. Kontrole warunkowej akceptacji E-1 (2026-12-08)
+
+| Nr | Polecenie | Wynik |
+|---|---|---|
+| 1 | Nazwa uczelni w „O mnie” EN | Wprowadzono „Medical Academy of Gdańsk (now the Medical University of Gdańsk)” (`content/o-mnie_en.md`). W wydaniu zmieniła się wyłącznie `en/about.html` (porównanie manifestów) |
+| 2 | Zdjęcia 29, 35 i 58 | Są na stronach O mnie PL i EN, zgodnie z D-252 (kompletna galeria) i D-255 (potwierdzenie zgód i praw dla wdrożenia testowego). Nie obowiązuje żadne wyłączenie tych zdjęć. Wydanie zawiera 24 pliki pochodne sześciu zatwierdzonych zdjęć (48-b1, 29, 58, 35, 66, 67), bajtowo identyczne z kandydatem PL `produkcja-opt-20261207-e`. EN używa tych samych plików co PL i nie dodaje żadnego zdjęcia. Zdjęcia pacjentów (15114, 15121, 15123, 15125) i nieprzycięty portret 48 nie trafiły do wydania. Do publikacji obowiązuje warunek zgód i praw (`WARUNKI_PUBLIKACJI.md`, pkt 1; D-255 dotyczy wdrożenia testowego) |
+| 3 | Polityka prywatności EN ↔ PL ↔ poczta Hostido → Gmail | EN wiernie oddaje PL, bez nowych zobowiązań. Różnice EN wynikają tylko z formy: dopisek o pierwszeństwie PL, „Poland” w adresie, telefon +48, nazwy urzędów i formy prawnej z polskim oryginałem. **Obie wersje** są niezgodne z modelem poczty D-261 w sekcjach 4, 6 i 7 oraz wymagają sprawdzenia w zakresie danych technicznych formularza. Treści prawnych nie zmieniałem; niezgodności zapisano jako warunek publikacji (`WARUNKI_PUBLIKACJI.md`, pkt 1) |
+| 4 | Robocze pola `status` artykułów EN | Nie występują w HTML, metadanych, JSON-LD ani w innych plikach wydania i prototypów EN (wyszukanie „working version”, „medical review”, „translation approved”, „D-300”). Pola techniczne (`kolejnosc`, `zdjecie`, puste `datePublished`) też nie są publikowane |
+| 5 | Spójność PL ↔ EN | 85/85 (`en-20261208/skrypty/spojnosc-pl-en.py`). Sprawdzone: telefony (`tel:`) i e-maile (`mailto:`) na 19 parach stron; widoczne numery (PL `505 518 718`, EN `+48 505 518 718`, ta sama liczba); NFZ na tych samych 3 parach (Cennik, Kontakt, Pierwsza wizyta); godziny Kontaktu (PL 9:00–18:00 i 13:00–19:00 = EN 9:00 am–6:00 pm i 1:00 pm–7:00 pm) i godziny w JSON-LD; brak innych godzin w witrynie; cennik – 41 pozycji, kwoty i wyceny indywidualne w tej samej kolejności, waluta PLN; formularz – te same pola i atrybuty (`type`, `required`, `maxlength`, `autocomplete`); logika i wyrażenia regularne walidacji JS identyczne poza tekstami; walidacja w backendzie niezależna od języka |
+| 6 | Testy po poprawkach | Powtórzone tylko dla `en/about.html`: kontrola struktury EN ↔ PL i brak polskiego tekstu (`buduj-en.py`) – OK; vnu – 0 błędów; axe przy 390 i 1440 px – 0 naruszeń; przewijanie poziome przy 6 szerokościach – 0; konsola – 0 błędów. Dodatkowo spójność PL ↔ EN na nowym wydaniu – 85/85. Sumy 167 plików PL prototypów – zgodne. Pozostałe wyniki z pkt 5 bez zmian (pliki identyczne) |
