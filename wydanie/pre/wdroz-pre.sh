@@ -8,6 +8,7 @@
 #   bash wdroz-pre.sh status | diagnoza           stan czyszczenia / crona, konfiguracji i uprawnień (bez danych osobowych)
 #   bash wdroz-pre.sh diagnostyka-wlacz | diagnostyka-wylacz   tymczasowy kd-diagnostyka.php (PHP, KD_KORZEN, LiteSpeed)
 #   bash wdroz-pre.sh lista | wycofaj NAZWA       wersje w ~/wydania / przywrócenie wersji /pre/
+#   bash wdroz-pre.sh wylacz                      awaryjne wyłączenie /pre/ (przeniesienie do ~/wydania; /test/ i aplikacja bez zmian)
 # Logika serwera: pre-serwer.sh (strażnicy ścieżek, ochrona /test/, podmiana z przywróceniem). Niczego nie usuwa.
 # Blokada (D-303): w trybie „Wykluczenie nazwiska” (../tryb-wydania.txt) pełne strony O mnie są odrzucane przed wysyłką (tryb.sh),
 # a na serwerze przed podmianą i przed wycofaniem. Gdy automatyczne wycofanie jest zablokowane, /pre/ zostaje wyłączone.
@@ -43,7 +44,15 @@ wyslij_plik() {   # stdin -> ~/wydania/$1 (0600)
   [[ "$1" =~ ^[a-z0-9-]+\.(tgz|sha256|php)$ ]] || exit 2
   zdalnie "umask 077; test ! -L \"\$HOME/wydania\" && mkdir -p \"\$HOME/wydania\" && chmod 700 \"\$HOME/wydania\" && test ! -e \"\$HOME/wydania/$1\" && cat > \"\$HOME/wydania/$1\""
 }
-kontrola_401() { curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$ADRES" 2>/dev/null || true; }
+kontrola_401() {   # brak odpowiedzi (000) powtarzany trzykrotnie – pojedynczy błąd sieci nie wyłącza /pre/; każdy inny kod od razu
+  local k i
+  for i in 1 2 3; do
+    k=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$ADRES" 2>/dev/null || true)
+    [ "$k" = 000 ] && [ "$i" != 3 ] || break
+    sleep "${KD_PRE_PRZERWA:-5}"
+  done
+  printf '%s' "$k"
+}
 sumy() { sed -E 's/^([0-9a-f]{64}) \*/\1  /'; }   # sha256sum w Git Bash zapisuje „hash *plik”
 bez_dowiazan() { [ -z "$(find "$@" -type l -print -quit)" ] || { echo "STOP: dowiązania symboliczne w $*"; exit 2; }; }
 
@@ -96,6 +105,9 @@ case "${1:-}" in
     [ "$KOD" = 401 ] || { echo "UWAGA: bez hasła HTTP $KOD (oczekiwano 401)"; exit 1; }
     echo "bez hasła: 401" ;;
 
+  wylacz)
+    serwer strona-przywroc brak ;;
+
   aplikacja)
     ELEM=(src bin vendor composer.json composer.lock)
     for k in "${ELEM[@]}"; do [ -e "$BACKEND/$k" ] || { echo "brak $BACKEND/$k"; exit 2; }; done
@@ -122,5 +134,5 @@ case "${1:-}" in
     serwer diagnostyka-wlacz "$F" ;;
   diagnostyka-wylacz) serwer diagnostyka-wylacz ;;
   lista) serwer lista ;;
-  *) sed -n '2,15p' "$0"; exit 2 ;;
+  *) sed -n '2,16p' "$0"; exit 2 ;;
 esac

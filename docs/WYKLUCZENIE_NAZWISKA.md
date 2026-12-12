@@ -90,7 +90,7 @@ Blokada sprawdza to samo co `sprawdz --tryb wykluczenie`, z wyjątkiem odnośnik
 
 **Czego blokada nie obejmuje:**
 
-- ręcznego wgrania plików przez FTP lub panel Hostido ani celowej zmiany skryptów przez osobę z dostępem SSH;
+- ręcznego wgrania plików przez FTP lub panel Hostido ani celowej zmiany skryptów – blokada zapobiega przypadkowemu wdrożeniu, nie chroni przed osobą z pełnym dostępem do serwera lub repozytorium;
 - skryptów uruchomionych ze starszej gałęzi (sprzed PR #58);
 - prawdziwej produkcji, bo jej wdrożenie nie jest jeszcze zaimplementowane (pkt 4.3).
 
@@ -160,6 +160,8 @@ Strony odpowiadają kodem 200 i nie mają `canonical`, `hreflang`, Open Graph an
 Nie powtarzano testów 36 pozostałych stron, bo ich pliki są identyczne. Na Hostido niczego nie sprawdzano.
 
 ### 7.2. Przed wdrożeniem (po osobnej zgodzie)
+
+Dokładne polecenia, kontrole i odzyskiwanie po awarii dla `/pre/`: `docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md`.
 
 1. Praca na aktualnym `main` (tam działa blokada).
 2. Na `/pre/`: obie strony na telefonie i desktopie, `noindex`, dawne adresy fotografii → 404, brak hasła → 401.
