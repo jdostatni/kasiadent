@@ -2539,3 +2539,15 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Czasowe ograniczenie podawania nazwiska w treściach prezentacyjnych witryny, odwracalne i zabezpieczone przed przypadkową publikacją.
 - **Źródło:** rozmowa właściciela z 2026-12-12 (decyzje do PR #57 i #58)
 - **Status:** Zatwierdzona
+
+### D-304 – Mapa Google na Kontakcie: wariant A i współrzędne gabinetu
+- **Data:** 2026-12-12
+- **Obszar:** mapa / Kontakt / wygląd
+- **Opis:**
+  - (1) Zatwierdzono wygląd wariantu A: interaktywna mapa Google widoczna automatycznie po wejściu na Kontakt PL i EN, bez przycisku „Pokaż mapę”; pełna szerokość okna, bezpośrednio nad stopką bez odstępów, 500 / 420 / 360 px (D-177), skala i wygląd jak w prototypie, identyczny układ PL i EN.
+  - (2) Wariant B (mapa po kliknięciu) nie jest przeznaczony do wdrożenia; jego dokumentacja zostaje jako rozwiązanie alternatywne.
+  - (3) Obowiązujące współrzędne gabinetu: **54.595130, 18.361061**. Pinezka i odnośniki nawigacyjne wskazują ten punkt. „Wyznacz trasę” / „Get directions”: `https://www.google.com/maps/dir/?api=1&destination=54.595130%2C18.361061`. Adres tekstowy gabinetu bez zmian.
+  - (4) Akceptacja dotyczy wyglądu i funkcjonalności. Nie rozstrzyga kwestii prawnych (D-177 pkt 2–3, D-217, D-220); polityki prywatności i mechanizm cookies bez zmian. Decyzja nie jest zgodą na merge ani wdrożenie.
+- **Uzasadnienie:** Mapa jak w referencji, z jednym, jednoznacznym punktem docelowym.
+- **Źródło:** rozmowa właściciela z 2026-12-12
+- **Status:** Zatwierdzona
