@@ -4,11 +4,11 @@ Wersja rozszerzona 2026-12-12 na podstawie decyzji PP-2 i PP-3 właściciela (`d
 
 **Przed wysłaniem:** dopisać podpis. Nazwy pakietu nie ma w dokumentacji, dlatego wiadomość prosi Hostido o jej podanie. Najlepiej wysłać ją przez Panel Klienta albo z adresu przypisanego do konta – wtedy Hostido od razu rozpozna usługę. Wysyła właściciel lub Claude po osobnym poleceniu.
 
-**Zmiany względem poprzedniej wersji:** pięć nowych pytań (4–8); pytanie 1 nie zakłada już wyłączenia katalogu z kopii, bo właściciel woli kopie standardowe (PP-2); pytanie 3 obejmuje też zakres i zabezpieczenia kopii, bo od nich zależy warunek PP-2.
+**Zmiany względem poprzedniej wersji:** pięć nowych pytań (4–8); pytanie 1 nie zakłada już wyłączenia katalogu z kopii, bo właściciel woli kopie standardowe (PP-2); pytanie 3 obejmuje też zakres i zabezpieczenia kopii, bo od nich zależy warunek PP-2. Po przeglądzie dodano pytanie 9 o umowę powierzenia – wykracza poza pięć pytań z PP-3, można je usunąć przed wysłaniem.
 
 ---
 
-Temat: Kopie zapasowe, logi i przekierowanie poczty – konto host126812
+Temat: Kopie zapasowe, logi, poczta i powierzenie danych – konto host126812
 
 Dzień dobry,
 
@@ -32,6 +32,10 @@ Poczta:
 
 7. Jeżeli adres w naszej domenie będzie tylko przekierowany na adres zewnętrzny, bez skrzynki, czy na serwerze zostanie kopia wiadomości? Jak działa przekierowanie, gdy skrzynka o tym adresie istnieje?
 8. Jak długo przechowywane są kopie zapasowe skrzynek e-mail?
+
+Powierzenie danych:
+
+9. Czy zawierają Państwo z klientami umowę powierzenia przetwarzania danych osobowych (art. 28 RODO)? Jeśli tak, jak ją zawrzeć lub gdzie jest jej treść, jaka jest pełna nazwa i adres podmiotu przetwarzającego i czy korzystają Państwo z dalszych podwykonawców, w tym spoza EOG?
 
 Z góry dziękujemy za odpowiedź.
 

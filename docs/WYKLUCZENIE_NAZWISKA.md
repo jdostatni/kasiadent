@@ -1,6 +1,6 @@
 # Tryb wydania „Wykluczenie nazwiska” (2026-12-12)
 
-**Status: zatwierdzony (D-303), sprawdzony lokalnie, niewdrożony.** Publikację pełnych stron O mnie blokują skrypty wdrożeniowe (pkt 4.2). Blokada zacznie działać na `main` po scaleniu PR #58.
+**Status: zatwierdzony (D-303), scalony do `main` (PR #58), sprawdzony lokalnie, niewdrożony.** Publikację pełnych stron O mnie blokują skrypty wdrożeniowe (pkt 4.2).
 
 ## 1. Zasady
 
@@ -76,7 +76,8 @@ Obowiązujący tryb zapisuje plik `wydanie/tryb-wydania.txt`. Skrypty czytają g
 |---|---|
 | `wydanie/przedprodukcja.py` | zbudowanie wariantu `/pre/` z pełnego wydania |
 | `wydanie/pre/wdroz-pre.sh strona` | wysyłkę – kontrola przed połączeniem z serwerem |
-| `wydanie/pre/pre-serwer.sh` (na serwerze) | rozpakowanie, podmianę i **przywrócenie starszej, pełnej wersji** |
+| `wydanie/pre/pre-serwer.sh` (na serwerze) | rozpakowanie, podmianę i **przywrócenie starszej, pełnej wersji**, także przy ręcznym wywołaniu |
+| `wydanie/prod/` (projekt, tylko atrapa) | to samo dla przyszłej produkcji (pkt 4.3) |
 | `narzedzia/wdroz-test.sh` (lokalnie, poza Git) | wdrożenie i wycofanie na `/test/` |
 | `wydanie/wykluczenie_nazwiska.py blokada <katalog>` | kontrola dowolnego wydania, także produkcyjnego; kod 2 = nie publikować |
 
@@ -84,13 +85,30 @@ Blokada sprawdza to samo co `sprawdz --tryb wykluczenie`, z wyjątkiem odnośnik
 
 - **Wątpliwość oznacza wykluczenie.** Brak pliku trybu, błąd zapisu lub nieznana wartość nie zdejmują blokady.
 - **Zdjęcie blokady** wymaga wiersza `pelny D-NNN` oraz wpisu D-NNN w `docs/DECISIONS.md` o tytule „Zakończenie trybu „Wykluczenie nazwiska””. Sama zmiana pliku nie wystarczy.
+- **Ręczne wywołanie skryptu serwerowego** nie przyjmuje pełnych stron. Informację o zakończeniu trybu dołącza tylko skrypt wdrożeniowy, po sprawdzeniu rejestru decyzji; argument polecenia jej nie zastępuje.
 - **Awaria hasła po podmianie:** jeśli poprzednia wersja `/pre/` zawiera pełne strony, skrypt nie przywraca jej, tylko wyłącza `/pre/`. Dotyczy to także pierwszego wdrożenia trybu, bo na `/pre/` jest teraz pełna wersja.
 
 **Czego blokada nie obejmuje:**
 
-- ręcznego wgrania plików przez FTP lub panel Hostido;
-- skryptów uruchomionych ze starszej gałęzi lub z `main` przed scaleniem PR #58;
-- produkcji w sposób automatyczny, bo skrypt wdrożenia produkcyjnego jeszcze nie istnieje. Musi wywoływać tę samą blokadę – to warunek publikacji w `docs/WARUNKI_PUBLIKACJI.md` (pkt 8).
+- ręcznego wgrania plików przez FTP lub panel Hostido ani celowej zmiany skryptów przez osobę z dostępem SSH;
+- skryptów uruchomionych ze starszej gałęzi (sprzed PR #58);
+- prawdziwej produkcji, bo jej wdrożenie nie jest jeszcze zaimplementowane (pkt 4.3).
+
+`/test/`: lokalny skrypt odrzuca pełne strony. Obecny generator `/test/` nie tworzy wydania w trybie wykluczenia, więc nowych wersji `/test/` nie da się wdrożyć, dopóki tryb obowiązuje.
+
+### 4.3. Projekt wdrożenia produkcyjnego (niezatwierdzony)
+
+`wydanie/prod/wdroz-prod.sh` i `prod-serwer.sh`. Skrypt odmawia pracy bez atrapy serwera i nie zawiera połączenia z Hostido.
+
+1. Lokalnie: kompletność wydania względem manifestu i blokada trybu.
+2. Wysyłka obok katalogu WWW, na serwerze ponowna kontrola sum, wymagań produkcji (przekierowanie na `www`, brak hasła i `noindex` testowego, brak HSTS) i trybu.
+3. Podmiana katalogu przez zmianę nazwy; `.well-known` (certyfikat) przechodzi do nowej wersji; poprzednia trafia do `~/wydania`.
+4. Kontrola po podmianie: strona główna i obie strony O mnie. Błąd przywraca poprzednią wersję, jeśli jest zgodna z trybem.
+5. Jeśli poprzedniej nie wolno przywrócić, nowe wydanie zostaje, a skrypt kończy się alarmem (kod 4). Wyłączenie witryny wymagałoby decyzji właściciela.
+
+Do ustalenia przed użyciem: ścieżka domeny po jej dodaniu w panelu, połączenie SSH, wdrożenie aplikacji formularza i jej konfiguracji.
+
+Próba: `KD_PYTHON=… bash wydanie/prod/test-wdroz-prod.sh <wydanie-w-trybie> <pełne-wydanie> <nowy-katalog>`.
 
 ## 5. Strony tymczasowe (zatwierdzone, D-303)
 
@@ -143,9 +161,9 @@ Nie powtarzano testów 36 pozostałych stron, bo ich pliki są identyczne. Na Ho
 
 ### 7.2. Przed wdrożeniem (po osobnej zgodzie)
 
-1. Scalenie PR #58 i praca na aktualnym `main` (tam działa blokada).
+1. Praca na aktualnym `main` (tam działa blokada).
 2. Na `/pre/`: obie strony na telefonie i desktopie, `noindex`, dawne adresy fotografii → 404, brak hasła → 401.
-3. Dostosowanie skryptów kontroli SEO i spójności PL–EN, które oczekują pełnych stron O mnie.
+3. `python wydanie/kontrola_wydania.py <public_html>` (komplet stron, canonical, hreflang, przełącznik języka, dane strukturalne, sitemap). Starsze skrypty kontroli SEO na `/pre/` oczekują 34 adresów.
 4. Przed publikacją: wyszukanie nazwiska w odpowiedziach serwera dla wszystkich adresów, z wyjątkiem polityk.
 
 ### 7.3. Każde kolejne wydanie w czasie obowiązywania trybu
@@ -162,6 +180,10 @@ Najpierw powstaje pełne wydanie, potem wydanie w trybie wykluczenia. Pominięci
 6. W Search Console: ponowne przesłanie mapy witryny i prośba o zindeksowanie `/o-mnie` i `/en/about`.
 
 Na serwerze nie trzeba zmieniać bazy, `.htaccess` ani DNS.
+
+### 7.5. Pełny przegląd po scaleniu (wydanie `wykluczenie-20261212-c`, 2026-12-12)
+
+Zbudowane od generatora: pełne wydanie jest bajtowo identyczne z `en-e`, a wydanie w trybie z poprzednim kandydatem. Wszystkie 38 stron: 228 przebiegów w 6 szerokościach, axe 76 bez naruszeń, menu mobilne, 128 odnośników i 92 kotwice, brak błędów JavaScript i zasobów zewnętrznych; walidator HTML 0 błędów (42 komunikaty informacyjne); HTTP 54/54; atrapa `/pre/` 40/40; atrapa produkcji 14/14.
 
 ## 8. Decyzje właściciela
 

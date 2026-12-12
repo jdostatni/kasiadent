@@ -345,7 +345,7 @@ Po weryfikacji prawnej potrzebna będzie osobna decyzja: zatwierdzenie ostateczn
 
 ## 6. Pytania do Hostido
 
-Kompletna wiadomość z ośmioma pytaniami jest w `docs/HOSTIDO_ZAPYTANIE_KOPIE.md` (niewysłana). Pytania 1–3 i 8 dotyczą kopii zapasowych [H2], 4 – lokalizacji [H1], 5–6 – logów [H3], 7 – kopii wiadomości po przekierowaniu (pkt 4.3).
+Kompletna wiadomość z dziewięcioma pytaniami jest w `docs/HOSTIDO_ZAPYTANIE_KOPIE.md` (niewysłana). Pytania 1–3 i 8 dotyczą kopii zapasowych [H2], 4 – lokalizacji [H1], 5–6 – logów [H3], 7 – kopii wiadomości po przekierowaniu, 9 – umowy powierzenia i nazwy dostawcy [H1] (pkt 4.3).
 
 Pytanie 6 jest najważniejsze dla polityki. Gdyby zapora zapisywała pola formularza, dane kontaktowe i treść wiadomości mogłyby pozostawać w jej logach przez 4 tygodnie, a wtedy Z5 i Z9 trzeba uzupełnić.
 

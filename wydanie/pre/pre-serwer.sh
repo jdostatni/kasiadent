@@ -8,7 +8,8 @@
 #  - nowa wersja jest rozpakowywana i sprawdzana obok (sumy SHA-256, komplet plików, brak dowiązań i plików specjalnych, hasło,
 #    noindex, KD_KORZEN, brak HSTS), a dopiero potem podmieniana przez rename na tym samym systemie plików; błąd = przywrócenie;
 #  - tryb „Wykluczenie nazwiska” (D-303, tryb.sh): wersja z pełnymi stronami O mnie nie zostanie włączona ani przywrócona;
-#    brak trybu w poleceniu = wykluczenie;
+#    pełne strony przyjmuje tylko skrypt poprzedzony przez wdroz-pre.sh wierszem KD_TRYB_ZWERYFIKOWANY=pelny (po sprawdzeniu
+#    rejestru decyzji); argument polecenia ani wywołanie ręczne blokady nie zdejmują;
 #  - nic nie jest usuwane: zastępowane wersje i kopie trafiają do ~/wydania (0700);
 #  - wyjście bez danych osobowych, haseł i kluczy.
 set -euo pipefail
@@ -102,8 +103,8 @@ sprawdz_strone() {   # wymagania bezpieczeństwa wariantu /pre/
   [ -z "$(find "$HTP" -perm -o+w)" ] || stop "plik haseł zapisywalny dla innych"
 }
 
-sprawdz_tryb() {   # $1 katalog, $2 tryb z wdroz-pre.sh
-  [ "${2:-}" != pelny ] || return 0
+sprawdz_tryb() {   # $1 katalog
+  [ "${KD_TRYB_ZWERYFIKOWANY:-}" != pelny ] || return 0
   local b
   b=$(bledy_wykluczenia "$1")
   [ -z "$b" ] || stop "BLOKADA – obowiązuje tryb „Wykluczenie nazwiska” (D-303): $b"
@@ -137,21 +138,21 @@ case "$POL" in
   odcisk-test)
     straznik; odcisk_test ;;
 
-  strona-rozpakuj)   # N TRYB
+  strona-rozpakuj)   # N
     start; nazwa "$1"; plik_w "$1.tgz"; plik_w "$1.sha256"
     rozpakuj "$1" "$1.tgz" "$1.sha256"
     sprawdz_strone "$W/$1"
-    sprawdz_tryb "$W/$1" "${2:-}"
+    sprawdz_tryb "$W/$1"
     uprawnienia_strony "$W/$1"
     echo "rozpakowano i sprawdzono: $(wc -l < "$W/$1.sha256") plików" ;;
 
-  strona-zamien)   # N TRYB
+  strona-zamien)   # N
     start; nazwa "$1"; [ -d "$W/$1" ] || stop "brak katalogu $1"
     sprawdz_strone "$W/$1"
-    sprawdz_tryb "$W/$1" "${2:-}"
+    sprawdz_tryb "$W/$1"
     podmien_strone "$1" poprzednie ;;
 
-  strona-przywroc)   # NAZWA TRYB; NAZWA z ~/wydania albo „brak” (wtedy /pre/ jest tylko wyłączane)
+  strona-przywroc)   # NAZWA z ~/wydania albo „brak” (wtedy /pre/ jest tylko wyłączane)
     start
     if [ "$1" = brak ]; then
       [ ! -e "$LIVE" ] || mv "$LIVE" "$W/pre-wycofane-$CZAS"
@@ -159,7 +160,7 @@ case "$POL" in
     else
       nazwa "$1"; [[ "$1" == pre-* ]] || stop "to nie jest wersja /pre/"; [ -d "$W/$1" ] || stop "brak $1"
       sprawdz_strone "$W/$1"
-      sprawdz_tryb "$W/$1" "${2:-}"
+      sprawdz_tryb "$W/$1"
       podmien_strone "$1" wycofane
     fi ;;
 

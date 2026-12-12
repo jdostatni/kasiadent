@@ -175,7 +175,7 @@ class SkryptyPre(unittest.TestCase):
             self.assertNotRegex(kod, r"[<>]\(", n)
 
     def test_konce_wierszy_lf(self):
-        self.assertIn("cat tryb.sh pre-serwer.sh | tr -d '\\r'", czytaj("wdroz-pre.sh"))
+        self.assertIn("cat tryb.sh pre-serwer.sh; } | tr -d '\\r'", czytaj("wdroz-pre.sh"))
         atr = open(os.path.join(PRE, "..", "..", ".gitattributes"), encoding="utf-8").read()
         self.assertIn("*.sh text eol=lf", atr)
 
