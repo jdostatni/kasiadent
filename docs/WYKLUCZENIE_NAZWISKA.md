@@ -1,6 +1,6 @@
 # Tryb wydania „Wykluczenie nazwiska” (2026-12-12)
 
-**Status: zatwierdzony (D-303), scalony do `main` (PR #58), sprawdzony lokalnie, niewdrożony.** Publikację pełnych stron O mnie blokują skrypty wdrożeniowe (pkt 4.2).
+**Status: zatwierdzony (D-303), scalony do `main` (PR #58), wdrożony na `/pre/` 2026-12-12; `/test/` i produkcja bez zmian.** Wyniki wdrożenia: `docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md`, pkt 7. Publikację pełnych stron O mnie blokują skrypty wdrożeniowe (pkt 4.2).
 
 ## 1. Zasady
 
