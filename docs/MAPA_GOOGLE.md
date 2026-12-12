@@ -1,6 +1,6 @@
 # Mapa Google na Kontakcie PL i EN – analiza i prototyp (2026-12-12)
 
-**Status: prototyp lokalny. Niewdrożony, bez zmian w generatorach, wydaniu i na Hostido.** Publiczne uruchomienie wymaga rozstrzygnięcia prawnego (D-177 pkt 2, D-217, D-220) i osobnej zgody właściciela.
+**Status: wariant A zatwierdzony (D-304) i zintegrowany z generatorem produkcyjnym; niewdrożony.** Publiczne uruchomienie wymaga rozstrzygnięcia prawnego (D-177 pkt 2, D-217, D-220) i osobnej zgody właściciela. Punkty 2–5 opisują analizę i prototyp sprzed decyzji; stan po decyzji – pkt 6.
 
 ## 1. Dlaczego na `/pre/` nie ma mapy
 
@@ -61,6 +61,20 @@ Różnica względem komentarza w szablonie: `referrerpolicy="strict-origin-when-
 - axe (bez wnętrza ramki Google): 0 naruszeń. Testy skryptu: `wydanie/test_prototyp_mapy.py`.
 - Nie sprawdzono: telefonu dotykowego, Safari i Firefoksa, LiteSpeed.
 
-## 6. Po decyzji
+## 6. Wdrożenie wariantu A w wydaniu (D-304)
 
-Wdrożenie to osobne zadanie: mapa w szablonie i generatorze produkcyjnym (zamiast usuwania sekcji), CSP w `wydanie/optymalizuj.py`, aktualizacja kontroli wydania i polityki prywatności, potem `/pre/` za osobną zgodą.
+- **Jedno źródło:** `wydanie/mapa.py` – punkt 54.595130,18.361061, adres ramki, adres trasy i wyjątek CSP.
+- **Generator produkcyjny** (`buduj-witryne-produkcja.py`, poza repozytorium; kopia sprzed zmiany: `narzedzia/kopie-przed-mapa-20261212/`) zastępuje szkic mapy ramką i ustawia przycisk trasy na Kontakcie PL i EN. Źródła zatwierdzonych stron i blokady bez zmian; `/test/` nadal ma szkic i dawny odnośnik.
+- **`wydanie/optymalizuj.py`** dopisuje `frame-src https://www.google.com` tylko dla `kontakt.html` i `contact.html`; `wydanie/kontrola_wydania.py` sprawdza ramkę, trasę i CSP.
+- **Adres ramki** pochodzi z funkcji „Udostępnij → Umieszczanie mapy” Map Google dla tego punktu. Karta na mapie pokazuje współrzędne w zapisie stopniowym (54°35'42.5"N 18°21'39.8"E), a nie adres jak w prototypie.
+- **Zgodność źródeł:** zatwierdzony odnośnik `maps.app.goo.gl/B5bpqWvXZUWoikfg8` (treści, stopka, JSON-LD `hasMap`) prowadzi do tego samego punktu i nie został zmieniony. JSON-LD nie zawiera współrzędnych (D-283).
+
+### 6.1. Testy wydania (2026-12-12, lokalnie: Apache, Edge)
+
+- PL i EN, 320/390/768/1024/1150/1440/1920 px: mapa na pełną szerokość, 360/420/500 px, odstęp do stopki 0, brak przewijania poziomego, brak błędów konsoli.
+- Przycisk trasy: zatwierdzony adres z punktem, nowa karta, `noopener`. `frame-src` otwarte tylko na Kontakcie; na innych stronach `'none'`.
+- axe (bez wnętrza ramki): 0 naruszeń. Google zablokowane: brak błędów JS, strona i przycisk trasy działają.
+- Telefon 390 px, procesor spowolniony 4×, 3 przebiegi: LCP 808–1000 ms z mapą i 856–980 ms z zablokowaną; CLS ≤ 0,004; mapa dokłada ok. 464 kB w 16 żądaniach już przy wejściu. Sieć lokalna, bez dławienia.
+- Gest dotykowy (emulacja): przesunięcie palcem po mapie przewija stronę. Jeden wcześniejszy pomiar inną metodą dał 0 px – do sprawdzenia na prawdziwym telefonie.
+- Względem wydania na `/pre/` zmieniają się tylko `kontakt.html`, `en/contact.html` i `.htaccess`; kontrola wydania w trybie „wykluczenie” zaliczona.
+- Nie sprawdzono: prawdziwego telefonu, Safari, Firefoksa, LiteSpeed.
