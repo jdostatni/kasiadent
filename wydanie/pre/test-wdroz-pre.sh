@@ -95,7 +95,7 @@ STAN=$(stan); N0=$(liczba_w)
 bash wdroz-pre.sh strona "$R/wariant-pelny" > "$R/log-12.txt" 2>&1
 sprawdz "pełna strona O mnie zablokowana przed wysyłką; nic nie trafia na serwer" '[ $? -ne 0 ] && grep -q "BLOKADA" "$R/log-12.txt" && [ $(liczba_w) = $N0 ] && [ "$(stan)" = "$STAN" ]'
 cp -r "$R/wariant-pelny/pre" "$H/wydania/pre-nowe-20000102-000000"
-for pol in "strona-zamien pre-nowe-20000102-000000" "strona-zamien pre-nowe-20000102-000000 wykluczenie" "strona-zamien pre-nowe-20000102-000000 inny" "strona-przywroc pre-nowe-20000102-000000"; do
+for pol in "strona-zamien pre-nowe-20000102-000000" "strona-zamien pre-nowe-20000102-000000 wykluczenie" "strona-zamien pre-nowe-20000102-000000 inny" "strona-zamien pre-nowe-20000102-000000 pelny" "strona-przywroc pre-nowe-20000102-000000 pelny" "strona-przywroc pre-nowe-20000102-000000"; do
   cat tryb.sh pre-serwer.sh | HOME="$H" bash -s -- $pol > "$R/log-13.txt" 2>&1
   sprawdz "serwer blokuje z pominięciem kontroli lokalnej: ${pol#* } (${pol%% *})" '[ $? -eq 9 ] && grep -q "BLOKADA" "$R/log-13.txt" && [ "$(stan)" = "$STAN" ]'
 done
@@ -103,6 +103,11 @@ HOME="$H" bash -s -- strona-zamien pre-nowe-20000102-000000 < pre-serwer.sh > "$
 sprawdz "sam pre-serwer.sh bez tryb.sh: brak podmiany" '[ $? -ne 0 ] && [ "$(stan)" = "$STAN" ]'
 bash wdroz-pre.sh wycofaj pre-nowe-20000102-000000 > "$R/log-15.txt" 2>&1
 sprawdz "wycofanie do wersji z pełną stroną O mnie zablokowane" '[ $? -ne 0 ] && grep -q "BLOKADA" "$R/log-15.txt" && [ "$(stan)" = "$STAN" ]'
+printf 'pelny D-999\000\377 uszkodzony\n' > "$R/tryb-uszkodzony.txt"
+for f in tryb-brak-pliku.txt tryb-uszkodzony.txt; do
+  KD_PRE_TRYB="$R/$f" bash wdroz-pre.sh strona "$R/wariant-pelny" > "$R/log-16a.txt" 2>&1
+  sprawdz "plik trybu: $f → blokada" '[ $? -ne 0 ] && grep -q "BLOKADA" "$R/log-16a.txt" && [ "$(stan)" = "$STAN" ]'
+done
 echo "pelny D-999" > "$R/tryb-bez-decyzji.txt"
 KD_PRE_TRYB="$R/tryb-bez-decyzji.txt" bash wdroz-pre.sh strona "$R/wariant-pelny" > "$R/log-16.txt" 2>&1
 sprawdz "„pelny” bez wpisu w rejestrze decyzji nie zdejmuje blokady" '[ $? -ne 0 ] && grep -q "BLOKADA" "$R/log-16.txt" && [ "$(stan)" = "$STAN" ]'

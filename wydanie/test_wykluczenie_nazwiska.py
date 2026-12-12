@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import kontrola_wydania as kw
 import wykluczenie_nazwiska as wn
 
 WYDANIE = os.environ.get("KD_WYDANIE")
@@ -77,6 +78,16 @@ class Wydanie(unittest.TestCase):
         self.assertEqual(wn.wymagaj_trybu(self.wy / "public_html"), "wykluczenie")
         if BASH:
             self.assertEqual(self.bledy_bash(self.wy / "public_html"), "")
+
+    def test_kontrola_wydania(self):
+        self.assertEqual(kw.kontrola(self.wy / "public_html", "wykluczenie")[0], [])
+        k = self.kopia()
+        p = k / "cennik.html"
+        p.write_text(p.read_text(encoding="utf-8").replace('rel="canonical" href="https://www.kasiadent.pl/cennik"', 'rel="canonical" href="https://www.kasiadent.pl/x"'), encoding="utf-8")
+        (k / "notatki.md").write_text("x", encoding="utf-8")
+        bledy = " ".join(kw.kontrola(k, "wykluczenie")[0])
+        for f in ("cennik.html: canonical", "notatki.md", "sitemap"):
+            self.assertIn(f, bledy)
 
     def test_wejscie_bez_zmian(self):
         self.assertEqual(self.przed, {r: wn.suma(self.we / "public_html" / r) for r in self.przed})

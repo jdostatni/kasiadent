@@ -1,0 +1,128 @@
+"""Statyczna kontrola gotowego wydania PL + EN przed wdrożeniem: komplet stron, metadane, canonical, hreflang, przełącznik języka,
+dane strukturalne, sitemap, noindex i brak plików roboczych oraz danych poufnych. Niczego nie zmienia.
+
+Użycie:  python wydanie/kontrola_wydania.py <public_html>      (tryb odczytuje z tryb-wydania.txt; kod 2 = błędy)
+"""
+import json
+import posixpath
+import re
+import sys
+from pathlib import Path
+
+import wykluczenie_nazwiska as wn
+
+HOST = "https://www.kasiadent.pl"
+STRON_W_JEZYKU = 19
+ROZSZERZENIA = {".css", ".html", ".jpg", ".js", ".php", ".svg", ".txt", ".webp", ".woff2", ".xml", ""}
+PHP = {"kontakt-wyslij.php", "kontakt-znacznik.php"}
+POUFNE = re.compile(r"BEGIN [A-Z ]*PRIVATE KEY|htpasswd|host126812|/home/[a-z]|[A-Z]:\\\\|localhost|127\.0\.0\.1|DO ZATWIERDZENIA|\bTODO\b|\bFIXME\b|lorem ipsum", re.I)
+
+
+def adres(rel):
+    """Adres kanoniczny pliku HTML."""
+    u = rel[:-5]
+    if u == "index" or u.endswith("/index"):
+        u = u[:-5]
+    return HOST + "/" + u.rstrip("/") + ("/" if u.rstrip("/") == "en" else "")
+
+
+def jeden(wzor, t):
+    m = re.findall(wzor, t, re.S)
+    return m[0] if len(m) == 1 else None
+
+
+def kontrola(katalog, tryb):
+    k = Path(katalog)
+    pliki = wn.pliki(k)
+    bledy = list(wn.sprawdz(k, tryb))
+    for r in pliki:
+        nazwa = Path(r).name
+        if Path(r).suffix.lower() not in ROZSZERZENIA and nazwa != ".htaccess":
+            bledy.append(f"{r}: niedozwolony typ pliku")
+        if nazwa.startswith(".") and nazwa != ".htaccess":
+            bledy.append(f"{r}: plik ukryty")
+        if r.endswith(".php") and r not in PHP:
+            bledy.append(f"{r}: nieoczekiwany plik PHP")
+        if Path(r).suffix.lower() in (".css", ".html", ".js", ".php", ".svg", ".txt", ".xml", ""):
+            m = POUFNE.search((k / r).read_text(encoding="utf-8", errors="replace"))
+            if m:
+                bledy.append(f"{r}: fragment roboczy lub poufny „{m.group(0)[:20]}”")
+    strony = [r for r in pliki if r.endswith(".html")]
+    for jez, lista in (("pl", [r for r in strony if not r.startswith("en/")]), ("en", [r for r in strony if r.startswith("en/")])):
+        if len(lista) != STRON_W_JEZYKU:
+            bledy.append(f"{jez}: {len(lista)} stron zamiast {STRON_W_JEZYKU}")
+    tymczasowe = set(wn.STRONY) if tryb == "wykluczenie" else set()
+    dane, opisy = {}, {}
+    for r in strony:
+        t = (k / r).read_text(encoding="utf-8")
+        jez = "en" if r.startswith("en/") else "pl"
+        d = dane[r] = dict(
+            noindex=bool(re.search(r'<meta name="robots" content="noindex', t)),
+            canonical=jeden(r'<link rel="canonical" href="([^"]*)">', t),
+            hreflang=dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', t)),
+            przelacznik=set(re.findall(r'<a[^>]+href="([^"]*)"[^>]*(?:hreflang|lang)="(?:pl|en)"', t)))
+        if jeden(r'<html lang="([^"]+)"', t) != jez:
+            bledy.append(f"{r}: atrybut lang")
+        tytul, opis = jeden(r"<title>(.*?)</title>", t), jeden(r'<meta name="description" content="([^"]*)">', t)
+        if not tytul or (not opis and not r.endswith("404.html")):
+            bledy.append(f"{r}: brak title lub opisu")
+        elif opis:
+            opisy.setdefault((tytul, opis), []).append(r)
+        if len(re.findall(r"<h1[ >]", t)) != 1:
+            bledy.append(f"{r}: liczba h1")
+        tresc = re.search(r"<main[^>]*>(.*?)</main>", t, re.S)
+        if not tresc or len(re.sub(r"<[^>]+>|\s+", " ", tresc.group(1)).split()) < 8:
+            bledy.append(f"{r}: pusta treść")
+        for blok in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S):
+            try:
+                json.loads(blok)
+            except ValueError:
+                bledy.append(f"{r}: niepoprawne dane strukturalne")
+    bledy += [f"zduplikowany title i opis: {', '.join(v)}" for v in opisy.values() if len(v) > 1]
+    po_adresie = {d["canonical"]: r for r, d in dane.items() if d["canonical"]}
+    for r, d in dane.items():
+        if d["noindex"]:
+            if d["canonical"] or d["hreflang"]:
+                bledy.append(f"{r}: noindex z canonical lub hreflang")
+            if not (r.endswith(("404.html", "polityka-prywatnosci.html", "privacy-policy.html")) or r in tymczasowe):
+                bledy.append(f"{r}: nieoczekiwane noindex")
+            continue
+        jez = "en" if r.startswith("en/") else "pl"
+        inny = "pl" if jez == "en" else "en"
+        if d["canonical"] != adres(r):
+            bledy.append(f"{r}: canonical {d['canonical']} zamiast {adres(r)}")
+        h = d["hreflang"]
+        para = po_adresie.get(h.get(inny))
+        if set(h) != {"pl", "en"} or h.get(jez) != d["canonical"] or not para or dane[para]["hreflang"] != h:
+            bledy.append(f"{r}: hreflang bez wzajemności")
+    for r in [x for x in strony if not x.endswith("404.html")]:
+        t = (k / r).read_text(encoding="utf-8")
+        blok = re.search(r'class="lang"[^>]*>(.*?)</(?:div|p|nav|ul)>', t, re.S)
+        cele = re.findall(r'<a[^>]+href="([^"#?]*)"', blok.group(1)) if blok else []
+        if not cele:
+            bledy.append(f"{r}: brak przełącznika języka")
+            continue
+        for u in cele:
+            c = posixpath.normpath(u if u.startswith("/") else posixpath.join(posixpath.dirname(r), u)).lstrip("/")
+            c = "" if c == "." else c
+            znalezione = [x for x in (c, c + ".html", posixpath.join(c, "index.html")) if x in dane]
+            if not znalezione or znalezione[0].startswith("en/") == r.startswith("en/"):
+                bledy.append(f"{r}: przełącznik języka prowadzi do {u}")
+    mapa = re.findall(r"<loc>([^<]+)</loc>", (k / "sitemap.xml").read_text(encoding="utf-8"))
+    if sorted(mapa) != sorted(po_adresie):
+        bledy.append(f"sitemap różni się od canonical: {sorted(set(mapa) ^ set(po_adresie))}")
+    return bledy, dict(pliki=len(pliki), strony=len(strony), sitemap=len(mapa), indeksowane=len(po_adresie))
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    tryb = wn.tryb_aktywny()
+    bledy, liczby = kontrola(sys.argv[1], tryb)
+    for b in bledy:
+        print("BŁĄD:", b)
+    print(f"{'OK' if not bledy else 'NIEZALICZONE'}: tryb „{tryb}”, {liczby}")
+    return 2 if bledy else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

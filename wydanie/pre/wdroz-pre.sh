@@ -36,7 +36,8 @@ CZAS=$(date +%Y%m%d-%H%M%S)
 argument() { [[ "$1" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "niedozwolony argument: $1"; exit 2; }; }
 serwer() {   # końce wierszy CRLF (checkout z core.autocrlf) usuwane przed wysłaniem – inaczej bash na serwerze przerwie
   local a; for a in "$@"; do argument "$a"; done
-  cat tryb.sh pre-serwer.sh | tr -d '\r' | zdalnie "bash -s -- $*"
+  # tryb trafia na serwer jako wiersz skryptu, nie jako argument – ręczne wywołanie pre-serwer.sh nie może go podać
+  { echo "KD_TRYB_ZWERYFIKOWANY=$TRYB"; cat tryb.sh pre-serwer.sh; } | tr -d '\r' | zdalnie "bash -s -- $*"
 }
 wyslij_plik() {   # stdin -> ~/wydania/$1 (0600)
   [[ "$1" =~ ^[a-z0-9-]+\.(tgz|sha256|php)$ ]] || exit 2
@@ -73,15 +74,15 @@ case "${1:-}" in
     N="pre-nowe-$CZAS"
     tar -czf - -C "$W/pre" "${WYKL[@]}" . | wyslij_plik "$N.tgz"
     grep -v "$FILTR" "$W/manifest.sha256" | sumy | wyslij_plik "$N.sha256"
-    serwer strona-rozpakuj "$N" "$TRYB"
-    WYNIK=$(serwer strona-zamien "$N" "$TRYB"); echo "$WYNIK"
+    serwer strona-rozpakuj "$N"
+    WYNIK=$(serwer strona-zamien "$N"); echo "$WYNIK"
     P=${WYNIK##*zastapiona=}
     KOD=$(kontrola_401)
     if [ "$KOD" != 401 ]; then
       echo "AWARIA: bez hasła HTTP $KOD (oczekiwano 401) – wycofanie do: $P"
-      if ! serwer strona-przywroc "$P" "$TRYB"; then
+      if ! serwer strona-przywroc "$P"; then
         echo "poprzedniej wersji nie można przywrócić – wyłączam /pre/"
-        serwer strona-przywroc brak "$TRYB"
+        serwer strona-przywroc brak
       fi
       exit 1
     fi
@@ -90,7 +91,7 @@ case "${1:-}" in
   wycofaj)
     P=${2:?podaj nazwę katalogu pre-… z ~/wydania}
     [[ "$P" =~ ^pre-[a-z]+-[0-9]{8}-[0-9]{6}$ ]] || { echo "nieprawidłowa nazwa"; exit 2; }
-    serwer strona-przywroc "$P" "$TRYB"
+    serwer strona-przywroc "$P"
     KOD=$(kontrola_401)
     [ "$KOD" = 401 ] || { echo "UWAGA: bez hasła HTTP $KOD (oczekiwano 401)"; exit 1; }
     echo "bez hasła: 401" ;;

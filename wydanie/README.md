@@ -27,7 +27,7 @@ Po każdej zmianie arkusza `d/style.css` (układ hero) sprawdź wartość `HERO_
 C:\Kuguar\Strona\kasiadent-narzedzia\venv-pillow\Scripts\python.exe wydanie\wykluczenie_nazwiska.py buduj <wynik-optymalizacji> <nowy-katalog>
 ```
 
-Dopóki `tryb-wydania.txt` nie wskazuje decyzji kończącej tryb, `przedprodukcja.py` i `pre/wdroz-pre.sh` odrzucają wydanie z pełnymi stronami O mnie, także przy wycofaniu. Kontrola dowolnego katalogu: `wykluczenie_nazwiska.py blokada <katalog>` (kod 2 = nie publikować). Każdy nowy skrypt wdrożeniowy, w tym produkcyjny, musi wywoływać tę kontrolę. Opis: `docs/WYKLUCZENIE_NAZWISKA.md`.
+Dopóki `tryb-wydania.txt` nie wskazuje decyzji kończącej tryb, `przedprodukcja.py` i `pre/wdroz-pre.sh` odrzucają wydanie z pełnymi stronami O mnie, także przy wycofaniu. Kontrola dowolnego katalogu: `wykluczenie_nazwiska.py blokada <katalog>` (kod 2 = nie publikować). Każdy nowy skrypt wdrożeniowy musi wywoływać tę kontrolę. Kontrola kompletności i SEO gotowego wydania: `python wydanie\kontrola_wydania.py <public_html>`. Projekt wdrożenia produkcyjnego (tylko atrapa): `wydanie/prod/`. Opis: `docs/WYKLUCZENIE_NAZWISKA.md`.
 
 ## Testy
 

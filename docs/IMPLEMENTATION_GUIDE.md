@@ -2,6 +2,11 @@
 
 **Stan dokumentacji: 2026-11-15.** Dokument operacyjny dla Claude Code. Nie stanowi zgody na wdrożenie, merge, deployment, zakup hostingu ani modyfikację zatwierdzonych treści.
 
+## Obowiązujące od 2026-12-12
+
+- **Tryb „Wykluczenie nazwiska” (D-303):** do odwołania publikuje się tylko wydanie z tymczasowymi stronami O mnie; automatyczna blokada w skryptach wydania. Opis: `docs/WYKLUCZENIE_NAZWISKA.md`.
+- **Polityka prywatności (D-302):** w `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` są wyłącznie wersje robocze; treści w `content/` bez zmian.
+
 ## Hierarchia źródeł prawdy
 
 1. `CLAUDE.md` — zasady pracy, zakres uprawnień, technologia i wymóg odrębnej zgody na merge.
