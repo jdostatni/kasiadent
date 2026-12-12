@@ -25,7 +25,7 @@ Znaczniki w nawiasach wskazują fragmenty, których nie wolno opublikować bez p
 | [T1] | brak cookies na docelowej domenie | kontrola techniczna przed publikacją |
 | [T2] | przekierowanie do Gmaila działa zgodnie z opisem | kontrola techniczna po konfiguracji poczty |
 
-## 2. Decyzje właściciela (2026-12-12)
+## 2. Decyzje właściciela (2026-12-12, D-302)
 
 | Nr | Decyzja | Status |
 |---|---|---|
@@ -341,7 +341,7 @@ Po weryfikacji prawnej potrzebna będzie osobna decyzja: zatwierdzenie ostateczn
 6. **Prawo sprzeciwu:** czy wymaga wyraźniejszego wyróżnienia (art. 21 ust. 4 RODO)? Obecnie jest jednym z punktów listy w sekcji 8.
 7. **Klauzula przy formularzu (D-213 pkt 6):** czy wystarcza z odnośnikiem do polityki, bez nazwy administratora?
 8. **Wersja EN:** weryfikacja tłumaczenia razem z wersją PL (D-300 D2).
-9. **Tożsamość administratora:** właściciel chce czasowo ograniczyć podawanie nazwiska lekarki na stronie (`docs/WYKLUCZENIE_NAZWISKA.md`, osobny PR). Gdzie i w jakiej formie musi ono pozostać, w szczególności ze względu na art. 13 ust. 1 lit. a RODO? Do czasu odpowiedzi sekcja 1 polityki pozostaje bez zmian.
+9. **Tożsamość administratora:** właściciel chce czasowo ograniczyć podawanie nazwiska lekarki na stronie (D-303, `docs/WYKLUCZENIE_NAZWISKA.md`, PR #58). Gdzie i w jakiej formie musi ono pozostać, w szczególności ze względu na art. 13 ust. 1 lit. a RODO? Do czasu odpowiedzi sekcja 1 polityki pozostaje bez zmian.
 
 ## 6. Pytania do Hostido
 
@@ -368,13 +368,13 @@ Późniejsze zmiany – interaktywna mapa Google (D-177, D-220), GA4 (D-209) i I
 
 ## Załącznik A. Pełny tekst PL z poprawkami
 
-Metadane (`metaTitle`, `metaDescription`) bez zmian. Dane administratora w sekcji 1 pozostają bez zmian; w tym publicznym dokumencie zastąpiono je odesłaniem, aby ich nie powielać.
+Metadane (`metaTitle`, `metaDescription`) bez zmian. Sekcja 1 z danymi administratora pozostaje bez zmian.
 
 ### Polityka prywatności
 
 #### 1. Administrator danych osobowych
 
-*[Tożsamość i identyfikatory administratora – bez zmian, jak w `content/polityka-prywatnosci_pl.md`, sekcja 1.]*
+Administratorem danych osobowych jest Katarzyna Dostatnia, prowadząca Indywidualną Praktykę Dentystyczną, NIP: 9581562430, REGON: 220829426.
 
 Dane kontaktowe administratora:
 
@@ -513,7 +513,7 @@ Aktualna wersja polityki prywatności jest dostępna na stronie www.kasiadent.pl
 
 ## Załącznik B. Pełny tekst EN z poprawkami
 
-Metadane bez zmian. Zdanie o pierwszeństwie wersji polskiej pozostaje. Dane administratora – jak w załączniku A.
+Metadane bez zmian. Zdanie o pierwszeństwie wersji polskiej pozostaje. Sekcja 1 z danymi administratora pozostaje bez zmian.
 
 ### Privacy policy
 
@@ -521,7 +521,7 @@ In case of any discrepancy, the Polish version prevails.
 
 #### 1. Personal data controller
 
-*[Identity and identifiers of the controller – unchanged, as in `content/polityka-prywatnosci_en.md`, section 1.]*
+The controller of personal data is Katarzyna Dostatnia, running an Individual Dental Practice (Indywidualna Praktyka Dentystyczna), Tax ID (NIP): 9581562430, REGON: 220829426.
 
 Controller's contact details:
 
