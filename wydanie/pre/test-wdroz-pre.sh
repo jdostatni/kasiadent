@@ -119,6 +119,13 @@ KD_PRE_ADRES=http://127.0.0.1:18402/ bash wdroz-pre.sh strona "$R/wariant" > "$R
 sprawdz "awaria hasła, a poprzednia wersja pełna → /pre/ wyłączone zamiast przywrócenia" '[ $? -ne 0 ] && grep -q BLOKADA "$R/log-18.txt" && [ ! -e "$DOM/pre" ]'
 bash wdroz-pre.sh strona "$R/wariant" > "$R/log-19.txt" 2>&1
 sprawdz "ponowne wdrożenie po wyłączeniu" '[ $? -eq 0 ] && grep -q "blad-404" "$DOM/pre/o-mnie.html"'
+STAN=$(stan)
+KD_PRE_PRZERWA=0 KD_PRE_ADRES=http://127.0.0.1:18409/ bash wdroz-pre.sh strona "$R/wariant" > "$R/log-19a.txt" 2>&1
+sprawdz "brak odpowiedzi serwera (po trzech próbach) → wycofanie do zgodnej wersji" '[ $? -ne 0 ] && grep -q "HTTP 000" "$R/log-19a.txt" && [ "$(stan)" = "$STAN" ]'
+bash wdroz-pre.sh wylacz > "$R/log-19b.txt" 2>&1
+sprawdz "awaryjne wyłączenie: /pre/ przeniesione do ~/wydania" '[ $? -eq 0 ] && [ ! -e "$DOM/pre" ] && ls "$H/wydania" | grep -q "^pre-wycofane-"'
+bash wdroz-pre.sh strona "$R/wariant" > "$R/log-19c.txt" 2>&1
+sprawdz "po wyłączeniu ponowne wdrożenie przywraca /pre/" '[ $? -eq 0 ] && grep -q "blad-404" "$DOM/pre/o-mnie.html"'
 
 # dowiązanie symboliczne zamiast /pre/ (tylko gdy system pozwala utworzyć prawdziwe dowiązanie)
 mv "$DOM/pre" "$H/wydania/pre-odlozone-20000101-000000"
