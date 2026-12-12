@@ -6,6 +6,7 @@ Użycie:  <narzedzia>/venv-pillow/Scripts/python.exe wydanie/przedprodukcja.py <
 Różnice względem produkcji (docs/PLAN_PREPRODUKCJA_HOSTIDO.md, pkt 4): podkatalog /pre/, Basic Auth, X-Robots-Tag noindex,
 przekierowanie tylko na HTTPS (bez hosta www), ścieżki od katalogu głównego z prefiksem, SetEnv KD_KORZEN dla PHP.
 Strony, zasoby, nagłówki bezpieczeństwa, kompresja i cache bez zmian. Bez HSTS.
+Wejście niezgodne z obowiązującym trybem (tryb-wydania.txt, D-303) przerywa – wariant z pełnymi stronami O mnie nie powstaje.
 """
 import argparse
 import hashlib
@@ -14,6 +15,8 @@ import os
 import re
 import shutil
 import sys
+
+import wykluczenie_nazwiska
 
 PREFIKS = "/pre/"
 HTPASSWD = "/home/host126812/.htpasswd-kasiadent-pre"
@@ -88,6 +91,10 @@ def przedprodukcja(we, wy, prefiks=PREFIKS, htpasswd=HTPASSWD, korzen=KORZEN):
     for d, katalogi, pliki in os.walk(we):
         if any(os.path.islink(os.path.join(d, n)) for n in katalogi + pliki):
             raise Blad("wejście zawiera dowiązania symboliczne")
+    try:
+        wykluczenie_nazwiska.wymagaj_trybu(we)
+    except wykluczenie_nazwiska.Blad as e:
+        raise Blad(str(e))
     cel = os.path.join(wy, prefiks.strip("/"))
     shutil.copytree(we, cel)
     zmiany = {}

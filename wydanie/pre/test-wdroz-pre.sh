@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Próba lokalna wdrożenia /pre/ bez SSH: prawdziwe polecenia wdroz-pre.sh i pre-serwer.sh w atrapie katalogu domowego,
 # z atrapą crontab i lokalnym serwerem HTTP (401 / 200), z wstrzykiwanymi awariami.
-#   bash test-wdroz-pre.sh <wynik-optymalizacji>/public_html <NOWY-katalog-roboczy>
+#   bash test-wdroz-pre.sh <wydanie-w-obowiązującym-trybie>/public_html <NOWY-katalog-roboczy>
 # Wymaga: PHP CLI (KD_PHP_CLI), Python (KD_PYTHON). Nic poza katalogiem roboczym nie jest zmieniane.
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -84,6 +84,37 @@ P=$(ls "$H/wydania" | grep "^pre-poprzednie-" | head -1)
 bash wdroz-pre.sh wycofaj "$P" > "$R/log-9.txt" 2>&1
 sprawdz "wycofanie do wersji z ~/wydania (bez PHP) z kontrolą 401" '[ $? -eq 0 ] && [ -z "$(find "$DOM/pre" -name "*.php")" ]'
 bash wdroz-pre.sh strona "$R/wariant" > "$R/log-10.txt" 2>&1
+
+echo "== blokada trybu „Wykluczenie nazwiska” (D-303)"
+stan() { (cd "$DOM/pre" && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum); }
+# pełna strona O mnie (atrapa) w wariancie z poprawnym manifestem – jak świadomie zbudowany pełny wariant
+cp -r "$R/wariant" "$R/wariant-pelny"
+printf '<link rel="canonical" href="https://www.kasiadent.pl/o-mnie">\n' > "$R/wariant-pelny/pre/o-mnie.html"
+(cd "$R/wariant-pelny/pre" && find . -type f | sed 's#^\./##' | LC_ALL=C sort | while read -r f; do sha256sum "$f"; done | sed -E 's/^([0-9a-f]{64}) \*/\1  /') > "$R/wariant-pelny/manifest.sha256"
+STAN=$(stan); N0=$(liczba_w)
+bash wdroz-pre.sh strona "$R/wariant-pelny" > "$R/log-12.txt" 2>&1
+sprawdz "pełna strona O mnie zablokowana przed wysyłką; nic nie trafia na serwer" '[ $? -ne 0 ] && grep -q "BLOKADA" "$R/log-12.txt" && [ $(liczba_w) = $N0 ] && [ "$(stan)" = "$STAN" ]'
+cp -r "$R/wariant-pelny/pre" "$H/wydania/pre-nowe-20000102-000000"
+for pol in "strona-zamien pre-nowe-20000102-000000" "strona-zamien pre-nowe-20000102-000000 wykluczenie" "strona-zamien pre-nowe-20000102-000000 inny" "strona-przywroc pre-nowe-20000102-000000"; do
+  cat tryb.sh pre-serwer.sh | HOME="$H" bash -s -- $pol > "$R/log-13.txt" 2>&1
+  sprawdz "serwer blokuje z pominięciem kontroli lokalnej: ${pol#* } (${pol%% *})" '[ $? -eq 9 ] && grep -q "BLOKADA" "$R/log-13.txt" && [ "$(stan)" = "$STAN" ]'
+done
+HOME="$H" bash -s -- strona-zamien pre-nowe-20000102-000000 < pre-serwer.sh > "$R/log-14.txt" 2>&1
+sprawdz "sam pre-serwer.sh bez tryb.sh: brak podmiany" '[ $? -ne 0 ] && [ "$(stan)" = "$STAN" ]'
+bash wdroz-pre.sh wycofaj pre-nowe-20000102-000000 > "$R/log-15.txt" 2>&1
+sprawdz "wycofanie do wersji z pełną stroną O mnie zablokowane" '[ $? -ne 0 ] && grep -q "BLOKADA" "$R/log-15.txt" && [ "$(stan)" = "$STAN" ]'
+echo "pelny D-999" > "$R/tryb-bez-decyzji.txt"
+KD_PRE_TRYB="$R/tryb-bez-decyzji.txt" bash wdroz-pre.sh strona "$R/wariant-pelny" > "$R/log-16.txt" 2>&1
+sprawdz "„pelny” bez wpisu w rejestrze decyzji nie zdejmuje blokady" '[ $? -ne 0 ] && grep -q "BLOKADA" "$R/log-16.txt" && [ "$(stan)" = "$STAN" ]'
+echo "### D-999 – Zakończenie trybu „Wykluczenie nazwiska”" > "$R/rejestr.md"
+KD_PRE_TRYB="$R/tryb-bez-decyzji.txt" KD_PRE_REJESTR="$R/rejestr.md" bash wdroz-pre.sh strona "$R/wariant-pelny" > "$R/log-17.txt" 2>&1
+sprawdz "„pelny” z wpisem w rejestrze: pełna strona przyjęta (powrót działa)" '[ $? -eq 0 ] && grep -q canonical "$DOM/pre/o-mnie.html"'
+# na serwerze jest teraz pełna wersja: nowe wydanie w trybie wykluczenia z awarią hasła nie może do niej wrócić
+KD_PRE_ADRES=http://127.0.0.1:18402/ bash wdroz-pre.sh strona "$R/wariant" > "$R/log-18.txt" 2>&1
+sprawdz "awaria hasła, a poprzednia wersja pełna → /pre/ wyłączone zamiast przywrócenia" '[ $? -ne 0 ] && grep -q BLOKADA "$R/log-18.txt" && [ ! -e "$DOM/pre" ]'
+bash wdroz-pre.sh strona "$R/wariant" > "$R/log-19.txt" 2>&1
+sprawdz "ponowne wdrożenie po wyłączeniu" '[ $? -eq 0 ] && grep -q "blad-404" "$DOM/pre/o-mnie.html"'
+
 # dowiązanie symboliczne zamiast /pre/ (tylko gdy system pozwala utworzyć prawdziwe dowiązanie)
 mv "$DOM/pre" "$H/wydania/pre-odlozone-20000101-000000"
 MSYS=winsymlinks:nativestrict ln -s "$DOM/test" "$DOM/pre" 2>/dev/null

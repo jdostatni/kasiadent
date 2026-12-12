@@ -1,0 +1,5 @@
+# Obowiązujący tryb wydania (D-303). Czytają go: wydanie/przedprodukcja.py, wydanie/pre/wdroz-pre.sh i wydanie/wykluczenie_nazwiska.py.
+# Brak pliku, błąd zapisu lub nieznana wartość = wykluczenie. Tryb nie ma daty wygaśnięcia.
+# Powrót do pełnych stron O mnie, wyłącznie na wyraźne polecenie właściciela: wiersz „pelny D-NNN”, gdzie D-NNN jest wpisem w
+# docs/DECISIONS.md o tytule: Zakończenie trybu „Wykluczenie nazwiska”. Bez takiego wpisu blokada obowiązuje nadal.
+wykluczenie-nazwiska

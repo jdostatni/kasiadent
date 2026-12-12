@@ -3,6 +3,7 @@ import os
 import re
 import tempfile
 import unittest
+from unittest import mock
 
 import przedprodukcja as p
 
@@ -60,6 +61,19 @@ class Htaccess(unittest.TestCase):
 
 
 class Wariant(unittest.TestCase):   # cały przebieg na małym wejściu PL + EN
+    def setUp(self):   # małe wejście nie ma stron O mnie; blokada trybu ma własny test niżej i w test_wykluczenie_nazwiska.py
+        m = mock.patch.object(p.wykluczenie_nazwiska, "wymagaj_trybu")
+        self.blokada = m.start()
+        self.addCleanup(m.stop)
+
+    def test_blokada_trybu_przerywa_przed_zapisem(self):   # D-303
+        we = self.wejscie()
+        wy = os.path.join(os.path.dirname(we), "wynik")
+        self.blokada.side_effect = p.wykluczenie_nazwiska.Blad("BLOKADA")
+        with self.assertRaises(p.Blad):
+            p.przedprodukcja(we, wy)
+        self.assertFalse(os.path.exists(wy))
+
     def wejscie(self, en_htaccess=True, dodatkowy=None):
         we = os.path.join(tempfile.mkdtemp(), "public_html")
         os.makedirs(os.path.join(we, "en"))
@@ -125,7 +139,7 @@ def czytaj(nazwa):
 
 class SkryptyPre(unittest.TestCase):
     def test_nic_nie_jest_usuwane(self):
-        for n in ("pre-serwer.sh", "wdroz-pre.sh"):
+        for n in ("pre-serwer.sh", "wdroz-pre.sh", "tryb.sh"):
             kod = "\n".join(l for l in czytaj(n).splitlines() if not l.lstrip().startswith("#"))
             self.assertIsNone(re.search(r"\brm\b|\brmdir\b|--force|\bunlink\b|find [^|]*-delete", kod), n)
 
@@ -156,12 +170,12 @@ class SkryptyPre(unittest.TestCase):
         self.assertNotIn("HTTP_AUTHORIZATION", d)
 
     def test_bez_podstawiania_procesow(self):   # Hostido (CageFS): brak /dev/fd, bash 4.4
-        for n in ("pre-serwer.sh", "wdroz-pre.sh"):
+        for n in ("pre-serwer.sh", "wdroz-pre.sh", "tryb.sh"):
             kod = "\n".join(re.sub(r"(^|\s)#.*", "", l) for l in czytaj(n).splitlines())   # bez komentarzy
             self.assertNotRegex(kod, r"[<>]\(", n)
 
     def test_konce_wierszy_lf(self):
-        self.assertIn("tr -d '\\r' < pre-serwer.sh", czytaj("wdroz-pre.sh"))
+        self.assertIn("cat tryb.sh pre-serwer.sh | tr -d '\\r'", czytaj("wdroz-pre.sh"))
         atr = open(os.path.join(PRE, "..", "..", ".gitattributes"), encoding="utf-8").read()
         self.assertIn("*.sh text eol=lf", atr)
 

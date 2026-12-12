@@ -9,17 +9,24 @@
 #   bash wdroz-pre.sh diagnostyka-wlacz | diagnostyka-wylacz   tymczasowy kd-diagnostyka.php (PHP, KD_KORZEN, LiteSpeed)
 #   bash wdroz-pre.sh lista | wycofaj NAZWA       wersje w ~/wydania / przywrócenie wersji /pre/
 # Logika serwera: pre-serwer.sh (strażnicy ścieżek, ochrona /test/, podmiana z przywróceniem). Niczego nie usuwa.
+# Blokada (D-303): w trybie „Wykluczenie nazwiska” (../tryb-wydania.txt) pełne strony O mnie są odrzucane przed wysyłką (tryb.sh),
+# a na serwerze przed podmianą i przed wycofaniem. Gdy automatyczne wycofanie jest zablokowane, /pre/ zostaje wyłączone.
 # Zmienne: KD_PHP_CLI (PHP CLI na serwerze, domyślnie „php”), KD_PRE_ADRES (adres kontroli 401).
-# Próba lokalna (test-wdroz-pre.sh): KD_PRE_LOKALNIE=<katalog-domowy-atrapa> – polecenia bez SSH, w atrapie katalogu domowego.
+# Próba lokalna (test-wdroz-pre.sh): KD_PRE_LOKALNIE=<katalog-domowy-atrapa> – polecenia bez SSH, w atrapie katalogu domowego;
+# tylko wtedy działają KD_PRE_TRYB i KD_PRE_REJESTR (inny plik trybu i rejestr decyzji).
 set -euo pipefail
 cd "$(dirname "$0")"
+. ./tryb.sh
+PLIK_TRYBU=../tryb-wydania.txt; REJESTR=../../docs/DECISIONS.md
 SSH=/c/Windows/System32/OpenSSH/ssh.exe
 [ -x "$SSH" ] || SSH=ssh
 if [ -n "${KD_PRE_LOKALNIE:-}" ]; then
+  PLIK_TRYBU=${KD_PRE_TRYB:-$PLIK_TRYBU}; REJESTR=${KD_PRE_REJESTR:-$REJESTR}
   zdalnie() { HOME="$KD_PRE_LOKALNIE" PATH="$KD_PRE_LOKALNIE/../bin:$PATH" bash -c "$*"; }
 else
   zdalnie() { "$SSH" -o BatchMode=yes -o ConnectTimeout=30 hostido "$@"; }
 fi
+TRYB=$(tryb_wydania "$PLIK_TRYBU" "$REJESTR")
 ADRES=${KD_PRE_ADRES:-https://host126812.xce.pl/pre/}
 PHP_CLI=${KD_PHP_CLI:-php}
 HOST=host126812.xce.pl
@@ -29,7 +36,7 @@ CZAS=$(date +%Y%m%d-%H%M%S)
 argument() { [[ "$1" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "niedozwolony argument: $1"; exit 2; }; }
 serwer() {   # końce wierszy CRLF (checkout z core.autocrlf) usuwane przed wysłaniem – inaczej bash na serwerze przerwie
   local a; for a in "$@"; do argument "$a"; done
-  tr -d '\r' < pre-serwer.sh | zdalnie "bash -s -- $*"
+  cat tryb.sh pre-serwer.sh | tr -d '\r' | zdalnie "bash -s -- $*"
 }
 wyslij_plik() {   # stdin -> ~/wydania/$1 (0600)
   [[ "$1" =~ ^[a-z0-9-]+\.(tgz|sha256|php)$ ]] || exit 2
@@ -57,18 +64,25 @@ case "${1:-}" in
     [ -f "$W/manifest.sha256" ] && [ -f "$W/pre/.htaccess" ] || { echo "to nie jest wariant /pre/: $W"; exit 2; }
     bez_dowiazan "$W/pre"
     (cd "$W/pre" && sha256sum -c --quiet ../manifest.sha256) || { echo "STOP: wariant niezgodny z manifestem"; exit 2; }
+    if [ "$TRYB" != pelny ]; then
+      B=$(bledy_wykluczenia "$W/pre")
+      [ -z "$B" ] || { echo "STOP: BLOKADA – obowiązuje tryb „Wykluczenie nazwiska” (D-303):"; echo "$B"; exit 2; }
+    fi
     WYKL=(); FILTR='^$'
     if [ "${3:-}" = --bez-php ]; then WYKL=(--exclude='*.php'); FILTR='  [^ ]*\.php$'; fi
     N="pre-nowe-$CZAS"
     tar -czf - -C "$W/pre" "${WYKL[@]}" . | wyslij_plik "$N.tgz"
     grep -v "$FILTR" "$W/manifest.sha256" | sumy | wyslij_plik "$N.sha256"
-    serwer strona-rozpakuj "$N"
-    WYNIK=$(serwer strona-zamien "$N"); echo "$WYNIK"
+    serwer strona-rozpakuj "$N" "$TRYB"
+    WYNIK=$(serwer strona-zamien "$N" "$TRYB"); echo "$WYNIK"
     P=${WYNIK##*zastapiona=}
     KOD=$(kontrola_401)
     if [ "$KOD" != 401 ]; then
       echo "AWARIA: bez hasła HTTP $KOD (oczekiwano 401) – wycofanie do: $P"
-      serwer strona-przywroc "$P"
+      if ! serwer strona-przywroc "$P" "$TRYB"; then
+        echo "poprzedniej wersji nie można przywrócić – wyłączam /pre/"
+        serwer strona-przywroc brak "$TRYB"
+      fi
       exit 1
     fi
     echo "wdrożone do /pre/; bez hasła: 401" ;;
@@ -76,7 +90,7 @@ case "${1:-}" in
   wycofaj)
     P=${2:?podaj nazwę katalogu pre-… z ~/wydania}
     [[ "$P" =~ ^pre-[a-z]+-[0-9]{8}-[0-9]{6}$ ]] || { echo "nieprawidłowa nazwa"; exit 2; }
-    serwer strona-przywroc "$P"
+    serwer strona-przywroc "$P" "$TRYB"
     KOD=$(kontrola_401)
     [ "$KOD" = 401 ] || { echo "UWAGA: bez hasła HTTP $KOD (oczekiwano 401)"; exit 1; }
     echo "bez hasła: 401" ;;
@@ -107,5 +121,5 @@ case "${1:-}" in
     serwer diagnostyka-wlacz "$F" ;;
   diagnostyka-wylacz) serwer diagnostyka-wylacz ;;
   lista) serwer lista ;;
-  *) sed -n '2,13p' "$0"; exit 2 ;;
+  *) sed -n '2,15p' "$0"; exit 2 ;;
 esac

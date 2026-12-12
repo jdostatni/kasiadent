@@ -1,4 +1,4 @@
-# Warunki uruchomienia produkcyjnego (stan: 2026-12-08)
+# Warunki uruchomienia produkcyjnego (stan: 2026-12-12)
 
 Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed publikacją. Nie zmienia zasad zgód z `CLAUDE.md`. Wdrożenie, poczta i DNS wymagają osobnej zgody właściciela. Publikacja nastąpi jednocześnie w wersji PL i EN (D-296).
 
@@ -10,6 +10,8 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Mapa Google na Kontakcie (D-105/D-177): ocena prawna i zgody przed osadzeniem; do tego czasu bez mapy.
 - [ ] Licencje i zgody do fotografii (D-255), w tym fotografia w obrazie Open Graph (D-289).
 - [ ] Polityka prywatności EN (D-300 D2): weryfikacja prawna tłumaczenia przed publikacją, razem z wersją PL. Wersja EN zawiera dopisek o pierwszeństwie wersji polskiej.
+- [ ] Polityki PL i EN – wersje robocze Z1–Z9 do weryfikacji prawnej (D-302, PR #57); potem osobne zatwierdzenie ostatecznych tekstów.
+- [ ] Tożsamość administratora i inne obowiązkowe oznaczenia na stronie a tryb „Wykluczenie nazwiska” (D-303): ocena prawna. Do tego czasu dane pozostają bez zmian.
 - [ ] Polityka prywatności PL i EN a model poczty D-261 (formularz → SMTP Hostido → kontakt@kasiadent.pl → automatyczne przekierowanie do Gmaila). Niezgodności wykryte 2026-12-08, treści nie zmieniano (zmiany sekcji 4, 6 i 7 wymagają osobnej akceptacji – D-261 pkt 7):
   - sekcja 4: wiadomości z formularza trafiają do skrzynki na Hostido i są przekierowywane do Gmaila; polityka wspomina tylko skrzynkę u dostawcy hostingu. Brak też informacji, czy na Hostido zostaje kopia (D-261 pkt 4 – do ustalenia);
   - sekcja 6: Google jest wskazany jako odbiorca tylko „w przypadku kontaktu za pośrednictwem adresu Gmail gabinetu”, a po przekierowaniu otrzymuje także wiadomości z formularza;
@@ -50,8 +52,8 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Dokument błędu EN na docelowej domenie: powtórzyć kontrolę 404 PL i EN po wdrożeniu produkcyjnym (razem z D-299/D-301).
 
 ## 5. Kopie zapasowe
-- [ ] Wysłanie zapytania (zatwierdzone 2026-12-07; brakuje danych konta) i odpowiedź Hostido na zapytanie (`docs/HOSTIDO_ZAPYTANIE_KOPIE.md`): wyłączenie katalogu bazy z JetBackup, kopie historyczne, okres i miejsce przechowywania.
-- [ ] Decyzja właściciela: wyłączenie katalogu (jeśli możliwe), akceptacja przechowywania w kopiach (14–56 dni według publicznych informacji Hostido) albo rotacja klucza HMAC (`backend/README.md`).
+- [ ] Wysłanie zapytania rozszerzonego o pięć pytań (D-302; gotowe w PR #57, brakuje podpisu) i odpowiedź Hostido (`docs/HOSTIDO_ZAPYTANIE_KOPIE.md`): kopie, logi, lokalizacja serwera i przekierowanie poczty.
+- [ ] Standardowe kopie Hostido bez wyłączania bazy limitów i bez dodatkowej rotacji klucza HMAC – zaakceptowane **warunkowo** (D-302). Warunek otwarty: rzeczywista retencja, zakres danych, zabezpieczenia i ocena prawna.
 
 ## 6. Wygląd, treść i wydajność – decyzje
 - [x] Tekst alternatywny obrazu OG zatwierdzony (D-292).
@@ -74,5 +76,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] Plan środowiska przedprodukcyjnego zatwierdzony (D-297).
 - [x] Środowisko `/pre/`: etapy Z1–Z5 wykonane (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`, D-299); kontrola crona po dobie wykonana 2026-12-08 – wszystkie kryteria OK. Z6 – osobna zgoda.
 - [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; kandydat PL: `produkcja-opt-20261207-e`; kandydat PL + EN: `produkcja-opt-20261208-en-e`, wariant /pre/ `pre-20261208-en-e` – wdrożony na `/pre/` 2026-12-08; bajtowo równy en-d, a od en-c różni się tylko `.htaccess` i `en/.htaccess` – 120 plików PL identycznych).
+- [ ] Tryb „Wykluczenie nazwiska” (D-303, `docs/WYKLUCZENIE_NAZWISKA.md`) – do odwołania publikuje się tylko wydanie z `wykluczenie_nazwiska.py buduj`, a nie bezpośredni wynik optymalizacji. Kandydat: `wykluczenie-20261212-b` (na podstawie en-e; niewdrożony).
+- [ ] Skrypt wdrożenia produkcyjnego (jeszcze nie istnieje) wywołuje blokadę trybu przed wysyłką, przed podmianą i przed wycofaniem. Bez tego nie wolno go użyć. Ręczne wgrywanie plików omija blokadę.
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
 - [ ] Osobna zgoda na jednoczesną publiczną publikację PL + EN (D-296).
