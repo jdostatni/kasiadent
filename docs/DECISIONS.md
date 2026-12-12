@@ -2513,3 +2513,29 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Jedyny sprawdzony na LiteSpeed sposób na angielską stronę błędu bez zmiany adresów, treści i architektury. Odstępstwo dla `/en/404.html` ma ten sam charakter i skutek co zaakceptowane dla `/404.html`.
 - **Źródło:** rozmowa właściciela z 2026-12-08 (zatwierdzenie wariantu W3, merge PR #55 i rozszerzenia D-299)
 - **Status:** Zatwierdzona
+
+### D-302 – Polityka prywatności: wersje robocze do weryfikacji prawnej, kopie zapasowe (warunkowo) i zapytanie do Hostido
+- **Data:** 2026-12-12
+- **Obszar:** treść / RODO / hosting
+- **Opis:**
+  - (1) **PP-1 – zaakceptowana.** Teksty PL i EN oraz poprawki Z1–Z9 mogą zostać przygotowane do weryfikacji prawnej jako wersje robocze. Nie jest to zgoda na publikację ani na zmianę zatwierdzonych plików `content/`.
+  - (2) **PP-2 – zaakceptowana warunkowo; warunek otwarty.** Preferowane są standardowe kopie zapasowe Hostido, bez wyłączania bazy limitów i bez dodatkowej rotacji klucza HMAC. Decyzja końcowa zależy od potwierdzenia rzeczywistej retencji, zakresu danych, zabezpieczeń i oceny prawnej.
+  - (3) **PP-3 – zaakceptowana.** Zapytanie do Hostido rozszerza się o pięć pytań. Wiadomość ma być gotowa do wysłania, bez wysyłania i bez wymyślania danych konta.
+- **Uzasadnienie:** Polityka musi opisywać rzeczywiste przetwarzanie danych, a okresy przechowywania i model poczty wymagają potwierdzenia przez hosting i prawnika.
+- **Źródło:** rozmowa właściciela z 2026-12-12 (decyzje do PR #57)
+- **Status:** Zatwierdzona
+
+### D-303 – Tryb wydania „Wykluczenie nazwiska”
+- **Data:** 2026-12-12
+- **Obszar:** treść / SEO / proces wdrażania
+- **Opis:**
+  - (1) `/o-mnie` i `/en/about` do odwołania wyświetlają informację o przygotowywaniu strony zamiast pełnych biogramów. Docelowe treści i fotografie pozostają zachowane poza publicznym wydaniem.
+  - (2) Tryb nie ma daty wygaśnięcia. Przywrócenie pełnych stron wymaga wyraźnego polecenia właściciela.
+  - (3) **WN-1.** Zaakceptowano teksty i założenia stron tymczasowych PL i EN z `docs/WYKLUCZENIE_NAZWISKA.md` (pkt 5).
+  - (4) **WN-2.** Repozytorium pozostaje publiczne. Wykluczenie dotyczy witryny, nie repozytorium ani historii Git.
+  - (5) Proces wdrażania ma automatyczną blokadę publikacji pełnych stron O mnie w czasie obowiązywania trybu. Kontrola ręczna nie wystarcza.
+  - (6) Wszystkie prawnie wymagane dane administratora pozostają zachowane do czasu rozstrzygnięcia prawnego.
+  - (7) Decyzja nie jest zgodą na merge ani wdrożenie. Pozostałe zatwierdzone treści i wygląd bez zmian.
+- **Uzasadnienie:** Czasowe ograniczenie podawania nazwiska w treściach prezentacyjnych witryny, odwracalne i zabezpieczone przed przypadkową publikacją.
+- **Źródło:** rozmowa właściciela z 2026-12-12 (decyzje do PR #57 i #58)
+- **Status:** Zatwierdzona

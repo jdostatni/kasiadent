@@ -1,6 +1,6 @@
 # Tryb wydania „Wykluczenie nazwiska” (2026-12-12)
 
-**Status: przygotowany i sprawdzony lokalnie, niewdrożony.** Wygląd i teksty stron tymczasowych czekają na akceptację właściciela (pkt 8). Dokument nie podaje nazwiska, bo repozytorium jest publiczne.
+**Status: zatwierdzony (D-303), sprawdzony lokalnie, niewdrożony.** Publikację pełnych stron O mnie blokują skrypty wdrożeniowe (pkt 4.2). Blokada zacznie działać na `main` po scaleniu PR #58.
 
 ## 1. Zasady
 
@@ -9,6 +9,7 @@
 - Pełne teksty i fotografie pozostają w źródłach i w pełnym wydaniu. Niczego nie usunięto ani nie zmieniono.
 - Polityki prywatności PL i EN pozostają bez zmian. Podają tożsamość administratora i nie wolno jej usunąć bez rozwiązania zaakceptowanego przez prawnika.
 - Marka „dr KASIA DENT”, logo, domena i adres e-mail gabinetu nie są objęte trybem.
+- Tryb dotyczy witryny. Nie obejmuje repozytorium ani historii Git, które pozostają publiczne (D-303).
 
 ## 2. Wynik audytu
 
@@ -47,10 +48,12 @@ Pytanie o tożsamość administratora jest też na liście dla prawnika w PR #57
 
 ## 4. Jak działa tryb
 
-Narzędzie `kasiadent-podstrony-raport/narzedzia/wykluczenie-nazwiska.py` jest przechowywane lokalnie, poza Git, tak jak generatory witryny. Istniejące generatory i skrypty wydania nie zostały zmienione.
+### 4.1. Budowa wydania
+
+Narzędzie `wydanie/wykluczenie_nazwiska.py` działa między optymalizacją a wariantem `/pre/`. Generatory witryny nie zostały zmienione.
 
 ```
-generator → wydanie/optymalizuj.py → wykluczenie-nazwiska.py buduj → (dla /pre/) wydanie/przedprodukcja.py
+generator → wydanie/optymalizuj.py → wydanie/wykluczenie_nazwiska.py buduj → (dla /pre/) wydanie/przedprodukcja.py
 ```
 
 - `buduj <pełne wydanie> <nowy katalog>` sprawdza manifest pełnego wydania i tworzy osobne wydanie. Nie zmienia wejścia i nie nadpisuje istniejących katalogów.
@@ -65,7 +68,31 @@ generator → wydanie/optymalizuj.py → wykluczenie-nazwiska.py buduj → (dla 
 
 Względem pełnego wydania zmieniają się trzy pliki: `o-mnie.html`, `en/about.html` i `sitemap.xml`. Poza wydanie trafiają 24 fotografie oraz `o-mnie.css` i `galeria.js`. Pozostałe 112 plików jest bajtowo identycznych.
 
-## 5. Propozycja stron tymczasowych
+### 4.2. Automatyczna blokada
+
+Obowiązujący tryb zapisuje plik `wydanie/tryb-wydania.txt`. Skrypty czytają go same i nie mają opcji pominięcia kontroli.
+
+| Miejsce | Co blokuje |
+|---|---|
+| `wydanie/przedprodukcja.py` | zbudowanie wariantu `/pre/` z pełnego wydania |
+| `wydanie/pre/wdroz-pre.sh strona` | wysyłkę – kontrola przed połączeniem z serwerem |
+| `wydanie/pre/pre-serwer.sh` (na serwerze) | rozpakowanie, podmianę i **przywrócenie starszej, pełnej wersji** |
+| `narzedzia/wdroz-test.sh` (lokalnie, poza Git) | wdrożenie i wycofanie na `/test/` |
+| `wydanie/wykluczenie_nazwiska.py blokada <katalog>` | kontrola dowolnego wydania, także produkcyjnego; kod 2 = nie publikować |
+
+Blokada sprawdza to samo co `sprawdz --tryb wykluczenie`, z wyjątkiem odnośników, które kontroluje tylko wersja w Pythonie.
+
+- **Wątpliwość oznacza wykluczenie.** Brak pliku trybu, błąd zapisu lub nieznana wartość nie zdejmują blokady.
+- **Zdjęcie blokady** wymaga wiersza `pelny D-NNN` oraz wpisu D-NNN w `docs/DECISIONS.md` o tytule „Zakończenie trybu „Wykluczenie nazwiska””. Sama zmiana pliku nie wystarczy.
+- **Awaria hasła po podmianie:** jeśli poprzednia wersja `/pre/` zawiera pełne strony, skrypt nie przywraca jej, tylko wyłącza `/pre/`. Dotyczy to także pierwszego wdrożenia trybu, bo na `/pre/` jest teraz pełna wersja.
+
+**Czego blokada nie obejmuje:**
+
+- ręcznego wgrania plików przez FTP lub panel Hostido;
+- skryptów uruchomionych ze starszej gałęzi lub z `main` przed scaleniem PR #58;
+- produkcji w sposób automatyczny, bo skrypt wdrożenia produkcyjnego jeszcze nie istnieje. Musi wywoływać tę samą blokadę – to warunek publikacji w `docs/WARUNKI_PUBLIKACJI.md` (pkt 8).
+
+## 5. Strony tymczasowe (zatwierdzone, D-303)
 
 Układ i style strony 404 (`blad-404.css`), bez nowych stylów. Menu, przełącznik języka, stopka i dolny pasek „Umów wizytę” są takie same jak na pozostałych stronach.
 
@@ -98,7 +125,11 @@ Strony odpowiadają kodem 200 i nie mają `canonical`, `hreflang`, Open Graph an
 
 | Test | Wynik |
 |---|---|
-| Testy narzędzia, w tym wykrywanie nazwiska w HTML, pliku tekstowym, obrazie i nazwie pliku oraz bajtowe odtworzenie pełnego wydania | 8/8 |
+| Testy skryptów wydania, w tym trybu i blokady na prawdziwym wydaniu | zaliczone |
+| Próba wdrożenia `/pre/` na atrapie serwera | 36/36, w tym 11 testów blokady |
+| Próba wdrożenia i wycofania `/test/` na atrapie serwera | pełna wersja odrzucona, wersja w trybie przyjęta |
+| Próby obejścia: pominięcie kontroli lokalnej, brak trybu w poleceniu, `pelny` bez decyzji, wycofanie do pełnej wersji | zablokowane |
+| Bajtowe odtworzenie pełnego wydania; zdjęcie blokady po wpisie decyzji | działa |
 | HTTP na lokalnym Apache: 200, 301, 404 PL i EN | 54/54 |
 | Fotografia i arkusz O mnie pod dawnymi adresami | 404 |
 | Walidator HTML, obie strony | 0 błędów |
@@ -112,33 +143,34 @@ Nie powtarzano testów 36 pozostałych stron, bo ich pliki są identyczne. Na Ho
 
 ### 7.2. Przed wdrożeniem (po osobnej zgodzie)
 
-1. `sprawdz --tryb wykluczenie` na wydaniu i na wariancie `/pre/`.
+1. Scalenie PR #58 i praca na aktualnym `main` (tam działa blokada).
 2. Na `/pre/`: obie strony na telefonie i desktopie, `noindex`, dawne adresy fotografii → 404, brak hasła → 401.
 3. Dostosowanie skryptów kontroli SEO i spójności PL–EN, które oczekują pełnych stron O mnie.
 4. Przed publikacją: wyszukanie nazwiska w odpowiedziach serwera dla wszystkich adresów, z wyjątkiem polityk.
 
 ### 7.3. Każde kolejne wydanie w czasie obowiązywania trybu
 
-Najpierw powstaje pełne wydanie, potem wydanie w trybie wykluczenia. Skrypt wdrożeniowy nie rozpoznaje trybu, więc pominięcie tego kroku opublikowałoby pełne strony. Kontrola `sprawdz --tryb wykluczenie` jest dlatego obowiązkowa przed każdym wdrożeniem. Automatyczną blokadę w skrypcie wdrożeniowym można dodać w osobnym zadaniu.
+Najpierw powstaje pełne wydanie, potem wydanie w trybie wykluczenia. Pominięcie drugiego kroku zatrzymuje budowę i wdrożenie (pkt 4.2).
 
 ### 7.4. Powrót do pełnych stron
 
-1. Wyraźne polecenie właściciela.
-2. Użycie pełnego wydania. Jeżeli witryna zmieniła się w międzyczasie – zbudowanie nowego z tych samych źródeł.
-3. `sprawdz --tryb pelny`, następnie kontrola na `/pre/`.
-4. Wdrożenie po osobnej zgodzie. Poprzedni katalog na serwerze pozostaje kopią do wycofania.
-5. W Search Console: ponowne przesłanie mapy witryny i prośba o zindeksowanie `/o-mnie` i `/en/about`.
+1. Wyraźne polecenie właściciela i wpis w rejestrze decyzji: „Zakończenie trybu „Wykluczenie nazwiska””.
+2. Wiersz `pelny D-NNN` w `wydanie/tryb-wydania.txt` i dostosowanie testu `test_obowiazuje_wykluczenie` – osobny PR.
+3. Użycie pełnego wydania. Jeżeli witryna zmieniła się w międzyczasie – zbudowanie nowego z tych samych źródeł.
+4. `wykluczenie_nazwiska.py blokada` na pełnym wydaniu, następnie kontrola na `/pre/`.
+5. Wdrożenie po osobnej zgodzie. Poprzedni katalog na serwerze pozostaje kopią do wycofania.
+6. W Search Console: ponowne przesłanie mapy witryny i prośba o zindeksowanie `/o-mnie` i `/en/about`.
 
 Na serwerze nie trzeba zmieniać bazy, `.htaccess` ani DNS.
 
 ## 8. Decyzje właściciela
 
-| Nr | Decyzja | Rekomendacja |
-|---|---|---|
-| WN-1 | Wygląd i teksty stron tymczasowych PL i EN (pkt 5) | zaakceptować |
-| WN-2 | Widoczność repozytorium GitHub (publiczne) | zmienić na prywatne przed publikacją witryny |
-
-Zmiana repozytorium na prywatne ograniczy dostęp osób i narzędzi, które czytają je bez zalogowania, w tym przegląd ChatGPT. Dostęp trzeba będzie nadać osobno. Sama zmiana plików nie wystarczy, ponieważ historia Git pozostaje dostępna.
+| Nr | Decyzja (D-303, 2026-12-12) |
+|---|---|
+| WN-1 | Teksty i założenia stron tymczasowych PL i EN zaakceptowane (pkt 5). |
+| WN-2 | Repozytorium pozostaje publiczne. Tryb dotyczy witryny, nie repozytorium ani historii Git. |
+| – | Automatyczna blokada pełnych stron O mnie na czas trybu (pkt 4.2). |
+| – | Wszystkie prawnie wymagane dane administratora pozostają do rozstrzygnięcia prawnego (pkt 3). |
 
 Wdrożenie trybu na `/pre/` i publikacja wymagają osobnych zgód.
 
