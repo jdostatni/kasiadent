@@ -1,6 +1,6 @@
 # Polityka prywatności PL i EN – propozycja korekty (2026-12-12)
 
-**Status: propozycja do oceny właściciela.** Zatwierdzone teksty (`content/polityka-prywatnosci_pl.md`, `content/polityka-prywatnosci_en.md`, D-222) nie zostały zmienione. Dokument nie jest opinią prawną.
+**Status: wersja robocza do weryfikacji prawnej** (decyzje właściciela z 2026-12-12 – pkt 2). Nie jest to zgoda na publikację. Zatwierdzone teksty (`content/polityka-prywatnosci_pl.md`, `content/polityka-prywatnosci_en.md`, D-222) nie zostały zmienione. Dokument nie jest opinią prawną.
 
 ## 1. Najważniejsze wnioski
 
@@ -25,15 +25,22 @@ Znaczniki w nawiasach wskazują fragmenty, których nie wolno opublikować bez p
 | [T1] | brak cookies na docelowej domenie | kontrola techniczna przed publikacją |
 | [T2] | przekierowanie do Gmaila działa zgodnie z opisem | kontrola techniczna po konfiguracji poczty |
 
-## 2. Niezbędne decyzje właściciela
+## 2. Decyzje właściciela (2026-12-12)
 
-| Nr | Decyzja | Rekomendacja |
+| Nr | Decyzja | Status |
 |---|---|---|
-| PP-1 | Czy teksty Z1–Z9 w PL i EN mogą trafić do weryfikacji prawnej jako wersja robocza? | **Tak.** Nie oznacza to zgody na publikację ani na zmianę plików w `content/`. |
-| PP-2 | Kopie zapasowe a baza limitów: wyłączyć katalog z kopii, zaakceptować kopie czy dodatkowo rotować klucz HMAC? | **Zaakceptować kopie i opisać je w polityce (Z5).** Baza zawiera tylko identyfikatory, rodzaj zdarzenia i czas. Wyłączenie katalogu można zastosować, jeśli Hostido je umożliwia, ale publikacja nie musi od tego zależeć. Ostateczna ocena należy do prawnika. |
-| PP-3 | Czy rozszerzyć zatwierdzone, niewysłane zapytanie do Hostido o pytania z pkt 6? | **Tak.** Jedno zapytanie zamknie [H1]–[H3]. Do wysłania potrzebne są nazwa pakietu, login lub domena i podpis. |
+| PP-1 | Teksty Z1–Z9 w PL i EN mogą zostać przygotowane do weryfikacji prawnej jako wersje robocze. Nie jest to zgoda na publikację ani na zmianę plików w `content/`. | **Zaakceptowana** |
+| PP-2 | Preferowane są standardowe kopie zapasowe Hostido, bez wyłączania bazy limitów i bez dodatkowej rotacji klucza HMAC. | **Zaakceptowana warunkowo – warunek OTWARTY** |
+| PP-3 | Rozszerzenie zapytania do Hostido o pięć pytań. Wiadomość jest gotowa w `docs/HOSTIDO_ZAPYTANIE_KOPIE.md`, niewysłana. | **Zaakceptowana** |
 
-Po weryfikacji prawnej potrzebna będzie jeszcze jedna decyzja: zatwierdzenie ostatecznego brzmienia PL i EN, zastępującego treść z D-222.
+**Warunek PP-2 – wszystkie punkty są otwarte:**
+
+- [ ] rzeczywisty okres przechowywania kopii w pakiecie gabinetu (pytanie 3);
+- [ ] zakres danych w kopiach, w tym logi i skrzynki (pytania 3, 5 i 8);
+- [ ] miejsce i zabezpieczenia kopii (pytanie 3);
+- [ ] ocena prawna (pkt 5).
+
+Po weryfikacji prawnej potrzebna będzie osobna decyzja: zatwierdzenie ostatecznego brzmienia PL i EN, zastępującego treść z D-222.
 
 ## 3. Proponowane zmiany
 
@@ -334,22 +341,17 @@ Po weryfikacji prawnej potrzebna będzie jeszcze jedna decyzja: zatwierdzenie os
 6. **Prawo sprzeciwu:** czy wymaga wyraźniejszego wyróżnienia (art. 21 ust. 4 RODO)? Obecnie jest jednym z punktów listy w sekcji 8.
 7. **Klauzula przy formularzu (D-213 pkt 6):** czy wystarcza z odnośnikiem do polityki, bez nazwy administratora?
 8. **Wersja EN:** weryfikacja tłumaczenia razem z wersją PL (D-300 D2).
+9. **Tożsamość administratora:** właściciel chce czasowo ograniczyć podawanie nazwiska lekarki na stronie (`docs/WYKLUCZENIE_NAZWISKA.md`, osobny PR). Gdzie i w jakiej formie musi ono pozostać, w szczególności ze względu na art. 13 ust. 1 lit. a RODO? Do czasu odpowiedzi sekcja 1 polityki pozostaje bez zmian.
 
 ## 6. Pytania do Hostido
 
-Trzy pytania są już w zatwierdzonym zapytaniu (`docs/HOSTIDO_ZAPYTANIE_KOPIE.md`): wyłączenie katalogu z kopii, usunięcie go z kopii historycznych oraz okres i miejsce kopii. Proponowane uzupełnienie:
-
-4. Czy serwer, na którym działa nasze konto (strona i poczta), znajduje się w Polsce?
-5. Czy okresy przechowywania logów podane w bazie wiedzy (WWW 14 dni, WAF 4 tygodnie, SMTP 6 miesięcy) dotyczą naszego konta? Jakie dane zapisują logi poczty?
-6. Czy logi zapory ModSecurity mogą zawierać treść pól wysyłanych przez formularz? Jeśli tak, czy można to wyłączyć?
-7. Jeżeli adres w naszej domenie jest wyłącznie przekierowany na adres zewnętrzny, bez skrzynki, czy na serwerze zostaje kopia wiadomości? Jak działa przekierowanie, gdy skrzynka o tym adresie istnieje?
-8. Jak długo przechowywane są kopie zapasowe skrzynek e-mail?
+Kompletna wiadomość z ośmioma pytaniami jest w `docs/HOSTIDO_ZAPYTANIE_KOPIE.md` (niewysłana). Pytania 1–3 i 8 dotyczą kopii zapasowych [H2], 4 – lokalizacji [H1], 5–6 – logów [H3], 7 – kopii wiadomości po przekierowaniu (pkt 4.3).
 
 Pytanie 6 jest najważniejsze dla polityki. Gdyby zapora zapisywała pola formularza, dane kontaktowe i treść wiadomości mogłyby pozostawać w jej logach przez 4 tygodnie, a wtedy Z5 i Z9 trzeba uzupełnić.
 
 ## 7. Kolejność do publikacji
 
-1. Decyzje PP-1–PP-3.
+1. Decyzje PP-1–PP-3 – podjęte; warunek PP-2 otwarty.
 2. Właściciel: wysłanie zapytania do Hostido i utworzenie umowy powierzenia w Panelu Klienta. Zakres danych w umowie najlepiej uzgodnić z prawnikiem.
 3. Weryfikacja prawna tekstów PL i EN.
 4. Konfiguracja poczty i test doręczenia – po osobnej zgodzie (D-261 pkt 5). Potwierdzenie [T2].
@@ -366,13 +368,13 @@ Późniejsze zmiany – interaktywna mapa Google (D-177, D-220), GA4 (D-209) i I
 
 ## Załącznik A. Pełny tekst PL z poprawkami
 
-Metadane (`metaTitle`, `metaDescription`) bez zmian.
+Metadane (`metaTitle`, `metaDescription`) bez zmian. Dane administratora w sekcji 1 pozostają bez zmian; w tym publicznym dokumencie zastąpiono je odesłaniem, aby ich nie powielać.
 
 ### Polityka prywatności
 
 #### 1. Administrator danych osobowych
 
-Administratorem danych osobowych jest Katarzyna Dostatnia, prowadząca Indywidualną Praktykę Dentystyczną, NIP: 9581562430, REGON: 220829426.
+*[Tożsamość i identyfikatory administratora – bez zmian, jak w `content/polityka-prywatnosci_pl.md`, sekcja 1.]*
 
 Dane kontaktowe administratora:
 
@@ -511,7 +513,7 @@ Aktualna wersja polityki prywatności jest dostępna na stronie www.kasiadent.pl
 
 ## Załącznik B. Pełny tekst EN z poprawkami
 
-Metadane bez zmian. Zdanie o pierwszeństwie wersji polskiej pozostaje.
+Metadane bez zmian. Zdanie o pierwszeństwie wersji polskiej pozostaje. Dane administratora – jak w załączniku A.
 
 ### Privacy policy
 
@@ -519,7 +521,7 @@ In case of any discrepancy, the Polish version prevails.
 
 #### 1. Personal data controller
 
-The controller of personal data is Katarzyna Dostatnia, running an Individual Dental Practice (Indywidualna Praktyka Dentystyczna), Tax ID (NIP): 9581562430, REGON: 220829426.
+*[Identity and identifiers of the controller – unchanged, as in `content/polityka-prywatnosci_en.md`, section 1.]*
 
 Controller's contact details:
 
