@@ -35,17 +35,19 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] `mod_rewrite` i `AllowOverride` dla `.htaccess`; `.htaccess` i pliki `.ht*` niedostępne z WWW; `ErrorDocument 404`.
 - [ ] Wymuszony HTTPS (sprawdzany na `/pre/`); kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/AUDYT_P5.md`, pkt 2–3). Przygotowane w `.htaccess` przez `wydanie/optymalizuj.py`; na Hostido sprawdzić CSP, kompresję, cache i odpowiedzi 304.
 - [ ] Retencja i dostęp do logów hostingu (logi dostępu).
-- [ ] Odstępstwo LiteSpeed dla `/404.html` (D-299): przez kilkanaście sekund po obsłużeniu 404 adres może zwracać 200 zamiast 301 → `/404`. Przed publiczną publikacją sprawdzić na docelowej domenie:
-  - kody odpowiedzi `/404.html`, `/404` i nieistniejących adresów;
-  - indeksowanie: `noindex, follow`, brak `/404.html` w `sitemap.xml` i w raportach Search Console po uruchomieniu.
+- [ ] Odstępstwo LiteSpeed dla `/404.html` (D-299) i `/en/404.html` (rozszerzenie D-301, tylko ten adres): przez kilkanaście sekund po obsłużeniu 404 adres może zwracać 200 ze stroną błędu zamiast 301 → `/404` / `/en/404`. Przed publiczną publikacją sprawdzić na docelowej domenie:
+  - kody odpowiedzi `/404.html`, `/404`, `/en/404.html`, `/en/404` i nieistniejących adresów PL i EN;
+  - indeksowanie: `noindex, follow`, brak `/404.html` i `/en/404.html` w `sitemap.xml` i w raportach Search Console po uruchomieniu.
   Jeżeli odstępstwo obejmie inne adresy albo wpłynie na działanie strony, przedstawić rozwiązanie do akceptacji. D-228 bez zmian.
-- [ ] Dokument błędu wersji EN (D-300) – **błąd na LiteSpeed potwierdzony na `/pre/` (2026-12-08), wariant poprawki do akceptacji:**
-  - Obecna reguła `<If "%{REQUEST_URI} =~ m#^/en/#">ErrorDocument 404 /en/404.html</If>` działa na lokalnym Apache, ale LiteSpeed (Hostido) ją pomija: nieistniejące adresy pod `/pre/en/` dają 404 z **polską** stroną błędu.
-  - Próba w osobnym katalogu `/pre/kd-proba-404en/` z jednorazowym hasłem (`/pre/` i `/test/` bez zmian; po próbie katalog przeniesiony do `~/wydania`). Nie działają: `<If … =~ m#…#>`, `<If … =~ /…/>` ani `<If … -strmatch …>`. `RewriteOptions Inherit` w `en/.htaccess` psuje adresy przekierowań 301.
-  - **Wariant W3 (rekomendowany):** bez bloku `<If>`, osobny plik `en/.htaccess` wyłącznie z `ErrorDocument 404 /en/404.html`, bez dyrektyw `mod_rewrite`. Na LiteSpeed: 404 z treścią EN dla `/en/nie-ma`, `/en/nie-ma.html`, `/en/sub/nie-ma`, `/en/nie/ma/glebiej` i `/en/404`. Reguły 301 (`.html`, ukośnik, `/en`, `/en/index.html`) i adresy bez `.html` działają bez zmian. Bez hasła 401, `en/.htaccess` → 403, nagłówki (noindex, CSP, nosniff, cache) dziedziczone. Na lokalnym Apache wynik taki sam (54/54).
-  - Odstępstwo D-299 dla `/en/404.html` w wariancie W3: 200 ze stroną błędu EN zaobserwowano tuż po `/en/404`, ale nie po zwykłym nieistniejącym adresie EN. D-299 obejmuje dziś tylko `/404.html` – do decyzji właściciela.
-  - Implementacja: `wydanie/przedprodukcja.py` (odrzuca `<If>`, prefiks w `en/.htaccess`), `wydanie/pre/kontrola-pre.py`, testy. Generatory poza Git – propozycja zmiany do akceptacji. Kandydat `produkcja-opt-20261208-en-d` / `pre-20261208-en-d` (nie wdrożony).
-  - Po akceptacji: zmiana generatorów, przebudowa zgodna sumami z en-d, wdrożenie na `/pre/` i ponowna kontrola poziomu C (część 404 EN).
+- [x] Dokument błędu wersji EN (D-300, D-301) – wariant W3 wdrożony i sprawdzony na `/pre/` (LiteSpeed, 2026-12-08):
+  - LiteSpeed pomija `ErrorDocument` w bloku `<If>`, dlatego dokument błędu EN jest w osobnym `en/.htaccess` (wyłącznie `ErrorDocument 404 /en/404.html`), bez dyrektyw `mod_rewrite`. PR #55 scalony, generatory zmienione (kopie i sumy sprzed zmian: `narzedzia/kopie-przed-404en-20261208/`).
+  - Wynik na `/pre/`:
+    - 404 z bajtowo dokładną stroną błędu EN dla nieistniejących adresów `/en/…`, także zagnieżdżonych, z `.html` i `/en/404`;
+    - 404 PL dla pozostałych, także `/enx/…`;
+    - przekierowania 301 bez zmian, nagłówki dziedziczone;
+    - bez hasła 401; oba pliki `.htaccess` → 403;
+    - `kontrola-pre` 32/0, kontrola W3 56/0, bez hasła 1092 zapytania OK.
+- [ ] Dokument błędu EN na docelowej domenie: powtórzyć kontrolę 404 PL i EN po wdrożeniu produkcyjnym (razem z D-299/D-301).
 
 ## 5. Kopie zapasowe
 - [ ] Wysłanie zapytania (zatwierdzone 2026-12-07; brakuje danych konta) i odpowiedź Hostido na zapytanie (`docs/HOSTIDO_ZAPYTANIE_KOPIE.md`): wyłączenie katalogu bazy z JetBackup, kopie historyczne, okres i miejsce przechowywania.
@@ -71,6 +73,6 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] Akceptacja PR z decyzjami D-292–D-295 – scalony (#46); etap P5 zamknięty.
 - [x] Plan środowiska przedprodukcyjnego zatwierdzony (D-297).
 - [x] Środowisko `/pre/`: etapy Z1–Z5 wykonane (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`, D-299); kontrola crona po dobie wykonana 2026-12-08 – wszystkie kryteria OK. Z6 – osobna zgoda.
-- [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; kandydat PL: `produkcja-opt-20261207-e`; kandydat PL + EN: `produkcja-opt-20261208-en-c`, wariant /pre/ `pre-20261208-en-c` – wdrożony na `/pre/` 2026-12-08; po akceptacji wariantu W3 dokumentu błędu EN: `produkcja-opt-20261208-en-d` / `pre-20261208-en-d`, różnica tylko `.htaccess` i `en/.htaccess`).
+- [ ] Wydanie do publikacji zbudowane generatorem i przetworzone przez `wydanie/optymalizuj.py` (publikować tylko wynik optymalizacji; kandydat PL: `produkcja-opt-20261207-e`; kandydat PL + EN: `produkcja-opt-20261208-en-e`, wariant /pre/ `pre-20261208-en-e` – wdrożony na `/pre/` 2026-12-08; bajtowo równy en-d, a od en-c różni się tylko `.htaccess` i `en/.htaccess` – 120 plików PL identycznych).
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
 - [ ] Osobna zgoda na jednoczesną publiczną publikację PL + EN (D-296).
