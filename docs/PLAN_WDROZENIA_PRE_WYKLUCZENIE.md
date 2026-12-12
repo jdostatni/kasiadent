@@ -1,6 +1,6 @@
 # Wdrożenie wydania z „Wykluczeniem nazwiska” na `/pre/` – plan wykonawczy (2026-12-12)
 
-**Status: przygotowany, niewykonany.** Uruchomienie wymaga osobnej zgody właściciela. Ten dokument jej nie zastępuje. Nie obejmuje produkcji, `/test/`, poczty ani DNS.
+**Status: wykonany na `/pre/` 2026-12-12 za zgodą właściciela (wyniki: pkt 7).** Kolejne uruchomienie wymaga osobnej zgody; ten dokument jej nie zastępuje. Nie obejmuje produkcji, `/test/`, poczty ani DNS.
 
 ## 1. Co się zmienia
 
@@ -148,3 +148,26 @@ Po wyłączeniu `curl` powinien zwrócić `404`, a `diagnoza` pokazać `/pre/: b
 - `/test/` (za hasłem) nadal zawiera pełne strony O mnie. Zmiana wymaga osobnego zadania.
 - Pełne wersje pozostają w `~/wydania/` na serwerze, poza katalogiem WWW.
 - Próby były lokalne (atrapa serwera i Apache). Zachowanie LiteSpeed sprawdzą dopiero kontrole z pkt 4.
+
+## 7. Wykonanie (2026-12-12, `main` = `4f453b3`)
+
+Wdrożono `pre-wn-20261212-a` (godz. 18:09). Zastąpiona pełna wersja: `~/wydania/pre-poprzednie-20261212-180909`. Wyłączenie awaryjne i ponowienie nie były potrzebne.
+
+**Na Hostido (LiteSpeed):**
+
+| Kontrola | Wynik |
+|---|---|
+| Przed wdrożeniem: `/pre/` a `pre-20261208-en-e` | bajtowo zgodne (141 plików); ochrona, uprawnienia i konfiguracja zgodne z zapisami |
+| Po wdrożeniu: pliki na serwerze a manifest wariantu | bajtowo zgodne (115 plików) |
+| `kontrola-wykluczenia.py` | OK, 196 zapytań |
+| `kontrola-pre.py` | 33/33 |
+| `kontrola-bez-hasla.py` | 936 zapytań bez hasła: 690 × 401, 234 × 301 w obrębie `/pre/`, 12 × 403 – żadnej treści witryny |
+| Odnośniki i zasoby z 36 stron | 101 adresów, wszystkie 200; przełączniki PL/EN wzajemne |
+| PHP | znacznik 200, `kontakt-wyslij.php` GET 405, bez kodu źródłowego, bez hasła 401 |
+| `/test/` | odcisk treści i metadanych identyczny przed i po |
+| Aplikacja, konfiguracja, crontab, uprawnienia | identyczne; wysyłka nadal zablokowana |
+| Baza limitów | 0 wpisów przed i po; zmieniają się tylko znaczniki czasu pracy crona |
+
+Kontrola PHP dopisała jeden wiersz `metoda` do dziennika technicznego (bez danych osobowych). Odpowiedź `/pre/en/404.html` → 200 tuż po obsłużeniu 404 to znane odstępstwo D-299.
+
+**Nie sprawdzano na Hostido:** wysyłki formularza, próby `wycofaj` do pełnej wersji (blokada sprawdzona na atrapie), wyglądu w przeglądarce.
