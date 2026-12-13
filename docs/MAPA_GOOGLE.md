@@ -66,7 +66,7 @@ Różnica względem komentarza w szablonie: `referrerpolicy="strict-origin-when-
 - **Jedno źródło:** `wydanie/mapa.py` – punkt 54.595130,18.361061, adres ramki, adres trasy i wyjątek CSP.
 - **Generator produkcyjny** (`buduj-witryne-produkcja.py`, poza repozytorium; kopia sprzed zmiany: `narzedzia/kopie-przed-mapa-20261212/`) zastępuje szkic mapy ramką i ustawia przycisk trasy na Kontakcie PL i EN. Źródła zatwierdzonych stron i blokady bez zmian; `/test/` nadal ma szkic i dawny odnośnik.
 - **`wydanie/optymalizuj.py`** dopisuje `frame-src https://www.google.com` tylko dla `kontakt.html` i `contact.html`; `wydanie/kontrola_wydania.py` sprawdza ramkę, trasę i CSP.
-- **Adres ramki** pochodzi z funkcji „Udostępnij → Umieszczanie mapy” Map Google dla tego punktu. Karta na mapie pokazuje współrzędne w zapisie stopniowym (54°35'42.5"N 18°21'39.8"E), a nie adres jak w prototypie.
+- **Adres ramki** pochodzi z funkcji „Udostępnij → Umieszczanie mapy” Map Google dla tego punktu. Przy zapytaniu o same współrzędne mapa nie ma wizytówki (pkt 7).
 - **Zgodność źródeł:** zatwierdzony odnośnik `maps.app.goo.gl/B5bpqWvXZUWoikfg8` (treści, stopka, JSON-LD `hasMap`) prowadzi do tego samego punktu i nie został zmieniony. JSON-LD nie zawiera współrzędnych (D-283).
 
 ### 6.1. Testy wydania (2026-12-12, lokalnie: Apache, Edge)
@@ -78,3 +78,19 @@ Różnica względem komentarza w szablonie: `referrerpolicy="strict-origin-when-
 - Gest dotykowy (emulacja): przesunięcie palcem po mapie przewija stronę. Jeden wcześniejszy pomiar inną metodą dał 0 px – do sprawdzenia na prawdziwym telefonie.
 - Względem wydania na `/pre/` zmieniają się tylko `kontakt.html`, `en/contact.html` i `.htaccess`; kontrola wydania w trybie „wykluczenie” zaliczona.
 - Nie sprawdzono: prawdziwego telefonu, Safari, Firefoksa, LiteSpeed.
+
+## 7. Natywna wizytówka Google (2026-12-13) – do decyzji właściciela
+
+**Przyczyna zniknięcia:** prototyp pytał mapę o adres, który Google rozpoznaje jako miejsce i dla niego pobiera wizytówkę (`GetPlace`). Po zmianie na same współrzędne (D-304 pkt 3) powstaje zwykła pinezka bez miejsca, więc wizytówki nie ma. Sprawdzone zapisy współrzędnych (dziesiętny, stopniowy, `loc:`, z etykietą, klasyczny `output=embed`, oficjalny kod „Umieszczanie mapy”) jej nie dają. Zapytanie łączące współrzędne z adresem przenosi pinezkę na adres albo daje błędny punkt.
+
+| Wariant | Wizytówka (szeroki ekran) | Pinezka względem 54.595130, 18.361061 | „Trasa” z wizytówki |
+|---|---|---|---|
+| 0 – współrzędne (w wydaniu) | brak | dokładnie | – |
+| 1 – kod plus `H9W6+3C3 Reda` | tytuł „H9W6+3C3”, oba przyciski | ok. 1,2 m | 54.5951375, 18.3610469 |
+| 2 – adres (jak w prototypie) | adres, oba przyciski | ok. 27 m | 54.5953537, 18.3608894 |
+| 3 – Profil Firmy Google z pinezką w punkcie | nazwa i adres gabinetu (niesprawdzone, profilu nie znaleziono) | wg ustawienia w profilu | do sprawdzenia po utworzeniu |
+
+- Na szerokości 390 px Google w wariantach 1 i 2 pokazuje tylko „Otwórz w Mapach”, bez adresu i ikony trasy; w próbach pełna wizytówka pojawiała się od 500 px. Przycisk trasy strony nad mapą działa niezależnie.
+- Układ mapy (szerokość, 360/500 px, odstęp 0) bez zmian we wszystkich wariantach; CSP bez zmian.
+- Wizytówka i jej przyciski należą do Google: wygląd i próg szerokości mogą się zmienić bez udziału witryny. Imitacji własnej nie przygotowano.
+- Prototypy lokalne (poza repozytorium): `kasiadent-witryna/mapa-wizytowka-20261213/`, porty 8113 (0), 8114 (1), 8115 (2). Wydanie i `wydanie/mapa.py` bez zmian do decyzji.
