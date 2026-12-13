@@ -1,6 +1,6 @@
 # Tryb wydania „Wykluczenie nazwiska” (2026-12-12)
 
-**Status: zatwierdzony (D-303), scalony do `main` (PR #58), wdrożony na `/pre/` 2026-12-12; `/test/` i produkcja bez zmian.** Wyniki wdrożenia: `docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md`, pkt 7. Publikację pełnych stron O mnie blokują skrypty wdrożeniowe (pkt 4.2).
+**Status: zatwierdzony (D-303), scalony do `main` (PR #58), wdrożony na `/pre/` 2026-12-12; od 2026-12-13 jest tam `pre-mapa-20261213-a`, nadal w tym trybie; `/test/` i produkcja bez zmian.** Wyniki wdrożenia: `docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md`, pkt 7. Publikację pełnych stron O mnie blokują skrypty wdrożeniowe (pkt 4.2).
 
 ## 1. Zasady
 
@@ -159,7 +159,7 @@ Strony odpowiadają kodem 200 i nie mają `canonical`, `hreflang`, Open Graph an
 
 Nie powtarzano testów 36 pozostałych stron, bo ich pliki są identyczne. Na Hostido niczego nie sprawdzano.
 
-### 7.2. Przed wdrożeniem (po osobnej zgodzie)
+### 7.2. Przed wdrożeniem (dla `/pre/` wykonane 2026-12-12)
 
 Dokładne polecenia, kontrole i odzyskiwanie po awarii dla `/pre/`: `docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md`.
 
@@ -196,7 +196,7 @@ Zbudowane od generatora: pełne wydanie jest bajtowo identyczne z `en-e`, a wyda
 | – | Automatyczna blokada pełnych stron O mnie na czas trybu (pkt 4.2). |
 | – | Wszystkie prawnie wymagane dane administratora pozostają do rozstrzygnięcia prawnego (pkt 3). |
 
-Wdrożenie trybu na `/pre/` i publikacja wymagają osobnych zgód.
+Tryb wdrożono na `/pre/` 2026-12-12 za osobną zgodą (`docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md`, pkt 7). Kolejne wdrożenia, `/test/` i publikacja wymagają osobnych zgód.
 
 ## 9. Poza zakresem witryny
 

@@ -1,4 +1,4 @@
-# Warunki uruchomienia produkcyjnego (stan: 2026-12-12)
+# Warunki uruchomienia produkcyjnego (stan: 2026-12-13)
 
 Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed publikacją. Nie zmienia zasad zgód z `CLAUDE.md`. Wdrożenie, poczta i DNS wymagają osobnej zgody właściciela. Publikacja nastąpi jednocześnie w wersji PL i EN (D-296).
 
@@ -7,7 +7,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Umowy powierzenia przetwarzania z hostingiem (Hostido) i dostawcą poczty/SMTP (pytanie 9 do Hostido).
 - [ ] Gmail jako skrzynka odbiorcza: ocena transferu poza EOG i ryzyka danych zdrowotnych w wiadomościach (formularz zabrania ich podawania – D-213).
 - [ ] Polityka prywatności zgodna z faktycznym przetwarzaniem (formularz, logi, limity, hosting, poczta). Strona ma `noindex`.
-- [ ] Mapa Google na Kontakcie (D-304, D-305, wariant A – zintegrowana z generatorem, niewdrożona): ocena prawna zgody i ról (pytania: `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` pkt 9) oraz uzupełnienie polityk PL i EN **przed publikacją**. Jeżeli zgoda jest wymagana – mechanizm zgody (D-216, D-217) albo wariant B.
+- [ ] Mapa Google na Kontakcie (D-304, D-305, wariant A – od 2026-12-13 na chronionym `/pre/`, nieopublikowana): ocena prawna zgody i ról (pytania: `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` pkt 9) oraz uzupełnienie polityk PL i EN **przed publikacją**. Jeżeli zgoda jest wymagana – mechanizm zgody (D-216, D-217) albo wariant B. Przed publikacją także test mapy na prawdziwym telefonie (dotąd tylko emulacja).
 - [ ] Licencje i zgody do fotografii (D-255), w tym fotografia w obrazie Open Graph (D-289).
 - [ ] Polityka prywatności EN (D-300 D2): weryfikacja prawna tłumaczenia przed publikacją, razem z wersją PL. Wersja EN zawiera dopisek o pierwszeństwie wersji polskiej.
 - [ ] Polityki PL i EN – wersje robocze Z1–Z9 do weryfikacji prawnej (D-302, PR #57); potem osobne zatwierdzenie ostatecznych tekstów.
