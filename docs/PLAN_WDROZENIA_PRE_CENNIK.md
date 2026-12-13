@@ -1,6 +1,6 @@
 # Podmiana cennika (D-306) na `/pre/` – plan (2026-12-13)
 
-**Status: przygotowany, niewykonany.** Wymaga osobnej zgody właściciela; ten dokument jej nie zastępuje. Nie obejmuje produkcji, `/test/`, poczty, DNS, aplikacji PHP, crona ani polityk prywatności.
+**Status: wykonany 2026-12-13, 20:10:40** (zgoda właściciela w zadaniu zamknięcia cennika). Wyniki: punkt „Wynik wdrożenia”. Nie obejmował produkcji, `/test/`, poczty, DNS, aplikacji PHP, crona ani polityk prywatności.
 
 ## Zakres
 
@@ -126,3 +126,28 @@ Po wycofaniu: `401` bez hasła i sumy zgodne z `$obecny/manifest.sha256` (polece
 ```
 
 Wycofanie zmian lokalnych (źródło i zatwierdzone prototypy) to osobna czynność: odwrócenie zmiany w `content/` i `aktualizuj-cennik.py --przywroc <manifest>`.
+
+## Wynik wdrożenia (2026-12-13)
+
+| Dane | Wartość |
+|---|---|
+| Wydanie | `cennik-main-a0f008b` (`kasiadent-witryna/cennik-main-a0f008b/pre`), źródło `a0f008b`; `main` w chwili wdrożenia `5d49fd5` (różni się od źródła tylko plikami w `docs/`) |
+| Manifest | `91414beea679047f1f21b678eb977f3717680e63e14de18422230b01a1109fab`, 115 plików |
+| Godzina | 20:10:40; bez hasła `401` |
+| Kopia poprzedniego wydania | `~/wydania/pre-poprzednie-20261213-201038` (stan `pre-mapa-20261213-a`; sumy zgodne z jego manifestem) |
+| Wycofanie | nie było potrzebne |
+
+| Kontrola | Wynik |
+|---|---|
+| Przed wdrożeniem: sumy, pliki, `401`, HTTPS, CSP, `/test/`, cron, miejsce | sumy zgodne z `pre-mapa-20261213-a`; zgodnie z oczekiwaniem |
+| Sumy po wdrożeniu (pełna lista w obu kierunkach) | `ZGODNE`, `kod=0`; względem poprzedniego wydania 2 pliki (`cennik.html`, `en/pricing.html`) |
+| `kontrola-wykluczenia` | 196 zapytań, OK |
+| `kontrola-pre` | 32/0 |
+| `kontrola-bez-hasla` | 936 zapytań, brak treści bez hasła (301 → HTTPS, 401, 403) |
+| Strony, CSP, odnośniki | 36 stron 200; jedna polityka CSP na stronę (Kontakt PL i EN `frame-src https://www.google.com`, pozostałe 36, w tym 404, `'none'`); 101 adresów 200; ramka tylko na Kontakcie; `noindex, nofollow`; sitemap 32, jak w wydaniu |
+| Cennik z serwera | PL i EN 42/42 jak w `content/`; 24 zmienione, 17 bez zmian, 1 nowa; bez dopisku o doliczaniu znieczulenia |
+| Cennik w przeglądarce (Edge; 390, 768, 1440, 1920) | 70/70: bez błędów konsoli i sieci, bez przewijania poziomego, kwoty w jednym wierszu, kolumny wyrównane, kotwice, menu mobilne, przełącznik języka; axe bez naruszeń (390 i 1440); nagłówki, tabele i style jak w zatwierdzonym prototypie |
+| Mapa, pozostałe strony, nawigacja | 160/160 |
+| Po kontrolach: `/test/`, cron, aplikacja PHP, konfiguracja, dziennik | bez zmian (zmienia się tylko znacznik czasu bazy limitów – cron) |
+
+Nie sprawdzono: prawdziwego telefonu (tylko emulacja), Safari, Firefoksa, ręcznego przeglądu przez właściciela. `kontakt-wyslij.php` z hasłem nie wywoływano.
