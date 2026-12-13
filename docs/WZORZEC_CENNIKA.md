@@ -4,7 +4,7 @@ Dokument uzupełnia decyzje D-183–D-188 w `docs/DECISIONS.md` (przy rozbieżno
 
 ## 1. Treść i struktura (D-183, D-184)
 - Jedno źródło: `content/cennik_pl.md` – metadane (front matter), H1 „Cennik”, wiersz nawigacji kategorii `[Nazwa](#kotwica) · …`, kategorie `## Nazwa` z tabelą `| Usługa | Cena |` (cena wyrównana do prawej), na końcu zatwierdzone zdania o leczeniu prywatnym i płatnościach (z Kontaktu) oraz uwaga o orientacyjnym charakterze cen z odnośnikiem „Umów konsultację” i telefonem.
-- Stan: 7 kategorii zgodnych z nazwami usług, 41 pozycji. Zapis cen: kwota „2 400 zł”, przedział „250–350 zł”, „Wycena indywidualna” (z opcjonalnym nawiasem), cena z warunkiem „100 zł / …”. Bez cen „od”, bez daty obowiązywania (chyba że wymaga jej weryfikacja prawna).
+- Stan: 7 kategorii zgodnych z nazwami usług, 42 pozycje (D-306). Zapis cen: kwota „2 400 zł”, przedział „250–350 zł”, „Wycena indywidualna” (z opcjonalnym nawiasem), cena z warunkiem „100 zł / …”. Bez cen „od”, bez daty obowiązywania (chyba że wymaga jej weryfikacja prawna).
 - Nazwa kategorii musi odpowiadać nazwie usługi w konfiguracji generatora (odnośnik do podstrony usługi); kotwice – małe litery ASCII.
 
 ## 2. Wygląd – projekt C2 (D-185)
@@ -24,7 +24,15 @@ Nagłówek z aktywną zakładką Cennik → granatowy baner H1 bez fotografii (j
 2. `python -I buduj-cennik.py --zmiany --bez-zapisu` – zestawienie zmian (cena stara → nowa, pozycje nowe i usunięte) i kontrola formatu.
 3. Pull request w GitHub i akceptacja właściciela (D-091).
 4. Kontrolowana aktualizacja zablokowanej strony (D-154): nowa wersja w katalogu roboczym, nowa suma blokady, kopia archiwalna poprzedniej wersji, kopiowanie do katalogu docelowego z manifestem i możliwością wycofania.
-5. Zmiana cen PL – odpowiednia zmiana w wersji EN (po jej przygotowaniu); kwoty PL i EN zgodne.
+5. Zmiana cen PL – ta sama zmiana w `content/cennik_en.md`; kwoty PL i EN zgodne.
+
+Od 2026-12-13 (D-306) kroki 2 i 4 dla obu języków wykonuje `aktualizuj-cennik.py` (lokalnie, obok `buduj-cennik.py`):
+
+- `python -I aktualizuj-cennik.py` – próba: buduje PL i EN w nowym katalogu, pokazuje zmiany, sprawdza zgodność kwot; zatwierdzonych stron nie rusza;
+- `python -I aktualizuj-cennik.py --wykonaj --opis "D-xxx"` – po akceptacji: kopie archiwalne, nowa suma blokady, podmiana stron, manifest;
+- `python -I aktualizuj-cennik.py --przywroc <manifest>` – wycofanie.
+
+Narzędzie zatrzymuje się, gdy PL i EN różnią się kwotami albo gdy zmiana wychodzi poza wiersze cennika (np. nowa kategoria lub zmieniony tekst końcowy) – wtedy potrzebny jest osobny przegląd.
 
 ## 5. Integracja i ochrona (D-187)
 Cennik w `kasiadent-prototypy/podstrony/cennik.html` (+ `assets/css/cennik.css`); 31 aktywnych odnośników (strona główna 4, „Usługi” 3, siedem usług 21, Kontakt 3); blokada `cennik.html` w `uslugi.json`; wycofanie całości – `przenies-c3.py --przywroc`.

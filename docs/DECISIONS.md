@@ -2563,3 +2563,17 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Dla samych współrzędnych Google nie tworzy wizytówki.
 - **Źródło:** rozmowa właściciela z 2026-12-13
 - **Status:** Zatwierdzona
+
+### D-306 – Cennik PL i EN od 01.12.2026: zatwierdzone ceny, znieczulenie i naprawa aktualizacji
+- **Data:** 2026-12-13
+- **Obszar:** treść / cennik / narzędzia
+- **Opis:**
+  - (1) Zatwierdzone ceny: wypełnienie kompozytowe 380–430 zł; korona porcelanowa na metalu 2 200 zł; korona pełnoceramiczna 2 600 zł i korona cyrkonowa 2 600 zł (dwie osobne pozycje); inlay/onlay porcelanowy 2 600 zł (podwyżka o 62,5% świadomie zaakceptowana); bonding – za punkt 900–1 000 zł (w EN „per point”).
+  - (2) Pozostałe jednoznaczne aktualizacje cen zaakceptowane.
+  - (3) Nowa pozycja w obu wersjach: znieczulenie miejscowe 50 zł (stomatologia zachowawcza). Cennik ma 42 pozycje.
+  - (4) Nie dodaje się korony tymczasowej, protezy hybrydowej, implantologii ani innych niezatwierdzonych usług.
+  - (5) Generator cennika naprawiony; zatwierdzone strony cennika aktualizuje się narzędziem `aktualizuj-cennik.py` (próba → wykonanie po akceptacji → wycofanie), bez ręcznej edycji HTML.
+  - (6) Wdrożenie na `/pre/`, merge i publikacja wymagają osobnych zgód.
+- **Uzasadnienie:** Nowy cennik gabinetu obowiązujący od 01.12.2026.
+- **Źródło:** rozmowa właściciela z 2026-12-13
+- **Status:** Zatwierdzona
