@@ -2551,3 +2551,15 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Mapa jak w referencji, z jednym, jednoznacznym punktem docelowym.
 - **Źródło:** rozmowa właściciela z 2026-12-12
 - **Status:** Zatwierdzona
+
+### D-305 – Mapa Google: kod plus w osadzonej ramce (natywna wizytówka)
+- **Data:** 2026-12-13
+- **Obszar:** mapa / Kontakt
+- **Opis:**
+  - (1) Osadzona mapa na Kontakcie PL i EN wskazuje kod plus `H9W6+3C3 Reda`, aby Google pokazywał natywną wizytówkę z przyciskami.
+  - (2) Świadomie zaakceptowane odstępstwo od D-304 pkt 3, **wyłącznie dla pinezki osadzonej mapy**: stoi ok. 1,2 m od punktu 54.595130, 18.361061.
+  - (3) „Wyznacz trasę” / „Get directions” nadal prowadzi do dokładnych współrzędnych 54.595130, 18.361061. Adres tekstowy gabinetu, wygląd, skala i wymiary mapy bez zmian.
+  - (4) W przyszłości kod plus może zostać zastąpiony zweryfikowanym Profilem Firmy Google; wymaga to osobnej decyzji.
+- **Uzasadnienie:** Dla samych współrzędnych Google nie tworzy wizytówki.
+- **Źródło:** rozmowa właściciela z 2026-12-13
+- **Status:** Zatwierdzona

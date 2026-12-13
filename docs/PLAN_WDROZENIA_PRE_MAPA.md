@@ -4,17 +4,17 @@
 
 ## Zakres
 
-`pre-mapa-20261212-b` (z `wykluczenie-20261212-mapa-b`): 115 plików, sitemap 32. Względem obecnego `/pre/` zmieniają się tylko `kontakt.html`, `en/contact.html` i `.htaccess` (CSP dla Kontaktu). Suma SHA-256 `manifest.sha256`: `7f911d65db344272b0361439fefdee9ec0e95e91f231b79ceeb256f98846d070`.
+`pre-mapa-20261213-a` (z `wykluczenie-20261213-mapa`): 115 plików, sitemap 32. Względem obecnego `/pre/` zmieniają się tylko `kontakt.html`, `en/contact.html` i `.htaccess` (CSP dla Kontaktu). Suma SHA-256 `manifest.sha256`: `cdabace0b72ce061557b9d25fe9cd9a57ad2ded0c1ca1538dbb4ac1af2792dfc`.
 
 ## Kolejność
 
-Jak w `docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md` (pkt 3–5), z `$war = …/pre-mapa-20261212-b`:
+Jak w `docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md` (pkt 3–5), z `$war = …/pre-mapa-20261213-a`:
 
 1. `main` = `origin/main`, suma manifestu, `wykluczenie_nazwiska.py blokada "$war/pre"`, klucz SSH w agencie.
 2. `rozpoznanie`, `diagnoza`, `lista`; odcisk `/test/`; `/pre/` bez hasła 401.
 3. `bash wydanie/pre/wdroz-pre.sh strona $war`.
 4. `kontrola-wykluczenia.py`, `kontrola-pre.py`, `kontrola-bez-hasla.py`, `diagnoza`.
-5. Dodatkowo (z hasłem): na `/pre/kontakt` i `/pre/en/contact` widać mapę, przycisk trasy otwiera trasę do punktu, nagłówek CSP zawiera `frame-src https://www.google.com`; na innej stronie `frame-src 'none'`. **LiteSpeed:** potwierdzić, że wyjątek w `FilesMatch` działa dla adresów bez `.html` – lokalnie sprawdzono na Apache.
+5. Dodatkowo (z hasłem): na `/pre/kontakt` i `/pre/en/contact` widać mapę z wizytówką (kod plus, D-305), przycisk trasy strony otwiera trasę do dokładnego punktu; na prawdziwym telefonie sprawdzić wizytówkę i przewijanie palcem, nagłówek CSP zawiera `frame-src https://www.google.com`; na innej stronie `frame-src 'none'`. **LiteSpeed:** potwierdzić, że wyjątek w `FilesMatch` działa dla adresów bez `.html` – lokalnie sprawdzono na Apache.
 
 ## Awaria i wycofanie
 

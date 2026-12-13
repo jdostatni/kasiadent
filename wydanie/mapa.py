@@ -1,4 +1,4 @@
-"""Mapa Google na Kontakcie PL i EN – wariant A (D-304, D-177): jedno źródło współrzędnych, ramki, trasy i wyjątku CSP.
+"""Mapa Google na Kontakcie PL i EN – wariant A (D-304, D-305, D-177): jedno źródło współrzędnych, ramki, trasy i wyjątku CSP.
 
 Używają: generator produkcyjny (wstaw), optymalizuj.py (htaccess) i kontrola_wydania.py. Ramka ładuje się bez kliknięcia
 (loading="lazy"); publiczne uruchomienie wymaga rozstrzygnięcia prawnego (docs/MAPA_GOOGLE.md).
@@ -6,12 +6,13 @@ Używają: generator produkcyjny (wstaw), optymalizuj.py (htaccess) i kontrola_w
 import html
 import re
 
-PUNKT = "54.595130,18.361061"   # D-304: pinezka i cel trasy
+PUNKT = "54.595130,18.361061"   # D-304: dokładny punkt gabinetu i cel przycisku „Wyznacz trasę”
 TRASA = "https://www.google.com/maps/dir/?api=1&destination=54.595130%2C18.361061"
-# Kod „Udostępnij → Umieszczanie mapy” z Map Google dla punktu 54.595130, 18.361061 (odczyt 2026-12-12); zmienny jest tylko język.
-# Fragment !2z… to zakodowany zapis stopniowy punktu (54°35'42.5"N 18°21'39.8"E), który Google pokazuje na karcie.
-RAMKA = ("https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2311.5030556795186!2d18.361061!3d54.59513!2m3!1f0!2f0!3f0"
-         "!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNTTCsDM1JzQyLjUiTiAxOMKwMjEnMzkuOCJF!5e0!3m2!1s{j}!2s{j}!4v1797100244994!5m2!1s{j}!2s{j}")
+# D-305: ramka pyta o kod plus, bo tylko miejsce (nie same współrzędne) ma natywną wizytówkę Google z przyciskami.
+# Pinezka stoi w środku komórki kodu (54.5951375, 18.3610469), ok. 1,2 m od PUNKT – odstępstwo dotyczy wyłącznie ramki.
+# Docelowo można tu wstawić zweryfikowany Profil Firmy Google z pinezką w PUNKT.
+MIEJSCE = "H9W6%2B3C3+Reda"
+RAMKA = "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s" + MIEJSCE + "!6i16!3m1!1s{j}!5m1!1s{j}"
 STRONY = {   # tytuł PL i nagłówki: WZORZEC_KONTAKTU pkt 4 i generator EN
     "kontakt.html": ("pl", "Mapa dojazdu", "Mapa dojazdu do gabinetu dr KASIA DENT"),
     "en/contact.html": ("en", "Location map", "Map showing the dr KASIA DENT dental practice"),
