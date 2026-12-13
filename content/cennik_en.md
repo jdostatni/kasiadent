@@ -13,62 +13,63 @@ metaDescription: "Indicative prices of dental services at dr KASIA DENT in Reda:
 |---|---:|
 | Emergency dental visit for pain | PLN 250–350 |
 | Introductory visit, dental check-up and oral hygiene instructions | PLN 100 / free for regular patients |
-| Composite filling | PLN 365–420 |
+| Composite filling | PLN 380–430 |
 | Extensive composite tooth restoration | PLN 450–500 |
 | Aesthetic filling of a front tooth | PLN 460–580 |
+| Local anaesthesia | PLN 50 |
 
 ## Microscope-assisted root canal treatment
 
 | Service | Price |
 |---|---:|
-| Root canal treatment – single-canal tooth | PLN 800–900 |
-| Root canal treatment – two-canal tooth | PLN 1,100 |
-| Root canal treatment – tooth with 3–4 canals | PLN 1,800–2,100 |
+| Root canal treatment – single-canal tooth | PLN 1,000 |
+| Root canal treatment – two-canal tooth | PLN 1,400 |
+| Root canal treatment – tooth with 3–4 canals | PLN 2,200–2,400 |
 | Repeat root canal treatment | Individually quoted (up to 50% more than initial treatment) |
 
 ## Prosthetic dentistry
 
 | Service | Price |
 |---|---:|
-| Porcelain-fused-to-metal crown | PLN 2,000 |
-| All-ceramic crown | PLN 2,400 |
-| Zirconia crown | PLN 2,400 |
-| Porcelain veneer | PLN 2,600 |
-| Porcelain inlay/onlay | PLN 1,600 |
-| Composite inlay/onlay | PLN 1,000 |
-| Cast post and core | PLN 450 |
+| Porcelain-fused-to-metal crown | PLN 2,200 |
+| All-ceramic crown | PLN 2,600 |
+| Zirconia crown | PLN 2,600 |
+| Porcelain veneer | PLN 3,000 |
+| Porcelain inlay/onlay | PLN 2,600 |
+| Composite inlay/onlay | PLN 1,300 |
+| Cast post and core | PLN 500 |
 | Quartz-fibre post and core | PLN 450 |
-| Partial denture | PLN 2,700 |
-| Complete denture | PLN 3,200 |
-| Cast-metal framework denture | PLN 3,200 |
+| Partial denture | PLN 3,000 |
+| Complete denture | PLN 3,500 |
+| Cast-metal framework denture | PLN 3,900 |
 | Denture relining | PLN 600 |
-| Denture repair (per repair point) | PLN 250–350 |
+| Denture repair (per repair point) | PLN 300–400 |
 | Combined prosthetic restoration | Individually quoted |
-| Treatment plan and cost estimate | PLN 250–300 |
+| Treatment plan and cost estimate | PLN 250–350 |
 
 ## Cosmetic dentistry
 
 | Service | Price |
 |---|---:|
-| Composite bonding (per tooth/point) | PLN 890 |
-| Take-home tray whitening (overnight) | PLN 1,500 |
-| Lamp-assisted whitening and take-home trays | PLN 1,800 |
-| Polishing and refreshing bonding performed at our practice | PLN 260 |
+| Composite bonding (per point) | PLN 900–1,000 |
+| Take-home tray whitening (overnight) | PLN 1,700 |
+| Lamp-assisted whitening and take-home trays | PLN 1,900 |
+| Polishing and refreshing bonding performed at our practice | PLN 300 |
 
 ## Preventive dentistry
 
 | Service | Price |
 |---|---:|
-| Scaling and air polishing – regular patients (visits no more than 9 months apart) | PLN 340 |
-| Scaling and air polishing – new patients | PLN 360–380 |
-| Fluoride treatment or application of chlorhexidine dental varnish | PLN 150 |
+| Scaling and air polishing – regular patients (visits no more than 9 months apart) | PLN 400 |
+| Scaling and air polishing – new patients | PLN 420–440 |
+| Fluoride treatment or application of chlorhexidine dental varnish | PLN 180 |
 
 ## Children's dentistry
 
 | Service | Price |
 |---|---:|
 | Introductory visit, check-up and oral hygiene instructions | PLN 150 |
-| Filling of a baby tooth | PLN 250 |
+| Filling of a baby tooth | PLN 270 |
 | Fluoride treatment | PLN 220 |
 | Fissure sealing of a permanent tooth (per tooth) | PLN 150 |
 | Extraction of a baby tooth with topical anaesthesia | PLN 220 |
