@@ -358,7 +358,7 @@ Pytanie 6 jest najważniejsze dla polityki. Gdyby zapora zapisywała pola formul
 5. Kontrola cookies na docelowej domenie. Potwierdzenie [T1].
 6. Ostateczne brzmienie bez znaczników, decyzja właściciela, dopiero potem zmiana `content/` i nowe wydanie.
 
-Późniejsze zmiany – interaktywna mapa Google (D-177, D-220), GA4 (D-209) i IQdental (D-211) – wymagają kolejnej aktualizacji polityki.
+Późniejsze zmiany – GA4 (D-209) i IQdental (D-211) – wymagają kolejnej aktualizacji polityki. Mapa Google (D-304): propozycja w pkt 9.
 
 ## 8. Źródła zewnętrzne (odczyt 2026-12-12)
 
@@ -657,3 +657,33 @@ The website may contain links to external services. Once you go to such a servic
 This privacy policy may be updated in connection with changes in the law, in the website's functionality or in the way personal data are processed.
 
 The current version of the privacy policy is available at www.kasiadent.pl.
+
+## 9. Mapa Google na stronie Kontakt (D-304) – propozycja uzupełnienia (Z10)
+
+**Do weryfikacji prawnej. Nie zmienia `content/`.** Stan faktyczny (pomiar, `docs/MAPA_GOOGLE.md`): po wejściu na Kontakt przeglądarka łączy się z serwerami Google bez działania użytkownika; w świeżym profilu nie zapisano cookies ani danych w pamięci przeglądarki, czego nie można uogólnić.
+
+### 9.1. Do rozstrzygnięcia przez prawnika przed publikacją
+
+1. Czy automatyczne załadowanie mapy wymaga uprzedniej zgody (art. 399 Prawa komunikacji elektronicznej – zapis i odczyt informacji na urządzeniu; cookies Google u zalogowanych użytkowników)?
+2. Podstawa przekazania adresu IP i danych przeglądarki do Google (art. 6 ust. 1 lit. a albo f RODO).
+3. Rola Google: odrębny administrator czy współadministrowanie osadzonym elementem (wyrok TSUE C-40/17, Fashion ID); czy potrzebne są uzgodnienia z art. 26 RODO.
+4. Przekazywanie poza EOG (Data Privacy Framework, standardowe klauzule).
+5. Czy wystarcza informacja w polityce, czy potrzebna także przy mapie.
+
+**Jeżeli zgoda jest wymagana**, wariant A nie może być opublikowany bez mechanizmu zgody uruchomionego przed mapą (D-217 pkt 4, D-216). Możliwości: baner zgody przy zachowaniu A po wyrażeniu zgody albo wariant B.
+
+### 9.2. Proponowany tekst (jeżeli prawnik dopuści mapę bez zgody)
+
+Sekcja 6, nowy punkt listy odbiorców:
+
+> - Google Ireland Limited – w zakresie mapy Google osadzonej na stronie „Kontakt”; [P1]
+
+> - Google Ireland Limited – with regard to the Google map embedded on the “Contact” page; [P1]
+
+Sekcja 9, nowy akapit:
+
+> Na stronie „Kontakt” znajduje się mapa Google, która ładuje się automatycznie. Twoja przeglądarka łączy się wtedy z serwerami Google i przekazuje m.in. adres IP, informacje o przeglądarce i urządzeniu oraz adres naszej witryny. Google może zapisywać lub odczytywać pliki cookies i podobne dane, zwłaszcza jeżeli korzystasz z konta Google, i może przetwarzać dane poza Europejskim Obszarem Gospodarczym. Zasady opisuje Polityka prywatności Google: https://policies.google.com/privacy
+
+> The “Contact” page contains a Google map that loads automatically. Your browser then connects to Google servers and sends, among other things, your IP address, information about your browser and device, and the address of our website. Google may store or read cookies and similar data, especially if you use a Google account, and may process data outside the European Economic Area. Details are set out in the Google Privacy Policy: https://policies.google.com/privacy
+
+Zdania sekcji 9 o braku cookies reklamowych i analitycznych (Z8) wymagają wtedy zastrzeżenia, że dotyczą własnych plików witryny. Podstawę prawną dopisać w sekcji 3 po odpowiedzi na pytanie 2.

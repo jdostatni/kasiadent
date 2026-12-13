@@ -2539,3 +2539,27 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Czasowe ograniczenie podawania nazwiska w treściach prezentacyjnych witryny, odwracalne i zabezpieczone przed przypadkową publikacją.
 - **Źródło:** rozmowa właściciela z 2026-12-12 (decyzje do PR #57 i #58)
 - **Status:** Zatwierdzona
+
+### D-304 – Mapa Google na Kontakcie: wariant A i współrzędne gabinetu
+- **Data:** 2026-12-12
+- **Obszar:** mapa / Kontakt / wygląd
+- **Opis:**
+  - (1) Zatwierdzono wygląd wariantu A: interaktywna mapa Google widoczna automatycznie po wejściu na Kontakt PL i EN, bez przycisku „Pokaż mapę”; pełna szerokość okna, bezpośrednio nad stopką bez odstępów, 500 / 420 / 360 px (D-177), skala i wygląd jak w prototypie, identyczny układ PL i EN.
+  - (2) Wariant B (mapa po kliknięciu) nie jest przeznaczony do wdrożenia; jego dokumentacja zostaje jako rozwiązanie alternatywne.
+  - (3) Obowiązujące współrzędne gabinetu: **54.595130, 18.361061**. Pinezka i odnośniki nawigacyjne wskazują ten punkt. „Wyznacz trasę” / „Get directions”: `https://www.google.com/maps/dir/?api=1&destination=54.595130%2C18.361061`. Adres tekstowy gabinetu bez zmian.
+  - (4) Akceptacja dotyczy wyglądu i funkcjonalności. Nie rozstrzyga kwestii prawnych (D-177 pkt 2–3, D-217, D-220); polityki prywatności i mechanizm cookies bez zmian. Decyzja nie jest zgodą na merge ani wdrożenie.
+- **Uzasadnienie:** Mapa jak w referencji, z jednym, jednoznacznym punktem docelowym.
+- **Źródło:** rozmowa właściciela z 2026-12-12
+- **Status:** Zatwierdzona
+
+### D-305 – Mapa Google: kod plus w osadzonej ramce (natywna wizytówka)
+- **Data:** 2026-12-13
+- **Obszar:** mapa / Kontakt
+- **Opis:**
+  - (1) Osadzona mapa na Kontakcie PL i EN wskazuje kod plus `H9W6+3C3 Reda`, aby Google pokazywał natywną wizytówkę z przyciskami.
+  - (2) Świadomie zaakceptowane odstępstwo od D-304 pkt 3, **wyłącznie dla pinezki osadzonej mapy**: stoi ok. 1,2 m od punktu 54.595130, 18.361061.
+  - (3) „Wyznacz trasę” / „Get directions” nadal prowadzi do dokładnych współrzędnych 54.595130, 18.361061. Adres tekstowy gabinetu, wygląd, skala i wymiary mapy bez zmian.
+  - (4) W przyszłości kod plus może zostać zastąpiony zweryfikowanym Profilem Firmy Google; wymaga to osobnej decyzji.
+- **Uzasadnienie:** Dla samych współrzędnych Google nie tworzy wizytówki.
+- **Źródło:** rozmowa właściciela z 2026-12-13
+- **Status:** Zatwierdzona

@@ -16,6 +16,9 @@ Użycie:  <narzedzia>/venv-pillow/Scripts/python.exe wydanie/optymalizuj.py <wej
 """
 import argparse, hashlib, io, json, os, re, shutil, subprocess, sys, types
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mapa   # noqa: E402  (D-304: wyjątek CSP dla stron Kontakt)
+
 sys.dont_write_bytecode = True
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NARZ = os.environ.get("KD_NARZEDZIA") or os.path.join(os.path.dirname(REPO), "kasiadent-narzedzia")
@@ -355,6 +358,10 @@ def optymalizuj(wejscie, wynik):
             raport.setdefault("hero_strony", []).append(rel)
         if rel == ".htaccess":
             t = reguly_404(t).rstrip("\r\n") + "\n" + HTACCESS_NAGLOWKI
+            z_mapa = [r for r in mapa.STRONY if os.path.isfile(os.path.join(pub, r))
+                      and 'class="mapa-iframe"' in czytaj(os.path.join(pub, r)).decode("utf-8")]
+            if z_mapa:
+                t = mapa.htaccess(t)
         if rel.endswith((".html", ".css", ".js")):
             uzyte |= {ord(c) for c in t if ord(c) > 31}
         zapisz(p, t.encode("utf-8"))

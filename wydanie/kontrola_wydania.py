@@ -9,6 +9,7 @@ import re
 import sys
 from pathlib import Path
 
+import mapa
 import wykluczenie_nazwiska as wn
 
 HOST = "https://www.kasiadent.pl"
@@ -108,10 +109,32 @@ def kontrola(katalog, tryb):
             znalezione = [x for x in (c, c + ".html", posixpath.join(c, "index.html")) if x in dane]
             if not znalezione or znalezione[0].startswith("en/") == r.startswith("en/"):
                 bledy.append(f"{r}: przełącznik języka prowadzi do {u}")
-    mapa = re.findall(r"<loc>([^<]+)</loc>", (k / "sitemap.xml").read_text(encoding="utf-8"))
-    if sorted(mapa) != sorted(po_adresie):
-        bledy.append(f"sitemap różni się od canonical: {sorted(set(mapa) ^ set(po_adresie))}")
-    return bledy, dict(pliki=len(pliki), strony=len(strony), sitemap=len(mapa), indeksowane=len(po_adresie))
+    bledy += mapa_google(k, strony)
+    loc = re.findall(r"<loc>([^<]+)</loc>", (k / "sitemap.xml").read_text(encoding="utf-8"))
+    if sorted(loc) != sorted(po_adresie):
+        bledy.append(f"sitemap różni się od canonical: {sorted(set(loc) ^ set(po_adresie))}")
+    return bledy, dict(pliki=len(pliki), strony=len(strony), sitemap=len(loc), indeksowane=len(po_adresie))
+
+
+def mapa_google(k, strony):
+    """D-304: ramka z punktem gabinetu i trasa wyłącznie na Kontakcie PL i EN; CSP z frame-src tylko dla tych stron."""
+    bledy = []
+    for r in strony:
+        t = (k / r).read_text(encoding="utf-8")
+        ramki = re.findall(r'<iframe\b[^>]*\bsrc="([^"]*)"', t)
+        if r not in mapa.STRONY:
+            if ramki:
+                bledy.append(f"{r}: nieoczekiwana ramka")
+            continue
+        jezyk = mapa.STRONY[r][0]
+        if [x.replace("&amp;", "&") for x in ramki] != [mapa.adres_ramki(jezyk)] or 'loading="lazy"' not in t:
+            bledy.append(f"{r}: brak lub błędna ramka mapy")
+        if re.findall(r'class="[^"]*\bkdj-trasa\b[^"]*" href="([^"]*)"', t) != [mapa.TRASA.replace("&", "&amp;")]:
+            bledy.append(f"{r}: błędny przycisk trasy")
+    h = (k / ".htaccess").read_text(encoding="utf-8")
+    if h.count("frame-src https://www.google.com") != 1 or h.count("frame-src 'none'") != 1 or r'<FilesMatch "^(kontakt|contact)\.html$">' not in h:
+        bledy.append(".htaccess: CSP mapy")
+    return bledy
 
 
 def main():
