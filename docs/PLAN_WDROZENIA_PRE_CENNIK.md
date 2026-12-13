@@ -15,7 +15,7 @@ Wariant `kasiadent-witryna/cennik-main-a0f008b/pre` (zbudowany z `main` `a0f008b
 ## Polecenia (PowerShell, katalog `C:\Kuguar\Strona\kasiadent`)
 
 ```powershell
-$bash='C:\Program Files\Git\bin\bash.exe'; $py='C:\Kuguar\Strona\kasiadent-narzedzia\venv-pillow\Scripts\python.exe'; $war='C:/Kuguar/Strona/kasiadent-witryna/cennik-main-a0f008b/pre'; $pelne='C:/Kuguar/Strona/kasiadent-witryna/cennik-main-a0f008b/opt'; $obecny='C:/Kuguar/Strona/kasiadent-witryna/pre-mapa-20261213-a'; $zdalny='domains/host126812.xce.pl/public_html/pre'; $env:KD_PHP_CLI='/opt/alt/php83/usr/bin/php'; $env:PYTHONIOENCODING='utf-8'
+$bash='C:\Program Files\Git\bin\bash.exe'; $py='C:\Kuguar\Strona\kasiadent-narzedzia\venv-pillow\Scripts\python.exe'; $war='C:/Kuguar/Strona/kasiadent-witryna/cennik-main-a0f008b/pre'; $pelne='C:/Kuguar/Strona/kasiadent-witryna/cennik-main-a0f008b/opt'; $obecny='C:/Kuguar/Strona/kasiadent-witryna/pre-mapa-20261213-a'; $ssh='/c/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes -o ConnectTimeout=30 hostido'; $sumy='cd domains/host126812.xce.pl/public_html/pre && { cat; find . -type f -exec sha256sum {} +; find . -type l; } | tr -d [*] | tr -s [:blank:] | sed s,[.]/,, | LC_ALL=C sort | uniq -u | { ! grep . ; } && echo ZGODNE'; $env:KD_PHP_CLI='/opt/alt/php83/usr/bin/php'; $env:PYTHONIOENCODING='utf-8'
 ```
 
 ### 1. Kontrola lokalna
@@ -43,14 +43,16 @@ $bash='C:\Program Files\Git\bin\bash.exe'; $py='C:\Kuguar\Strona\kasiadent-narze
 ```
 
 ```powershell
-& $bash -c "tr -d '\r' < '$obecny/manifest.sha256' | ssh hostido 'cd $zdalny && sha256sum -c --quiet - && find . -type f | wc -l'"
+& $bash -c "test -s '$obecny/manifest.sha256' && tr -d '\r' < '$obecny/manifest.sha256' | $ssh '$sumy'"; "kod=$LASTEXITCODE"
 ```
 
 ```powershell
 curl.exe -s -o NUL -w "%{http_code}" https://host126812.xce.pl/pre/
 ```
 
-Warunki: sumy bez błędów i 115 plików, bez hasła `401`. Zapisać wynik `diagnoza` (odcisk `/test/`, cron, konfiguracja). Niezgodność = przerwać i zgłosić.
+Kontrola sum używa tego samego klienta SSH co `wdroz-pre.sh` (Windows OpenSSH z agentem; `ssh` z Git Bash agenta nie widzi). Porównuje pełną listę plików z manifestem: wypisuje każdy wiersz obecny tylko po jednej stronie (zmieniony, brakujący, nadmiarowy, dowiązanie) i kończy się kodem 1; błąd połączenia daje kod 255, a brak lub pusty manifest – kod 1 bez `ZGODNE`. W poleceniu nie ma ukośników wstecznych po stronie serwera: w drodze z PowerShella do Git Bash `\\` zamienia się w `\`.
+
+Warunki: `ZGODNE` i `kod=0`, bez hasła `401`. Zapisać wynik `diagnoza` (odcisk `/test/`, cron, konfiguracja). Niezgodność = przerwać i zgłosić.
 
 ### 3. Wdrożenie
 
@@ -63,7 +65,7 @@ Skrypt sprawdza manifest i blokadę, rozpakowuje obok, podmienia katalog i kontr
 ### 4. Kontrola po wdrożeniu
 
 ```powershell
-& $bash -c "tr -d '\r' < '$war/manifest.sha256' | ssh hostido 'cd $zdalny && sha256sum -c --quiet - && find . -type f | wc -l'"
+& $bash -c "test -s '$war/manifest.sha256' && tr -d '\r' < '$war/manifest.sha256' | $ssh '$sumy'"; "kod=$LASTEXITCODE"
 ```
 
 ```powershell
@@ -92,7 +94,7 @@ curl.exe -s -D - -o NUL -u kasiadent https://host126812.xce.pl/pre/cennik
 
 | Kontrola | Warunek zaliczenia |
 |---|---|
-| sumy `/pre/` | manifest wariantu bez błędów, 115 plików |
+| sumy `/pre/` | `ZGODNE`, `kod=0` (115 plików jak w manifeście, bez nadmiarowych) |
 | `kontrola-wykluczenia` | `WYNIK: OK` (strony tymczasowe, sitemap, wycofane adresy i fotografie, nazwisko) |
 | `kontrola-pre` | 0 błędów (autoryzacja, HTTPS, pliki, nagłówki, przekierowania, 404) |
 | `kontrola-bez-hasla` | żadnej treści bez hasła |
