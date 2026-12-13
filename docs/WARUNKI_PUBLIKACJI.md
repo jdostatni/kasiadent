@@ -8,7 +8,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Gmail jako skrzynka odbiorcza: ocena transferu poza EOG i ryzyka danych zdrowotnych w wiadomościach (formularz zabrania ich podawania – D-213).
 - [ ] Polityka prywatności zgodna z faktycznym przetwarzaniem (formularz, logi, limity, hosting, poczta). Strona ma `noindex`.
 - [ ] Mapa Google na Kontakcie (D-304, D-305, wariant A – od 2026-12-13 na chronionym `/pre/`, nieopublikowana): ocena prawna zgody i ról (pytania: `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` pkt 9) oraz uzupełnienie polityk PL i EN **przed publikacją**. Jeżeli zgoda jest wymagana – mechanizm zgody (D-216, D-217) albo wariant B. Przed publikacją także test mapy na prawdziwym telefonie (dotąd tylko emulacja).
-- [ ] Cennik (D-306): weryfikacja prawna przed publikacją (D-188, `docs/WZORZEC_CENNIKA.md` pkt 6).
+- [ ] Cennik (D-306): weryfikacja prawna przed publikacją (D-188, `docs/WZORZEC_CENNIKA.md` pkt 6). Cennik od 2026-12-13 na chronionym `/pre/`, nieopublikowany.
 - [ ] **Otwarte – do potwierdzenia przez właściciela przed publiczną publikacją:** czy opłata za znieczulenie miejscowe (50 zł) jest doliczana do cen usunięcia zęba mlecznego w znieczuleniu powierzchniowym (220 zł) i nasiękowym (260 zł). Nie przyjmujemy żadnego z wariantów; nowe objaśnienia na stronie wymagają akceptacji (`docs/CENNIK_2026-12.md`).
 - [ ] Licencje i zgody do fotografii (D-255), w tym fotografia w obrazie Open Graph (D-289).
 - [ ] Polityka prywatności EN (D-300 D2): weryfikacja prawna tłumaczenia przed publikacją, razem z wersją PL. Wersja EN zawiera dopisek o pierwszeństwie wersji polskiej.
@@ -64,7 +64,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] Lokalny etap optymalizacji wydajności zakończony (D-295).
 - [ ] Kompletna wersja angielska (D-296) – warunek publikacji. Przygotowana lokalnie (D-300): 19 adresów EN, teksty robocze do akceptacji w `docs/EN_PAKIET_AKCEPTACJI.md`. Przełącznik widoczny i prowadzi do odpowiednika strony (D-300 D3).
 - [ ] Akceptacja zbiorczego pakietu tekstów EN (D-300 D1) i weryfikacja medyczna treści EN (jak dla PL).
-- [ ] Końcowe testy witryny PL + EN (na `/pre/`).
+- [ ] Końcowe testy witryny PL + EN (na `/pre/`), w tym na prawdziwym telefonie (cennik i mapa: dotąd tylko emulacja), w Safari i Firefoksie.
 
 ## 7. Ryzyka otwarte
 - [ ] Globalny limit 100 wysyłek / 24 h (D-263) może zostać wyczerpany przez rozproszonych nadawców; zabezpieczenie wymaga decyzji (rezerwa, alert, dodatkowa weryfikacja).
@@ -78,7 +78,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] Plan środowiska przedprodukcyjnego zatwierdzony (D-297).
 - [x] Środowisko `/pre/`: etapy Z1–Z5 wykonane (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`, D-299); kontrola crona po dobie wykonana 2026-12-08 – wszystkie kryteria OK. Z6 – osobna zgoda.
 - [ ] Wydanie do publikacji zbudowane generatorem, przetworzone przez `wydanie/optymalizuj.py`, a w trybie „Wykluczenie nazwiska” dodatkowo przez `wydanie/wykluczenie_nazwiska.py buduj` (pełny wynik optymalizacji nie jest wtedy publikowany; kandydat PL: `produkcja-opt-20261207-e`; pełny kandydat PL + EN: `produkcja-opt-20261208-en-e`, wariant /pre/ `pre-20261208-en-e` – wdrożony na `/pre/` 2026-12-08; bajtowo równy en-d, a od en-c różni się tylko `.htaccess` i `en/.htaccess` – 120 plików PL identycznych).
-- [ ] Tryb „Wykluczenie nazwiska” (D-303, `docs/WYKLUCZENIE_NAZWISKA.md`) – do odwołania publikuje się tylko wydanie z `wykluczenie_nazwiska.py buduj`, a nie bezpośredni wynik optymalizacji. Na `/pre/` od 2026-12-13: `pre-mapa-20261213-a` (tryb „wykluczenie”, z mapą); wydanie z cennikiem D-306 jest przygotowane lokalnie i niewdrożone (`docs/PLAN_WDROZENIA_PRE_CENNIK.md`). Na produkcji nic nie wdrożono. Kontrola: `wydanie/kontrola_wydania.py`.
+- [ ] Tryb „Wykluczenie nazwiska” (D-303, `docs/WYKLUCZENIE_NAZWISKA.md`) – do odwołania publikuje się tylko wydanie z `wykluczenie_nazwiska.py buduj`, a nie bezpośredni wynik optymalizacji. Na `/pre/` od 2026-12-13, 20:10: `cennik-main-a0f008b` (tryb „wykluczenie”, z mapą i cennikiem D-306; `docs/PLAN_WDROZENIA_PRE_CENNIK.md`). Na produkcji nic nie wdrożono. Kontrola: `wydanie/kontrola_wydania.py`.
 - [ ] Wdrożenie produkcyjne: projekt z blokadą w `wydanie/prod/` działa tylko na atrapie. Przed użyciem: ścieżka domeny, połączenie, osobny PR i zgoda. Ręczne wgrywanie plików omija blokadę.
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
 - [ ] Osobna zgoda na jednoczesną publiczną publikację PL + EN (D-296).
