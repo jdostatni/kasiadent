@@ -16,6 +16,7 @@ metaDescription: "Orientacyjne ceny usług stomatologicznych w gabinecie dr KASI
 | Wypełnienie kompozytowe | 380–430 zł |
 | Rozległa odbudowa kompozytowa zęba | 450–500 zł |
 | Estetyczne wypełnienie zęba przedniego | 460–580 zł |
+| Znieczulenie miejscowe | 50 zł |
 
 ## Endodoncja mikroskopowa
 

@@ -16,6 +16,7 @@ metaDescription: "Indicative prices of dental services at dr KASIA DENT in Reda:
 | Composite filling | PLN 380–430 |
 | Extensive composite tooth restoration | PLN 450–500 |
 | Aesthetic filling of a front tooth | PLN 460–580 |
+| Local anaesthesia | PLN 50 |
 
 ## Microscope-assisted root canal treatment
 
