@@ -1,8 +1,8 @@
 # Mapa Google na Kontakcie PL i EN – analiza i prototyp (2026-12-12)
 
-**Status: wariant A (D-304) z kodem plus i natywną wizytówką (D-305) scalony do `main` (PR #62, #63); niewdrożony.** Publiczne uruchomienie wymaga rozstrzygnięcia prawnego (D-177 pkt 2, D-217, D-220) i osobnej zgody właściciela. Punkty 2–5 opisują analizę i prototyp sprzed decyzji; stan po decyzjach – pkt 6–9.
+**Status: wariant A (D-304) z kodem plus i natywną wizytówką (D-305) scalony do `main` (PR #62, #63); wdrożony na chronione `/pre/` 2026-12-13 (`pre-mapa-20261213-a`, pkt 10). `/test/` i produkcja bez mapy; publicznej publikacji nie było.** Publiczne uruchomienie wymaga rozstrzygnięcia prawnego (D-177 pkt 2, D-217, D-220) i osobnej zgody właściciela. Punkty 2–5 opisują analizę i prototyp sprzed decyzji; stan po decyzjach – pkt 6–9.
 
-## 1. Dlaczego na `/pre/` nie ma mapy
+## 1. Dlaczego na `/pre/` nie było mapy (stan sprzed 2026-12-13)
 
 Mapa nie zginęła – interaktywna nigdy nie powstała.
 
@@ -112,10 +112,18 @@ Liczba plików 115, sitemap 32, tryb „wykluczenie” – bez zmian.
 - CSP: `frame-src` otwarte tylko dla Kontaktu. Routing: 32 adresy z sitemap 200, `.html` → 301, 404 PL i EN, przełącznik języka Kontakt PL↔EN.
 - Wydajność (procesor 4×, sieć lokalna): LCP 408–500 ms z mapą i 352–480 ms z zablokowaną, CLS ≤ 0,004, ok. 464 kB i 16 żądań do Google przy wejściu.
 - Emulacja telefonu z gęstością ekranu ustawioną tylko na poziomie strony rysuje ramkę w pomniejszeniu (artefakt narzędzia); testy telefoniczne wykonano z gęstością ustawioną dla całej przeglądarki.
-- Nie sprawdzono: prawdziwego telefonu, Safari, Firefoksa, LiteSpeed; stron Google po ekranie zgody na cookies (sprawdzony adres docelowy).
+- Nie sprawdzono: prawdziwego telefonu, Safari, Firefoksa, LiteSpeed (LiteSpeed sprawdzony później – pkt 10); stron Google po ekranie zgody na cookies (sprawdzony adres docelowy).
 
 ## 9. Kontrola po scaleniu (2026-12-13, `main` 84e8410)
 
 - Wydanie odbudowane z `main` (`wykluczenie-20261213-main`, `pre-mapa-20261213-main`) jest bajtowo identyczne z `wykluczenie-20261213-mapa` i `pre-mapa-20261213-a`; różni się tylko ścieżka wejściowa w `raport.json`. Generator poza repozytorium czyta `wydanie/mapa.py` z tego katalogu roboczego.
 - 115 plików zgodnych z manifestem, sitemap 32, brak fotografii O mnie (24 wycofane); testy jednostkowe 59, 1 pominięty; kontrola wydania i blokada zaliczone.
 - Na komputerze (PL i EN) wizytówka się pojawia. Świeży profil, po wejściu na Kontakt: 0 cookies, puste localStorage, sessionStorage i IndexedDB (witryna i ramka); połączenia z `www.google.com`, `maps.googleapis.com`, `maps.gstatic.com`, `places.googleapis.com` (szeroki ekran), `fonts.googleapis.com`, `fonts.gstatic.com`. Nie jest to dowód dla osób zalogowanych w Google.
+
+## 10. Wdrożenie na `/pre/` (2026-12-13, `main` `ed05b81`)
+
+Za zgodą właściciela wdrożono `pre-mapa-20261213-a` (godz. 18:03, `manifest.sha256`: `cdabace0b72ce061557b9d25fe9cd9a57ad2ded0c1ca1538dbb4ac1af2792dfc`). Szczegóły i wyniki: `docs/PLAN_WDROZENIA_PRE_MAPA.md`. To środowisko chronione hasłem, nie publiczna publikacja.
+
+- LiteSpeed: wyjątek CSP działa dla adresów bez `.html` – Kontakt PL i EN ma `frame-src https://www.google.com`, pozostałe 36 stron `frame-src 'none'`; na każdej stronie jedna polityka.
+- Mapa i wizytówka z kodem plus ładują się; przycisk trasy strony prowadzi do 54.595130, 18.361061.
+- Nadal nie sprawdzono: prawdziwego telefonu, Safari, Firefoksa, stron Google po ekranie zgody.

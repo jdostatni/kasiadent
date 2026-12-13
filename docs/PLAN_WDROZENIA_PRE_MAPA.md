@@ -1,6 +1,6 @@
 # Wdrożenie mapy (wariant A) na `/pre/` – plan (2026-12-12)
 
-**Status: przygotowany, niewykonany.** Kod scalony (PR #62, #63; `main` 84e8410), wydanie odbudowane z `main` bajtowo zgodne. Wymaga osobnej zgody właściciela. Nie obejmuje produkcji, `/test/`, poczty, DNS, aplikacji PHP ani crona.
+**Status: wykonany na `/pre/` 2026-12-13 za zgodą właściciela (wyniki poniżej).** Kolejne uruchomienie wymaga osobnej zgody; ten dokument jej nie zastępuje. Nie obejmuje produkcji, `/test/`, poczty, DNS, aplikacji PHP ani crona.
 
 ## Zakres
 
@@ -26,3 +26,23 @@ Jak w `docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md` (pkt 3–5), z `$war = …/pre-ma
 ## Uwaga o prywatności
 
 `/pre/` jest za hasłem, więc z Google połączą się tylko osoby testujące. Publikacja publiczna czeka na ocenę prawną (`docs/WARUNKI_PUBLIKACJI.md`).
+
+## Wykonanie (2026-12-13, `main` = `ed05b81`)
+
+Wdrożono `pre-mapa-20261213-a` (godz. 18:03). Poprzednie wydanie (tryb „wykluczenie”): `~/wydania/pre-poprzednie-20261213-180342`, poza katalogiem WWW. Wycofanie i wyłączenie awaryjne nie były potrzebne.
+
+| Kontrola na Hostido (LiteSpeed) | Wynik |
+|---|---|
+| Przed wdrożeniem: `/pre/` a `pre-wn-20261212-a` | bajtowo zgodne (115 plików) |
+| Po wdrożeniu: `/pre/` a manifest wydania | bajtowo zgodne (115 plików); zmienione tylko `kontakt.html`, `en/contact.html`, `.htaccess` |
+| `kontrola-wykluczenia.py` | OK |
+| `kontrola-pre.py` | 32/32 |
+| `kontrola-bez-hasla.py` | 936 zapytań bez hasła, żadnej treści witryny |
+| CSP | jedna polityka na stronę; Kontakt PL i EN `frame-src https://www.google.com`, 36 pozostałych `'none'` |
+| Przeglądarka (Edge; komputer i emulacja telefonu, PL i EN) | 160 sprawdzeń bez błędu: mapa, wizytówka, trasa, konsola, przewijanie poziome, 38 stron, nawigacja |
+| `/test/`, aplikacja PHP, konfiguracja, cron | identyczne przed i po; wysyłka nadal zablokowana |
+| Baza limitów | 0 wpisów przed i po; zmienione tylko znaczniki czasu pracy crona |
+
+`kontakt-wyslij.php` z hasłem nie wywoływano (dopisałby wiersz do dziennika). Obie strony 404 → 200 tuż po obsłużeniu 404 to znane odstępstwo D-299.
+
+**Niewykonane:** test na prawdziwym telefonie, Safari, Firefox.
