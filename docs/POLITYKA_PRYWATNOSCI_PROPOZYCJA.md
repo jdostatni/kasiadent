@@ -658,7 +658,7 @@ This privacy policy may be updated in connection with changes in the law, in the
 
 The current version of the privacy policy is available at www.kasiadent.pl.
 
-## 9. Mapa Google na stronie Kontakt (D-304) – propozycja uzupełnienia (Z10)
+## 9. Mapa Google na stronie Kontakt (D-304, D-305) – propozycja uzupełnienia (Z10)
 
 **Do weryfikacji prawnej. Nie zmienia `content/`.** Stan faktyczny (pomiar, `docs/MAPA_GOOGLE.md`): po wejściu na Kontakt przeglądarka łączy się z serwerami Google bez działania użytkownika; w świeżym profilu nie zapisano cookies ani danych w pamięci przeglądarki, czego nie można uogólnić.
 
