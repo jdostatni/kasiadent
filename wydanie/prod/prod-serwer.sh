@@ -1,17 +1,25 @@
 #!/usr/bin/env bash
-# PROJEKT części serwerowej wdrożenia produkcyjnego (wdroz-prod.sh dołącza przed nią ../pre/tryb.sh). Niezatwierdzony.
-# Katalog domeny kasiadent.pl nie istnieje jeszcze na koncie – ścieżkę potwierdzić po dodaniu domeny.
-# Nic nie jest usuwane: zastępowane wersje trafiają do ~/wydania. .well-known (certyfikat) przechodzi do nowej wersji.
+# Część serwerowa wdrożenia produkcyjnego (wdroz-prod.sh dołącza przed nią ../pre/tryb.sh).
+# Katalog domeny kasiadent.pl nie istnieje jeszcze na koncie – ścieżkę potwierdza „rozpoznanie” po dodaniu domeny.
+# Aplikacja formularza leży w katalogu domeny obok public_html (open_basedir), bez KD_KORZEN.
+# Nic nie jest usuwane: zastępowane wersje i kopie trafiają do ~/wydania (0700). .well-known (certyfikat) przechodzi do nowej wersji.
+# Wyjście bez danych osobowych, haseł i kluczy. Bez <(…) – na Hostido (CageFS) nie ma /dev/fd.
 set -euo pipefail
+umask 077
 export LC_ALL=C
 H=$(cd "$HOME" && pwd -P)
 D="$H/domains/kasiadent.pl"
 LIVE="$D/public_html"
 W="$H/wydania"
 CZAS=$(date +%Y%m%d-%H%M%S)-$$
+ELEMENTY="src bin vendor composer.json composer.lock"
+ZNAK="$D/.kasiadent-aplikacja"   # katalogów o nazwach z ELEMENTY, których nie założył ten skrypt, nie ruszamy
+KONF="$D/config/konfiguracja.php"
 
 stop() { echo "STOP: $*" >&2; exit 9; }
 nazwa() { [[ "$1" =~ ^prod-[a-z]+-[0-9]{8}-[0-9]{6}-[0-9]+$ ]] || stop "nieprawidłowa nazwa: $1"; }
+
+# ---------- strona (public_html) ----------
 
 sprawdz_wydanie() {   # $1 katalog: wymagania produkcji i tryb
   local d=$1 h="$1/.htaccess" b
@@ -30,6 +38,11 @@ sciezki() {   # katalog domeny musi istnieć (skrypt go nie tworzy), bez dowiąz
   [ -d "$D" ] || stop "brak katalogu domeny kasiadent.pl ($D) – dodaj domenę w panelu albo popraw ścieżkę w skrypcie"
   [ ! -L "$H/domains" ] && [ ! -L "$D" ] && [ ! -L "$LIVE" ] && [ ! -L "$W" ] || stop "dowiązanie symboliczne na ścieżce"
   [ ! -d "$W" ] || [ "$(stat -c %d "$W")" = "$(stat -c %d "$D")" ] || stop "~/wydania i katalog domeny na różnych dyskach – zamiana nie byłaby jednorazowa"
+}
+
+stan_live() {   # odcisk public_html (nazwy, rozmiary, czasy, uprawnienia) bez .well-known – certyfikat zmienia się sam
+  [ -d "$LIVE" ] || { echo brak; return 0; }
+  (cd "$LIVE" && find . -mindepth 1 -path ./.well-known -prune -o -printf '%p|%y|%s|%T@|%m|%l\n' | sort | sha256sum | cut -c1-64)
 }
 
 sumy() {   # $1 katalog: „suma  ./plik” bez .well-known (certyfikat zmienia się poza wdrożeniem)
@@ -67,6 +80,230 @@ podmien() {   # $1 katalog w ~/wydania, $2 etykieta dla zastępowanej wersji
   echo "zastapiona=$P"
 }
 
+# ---------- aplikacja formularza, konfiguracja, cron ----------
+
+# ścieżka dla PHP (na Windows w próbie lokalnej: C:/…; na serwerze bez zmian)
+dla_php() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s' "$1"; fi; }
+bez_danych() { sed -E 's/[^ @<>]+@[^ @<>]+/<email>/g; s/[0-9]{1,3}(\.[0-9]{1,3}){3}/<ip>/g; s/[0-9a-fA-F]{1,4}(:[0-9a-fA-F]{0,4}){3,7}/<ip>/g'; }
+crontab_teraz() { crontab -l 2>/dev/null || true; }
+wpisy() { crontab_teraz | grep -c "# $1\$" || true; }
+
+php_cli() {
+  local p
+  p=$(command -v "$1") || stop "brak PHP CLI: $1"
+  [[ "$p" == /* ]] || stop "PHP CLI musi mieć ścieżkę bezwzględną"
+  "$p" -r 'exit(PHP_VERSION_ID >= 80300 && extension_loaded("pdo_sqlite") && extension_loaded("mbstring") && extension_loaded("openssl") ? 0 : 1);' \
+    || stop "PHP CLI: wymagane PHP ≥ 8.3 z pdo_sqlite, mbstring, openssl"
+  printf '%s' "$p"
+}
+
+sciezki_aplikacji() {
+  sciezki
+  local k
+  for k in $ELEMENTY config dane dane/dziennik .kasiadent-aplikacja config/konfiguracja.php dane/limity.sqlite cron-prod.sh; do
+    [ ! -L "$D/$k" ] || stop "dowiązanie symboliczne: $k"
+  done
+  mkdir -p "$W"; chmod 700 "$W"
+}
+
+wymaga_aplikacji() { [ -f "$ZNAK" ] && [ -f "$D/vendor/autoload.php" ] || stop "najpierw polecenie „aplikacja”"; }
+wymaga_konfiguracji() { wymaga_aplikacji; [ -f "$KONF" ] || stop "najpierw polecenie „konfiguracja”"; }
+
+opis_konfiguracji() {   # $1 PHP, $2 plik: kontrola backendu – tylko wartości techniczne, bez adresów i haseł
+  "$1" -r '
+    require $argv[1] . "/vendor/autoload.php";
+    try { $k = KasiaDent\Kontakt\Konfiguracja::zPliku($argv[2]); }
+    catch (Throwable $e) { echo "konfiguracja ODRZUCONA: ", $e->getMessage(), "\n"; exit(1); }
+    echo "srodowisko=", $k->srodowisko, " odbiorca_wg_D261=", var_export($k->smtp["do"] === "kontakt@kasiadent.pl", true),
+         " szyfrowanie=", $k->smtp["secure"], " port=", $k->smtp["port"], " cron_wymagany=", var_export($k->limity["cron_wymagany"], true), "\n";' \
+    "$(dla_php "$D")" "$(dla_php "$2")"
+}
+
+czyszczenie() {   # $1 PHP, dalej opcje; wypisuje wynik bez danych osobowych, zwraca kod skryptu
+  local php=$1 kod=0 wynik
+  shift
+  wynik=$("$php" "$(dla_php "$D/bin/czyszczenie.php")" "$@" 2>&1) || kod=$?
+  printf '%s\n' "$wynik" | bez_danych
+  return "$kod"
+}
+
+cofnij_aplikacje() {   # $1 katalog źródłowy, $2 kopia; listy w zmiennych STARE i NOWE
+  local k
+  for k in $NOWE; do mv "$D/$k" "$1/$k"; done
+  for k in $STARE; do mv "$2/$k" "$D/$k"; done
+}
+
+podmien_aplikacje() {   # $1 katalog w ~/wydania z kompletem elementów, $2 etykieta kopii bieżącej wersji, $3 PHP
+  local Z="$W/$1" B="$W/aplikacja-$2-$CZAS" k
+  [ ! -e "$B" ] || stop "kopia o tej nazwie już istnieje"
+  mkdir -m 700 "$B"
+  STARE=""; NOWE=""
+  for k in $ELEMENTY; do
+    if [ -e "$D/$k" ]; then
+      mv "$D/$k" "$B/$k" || { cofnij_aplikacje "$Z" "$B"; stop "podmiana aplikacji – przywrócono poprzednią"; }
+      STARE="$STARE $k"
+    fi
+    mv "$Z/$k" "$D/$k" || { cofnij_aplikacje "$Z" "$B"; stop "podmiana aplikacji – przywrócono poprzednią"; }
+    NOWE="$NOWE $k"
+  done
+  if ! "$3" -r 'require $argv[1] . "/vendor/autoload.php"; exit(class_exists("KasiaDent\\Kontakt\\Endpoint") && class_exists("PHPMailer\\PHPMailer\\PHPMailer") ? 0 : 1);' "$(dla_php "$D")"; then
+    cofnij_aplikacje "$Z" "$B"; stop "aplikacja nie ładuje się – przywrócono poprzednią"
+  fi
+  : > "$ZNAK"
+  echo "aplikacja podmieniona; poprzednia: aplikacja-$2-$CZAS$([ -n "$STARE" ] || echo " (pusta – pierwsza instalacja)")"
+}
+
+instaluj_aplikacje() {   # $1 nazwa pakietu w ~/wydania, $2 PHP
+  local A="$W/$1" pliki manifest f k lista PHP
+  [[ "$1" =~ ^aplikacja-nowa-[0-9]{8}-[0-9]{6}-[0-9]+$ ]] || stop "nieprawidłowa nazwa pakietu"
+  PHP=$(php_cli "$2")
+  sciezki_aplikacji
+  [ -f "$A.tgz" ] && [ -f "$A.sha256" ] && [ ! -e "$A" ] || stop "brak pakietu aplikacji"
+  if [ ! -f "$ZNAK" ]; then
+    for k in $ELEMENTY; do [ ! -e "$D/$k" ] || stop "w katalogu domeny jest już „$k”, którego nie założył ten skrypt – sprawdź rozpoznaniem"; done
+  fi
+  mkdir -m 700 "$A"
+  tar -xzf "$A.tgz" -C "$A" --no-same-owner --no-same-permissions
+  [ -z "$(find "$A" ! -type f ! -type d -print -quit)" ] || stop "pakiet zawiera dowiązania lub pliki specjalne"
+  (cd "$A" && sha256sum -c --quiet "$A.sha256") || stop "sumy kontrolne niezgodne"
+  pliki=$(cd "$A" && find . -type f | sed 's#^\./##' | sort)
+  manifest=$(sed -E 's/^[0-9a-f]{64} [ *]//' "$A.sha256" | sort)
+  [ -n "$pliki" ] && [ "$pliki" = "$manifest" ] || stop "pakiet niekompletny lub z nadmiarowymi plikami"
+  for k in $ELEMENTY; do [ -e "$A/$k" ] || stop "pakiet bez „$k”"; done
+  lista=$(find "$A/src" "$A/bin" -name '*.php')
+  while IFS= read -r f; do "$PHP" -l "$(dla_php "$f")" >/dev/null || stop "błąd składni PHP"; done <<< "$lista"
+  "$PHP" -r '
+    $w = static function (string $p): array { $j = json_decode((string) file_get_contents($p), true); $r = [];
+      foreach ($j["packages"] ?? [] as $x) { $r[$x["name"]] = ltrim($x["version"], "v"); } ksort($r); return $r; };
+    $a = $w($argv[1] . "/composer.lock"); exit($a !== [] && $a === $w($argv[1] . "/vendor/composer/installed.json") ? 0 : 1);' \
+    "$(dla_php "$A")" || stop "vendor/ niezgodny z composer.lock (composer install --no-dev)"
+  find "$A" -type d -exec chmod 700 {} +; find "$A" -type f -exec chmod 600 {} +
+  podmien_aplikacje "$1" poprzednia "$PHP"
+}
+
+przywroc_aplikacje() {   # $1 kopia w ~/wydania, $2 PHP
+  local k PHP
+  [[ "$1" =~ ^aplikacja-(poprzednia|wycofana)-[0-9]{8}-[0-9]{6}-[0-9]+$ ]] || stop "nieprawidłowa nazwa"
+  PHP=$(php_cli "$2")
+  sciezki_aplikacji; wymaga_aplikacji
+  for k in $ELEMENTY; do [ -e "$W/$1/$k" ] || stop "kopia $1 jest niepełna"; done
+  podmien_aplikacje "$1" wycofana "$PHP"
+}
+
+przygotuj_konfiguracje() {   # $1 PHP – kontrole przed zapisaniem konfiguracji (sam zapis: ustaw-konfiguracje.php)
+  php_cli "$1" >/dev/null
+  sciezki_aplikacji; wymaga_aplikacji
+  [ -d "$LIVE" ] || stop "brak public_html"
+  [ ! -e "$KONF" ] || stop "konfiguracja już istnieje – bez nadpisywania (najpierw konfiguracja-wycofaj)"
+  mkdir -p "$D/config" "$D/dane/dziennik"
+  chmod 700 "$D/config" "$D/dane" "$D/dane/dziennik"
+  [ ! -e "$D/config/konfiguracja.nowa" ] || mv "$D/config/konfiguracja.nowa" "$W/konfiguracja-niedokonczona-$CZAS.php"
+}
+
+przywroc_konfiguracje() {   # $1 kopia-… albo konfiguracja-wycofana-…, $2 PHP
+  local PHP Z
+  PHP=$(php_cli "$2")
+  sciezki_aplikacji; wymaga_aplikacji
+  if [[ "$1" =~ ^kopia-[0-9]{8}-[0-9]{6}-[0-9]+$ ]]; then Z="$W/$1/konfiguracja.php"
+  elif [[ "$1" =~ ^konfiguracja-wycofana-[0-9]{8}-[0-9]{6}-[0-9]+$ ]]; then Z="$W/$1.php"
+  else stop "podaj kopia-… albo konfiguracja-wycofana-…"; fi
+  [ -f "$Z" ] && [ ! -L "$Z" ] || stop "brak pliku konfiguracji w $1"
+  [ ! -e "$KONF" ] || stop "konfiguracja już istnieje – najpierw konfiguracja-wycofaj"
+  mkdir -p "$D/config"; chmod 700 "$D/config"
+  cp -p "$Z" "$KONF"; chmod 600 "$KONF"
+  opis_konfiguracji "$PHP" "$KONF" || { mv "$KONF" "$W/konfiguracja-odrzucona-$CZAS.php"; stop "kopia odrzucona przez backend"; }
+  echo "konfiguracja przywrócona z $1"
+}
+
+wlacz_cron() {   # $1 PHP
+  local PHP U="$D/cron-prod.sh" K="$W/crontab-$CZAS.txt" inne
+  PHP=$(php_cli "$1")
+  sciezki_aplikacji; wymaga_konfiguracji
+  czyszczenie "$PHP" --status >/dev/null || stop "baza limitów niedostępna – najpierw polecenie „inicjuj”"
+  cat > "$U" <<SKRYPT
+#!/usr/bin/env bash
+# Uruchamiacz crona produkcji (generowany przez prod-serwer.sh). Kod wyjścia i komunikaty błędów – bez danych osobowych –
+# trafiają do dane/cron-bledy.log z czasem UTC; plik powyżej 256 KB przechodzi w cron-bledy.log.1.
+cd "$D" || exit 1
+L=dane/cron-bledy.log
+if [ -f "\$L" ] && [ "\$(stat -c %s "\$L")" -gt 262144 ]; then mv -f "\$L" "\$L.1"; fi
+if command -v flock >/dev/null 2>&1; then BLOKADA=(flock -n -E 75 dane/cron.lock); else BLOKADA=(); fi
+WYJ=\$( { "\${BLOKADA[@]}" "$PHP" bin/czyszczenie.php >/dev/null; } 2>&1 ); KOD=\$?
+if [ "\$KOD" -ne 0 ] || [ -n "\$WYJ" ]; then
+  printf '%s kod=%s %s\n' "\$(date -u +%Y-%m-%dT%H:%M:%SZ)" "\$KOD" "\$(printf '%s' "\$WYJ" | tr '\n' ' ' | cut -c1-300 \\
+    | sed -E 's/[^ @<>]+@[^ @<>]+/<email>/g; s/[0-9]{1,3}(\.[0-9]{1,3}){3}/<ip>/g')" >> "\$L"
+fi
+exit "\$KOD"
+SKRYPT
+  chmod 700 "$U"
+  bash -n "$U" || stop "uruchamiacz crona: błąd składni"
+  crontab_teraz > "$K"
+  inne=$(grep -vc '# kasiadent-prod$' "$K" || true)
+  if grep -q '# kasiadent-prod$' "$K"; then echo "wpis crona już istnieje"
+  else { cat "$K"; echo "* * * * * /bin/bash \"$U\" # kasiadent-prod"; } | crontab -; echo "cron włączony (kopia crontaba: ~/wydania/crontab-$CZAS.txt)"; fi
+  [ "$(wpisy kasiadent-prod)" = 1 ] && [ "$(crontab_teraz | grep -vc '# kasiadent-prod$' || true)" = "$inne" ] \
+    || stop "crontab niezgodny – przywróć z kopii ~/wydania/crontab-$CZAS.txt"
+}
+
+wylacz_cron() {
+  local K="$W/crontab-$CZAS.txt"
+  mkdir -p "$W"
+  crontab_teraz > "$K"
+  { grep -v '# kasiadent-prod$' "$K" || true; } | crontab -
+  [ "$(wpisy kasiadent-prod)" = 0 ] || stop "wpis crona nadal istnieje"
+  echo "cron produkcji wyłączony (kopia crontaba: ~/wydania/crontab-$CZAS.txt)"
+}
+
+kopia_konfiguracji() {
+  local B="$W/kopia-$CZAS"
+  sciezki_aplikacji
+  mkdir -m 700 "$B"
+  if [ -f "$KONF" ]; then cp -p "$KONF" "$B/konfiguracja.php"; chmod 600 "$B/konfiguracja.php"; fi
+  [ ! -f "$D/composer.lock" ] || cp -p "$D/composer.lock" "$B/composer.lock"
+  crontab_teraz > "$B/crontab.txt"
+  echo "kopia: kopia-$CZAS (konfiguracja: $([ -f "$B/konfiguracja.php" ] && echo tak || echo nie); bazy limitów nie kopiujemy – D-278)"
+}
+
+# ---------- odczyt ----------
+
+rozpoznanie() {   # tylko odczyt; $1 PHP
+  local k p
+  echo "== czas (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "== katalog domeny kasiadent.pl: $([ -d "$D" ] && echo jest || echo BRAK)"
+  if [ -d "$D" ]; then
+    echo "== uprawnienia: $(for k in "$D" "$LIVE" "$D/private_html"; do if [ -e "$k" ]; then printf '%s=%s ' "${k#"$H"/}" "$(stat -c %a "$k")"; fi; done)"
+    echo "== w katalogu domeny: $(ls -A "$D" | tr '\n' ' ')"
+    echo "== dowiązania: $( { if [ -L "$H/domains" ]; then echo domains; fi; find "$D" -maxdepth 2 -type l -printf '%P->%l\n'; } 2>/dev/null | tr '\n' ' ')"
+    if [ -d "$LIVE" ]; then
+      echo "== public_html: plików $(find "$LIVE" -type f | wc -l); na wierzchu: $(find "$LIVE" -mindepth 1 -maxdepth 1 -printf '%f\n' | sort | sed -n '1,25p' | tr '\n' ' ')"
+    fi
+    echo "stan_public_html=$(stan_live)"
+    echo "== aplikacja: znacznik=$([ -f "$ZNAK" ] && echo jest || echo brak) konfiguracja=$([ -f "$KONF" ] && echo jest || echo brak) baza=$([ -f "$D/dane/limity.sqlite" ] && echo jest || echo brak)"
+    echo "== ~/wydania: $([ -d "$W" ] && echo jest || echo brak); ten sam dysk: $([ ! -d "$W" ] || [ "$(stat -c %d "$W")" = "$(stat -c %d "$D")" ] && echo tak || echo NIE)"
+  fi
+  echo "== cron: kasiadent-prod=$(wpisy kasiadent-prod) kasiadent-pre=$(wpisy kasiadent-pre)"
+  echo "== PHP dostępne: $({ ls -d /opt/alt/php8*/usr/bin/php 2>/dev/null || true; } | tr '\n' ' ')"
+  if p=$(command -v "$1"); then
+    "$p" -r 'echo "== PHP ", PHP_VERSION, " (", $argv[1], "):"; foreach (["pdo_sqlite","mbstring","openssl","ctype","filter","hash"] as $r) { echo " ", $r, "=", extension_loaded($r) ? "tak" : "NIE"; } echo "\n";' "$1"
+  else echo "== PHP: brak $1"; fi
+  echo "== narzędzia: $(for k in flock crontab sha256sum tar find stat readlink; do printf '%s=%s ' "$k" "$(command -v "$k" >/dev/null && echo tak || echo NIE)"; done)"
+  echo "== wolne miejsce: $( { df -Ph "$H" 2>/dev/null || true; } | awk 'NR == 2 { print $4 }')"
+}
+
+status() {   # $1 PHP
+  local PHP k n
+  PHP=$(php_cli "$1")
+  sciezki; wymaga_aplikacji
+  echo "== cron: wpisów kasiadent-prod=$(wpisy kasiadent-prod); uruchamiacz: $([ -x "$D/cron-prod.sh" ] && echo jest || echo brak)"
+  echo "== ostatnie błędy crona"; if [ -f "$D/dane/cron-bledy.log" ]; then tail -n 20 "$D/dane/cron-bledy.log" | bez_danych; else echo "(brak)"; fi
+  echo "== konfiguracja"; if [ -f "$KONF" ]; then opis_konfiguracji "$PHP" "$KONF" || true; else echo brak; fi
+  echo "== czyszczenie i baza"; if [ -f "$KONF" ]; then czyszczenie "$PHP" --status || echo "kod=$?"; else echo "(bez konfiguracji)"; fi
+  echo "== uprawnienia"; for k in "$D/config" "$KONF" "$D/dane" "$D/dane/limity.sqlite" "$D/dane/dziennik" "$W"; do
+    if [ -e "$k" ]; then echo "$(stat -c %a "$k") ${k#"$H"/}"; fi; done
+  n=$(find "$LIVE" \( -name 'konfiguracja*' -o -name '*.sqlite*' -o -name 'composer.*' -o -name '.env*' -o -name '*.log' -o -path '*/vendor/*' -o -path '*/config/*' -o -path '*/src/*' \) -print | wc -l)
+  echo "== pliki prywatne w public_html: $((n))"
+}
+
 case "${1:-}" in
   zamien)
     nazwa "$2"; [ -d "$W/$2" ] && [ -f "$W/$2.sha256" ] || stop "brak wydania $2"
@@ -74,7 +311,9 @@ case "${1:-}" in
     [ -d "$LIVE" ] || stop "brak public_html – prawdopodobnie przerwane wdrożenie; najpierw przywróć kopię: wycofaj prod-poprzednie-… (polecenie lista)"
     (cd "$W/$2" && sha256sum -c --quiet --strict "$W/$2.sha256") || stop "sumy kontrolne niezgodne"
     zgodne_sumy "$W/$2" "$W/$2.sha256" || stop "pliki spoza manifestu"
-    sprawdz_wydanie "$W/$2"; podmien "$2" poprzednie ;;
+    sprawdz_wydanie "$W/$2"
+    [ "$(stan_live)" = "${3:-}" ] || stop "public_html zmienił się od rozpoznania (inny odcisk) – powtórz rozpoznanie i sprawdź, co jest na serwerze"
+    podmien "$2" poprzednie ;;
   przywroc)
     nazwa "$2"; [ -d "$W/$2" ] && [ -f "$W/$2.sha256" ] || stop "brak $2 albo jej sum"
     sciezki
@@ -83,6 +322,24 @@ case "${1:-}" in
   sumy)
     sciezki; [ -d "$LIVE" ] || stop "brak public_html"
     sumy "$LIVE"; (cd "$LIVE" && find . -type l | while read -r p; do printf '%064d  %s\n' 0 "$p"; done) ;;
+  stan) sciezki; stan_live ;;
   lista) ls -l "$W" ;;
+  rozpoznanie) rozpoznanie "${2:-php}" ;;
+  status) status "${2:-php}" ;;
+  aplikacja) instaluj_aplikacje "${2:-}" "${3:-php}" ;;
+  aplikacja-przywroc) przywroc_aplikacje "${2:-}" "${3:-php}" ;;
+  kopia) kopia_konfiguracji ;;
+  konfiguracja-sprawdz) przygotuj_konfiguracje "${2:-php}" ;;
+  konfiguracja-wycofaj)
+    sciezki_aplikacji; [ -f "$KONF" ] || stop "brak konfiguracji"
+    mv "$KONF" "$W/konfiguracja-wycofana-$CZAS.php"
+    echo "konfiguracja wycofana (formularz odpowiada 503): konfiguracja-wycofana-$CZAS" ;;
+  konfiguracja-przywroc) przywroc_konfiguracje "${2:-}" "${3:-php}" ;;
+  inicjuj)
+    PHPC=$(php_cli "${2:-php}"); sciezki_aplikacji; wymaga_konfiguracji
+    OPCJE=(--inicjuj); [ "${3:-}" != po-utracie ] || OPCJE+=(--po-utracie)
+    czyszczenie "$PHPC" "${OPCJE[@]}" || stop "inicjalizacja odrzucona" ;;
+  cron-wlacz) wlacz_cron "${2:-php}" ;;
+  cron-wylacz) sciezki; wylacz_cron ;;
   *) stop "nieznane polecenie" ;;
 esac

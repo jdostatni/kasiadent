@@ -79,13 +79,15 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] Środowisko `/pre/`: etapy Z1–Z5 wykonane (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`, D-299); kontrola crona po dobie wykonana 2026-12-08 – wszystkie kryteria OK. Z6 – osobna zgoda.
 - [ ] Wydanie do publikacji zbudowane generatorem, przetworzone przez `wydanie/optymalizuj.py`, a w trybie „Wykluczenie nazwiska” dodatkowo przez `wydanie/wykluczenie_nazwiska.py buduj` (pełny wynik optymalizacji nie jest wtedy publikowany; kandydat PL: `produkcja-opt-20261207-e`; pełny kandydat PL + EN: `produkcja-opt-20261208-en-e`, wariant /pre/ `pre-20261208-en-e` – wdrożony na `/pre/` 2026-12-08; bajtowo równy en-d, a od en-c różni się tylko `.htaccess` i `en/.htaccess` – 120 plików PL identycznych).
 - [ ] Tryb „Wykluczenie nazwiska” (D-303, `docs/WYKLUCZENIE_NAZWISKA.md`) – do odwołania publikuje się tylko wydanie z `wykluczenie_nazwiska.py buduj`, a nie bezpośredni wynik optymalizacji. Na `/pre/` od 2026-12-13, 20:10: `cennik-main-a0f008b` (tryb „wykluczenie”, z mapą i cennikiem D-306; `docs/PLAN_WDROZENIA_PRE_CENNIK.md`). Na produkcji nic nie wdrożono. Kontrola: `wydanie/kontrola_wydania.py`.
-- [ ] Wdrożenie produkcyjne: projekt z blokadą w `wydanie/prod/` działa tylko na atrapie. Przed użyciem: ścieżka domeny, połączenie, osobny PR i zgoda. Ręczne wgrywanie plików omija blokadę.
+- [ ] Wdrożenie produkcyjne: narzędzia w `wydanie/prod/` gotowe i sprawdzone na atrapie; połączenie domyślnie zablokowane (zgody w `autoryzacja.txt` i wpisy w rejestrze). Ręczne wgrywanie plików omija blokadę trybu.
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
 - [ ] Osobna zgoda na jednoczesną publiczną publikację PL + EN (D-296).
 
 ## 9. Zadania z wcześniejszych decyzji i nowe dokumenty (dopisane 2026-12-14, Pakiet A)
 - [ ] **Wymiana zdjęcia „Diagnostyka RTG”** (hero i kafelek, PL i EN) z akceptacją lekarza i właściciela (D-161, D-167). W wydaniu jest nadal dotychczasowe.
 - [ ] Prawdziwe urządzenia: kontrast hero Endodoncji w Safari (D-156), dolny pasek a pola formularza na iPhonie (D-182), klawiatura w Safari (D-195), cennik w czytniku ekranu (D-193).
-- [ ] Weryfikacja medyczna artykułów bloga i daty publikacji (D-192, D-195) – w rejestrze brak potwierdzenia zamknięcia.
-- Procedura wdrożenia i konfiguracji: `docs/WDROZENIE_PRODUKCYJNE.md`; kolejność i odpowiedzialność: `docs/HARMONOGRAM_PUBLIKACJI.md`; prawnik: `docs/PYTANIA_DO_PRAWNIKA.md`; Hostido: `docs/HOSTIDO_ODPOWIEDZI.md`; utrzymanie: `docs/MONITORING_PLAN.md`.
+- [ ] Weryfikacja medyczna artykułów bloga i daty publikacji (D-192, D-195) – w rejestrze brak potwierdzenia zamknięcia; pola `datePublished` są puste.
+- [ ] Dane strukturalne `BlogPosting` z rzeczywistymi datami (D-074, D-195) – generator ich jeszcze nie tworzy; po ustaleniu dat nowe wydanie.
+- [ ] Rozstrzygnięcie FAQ (decyzja 23, D-086, D-195).
+- Przebieg uruchomienia, DNS, telefony i decyzje: `docs/URUCHOMIENIE_PRODUKCJI.md`; procedura techniczna: `docs/WDROZENIE_PRODUKCYJNE.md`; kolejność i odpowiedzialność: `docs/HARMONOGRAM_PUBLIKACJI.md`; prawnik: `docs/PYTANIA_DO_PRAWNIKA.md`; Hostido: `docs/HOSTIDO_ODPOWIEDZI.md`; utrzymanie: `docs/MONITORING_PLAN.md`.
 

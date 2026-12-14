@@ -37,5 +37,5 @@
 
 - Odczytać w panelu nazwę pakietu (potrzebna do H2) i sprawdzić, czy jest zakładka umowy powierzenia (według publicznych materiałów: Panel Klienta → RODO). Zawarcie umowy to czynność właściciela.
 - Dodać domeny do konta, wybrać PHP 8.3, przygotować certyfikaty (osobne zgody).
-- Przygotować PR z połączeniem i poleceniami aplikacji dla produkcji (tylko kod i próby na atrapie).
+- Narzędzia połączenia i aplikacji dla produkcji są gotowe (`docs/WDROZENIE_PRODUKCYJNE.md`); czekają na zgody właściciela.
 - Przekazać prawnikowi pytania, które nie zależą od Hostido (A, B, C, E, F).

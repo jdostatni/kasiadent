@@ -1,12 +1,12 @@
 # Wdrożenie produkcyjne – procedura, wycofanie i konfiguracja
 
-**Status: PROJEKT, niewykonany (stan 2026-12-13).** Nic z tego dokumentu nie zostało zrobione na Hostido, w DNS ani w poczcie. Każdy krok na serwerze, w DNS i w poczcie wymaga osobnej zgody właściciela. Dokument nie zmienia `CLAUDE.md` ani decyzji.
+**Status: narzędzia gotowe, połączenie ZABLOKOWANE, nic nie wykonane na serwerze (stan 2026-12-14).** Nic z tego dokumentu nie zostało zrobione na Hostido, w DNS ani w poczcie. Każdy krok na serwerze, w DNS i w poczcie wymaga osobnej zgody właściciela. Dokument nie zmienia `CLAUDE.md` ani decyzji. Przebieg sesji uruchomieniowej, DNS, telefony i decyzje: `docs/URUCHOMIENIE_PRODUKCJI.md`.
 
 ## 1. Trzy różne gotowości
 
 | Gotowość | Stan | Czego brakuje |
 |---|---|---|
-| **Narzędzia** | strona statyczna: sprawdzona na atrapie (w tym HTTPS z produkcyjnym `.htaccess` i backendem w trybie produkcyjnym) | połączenie SSH z produkcją (celowo nie ma go w kodzie) oraz polecenia dla aplikacji formularza, konfiguracji i crona (dziś istnieją tylko dla `/pre/`) |
+| **Narzędzia** | strona, aplikacja formularza, konfiguracja, baza i cron: sprawdzone na atrapie (połączenie SSH w kodzie, domyślnie zablokowane) | zgody właściciela dla zakresów (pkt 3); pierwsze rozpoznanie prawdziwego konta |
 | **Konfiguracja produkcyjna** | brak | domena niedodana do konta, DNS zaparkowany w AfterMarket, brak poczty, konfiguracji i crona |
 | **Publiczna publikacja** | zablokowana | warunki prawne i decyzje z `docs/WARUNKI_PUBLIKACJI.md` |
 
@@ -23,13 +23,22 @@
 | W7 | PHP ≥ 8.3 z `pdo_sqlite`, `mbstring`, `openssl` dla WWW i crona | Claude po zgodzie | jak w etapie Z1 dla `/pre/` |
 | W8 | Aplikacja, konfiguracja, inicjalizacja bazy i cron gotowe (pkt 5.2) | Claude po zgodzie; hasło wpisuje właściciel | `php bin/czyszczenie.php --status` |
 | W9 | Poczta skonfigurowana (pkt 5.4) | właściciel i Claude | jedna wiadomość próbna za zgodą |
-| W10 | Scalony PR z połączeniem SSH; klucz załadowany w agencie przez właściciela | Claude (PR), właściciel (klucz) | `ssh-add -l` |
+| W10 | Scalone narzędzia produkcyjne, zgody dla zakresów w `wydanie/prod/autoryzacja.txt` i wpisy w `docs/DECISIONS.md`, klucz załadowany w agencie | właściciel | `ssh-add -l`; `rozpoznanie` |
 
 Obecny kandydat: `kasiadent-witryna/cennik-main-a0f008b/wydanie` (115 plików, tryb „wykluczenie”), suma manifestu `2f804ecada022e1f892493da43cc53c4afeafd94d02a62eacf764b29ae1bf1f0`. Kontrole wydania 2026-12-13: OK. **Jeżeli po ocenie prawnej zmienią się polityki, mapa lub teksty, powstanie nowe wydanie i nowa suma.**
 
 ## 3. Wdrożenie
 
-Polecenia działają dziś wyłącznie na atrapie (`KD_PROD_LOKALNIE`, `KD_PROD_ADRES`). Po PR z połączeniem te same polecenia obejmą serwer.
+**Blokada połączenia.** Bez zgody skrypt kończy się kodem 3 przed jakimkolwiek połączeniem. Zgoda na zakres to jeden wpis w `docs/DECISIONS.md` o tytule `### D-NNN – Hostido produkcja: <zakres>` ze statusem „Zatwierdzona” i wiersz `<zakres> D-NNN` w `wydanie/prod/autoryzacja.txt`.
+
+| Zakres | Polecenia |
+|---|---|
+| `odczyt` (zawarty w pozostałych) | `rozpoznanie`, `porownaj`, `status`, `lista` |
+| `serwer` | `aplikacja`, `aplikacja-przywroc`, `kopia` |
+| `wiadomosci` | `konfiguracja`, `konfiguracja-wycofaj`, `konfiguracja-przywroc`, `inicjuj`, `cron-wlacz`, `cron-wylacz` |
+| `publikacja` | `strona`, `wycofaj` |
+
+Połączenie: Windows OpenSSH, alias `hostido` w `~/.ssh/config`, klucz w agencie Windows, `BatchMode` (bez pytań o hasło). Skrypt nie kopiuje ani nie zapisuje kluczy. `konfiguracja`, `strona` i `wycofaj` wymagają klawiatury (uruchamia je właściciel w swoim terminalu).
 
 1. Kontrola lokalna wydania:
 
@@ -42,10 +51,11 @@ sha256sum <wydanie>/manifest.sha256      # musi być równa zatwierdzonej sumie 
 2. Wdrożenie strony (druga wartość to zatwierdzona suma):
 
 ```bash
-bash wydanie/prod/wdroz-prod.sh strona <wydanie> <suma>
+bash wydanie/prod/wdroz-prod.sh rozpoznanie                        # zapisać stan_public_html
+bash wydanie/prod/wdroz-prod.sh strona <wydanie> <suma> <stan_public_html>   # właściciel; pyta o słowo PUBLIKUJ
 ```
 
-Skrypt po kolei: sprawdza manifest, sumy i pełną listę plików, porównuje sumę z zatwierdzoną, stosuje blokadę D-303, sprawdza, czy adres kontroli odpowiada po HTTPS, wysyła pliki **obok** katalogu WWW, na serwerze ponownie sprawdza sumy, listę plików, wymagania produkcji i tryb, zapisuje sumy zastępowanej wersji, podmienia katalog zmianą nazwy i sprawdza stronę. **Zanotować nazwę poprzedniej wersji** z ostatniego wiersza.
+Skrypt po kolei: sprawdza manifest, sumy i pełną listę plików, porównuje sumę z zatwierdzoną, wymaga odcisku bieżącego `public_html`, stosuje blokadę D-303, sprawdza, czy adres kontroli odpowiada po HTTPS, wysyła pliki **obok** katalogu WWW, na serwerze ponownie sprawdza sumy, listę plików, wymagania produkcji i tryb, odmawia, jeżeli `public_html` zmienił się od rozpoznania, zapisuje sumy zastępowanej wersji, podmienia katalog zmianą nazwy i sprawdza stronę. **Zanotować nazwę poprzedniej wersji** z ostatniego wiersza.
 
 3. Aplikacja formularza, konfiguracja i cron (pkt 5.2) – przy pierwszym wdrożeniu.
 4. Kontrole po wdrożeniu (tylko odczyt):
@@ -84,7 +94,7 @@ Wycofanie odmawia, jeżeli kopia zmieniła się od zapisania, nie ma zapisanych 
 
 **DNS:** przed zmianą zapisać obecne rekordy (pkt 5.3); wycofanie = ich przywrócenie. Przywrócenie zaparkowanych rekordów wyłącza stronę i pocztę.
 
-**Aplikacja i baza:** przed podmianą `src/`, `bin/`, `vendor/`, `config/` zrobić kopię katalogu w `~/wydania`. Bazy limitów nie przywraca się z kopii bez potrzeby (patrz `backend/README.md`, inicjalizacja i utrata bazy).
+**Aplikacja, konfiguracja i baza:** `aplikacja` zostawia poprzedni kod w `~/wydania/aplikacja-poprzednia-…` (`aplikacja-przywroc` go włącza); `kopia` zapisuje konfigurację i crontab (bazy limitów nie kopiujemy – D-278); `konfiguracja-wycofaj` zamyka formularz (503), `konfiguracja-przywroc` przywraca. Utrata bazy: `inicjuj po-utracie` po świadomej decyzji (`backend/README.md`).
 
 ## 5. Konfiguracja produkcyjna
 
@@ -109,10 +119,11 @@ Układ (sprawdzony na atrapie):
 ```
 
 - Punkty wejścia bez `KD_KORZEN` biorą katalog nadrzędny `public_html`, więc `SetEnv` nie jest potrzebny. (`docs/WARUNKI_PUBLIKACJI.md` mówi o ustawieniu `KD_KORZEN` – to był wymóg układu `/pre/`; dla tego układu jest zbędny.) Katalog aplikacji musi leżeć w katalogu domeny, bo `open_basedir` blokuje resztę.
+- Kod wgrywa `wdroz-prod.sh aplikacja` (z sumami, kontrolą składni i zgodności `vendor/` z `composer.lock`); katalogów o tych nazwach, których nie założył, nie rusza.
 - `vendor/`: `composer install --no-dev`. Przed wdrożeniem przegląd licencji PHPMailer 7.4.1 (LGPL-2.1).
-- `config/konfiguracja.php` na podstawie `backend/config/konfiguracja.przyklad.php`: `srodowisko` = `produkcja`; klucz losowany na serwerze; ścieżki bezwzględne; `katalogi_publiczne` = `public_html` (i `private_html`, jeśli to osobny katalog); `dozwolone_hosty` = `www.kasiadent.pl`; `smtp` wg pkt 5.4. **Hasło wpisuje właściciel** (D-265). Produkcja odrzuca `localhost`, `.invalid`, brak szyfrowania i brak uwierzytelnienia (sprawdzone).
-- Jednorazowo: `php bin/czyszczenie.php --inicjuj`. Bez tego formularz odpowiada 503.
-- Cron co minutę z pełną ścieżką PHP 8.3 (na `/pre/`: `/opt/alt/php83/usr/bin/php`), przez skrypt z blokadą i dziennikiem błędów jak `cron-pre.sh`. Kontrola: `--status` i po 24 h.
+- `config/konfiguracja.php` tworzy `wdroz-prod.sh konfiguracja` ze wzoru `wydanie/prod/konfiguracja-prod.wzor.php`: klucz losowany na serwerze; ścieżki bezwzględne; `katalogi_publiczne` = `public_html` (i `private_html`, jeśli to osobny katalog); `dozwolone_hosty` = `www.kasiadent.pl`, `kasiadent.pl`; odbiorca `kontakt@kasiadent.pl`. **Hasło wpisuje właściciel** (D-265). Produkcja odrzuca `localhost`, `.invalid`, brak szyfrowania i brak uwierzytelnienia (sprawdzone).
+- Jednorazowo: `wdroz-prod.sh inicjuj`. Bez tego formularz odpowiada 503.
+- `wdroz-prod.sh cron-wlacz`: uruchamiacz `cron-prod.sh` (blokada, dziennik błędów) co minutę z `/opt/alt/php83/usr/bin/php`; inne wpisy crontaba bez zmian. Kontrola: `status` i po 24 h.
 
 ### 5.3 DNS
 
@@ -126,7 +137,7 @@ Stan publiczny odczytany 2026-12-13 (obie domeny tak samo):
 | TXT (SPF) | `v=spf1 mx -all` |
 | `_dmarc` | `v=DMARC1; p=reject; adkim=s; aspf=s` |
 
-Skutki: dziś domena nie odbiera poczty, a każda wiadomość wysłana „z @kasiadent.pl” zostałaby odrzucona. Dwie drogi (decyzja właściciela):
+Skutki: dziś domena nie odbiera poczty, a każda wiadomość wysłana „z @kasiadent.pl” zostałaby odrzucona. Dwie drogi (decyzja właściciela; porównanie i instrukcja: `docs/URUCHOMIENIE_PRODUKCJI.md` pkt 3):
 
 - **A – przekazać DNS do Hostido** (zmiana NS w AfterMarket). Panel sam zakłada A, MX, SPF i DKIM; mniej ręcznego przepisywania. Rekomendacja.
 - **B – zostawić DNS w AfterMarket** i ręcznie wpisać A, MX, SPF, DKIM wartościami z panelu Hostido.
@@ -153,19 +164,19 @@ W obu: adresów i kluczy nie zgadujemy – kopiujemy z panelu. DMARC `p=reject` 
 
 ## 6. Co da się zrobić jednym etapem po zgodzie, a co wymaga właściciela
 
-| Claude może wykonać (po zgodzie, przez SSH) | Tylko właściciel (panel, rejestrator, hasła) |
+| Claude może wykonać (po zgodzie, przez SSH) | Tylko właściciel (panel, rejestrator, hasła, klawiatura) |
 |---|---|
-| PR z połączeniem i poleceniami aplikacji, konfiguracji i crona | dodanie domen do konta Hostido |
-| rozpoznanie tylko do odczytu (ścieżki, PHP, uprawnienia) | zmiany DNS / NS w AfterMarket |
-| wdrożenie strony, aplikacji, inicjalizacja bazy, cron | certyfikaty w panelu (jeśli nie ma ich automatycznie) |
-| konfiguracja z losowanym kluczem, bez hasła | utworzenie skrzynek i przekierowania, wpisanie haseł |
-| `porownaj`, `kontrola-prod.py`, kontrole 404 i crona | umowa powierzenia w panelu, filtr w Gmailu |
-| test formularza (za zgodą na wysłanie) | załadowanie klucza SSH, konta Search Console i Bing |
+| rozpoznanie tylko do odczytu | dodanie domen do konta Hostido |
+| kod aplikacji, inicjalizacja bazy, cron, status | zmiany DNS / NS w AfterMarket, certyfikaty w panelu |
+| `porownaj`, `kontrola-prod.py`, kontrole 404 | skrzynki, przekierowanie, umowa powierzenia, filtr w Gmailu |
+| | `konfiguracja` (hasło SMTP), `strona` (słowo `PUBLIKUJ`), załadowanie klucza SSH |
 
-## 7. Próby narzędzi
+## 7. Próby narzędzi (atrapa, bez połączenia)
 
 ```bash
 KD_PYTHON=<python> bash wydanie/prod/test-wdroz-prod.sh <wydanie-w-trybie> <pełne-wydanie> <nowy-katalog>
+KD_PHP=<php> bash wydanie/prod/test-aplikacja-prod.sh <wydanie-w-trybie> <nowy-katalog>
+python -m unittest discover -s wydanie -p "test_*.py"
 ```
 
-Atrapa obejmuje: poprawne wdrożenie, przerwane przesyłanie i zamianę (w tym sygnał i `kill -9`), nieprawidłowy manifest, brakujący, nadmiarowy i zmieniony plik, brak dostępu, brak katalogu domeny, nieudaną kontrolę bezpieczeństwa, pełne strony O mnie, niezatwierdzone wydanie, wycofanie, naruszoną kopię, błąd przywracania i ponowienie po przerwaniu. Ograniczenia atrapy: Windows nie odwzorowuje uprawnień POSIX ani wielkości liter w nazwach; LiteSpeed zastępuje Apache.
+Wyniki 2026-12-14: publikacja 42/42; blokada, aplikacja, konfiguracja, baza, cron, kopie i formularz bez wysyłania 47/47; testy statyczne 63 (13 pominiętych). Publikacja obejmuje: przerwane przesyłanie i zamianę (w tym sygnał i `kill -9`), błędny manifest i pliki, brak odcisku i zmianę `public_html` po rozpoznaniu, brak dostępu i katalogu domeny, nieudaną kontrolę, pełne strony O mnie, wycofanie i naruszoną kopię. Ograniczenia atrapy: Windows nie odwzorowuje uprawnień POSIX, wielkości liter ani dowiązań jak serwer; zamiast `ssh` i `crontab` działają atrapy; LiteSpeed zastępuje Apache.

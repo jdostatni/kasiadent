@@ -11,13 +11,27 @@ def kod(nazwa):
 
 
 class ProjektProdukcji(unittest.TestCase):
-    def test_bez_polaczenia_z_serwerem(self):   # prawdziwe wdrożenie wymaga osobnej zgody i osobnego PR
-        for n in ("wdroz-prod.sh", "prod-serwer.sh"):
-            self.assertIsNone(re.search(r"\b(ssh|scp|sftp|rsync|ftp)\b", kod(n)), n)
-        self.assertIn('[ -n "${KD_PROD_LOKALNIE:-}" ] ||', kod("wdroz-prod.sh"))
+    def test_polaczenie_domyslnie_zablokowane(self):   # odblokowanie = świadoma zmiana: zgoda w pliku i wpis w rejestrze decyzji
+        wiersze = (PROD / "autoryzacja.txt").read_text(encoding="utf-8").splitlines()
+        self.assertEqual([w for w in wiersze if w.strip() and not w.lstrip().startswith("#")], [])
+        t = kod("wdroz-prod.sh")
+        self.assertIn("zgody autoryzacja.txt ../../docs/DECISIONS.md", t)
+        self.assertEqual(t.count("ssh.exe"), 1)
+        self.assertLess(t.index("ZABLOKOWANE"), t.index("ssh.exe"))
+        self.assertIsNone(re.search(r"\b(scp|sftp|rsync|ftp)\b", t))
+        self.assertIsNone(re.search(r"\b(ssh|scp|sftp|rsync|ftp)\b", kod("prod-serwer.sh")))
+
+    def test_bez_kluczy_i_hasel_w_repozytorium(self):
+        for n in ("wdroz-prod.sh", "prod-serwer.sh", "ustaw-konfiguracje.php", "konfiguracja-prod.wzor.php"):
+            self.assertIsNone(re.search(r"BEGIN [A-Z ]*PRIVATE KEY|id_rsa|id_ed25519|sshpass|ssh -i |IdentityFile", kod(n)), n)
+        self.assertIn("'haslo' => __HASLO__", kod("konfiguracja-prod.wzor.php"))
+        self.assertIn("IFS= read -rsp", kod("wdroz-prod.sh"))
+
+    def test_publikacja_i_haslo_tylko_z_terminala_wlasciciela(self):
+        self.assertEqual(kod("wdroz-prod.sh").count("    terminal_wlasciciela\n"), 3)
 
     def test_nic_nie_jest_usuwane(self):
-        for n in ("wdroz-prod.sh", "prod-serwer.sh"):
+        for n in ("wdroz-prod.sh", "prod-serwer.sh", "ustaw-konfiguracje.php"):
             self.assertIsNone(re.search(r"\brm\b|\brmdir\b|--force|\bunlink\b|find [^|]*-delete", kod(n)), n)
 
     def test_wymagana_suma_zatwierdzonego_manifestu(self):

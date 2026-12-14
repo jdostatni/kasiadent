@@ -47,7 +47,9 @@ try {
     try {
         $magazyn = new Magazyn($konf->baza, !$konf->jestTest());
     } catch (MagazynNiedostepny $e) {
-        $dziennik->zdarzenie($e->getMessage(), $teraz);
+        if (!in_array('--status', $argv, true)) {   // przegląd stanu niczego nie zapisuje
+            $dziennik->zdarzenie($e->getMessage(), $teraz);
+        }
         fwrite(STDERR, 'czyszczenie: baza niedostepna (' . $e->getMessage() . ") – wysylka zablokowana, wymagana interwencja (--inicjuj)\n");
         exit(3);
     }

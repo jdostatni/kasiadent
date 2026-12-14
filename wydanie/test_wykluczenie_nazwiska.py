@@ -12,7 +12,9 @@ import wykluczenie_nazwiska as wn
 
 WYDANIE = os.environ.get("KD_WYDANIE")
 BASH = os.environ.get("KD_BASH") or next((b for b in (r"C:\Program Files\Git\bin\bash.exe", "/bin/bash") if os.path.exists(b)), None)
-WPIS = "### D-400 – Zakończenie trybu „Wykluczenie nazwiska”"
+NAGLOWEK = "### D-400 – Zakończenie trybu „Wykluczenie nazwiska”"
+STATUS = "- **Status:** Zatwierdzona"
+WPIS = NAGLOWEK + "\n" + STATUS
 
 
 class TrybAktywny(unittest.TestCase):   # te same przypadki dla Pythona i tryb.sh
@@ -20,7 +22,10 @@ class TrybAktywny(unittest.TestCase):   # te same przypadki dla Pythona i tryb.s
                  ("wykluczenie-nazwiska", WPIS, "wykluczenie"), ("", WPIS, "wykluczenie"), (None, WPIS, "wykluczenie"),
                  ("pelny", WPIS, "wykluczenie"), ("pelny D-401", WPIS, "wykluczenie"), ("pelny D-400", "### D-400 – Inna decyzja", "wykluczenie"),
                  ("pelny D-400", "Wzór: " + WPIS, "wykluczenie"), ("pelny D-400", None, "wykluczenie"), ("Pelny D-400", WPIS, "wykluczenie"),
-                 ("pelny D-400\nwykluczenie-nazwiska", WPIS, "wykluczenie"), ("pelny D-40", WPIS, "wykluczenie"), ("# pelny D-400", WPIS, "wykluczenie")]
+                 ("pelny D-400\nwykluczenie-nazwiska", WPIS, "wykluczenie"), ("pelny D-40", WPIS, "wykluczenie"), ("# pelny D-400", WPIS, "wykluczenie"),
+                 ("pelny D-400", NAGLOWEK, "wykluczenie"), ("pelny D-400", NAGLOWEK + "\n- **Status:** Uchylona", "wykluczenie"),
+                 ("pelny D-400", NAGLOWEK + "\n- **Status:** Zastąpiona przez D-401", "wykluczenie"),
+                 ("pelny D-400", NAGLOWEK + "\n\n### D-401 – Inna\n" + STATUS, "wykluczenie"), ("pelny D-400", WPIS + "\n" + WPIS, "wykluczenie")]
 
     def test_przypadki(self):
         with tempfile.TemporaryDirectory() as d:

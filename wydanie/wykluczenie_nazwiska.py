@@ -48,12 +48,25 @@ class Blad(Exception):
     pass
 
 
+def wpis_zatwierdzony(wiersze, numer, tytul):
+    """Dokładnie jeden wpis o tym numerze, z tym tytułem i „Status: Zatwierdzona” (jak w pre/tryb.sh)."""
+    ile, wewnatrz, statusy = 0, False, []
+    for w in wiersze:
+        if w.startswith("##"):
+            wewnatrz = False
+        if w.startswith(f"### {numer} "):
+            ile, wewnatrz = ile + 1, w == f"### {numer} – {tytul}"
+        elif wewnatrz and w.startswith("- **Status:**"):
+            statusy.append(w)
+    return ile == 1 and statusy == ["- **Status:** Zatwierdzona"]
+
+
 def tryb_aktywny(plik=PLIK_TRYBU, rejestr=REJESTR):
     """„pelny” tylko przy wierszu „pelny D-NNN” i wpisie D-NNN w rejestrze; każda wątpliwość = „wykluczenie” (jak pre/tryb.sh)."""
     try:
         wiersze = [w for w in Path(plik).read_text(encoding="utf-8").splitlines() if w.strip() and not w.lstrip().startswith("#")]
         m = re.fullmatch(r"pelny (D-[0-9]+)", wiersze[0]) if len(wiersze) == 1 else None
-        if m and f"### {m.group(1)} – Zakończenie trybu „Wykluczenie nazwiska”" in Path(rejestr).read_text(encoding="utf-8").splitlines():
+        if m and wpis_zatwierdzony(Path(rejestr).read_text(encoding="utf-8").splitlines(), m.group(1), "Zakończenie trybu „Wykluczenie nazwiska”"):
             return "pelny"
     except (OSError, UnicodeDecodeError):
         pass
