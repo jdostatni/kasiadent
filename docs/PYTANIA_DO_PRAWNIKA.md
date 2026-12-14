@@ -1,4 +1,28 @@
-# Pytania do prawnika przed publikacją strony – pakiet zbiorczy
+# Pytania do prawnika przed publikacją strony
+
+## Zakres przed publikacją: trzy pytania (2026-12-14)
+
+**Tło:** strona gabinetu stomatologicznego PL i EN, jeszcze niepubliczna. Hosting i poczta: Hostido, umowa powierzenia nr 407/2026 z 14.12.2026 (D-307). Formularz (imię, e-mail, telefon, wiadomość; ostrzeżenie, by nie podawać informacji o zdrowiu) → SMTP Hostido → `kontakt@kasiadent.pl` → przekierowanie na bezpłatny Gmail gabinetu (D-261). Kopie zapasowe do 14 dni; zapora ModSecurity włączona, jej logi mogą zawierać dane z żądań (D-308, D-309).
+
+1. **Gmail:** czy bezpłatny Gmail może służyć do odbierania i przechowywania wiadomości z formularza gabinetu? Czy wymaga umowy powierzenia albo zmiany modelu obsługi poczty?
+
+   **Odpowiedź:**
+
+2. **Mapa Google:** czy automatycznie ładowana mapa na stronie Kontakt wymaga uprzedniej zgody? Jeśli tak – jaki najprostszy mechanizm wystarczy?
+
+   **Odpowiedź:**
+
+3. **Polityki prywatności PL i EN:** czy przygotowane teksty prawidłowo opisują formularz, retencję i ewentualne dane dotyczące zdrowia (w tym podstawy przetwarzania i potrzebę wyznaczenia inspektora ochrony danych)? Umowa z Hostido w § 2 ust. 3 odwołuje się do art. 9 ust. 2 lit. b RODO – czy ta rozbieżność wymaga działania i jak ją uwzględnić?
+
+   **Odpowiedź:**
+
+**Do przekazania:** projekt polityk `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` (załączniki A i B oraz pkt 9), zrzuty formularza i mapy, umowa powierzenia (egzemplarz właściciela, poza repozytorium).
+
+---
+
+## Załącznik referencyjny: wcześniejszy pakiet A–F
+
+Poniższe zagadnienia zostają jako materiał pomocniczy. Nie są automatycznie osobnymi warunkami publikacji; warunki wynikające z zatwierdzonych decyzji zestawia `docs/DECYZJE_PRZED_PUBLIKACJA.md`.
 
 **Stan:** 2026-12-14. Dokument nie zawiera porad ani rozstrzygnięć prawnych. Zbiera tylko kwestie otwarte; miejsca „Odpowiedź” wypełnia prawnik. Teksty zatwierdzone na stronie pozostają bez zmian do czasu osobnej decyzji właściciela.
 
@@ -62,9 +86,9 @@
 | Dane | Okres | Uwaga |
 |---|---|---|
 | korespondencja | 180 dni od zakończenia | przegląd ręczny raz w miesiącu |
-| pseudonimy IP (HMAC) do limitów wysyłek | do 24 h | mogą trafić do kopii zapasowych Hostido (wg publicznych materiałów 14–56 dni, niepotwierdzone) |
+| pseudonimy IP (HMAC) do limitów wysyłek | do 24 h | mogą trafić do kopii zapasowych Hostido (pakiet NVME 2: do 14 dni wstecz) |
 | dziennik zdarzeń formularza (czas i kod, bez IP i treści) | 30 dni | można go zestawić z logami serwera |
-| logi hostingu (deklaracje publiczne, niepotwierdzone) | WWW 14 dni, zapora 4 tygodnie, SMTP 6 miesięcy | pytania do Hostido |
+| logi hostingu (publiczna dokumentacja Hostido) | WWW 14 dni, zapora 4 tygodnie, SMTP 6 miesięcy | mogą zostać w kopiach zapasowych (do 14 dni) |
 
 1. Czy te okresy są uzasadnione i jak je opisać w polityce?
 2. Czy dziennik bez adresów IP to dane osobowe?

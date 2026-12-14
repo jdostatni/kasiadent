@@ -1,5 +1,7 @@
 # Hostido – co wysłać, jakie odpowiedzi są potrzebne i co można zrobić bez nich
 
+> **ARCHIWALNE (D-307–D-309, 2026-12-14):** zapytania nie wysyłamy, na odpowiedź nie czekamy. Obowiązują decyzje w rejestrze i `docs/DECYZJE_PRZED_PUBLIKACJA.md`.
+
 **Stan:** 2026-12-14. Zapytanie **nie zostało wysłane**.
 
 ## 1. Tekst gotowy do wysłania

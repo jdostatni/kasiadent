@@ -1,6 +1,6 @@
 # Harmonogram do publikacji (stan: 2026-12-14)
 
-Plan roboczy. Nie zmienia zasad zgód ani decyzji.
+Plan roboczy. Nie zmienia zasad zgód ani decyzji. Otwarte decyzje: `docs/DECYZJE_PRZED_PUBLIKACJA.md`.
 
 ## 1. Co jest zrobione (nie powtarzamy)
 
@@ -10,21 +10,48 @@ Plan roboczy. Nie zmienia zasad zgód ani decyzji.
 | Formularz i backend | testy lokalne i na `/pre/` (wysyłka zablokowana) |
 | Cron i środowisko testowe | Z1–Z5 (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`) |
 | SEO techniczne, wydajność, obraz OG | zamknięte (D-286, D-289, D-295) |
-| Narzędzia wdrożenia z blokadą połączenia (atrapa) | scalone: PR #70–#72 (`docs/WDROZENIE_PRODUKCYJNE.md`) |
+| Narzędzia wdrożenia z blokadą połączenia (atrapa) | scalone (`docs/WDROZENIE_PRODUKCYJNE.md`) |
 | WebKit i Firefox 157, wydanie PL i EN | 1160 kontroli każdy, formularz 11/11 |
+| Umowa powierzenia, kopie, logi, zdjęcie RTG | D-307–D-310 |
 
-## 2. Pozostałe etapy
+## 2. Etapy
 
-### A. Decyzje właściciela oraz odpowiedzi Hostido i prawnika
+### A. Odczyt Hostido i domeny na koncie
 
-| Zadanie | Kto | Gotowe, gdy |
+| Zadanie | Kto | Zgoda |
 |---|---|---|
-| Decyzje 1–9 (`docs/DECYZJE_PRZED_PUBLIKACJA.md`) | właściciel | odpowiedzi |
-| Wysłanie pytań do Hostido i prawnika | właściciel | są odpowiedzi |
-| Materiał RTG i weryfikacja medyczna | lekarz | plik z RTG, potwierdzenie |
-| Test na prawdziwych urządzeniach na `/pre/` | właściciel | lista poniżej odhaczona |
+| dodanie `kasiadent.pl` i wskaźnika `drkasiadent.pl`, bez zmiany DNS | właściciel | własna czynność w panelu |
+| `rozpoznanie` i `lista`, zapis stanu początkowego | Claude | `odczyt` (D-311) |
 
-Lista urządzeń (`docs/URUCHOMIENIE_PRODUKCJI.md` pkt 4; emulacja i testowy WebKit tego nie zastępują):
+Gotowe, gdy znamy ścieżki, PHP, cron, uprawnienia i zawartość konta.
+
+### B. DNS, SSL, poczta, aplikacja i cron
+
+| Zadanie | Kto | Zgoda |
+|---|---|---|
+| delegacja DNS, certyfikaty | właściciel | DNS |
+| skrzynki, przekierowanie, SPF/DKIM/DMARC | właściciel | poczta |
+| kod formularza poza `public_html` | Claude | `serwer` |
+| konfiguracja SMTP (hasło wpisuje właściciel), baza, cron | właściciel, Claude | `wiadomosci` |
+
+Gotowe, gdy HTTPS działa na obu domenach, `status` po dobie jest poprawny, a `public_html` nie zawiera jeszcze strony gabinetu.
+
+### C. Ostateczne treści i jedno wydanie PL + EN
+
+| Zmiana (tylko wymagane) | Warunek |
+|---|---|
+| finalne polityki PL i EN | odpowiedź prawnika i akceptacja właściciela |
+| korekta mapy | tylko jeśli wynika z odpowiedzi prawnika |
+| `BlogPosting` z datą publikacji | planowany dzień publikacji |
+| poprawki z zatwierdzonych decyzji (np. znieczulenie, weryfikacja medyczna) | tylko jeśli wystąpią |
+
+Zdjęcie RTG bez zmian (D-310). Testy w zakresie zmian, z wykorzystaniem wcześniejszych wyników (D-168). Gotowe, gdy zatwierdzisz sumę manifestu wydania.
+
+### D. Jedna kontrolowana publikacja z testami
+
+Sesja wg `docs/URUCHOMIENIE_PRODUKCJI.md` pkt 2. Narzędzie nie ma trybu ukrytego, więc zgoda na publikację (D-296) poprzedza wgranie strony.
+
+Na prawdziwych urządzeniach – przed publikacją na `/pre/` (wymóg D-156, D-182, D-195), po publikacji krótko na domenie:
 
 - [ ] grubość i czytelność czcionek (iPhone);
 - [ ] kontrast tytułu „Endodoncja mikroskopowa” w Safari (D-156);
@@ -32,34 +59,9 @@ Lista urządzeń (`docs/URUCHOMIENIE_PRODUKCJI.md` pkt 4; emulacja i testowy Web
 - [ ] klawiatura w Safari na komputerze Mac, jeśli dostępny (D-195);
 - [ ] tabela cennika w czytniku ekranu (D-193);
 - [ ] menu, przełącznik języka, mapa i pinezka, „Wyznacz trasę” (iPhone i Android);
-- [ ] zatwierdzenie widoku telefonu i komputera w obu językach (D-120).
+- [ ] widok telefonu i komputera w obu językach (D-120).
 
-### B. Domena, DNS, certyfikat, poczta i serwer (po właściwych zgodach)
-
-| Zadanie | Kto | Zgoda |
-|---|---|---|
-| Odczyt konta | Claude | `odczyt` (D-307) |
-| Domeny w panelu, delegacja DNS, certyfikaty | właściciel | DNS |
-| Skrzynki, przekierowanie, SPF/DKIM/DMARC, umowa powierzenia | właściciel | poczta |
-| Kod formularza poza `public_html` | Claude | `serwer` |
-| Konfiguracja SMTP (hasło wpisuje właściciel), baza, cron | właściciel, Claude | `wiadomosci` |
-
-Gotowe, gdy HTTPS działa na obu domenach, `status` po dobie jest poprawny, a `public_html` nie zawiera jeszcze strony gabinetu.
-
-### C. Aktualizacja wydania – tylko to, co niezbędne
-
-| Zmiana | Warunek |
-|---|---|
-| fotografia RTG (D-161, D-167) | zatwierdzony materiał |
-| polityki PL i EN, ewentualnie mapa | odpowiedzi prawnika i Twoja akceptacja treści |
-| `BlogPosting` z datą publikacji (D-074, D-192) | planowany dzień publikacji |
-| objaśnienie znieczulenia lub poprawki medyczne | tylko jeśli wynikną z decyzji 2 i 5 |
-
-Testy: kontrole wydania i zakres zmian; poziom C przed publikacją (D-168, D-195) z wykorzystaniem aktualnych wcześniejszych wyników. Gotowe, gdy zatwierdzisz sumę manifestu nowego wydania.
-
-### D. Jedna publikacja PL i EN oraz kontrola na domenie
-
-Sesja wg `docs/URUCHOMIENIE_PRODUKCJI.md` pkt 2: `strona` (właściciel, zakres `publikacja`), `porownaj`, `kontrola-prod.py --php`, kontrola 404 (D-299, D-301), jedna wiadomość PL i jedna EN, telefony na domenie. Narzędzie nie ma trybu ukrytego, więc zgoda na publikację (D-296) poprzedza wgranie strony.
+Na domenie: `porownaj`, `kontrola-prod.py --php`, kontrola 404 (D-299, D-301), jedna wiadomość PL i jedna EN.
 
 ### E. Indeksowanie i monitoring
 
