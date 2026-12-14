@@ -1,20 +1,22 @@
 # Pytania do prawnika przed publikacją strony
 
+> **ZAMKNIĘTE 2026-12-14.** Właściciel przekazał pozytywne odpowiedzi (D-312–D-315). Niczego nie wysyłamy. Dokument zostaje jako zapis pytań.
+
 ## Zakres przed publikacją: trzy pytania (2026-12-14)
 
 **Tło:** strona gabinetu stomatologicznego PL i EN, jeszcze niepubliczna. Hosting i poczta: Hostido, umowa powierzenia nr 407/2026 z 14.12.2026 (D-307). Formularz (imię, e-mail, telefon, wiadomość; ostrzeżenie, by nie podawać informacji o zdrowiu) → SMTP Hostido → `kontakt@kasiadent.pl` → przekierowanie na bezpłatny Gmail gabinetu (D-261). Kopie zapasowe do 14 dni; zapora ModSecurity włączona, jej logi mogą zawierać dane z żądań (D-308, D-309).
 
 1. **Gmail:** czy bezpłatny Gmail może służyć do odbierania i przechowywania wiadomości z formularza gabinetu? Czy wymaga umowy powierzenia albo zmiany modelu obsługi poczty?
 
-   **Odpowiedź:**
+   **Odpowiedź:** pozytywna – informacja właściciela, D-312.
 
 2. **Mapa Google:** czy automatycznie ładowana mapa na stronie Kontakt wymaga uprzedniej zgody? Jeśli tak – jaki najprostszy mechanizm wystarczy?
 
-   **Odpowiedź:**
+   **Odpowiedź:** pozytywna – informacja właściciela, D-313.
 
 3. **Polityki prywatności PL i EN:** czy przygotowane teksty prawidłowo opisują formularz, retencję i ewentualne dane dotyczące zdrowia (w tym podstawy przetwarzania i potrzebę wyznaczenia inspektora ochrony danych)? Umowa z Hostido w § 2 ust. 3 odwołuje się do art. 9 ust. 2 lit. b RODO – czy ta rozbieżność wymaga działania i jak ją uwzględnić?
 
-   **Odpowiedź:**
+   **Odpowiedź:** pozytywna – informacja właściciela, D-315 (oraz D-314: dane identyfikacyjne praktyki).
 
 **Do przekazania:** projekt polityk `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` (załączniki A i B oraz pkt 9), zrzuty formularza i mapy, umowa powierzenia (egzemplarz właściciela, poza repozytorium).
 

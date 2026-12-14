@@ -914,7 +914,7 @@ Ustalenia niepowtarzane tutaj (status wobec rejestru: punkt 1; pozycje SEO-D6-B 
 **Treści i dane wyświetlane na stronie**
 - [ ] Brak dni tygodnia przy godzinach otwarcia (NAP na stronie Kontakt i w stopce); e-mail – ujednolicony (D-191).
 - [ ] **Końcowa weryfikacja wdrożenia metadanych PL** przed publikacją (wartości zatwierdzone, punkt 7.2). Metadane EN – na etapie wersji angielskiej.
-- [ ] Weryfikacja prawna (punkt 10.3) i polityka opinii.
+- [ ] Weryfikacja prawna (punkt 10.3) i polityka opinii. *(2026-12-14: polityka, cookies, dane identyfikacyjne i mapa – odpowiedź przekazana, D-312–D-315; nie obejmuje cennika ani sformułowań reklamowych.)*
 - [ ] Rozstrzygnięcie niezgodności: Astro (`WYMAGANIA_DLA_CLAUDE.md`) a czysty HTML/CSS/JS (`CLAUDE.md`).
 - [ ] Zatwierdzenie `robots.txt` w ostatecznej formie przy wdrożeniu oraz kontrola, czy środowisko testowe nie przenosi `Disallow: /` na produkcję.
 
@@ -939,7 +939,7 @@ Ustalenia niepowtarzane tutaj (status wobec rejestru: punkt 1; pozycje SEO-D6-B 
 
 **Integracje i narzędzia (przed wdrożeniem danej funkcji)**
 - [ ] Analityka i polityka cookies (RODO), jeśli analityka ma być użyta.
-- [ ] Osadzenie mapy Google: zatwierdzone (D-105, D-177) pod warunkiem weryfikacji prawnej przed publikacją (D-182 pkt 5); ewentualna zgoda przed załadowaniem mapy wymaga odrębnej akceptacji właściciela.
+- [ ] Osadzenie mapy Google: zatwierdzone (D-105, D-177) pod warunkiem weryfikacji prawnej przed publikacją (D-182 pkt 5); ewentualna zgoda przed załadowaniem mapy wymaga odrębnej akceptacji właściciela. *(2026-12-14: odpowiedź prawna przekazana, D-313 – bez mechanizmu zgody.)*
 - [ ] Open Graph (obrazy i teksty), jeśli używany.
 - [x] Metoda utrzymania `sitemap.xml`: osobny skrypt Python przy publikacji i aktualizacjach, bez kroku budowania (D-206); realizacja techniczna na późniejszym etapie.
 - [ ] Konto Bing Webmaster Tools i użytkownicy Search Console. **WYMAGA DZIAŁANIA WŁAŚCICIELA.**

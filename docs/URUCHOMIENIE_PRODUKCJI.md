@@ -87,14 +87,14 @@ Zapisz model telefonu, wersję systemu i zrzut każdego problemu.
 
 **Mapa w testach automatycznych:** w WebKit i Edge zdarzyło się jednorazowo, że ramka Google nie zdążyła się wczytać w oknie testu (w powtórzeniach poprawnie). Nie odtworzono błędu strony; wystarczy powyższe trzykrotne wejście na prawdziwym telefonie.
 
-## 5. Paczki na zewnątrz (niczego nie wysłano)
+## 5. Paczki na zewnątrz
 
-1. **Prawnik:** trzy pytania na początku `docs/PYTANIA_DO_PRAWNIKA.md`; reszta pliku to załącznik referencyjny.
+1. **Prawnik:** nic do wysłania – odpowiedzi przekazał właściciel (D-312–D-315).
 2. **Hostido:** nic nie wysyłamy (D-308).
 
 ## 6. Otwarte decyzje właściciela
 
-Zebrane w jednym miejscu: `docs/DECYZJE_PRZED_PUBLIKACJA.md` (decyzje teraz, sprawy zależne od prawnika i Hostido, wniosek o zgodę na odczyt).
+Zebrane w jednym miejscu: `docs/DECYZJE_PRZED_PUBLIKACJA.md` (otwarte decyzje i wniosek o zgodę na odczyt).
 
 ## 7. Odczyt Hostido – instrukcja dla właściciela
 
@@ -129,7 +129,7 @@ Załadowanie, gdyby go nie było (hasło klucza wpisujesz tylko Ty):
 
 ### 7.4 Co sprawdzi skrypt
 
-`rozpoznanie` (tylko czyta): domeny na koncie z zawartością katalogów i uprawnieniami; uprawnienia katalogu domowego; katalog `kasiadent.pl`, dowiązania, `public_html` (liczba plików, nazwy na wierzchu, odcisk stanu); obecność aplikacji, konfiguracji i bazy; `~/wydania`; liczbę zadań crona; wersje PHP i rozszerzenia; narzędzia systemowe; wolne miejsce. `lista`: zawartość `~/wydania`. Żadne z nich nie pokazuje treści plików konfiguracji ani danych osobowych.
+`rozpoznanie` (tylko czyta): domeny na koncie z zawartością katalogów i uprawnieniami; uprawnienia katalogu domowego; katalog `kasiadent.pl`, dowiązania, `public_html` (liczba plików, nazwy na wierzchu, odcisk stanu); obecność aplikacji, konfiguracji i bazy; `~/wydania`; liczbę zadań crona; wersje PHP i rozszerzenia; narzędzia systemowe; wolne miejsce. `lista`: zawartość `~/wydania`. Żadne z nich nie pokazuje treści plików konfiguracji ani danych osobowych. Wolne miejsce to wynik `df` na serwerze, nie limit konta – zajętość z pakietu 10 GB widać w DirectAdmin. Jeśli `~/wydania` jeszcze nie istnieje, `lista` zgłosi brak katalogu.
 
 ### 7.5 Co nie zmienia publicznej strony
 

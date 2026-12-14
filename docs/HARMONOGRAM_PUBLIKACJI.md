@@ -13,6 +13,7 @@ Plan roboczy. Nie zmienia zasad zgód ani decyzji. Otwarte decyzje: `docs/DECYZJ
 | Narzędzia wdrożenia z blokadą połączenia (atrapa) | scalone (`docs/WDROZENIE_PRODUKCYJNE.md`) |
 | WebKit i Firefox 157, wydanie PL i EN | 1160 kontroli każdy, formularz 11/11 |
 | Umowa powierzenia, kopie, logi, zdjęcie RTG | D-307–D-310 |
+| Ocena prawna: Gmail, mapa, dane identyfikacyjne, formularz i polityka | D-312–D-315 (przekazane przez właściciela) |
 
 ## 2. Etapy
 
@@ -40,8 +41,7 @@ Gotowe, gdy HTTPS działa na obu domenach, `status` po dobie jest poprawny, a `p
 
 | Zmiana (tylko wymagane) | Warunek |
 |---|---|
-| finalne polityki PL i EN | odpowiedź prawnika i akceptacja właściciela |
-| korekta mapy | tylko jeśli wynika z odpowiedzi prawnika |
+| finalne polityki PL i EN | akceptacja właściciela |
 | `BlogPosting` z datą publikacji | planowany dzień publikacji |
 | poprawki z zatwierdzonych decyzji (np. znieczulenie, weryfikacja medyczna) | tylko jeśli wystąpią |
 

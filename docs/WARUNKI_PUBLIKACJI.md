@@ -3,22 +3,22 @@
 Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed publikacją. Nie zmienia zasad zgód z `CLAUDE.md`. Wdrożenie, poczta i DNS wymagają osobnej zgody właściciela. Publikacja nastąpi jednocześnie w wersji PL i EN (D-296).
 
 ## 1. RODO i prawo
-- [ ] Weryfikacja prawna polityk PL i EN, w tym retencji (logi 30 dni, dane limitów 24 h) i danych dotyczących zdrowia – pytanie 3 w `docs/PYTANIA_DO_PRAWNIKA.md`.
-- [x] Umowa powierzenia z Hostido (hosting i poczta): nr 407/2026 z 14.12.2026 (D-307). Rozbieżność w § 2 ust. 3 – do oceny prawnej (pytanie 3).
-- [ ] Gmail jako skrzynka odbiorcza: ocena prawna (pytanie 1 w `docs/PYTANIA_DO_PRAWNIKA.md`); formularz zabrania podawania danych o zdrowiu (D-213).
-- [ ] Polityka prywatności zgodna z faktycznym przetwarzaniem (formularz, logi, limity, hosting, poczta). Strona ma `noindex`.
-- [ ] Mapa Google na Kontakcie (D-304, D-305, wariant A – od 2026-12-13 na chronionym `/pre/`, nieopublikowana): ocena prawna zgody i ról (pytania: `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` pkt 9) oraz uzupełnienie polityk PL i EN **przed publikacją**. Jeżeli zgoda jest wymagana – mechanizm zgody (D-216, D-217) albo wariant B. Przed publikacją także test mapy na prawdziwym telefonie (dotąd tylko emulacja).
-- [ ] Cennik (D-306): weryfikacja prawna przed publikacją (D-188, `docs/WZORZEC_CENNIKA.md` pkt 6). Cennik od 2026-12-13 na chronionym `/pre/`, nieopublikowany.
+- [x] Ocena prawna modelu formularza i polityk (retencja, dane o zdrowiu, § 2 ust. 3): pozytywna odpowiedź przekazana przez właściciela (D-315).
+- [ ] Akceptacja ostatecznych tekstów polityk PL i EN przez właściciela (`docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md`, załączniki A i B); potem `content/` i nowe wydanie.
+- [x] Umowa powierzenia z Hostido (hosting i poczta): nr 407/2026 z 14.12.2026 (D-307); zostaje bez zmian (D-315).
+- [x] Gmail jako skrzynka odbiorcza: pozytywna odpowiedź przekazana przez właściciela (D-312); formularz nadal prosi o niepodawanie danych o zdrowiu (D-213).
+- [ ] Polityka zgodna z faktycznym przetwarzaniem – kontrola po konfiguracji: brak własnych cookies na domenie (T1) i przekierowanie do Gmaila (T2).
+- [x] Mapa Google na Kontakcie (D-304, D-305): pozytywna odpowiedź przekazana przez właściciela (D-313); ładuje się automatycznie, bez kliknięcia. Tekst o mapie jest w projektach polityk. Zostaje test na prawdziwym telefonie.
+- [ ] Cennik: D-188 przewiduje weryfikację prawną przed publikacją; nie była wśród kwestii z D-312–D-315. Do rozstrzygnięcia przez właściciela (potwierdzenie albo zdjęcie warunku nową decyzją).
 - [ ] **Otwarte – do potwierdzenia przez właściciela przed publiczną publikacją:** czy opłata za znieczulenie miejscowe (50 zł) jest doliczana do cen usunięcia zęba mlecznego w znieczuleniu powierzchniowym (220 zł) i nasiękowym (260 zł). Nie przyjmujemy żadnego z wariantów; nowe objaśnienia na stronie wymagają akceptacji (`docs/CENNIK_2026-12.md`).
 - [ ] Licencje i zgody do fotografii (D-255), w tym fotografia w obrazie Open Graph (D-289).
-- [ ] Polityka prywatności EN (D-300 D2): weryfikacja prawna tłumaczenia przed publikacją, razem z wersją PL. Wersja EN zawiera dopisek o pierwszeństwie wersji polskiej.
-- [ ] Polityki PL i EN – wersje robocze Z1–Z9 do weryfikacji prawnej (D-302, PR #57); potem osobne zatwierdzenie ostatecznych tekstów.
-- [ ] Tożsamość administratora i inne obowiązkowe oznaczenia na stronie a tryb „Wykluczenie nazwiska” (D-303): ocena prawna. Do tego czasu dane pozostają bez zmian.
-- [ ] Polityka prywatności PL i EN a model poczty D-261 (formularz → SMTP Hostido → kontakt@kasiadent.pl → automatyczne przekierowanie do Gmaila). Niezgodności wykryte 2026-12-08, treści nie zmieniano (zmiany sekcji 4, 6 i 7 wymagają osobnej akceptacji – D-261 pkt 7):
+- [x] Polityka prywatności EN (D-300 D2): ocena modelu przekazana (D-315); dopisek o pierwszeństwie wersji polskiej zostaje. Akceptacja tekstu – wyżej.
+- [x] Dane identyfikacyjne praktyki na stronie: pozytywna odpowiedź przekazana przez właściciela (D-314); bez zmian, tryb D-303 trwa.
+- [x] Niezgodności polityki z modelem poczty D-261 (wykryte 2026-12-08) są uwzględnione w projektach PL i EN; wejdą po akceptacji tekstów. Obecne pliki `content/` nadal je mają:
   - sekcja 4: wiadomości z formularza trafiają do skrzynki na Hostido i są przekierowywane do Gmaila; polityka wspomina tylko skrzynkę u dostawcy hostingu. Brak też informacji, czy na Hostido zostaje kopia (D-261 pkt 4 – do ustalenia);
   - sekcja 6: Google jest wskazany jako odbiorca tylko „w przypadku kontaktu za pośrednictwem adresu Gmail gabinetu”, a po przekierowaniu otrzymuje także wiadomości z formularza;
   - sekcja 7: przekazanie poza EOG dotyczy również wiadomości z formularza; podstawa i zabezpieczenia transferu do Google oraz zdanie o serwerach w Polsce (D-222 pkt 3) – do potwierdzenia;
-  - sekcje 5 i 9: backend przechowuje pseudonimy IP (HMAC) do limitów (okno 24 h) i dziennik zdarzeń 30 dni, bez danych osobowych w treści, a kopie zapasowe Hostido mogą obejmować bazę limitów (pkt 5). Polityka mówi ogólnie o danych technicznych „przez okres niezbędny” – do oceny prawnej, czy wystarcza.
+  - sekcje 5 i 9: pseudonimy IP (HMAC, okno 24 h), dziennik 30 dni i kopie Hostido – w obecnej treści tylko „przez okres niezbędny”.
 
 ## 2. Poczta i SMTP
 - [ ] Wybór dostawcy SMTP (szyfrowany, uwierzytelniony; produkcja nie przyjmie `secure: none` ani localhost).
@@ -55,7 +55,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 
 ## 5. Kopie zapasowe
 - [x] Zapytania do Hostido nie wysyłamy i nie czekamy na odpowiedź (D-308). Zapis historyczny: `docs/HOSTIDO_ZAPYTANIE_KOPIE.md`.
-- [x] Standardowe kopie pakietu NVME 2 (do 14 dni wstecz), bez wyłączania katalogów i dodatkowej rotacji klucza (D-308); opis w polityce do oceny prawnej.
+- [x] Standardowe kopie pakietu NVME 2 (do 14 dni wstecz), bez wyłączania katalogów i dodatkowej rotacji klucza (D-308); opis w polityce do oceny prawnej. Ocena przekazana (D-315).
 - [x] ModSecurity włączone, bez zmian konfiguracji logów (D-309).
 
 ## 6. Wygląd, treść i wydajność – decyzje
@@ -87,7 +87,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 ## 9. Zadania z wcześniejszych decyzji i nowe dokumenty (dopisane 2026-12-14, Pakiet A)
 - [x] Zdjęcie „Diagnostyka RTG”: obecne zostaje, wymiana nie blokuje publikacji (D-310). Prawa do jego publicznego wykorzystania – razem z pozostałymi fotografiami.
 - [ ] CEIDG: adres gabinetu w Redzie (warunek z D-222; wydruk z 2026-12-04 go nie zawierał).
-- [ ] Lokalizacja serwerów (warunek z D-222 pkt 3): publiczna informacja Hostido wskazuje serwerownię w Gdańsku – do uznania przez właściciela.
+- [ ] Lokalizacja serwerów (D-222 pkt 3): publiczna informacja Hostido – serwerownia w Gdańsku (odczyt 2026-12-14); przyjmowana razem z akceptacją tekstów polityk.
 - [ ] Prawdziwe urządzenia: kontrast hero Endodoncji w Safari (D-156), dolny pasek a pola formularza na iPhonie (D-182), klawiatura w Safari (D-195), cennik w czytniku ekranu (D-193).
 - [ ] Weryfikacja medyczna artykułów bloga i daty publikacji (D-192, D-195) – w rejestrze brak potwierdzenia zamknięcia; pola `datePublished` są puste.
 - [ ] Dane strukturalne `BlogPosting` z rzeczywistymi datami (D-074, D-195) – generator ich jeszcze nie tworzy; po ustaleniu dat nowe wydanie.

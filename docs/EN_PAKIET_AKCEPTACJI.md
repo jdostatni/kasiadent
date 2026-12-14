@@ -106,7 +106,7 @@ Język: angielski brytyjski (en-GB). Tłumaczenie zachowuje sens, zakres usług 
 ## 6. Ryzyka
 
 - **Dokument błędu `/en/` na LiteSpeed:** reguła `<If>` działa na lokalnym Apache, ale nie była sprawdzana na Hostido. Ryzyko jest w `WARUNKI_PUBLIKACJI.md`, pkt 4. Odstępstwo D-299 może dotyczyć także `/en/404.html`.
-- **Treści medyczne i prawne EN:** wymagają weryfikacji medycznej (jak PL) i prawnej polityki prywatności (D2).
+- **Treści medyczne i prawne EN:** wymagają weryfikacji medycznej (jak PL) i prawnej polityki prywatności (D2). *(2026-12-14: ocena modelu polityki przekazana – D-315; zostaje akceptacja tekstu i weryfikacja medyczna.)*
 - **`paymentAccepted` w JSON-LD** gabinetu ma wartość po polsku („gotówka, karta, BLIK”), ponieważ ten sam węzeł `Dentist` obsługuje obie wersje.
 - **Zdjęcie hero Diagnostyki RTG** – obecne zostaje także w EN (D-310).
 

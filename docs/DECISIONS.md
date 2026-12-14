@@ -2623,3 +2623,48 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Wymiana fotografii nie może opóźniać uruchomienia strony.
 - **Źródło:** rozmowa właściciela z 2026-12-14
 - **Status:** Zatwierdzona
+
+### D-312 – Bezpłatny Gmail: pozytywna odpowiedź prawna przekazana przez właściciela
+- **Data:** 2026-12-14
+- **Obszar:** RODO / poczta
+- **Opis:**
+  - (1) Właściciel potwierdza pozytywną odpowiedź prawną w sprawie korzystania z bezpłatnego konta Gmail w przyjętym modelu obsługi korespondencji.
+  - (2) Bez zmian: Gmail pozostaje bezpłatny, model Hostido → przekierowanie → Gmail (D-261) pozostaje.
+  - (3) Zamyka to oczekiwanie na ocenę prawną w tym zakresie.
+- **Uzasadnienie:** Podstawą jest informacja właściciela o otrzymanej pozytywnej odpowiedzi prawnej. Treść opinii nie została przekazana ani zweryfikowana przy tym wpisie; nie przypisuje się prawnikowi dalszych ustaleń ani warunków. Ocena dotyczy wyłącznie tej kwestii.
+- **Źródło:** rozmowa właściciela z 2026-12-14
+- **Status:** Zatwierdzona
+
+### D-313 – Automatycznie ładowana mapa Google: pozytywna odpowiedź prawna przekazana przez właściciela
+- **Data:** 2026-12-14
+- **Obszar:** RODO / mapa
+- **Opis:**
+  - (1) Właściciel potwierdza pozytywną odpowiedź prawną w sprawie automatycznego ładowania osadzonej mapy Google na stronie Kontakt.
+  - (2) Bez zmian: mapa ładuje się automatycznie, bez aktywowania kliknięciem (D-304, D-305).
+  - (3) Zamyka to oczekiwanie na ocenę prawną w tym zakresie.
+- **Uzasadnienie:** Podstawą jest informacja właściciela o otrzymanej pozytywnej odpowiedzi prawnej. Treść opinii nie została przekazana ani zweryfikowana przy tym wpisie; nie przypisuje się prawnikowi dalszych ustaleń ani warunków. Ocena dotyczy wyłącznie tej kwestii.
+- **Źródło:** rozmowa właściciela z 2026-12-14
+- **Status:** Zatwierdzona
+
+### D-314 – Dane identyfikacyjne praktyki: pozytywna odpowiedź prawna przekazana przez właściciela
+- **Data:** 2026-12-14
+- **Obszar:** treść / prawo
+- **Opis:**
+  - (1) Właściciel potwierdza pozytywną odpowiedź prawną w sprawie obecnego sposobu prezentowania danych identyfikacyjnych indywidualnej praktyki dentystycznej.
+  - (2) Bez zmian; tryb „Wykluczenie nazwiska” (D-303) trwa.
+  - (3) Zamyka to oczekiwanie na ocenę prawną w tym zakresie.
+- **Uzasadnienie:** Podstawą jest informacja właściciela o otrzymanej pozytywnej odpowiedzi prawnej. Treść opinii nie została przekazana ani zweryfikowana przy tym wpisie; nie przypisuje się prawnikowi dalszych ustaleń ani warunków. Ocena dotyczy wyłącznie tej kwestii.
+- **Źródło:** rozmowa właściciela z 2026-12-14
+- **Status:** Zatwierdzona
+
+### D-315 – Model formularza i polityki prywatności: pozytywna odpowiedź prawna przekazana przez właściciela
+- **Data:** 2026-12-14
+- **Obszar:** RODO / formularz / hosting
+- **Opis:**
+  - (1) Właściciel potwierdza pozytywną odpowiedź prawną w sprawie przyjętego modelu formularza i polityki prywatności, w tym retencji danych, przetwarzania ewentualnych danych o zdrowiu oraz rozbieżności § 2 ust. 3 standardowej umowy powierzenia Hostido.
+  - (2) Bez zmian: zasady formularza i okresy przechowywania, umowa nr 407/2026 (D-307), ModSecurity bez indywidualnej konfiguracji (D-309), standardowe kopie NVME 2 (D-308).
+  - (3) Zamyka to oczekiwanie na ocenę prawną w tym zakresie. Nie zastępuje akceptacji ostatecznych tekstów PL i EN, kontroli technicznej domeny i poczty ani zgód na wdrożenie i publikację.
+  - (4) Ocena nie obejmuje cennika (D-188).
+- **Uzasadnienie:** Podstawą jest informacja właściciela o otrzymanej pozytywnej odpowiedzi prawnej. Treść opinii nie została przekazana ani zweryfikowana przy tym wpisie; nie przypisuje się prawnikowi dalszych ustaleń ani warunków. Ocena dotyczy wyłącznie tej kwestii.
+- **Źródło:** rozmowa właściciela z 2026-12-14
+- **Status:** Zatwierdzona

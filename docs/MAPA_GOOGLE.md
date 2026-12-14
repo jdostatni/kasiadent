@@ -16,6 +16,8 @@ Mapa nie zginęła – interaktywna nigdy nie powstała.
 
 Weryfikacja prawna nie została dotąd wykonana (`docs/WARUNKI_PUBLIKACJI.md`, pkt 1).
 
+**2026-12-14:** właściciel przekazał pozytywną odpowiedź prawną dla automatycznego ładowania mapy (D-313). Powyższe to stan z 2026-12-13.
+
 ## 2. Lokalizacja i odnośniki
 
 - Osadzenie: standardowy `iframe` `https://www.google.com/maps/embed?…`, bez klucza API i bibliotek. Parametrem jest **adres** z `content/kontakt_pl.md`; bez wpisanych współrzędnych i identyfikatorów.
