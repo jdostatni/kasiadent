@@ -10,12 +10,12 @@ Plan roboczy. Nie zmienia zasad zgód ani decyzji. Nakład: **mały** = jedna cz
 | Formularz i backend | testy lokalne i na `/pre/` (wysyłka zablokowana) |
 | Cron i środowisko testowe | Z1–Z5 (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`) |
 | SEO techniczne, wydajność, obraz OG | zamknięte (D-286, D-289, D-295) |
-| Próby narzędzia wdrożenia na atrapie, procedura i wycofanie | Pakiet A (`docs/WDROZENIE_PRODUKCYJNE.md`) |
+| Narzędzia wdrożenia: strona, aplikacja, konfiguracja, cron, wycofanie (atrapa) | Pakiet A i etap B (`docs/WDROZENIE_PRODUKCYJNE.md`) |
 | Testy WebKit wydania PL i EN | Pakiet A (pkt 5) |
 
 ## 2. Kolejność
 
-1. **Pakiet A** – wykonany; czeka na przegląd i scalenie PR.
+1. **Pakiet A** – scalony (PR #70, #71). **Etap B** – narzędzia połączenia i aplikacji (ten PR).
 2. **Odpowiedź Hostido i zamknięcie prawne.**
 3. **Poczta, domena, konfiguracja produkcyjna.**
 4. **Końcowy audyt produkcyjny.**
@@ -26,7 +26,7 @@ Plan roboczy. Nie zmienia zasad zgód ani decyzji. Nakład: **mały** = jedna cz
 
 | Nr | Zadanie | Etap | Kto | Zależy od | Zgoda | Nakład | Gotowe, gdy |
 |---|---|---|---|---|---|---|---|
-| 1 | Scalić PR Pakietu A | 1 | właściciel | przegląd | merge | mały | `main` zawiera oba PR |
+| 1 | Scalić PR z narzędziami produkcyjnymi (etap B) | 1 | właściciel | przegląd | merge | mały | `main` zawiera narzędzia |
 | 2 | Wysłać zapytanie do Hostido | 2 | właściciel | podpis | wysłanie | mały | jest odpowiedź na 9 pytań |
 | 3 | Przekazać pytania prawnikowi | 2 | właściciel; załączniki Claude | — | wysłanie | mały | są odpowiedzi A–F |
 | 4 | Akceptacja końcowa tekstów EN (`docs/EN_PAKIET_AKCEPTACJI.md`) | 2 | właściciel | — | decyzja | średni | wpis o akceptacji |
@@ -38,7 +38,7 @@ Plan roboczy. Nie zmienia zasad zgód ani decyzji. Nakład: **mały** = jedna cz
 | 10 | Ostateczne polityki PL i EN (z mapą i pocztą) | 2 | Claude, właściciel | 2, 3 | treść i wydanie | średni | zatwierdzony tekst w wydaniu |
 | 11 | Mapa według odpowiedzi prawnika | 2 | Claude | 3 | wygląd/funkcja, jeśli zmiana | mały–średni | zgodne z odpowiedzią |
 | 12 | Nowe wydanie i zatwierdzenie jego sumy | 2 | Claude, właściciel | 4–6, 10, 11 | suma manifestu | mały | suma w zgodzie na wdrożenie |
-| 13 | PR: połączenie SSH oraz polecenia aplikacji, konfiguracji i crona dla produkcji | 3 | Claude | 1 | osobny PR i merge | duży | próby na atrapie, scalony |
+| 13 | Zgody na zakresy `odczyt`, `serwer`, `wiadomosci`, `publikacja` (wpisy w rejestrze i `autoryzacja.txt`) | 3 | właściciel | 1 | decyzja | mały | `rozpoznanie` działa |
 | 14 | Domeny na koncie, DNS, certyfikaty | 3 | właściciel (panel, AfterMarket) | wybór drogi DNS | zmiany DNS | średni | HTTPS działa na obu domenach |
 | 15 | Skrzynki, przekierowanie, DKIM/SPF, umowa powierzenia | 3 | właściciel, Claude | 3, 14 | poczta | średni | `dkim=pass`, `dmarc=pass` w Gmailu |
 | 16 | Aplikacja, konfiguracja, baza, cron | 3 | Claude; hasło właściciel | 13–15 | Hostido | średni | `--status` poprawny po 24 h |
@@ -59,7 +59,9 @@ Uwaga do pkt 17 i 18: narzędzie nie ma trybu ukrytego na domenie docelowej. Po 
 
 **Wykonane w Pakiecie A** (lokalna kopia wydania z `/pre/`): WebKit 27.2 dla Windows, 38 adresów na czterech szerokościach (1160 kontroli, 1 jednorazowa, niepotwierdzona w powtórzeniu: ładowanie mapy przy 768 px), formularz PL i EN 11/11.
 
-**Ograniczenie:** ta wersja WebKita nie rysuje osi grubości czcionki zmiennej (cały tekst wygląda na najcieńszy) i nie jest Safari na iPhonie. **Firefox nie jest już zainstalowany** na komputerze – testów w Firefoksie nie wykonano.
+**Firefox 157 (Playwright, 2026-12-14):** ten sam zestaw: 1159/1160 (jedyny zapis: przerwane pobranie czcionki z ramki mapy przy przejściu na następną stronę), formularz PL i EN 11/11.
+
+**Ograniczenie:** testowa wersja WebKita nie rysuje osi grubości czcionki zmiennej (cały tekst wygląda na najcieńszy) i nie jest Safari na iPhonie. Instrukcja testu na telefonach: `docs/URUCHOMIENIE_PRODUKCJI.md` pkt 4.
 
 **Lista dla prawdziwych urządzeń:**
 
