@@ -89,22 +89,10 @@ Zapisz model telefonu, wersję systemu i zrzut każdego problemu.
 
 1. **Hostido:** gotowa wiadomość z 9 pytaniami – `docs/HOSTIDO_ZAPYTANIE_KOPIE.md` (dopisać podpis, wysłać przez Panel Klienta). Do czego służą odpowiedzi: `docs/HOSTIDO_ODPOWIEDZI.md`.
 2. **Prawnik:** `docs/PYTANIA_DO_PRAWNIKA.md` – obszary A–F z listą załączników.
-3. **Można rozstrzygnąć już teraz:** pozycje 1–5 w pkt 6.
-4. **Zależą od prawnika lub Hostido:** ostateczne polityki PL i EN, sposób zgody na mapę, dopuszczalność Gmaila, retencja w kopiach i logach, ewentualne wyłączenie katalogu z kopii.
 
 ## 6. Otwarte decyzje właściciela
 
-| Nr | Decyzja | Rekomendacja | Skutek |
-|---|---|---|---|
-| 1 | Końcowa akceptacja tekstów EN (pakiet E-1, warunkowo zaakceptowany 2026-12-08; `docs/EN_PAKIET_AKCEPTACJI.md`) | zaakceptować | bez niej nie ma publikacji (D-296) |
-| 2 | Czy 50 zł za znieczulenie dolicza się do 220 i 260 zł (usunięcie zęba mlecznego) | jedno zdanie odpowiedzi; jeśli „nie dolicza się” lub „dolicza się”, zaproponujemy objaśnienie do akceptacji | zmiana tekstu cennika = nowe wydanie |
-| 3 | Zdjęcie „Diagnostyka RTG” (pkt 7) | wariant 1 | warunek publikacji (D-161, D-167) |
-| 4 | DNS: droga A czy B | A | warunek etapu C |
-| 5 | Blog: potwierdzenie weryfikacji medycznej (PL i EN) i data publikacji; FAQ (D-195) | potwierdzić; datą artykułów – dzień publikacji; FAQ odłożyć po publikacji | daty i dane `BlogPosting` (D-074, D-192) trzeba dodać do wydania – zmieni się suma manifestu |
-| 6 | Prawa do fotografii: licencja autora i zgody (D-255, D-289; w rejestrze jest tylko oświadczenie właściciela) | zebrać dokumenty przed publikacją, poza repozytorium | ryzyko prawne przy braku |
-| 7 | Rozstrzygnięcia po odpowiedzi prawnika i Hostido (polityki, mapa, Gmail, retencja) | po odpowiedziach | możliwe nowe wydanie |
-| 8 | Zgody na zakresy `odczyt`, `serwer`, `wiadomosci` (konfiguracja serwera, DNS, poczty) | najpierw `odczyt` i `serwer` | można przygotować serwer bez publikacji |
-| 9 | Zgoda na publiczną publikację PL + EN (`publikacja`) | dopiero po 1–7 | strona staje się publiczna |
+Zebrane w jednym miejscu: `docs/DECYZJE_PRZED_PUBLIKACJA.md` (decyzje teraz, sprawy zależne od prawnika i Hostido, wniosek o zgodę na odczyt).
 
 ## 7. Zdjęcie „Diagnostyka RTG” – potrzebny materiał
 

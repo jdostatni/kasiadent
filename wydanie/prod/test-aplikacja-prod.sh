@@ -68,7 +68,7 @@ env -u KD_PROD_LOKALNIE KD_PHP_CLI=/usr/bin/rm bash "$PR/wdroz-prod.sh" rozpozna
 sprawdz "obcy program w KD_PHP_CLI: odmowa przed połączeniem" '[ $K -eq 2 ] && bez_ssh'
 PRZED=$(cd "$H" && find . | LC_ALL=C sort)
 prawdziwy rozpoznanie
-sprawdz "zgoda na odczyt: rozpoznanie przez ssh, z odciskiem public_html" '[ $K -eq 0 ] && grep -Eq "^stan_public_html=[0-9a-f]{64}" "$R/log.txt" && [ -s "$R/ssh.log" ]'
+sprawdz "zgoda na odczyt: rozpoznanie przez ssh, z odciskiem public_html" '[ $K -eq 0 ] && grep -Eq "^stan_public_html=[0-9a-f]{64}" "$R/log.txt" && grep -q "^  kasiadent.pl (uprawnienia" "$R/log.txt" && grep -q "innych zadań=0" "$R/log.txt" && [ -s "$R/ssh.log" ]'
 sprawdz "rozpoznanie niczego nie zapisuje na serwerze" '[ "$(cd "$H" && find . | LC_ALL=C sort)" = "$PRZED" ]'
 sprawdz "połączenie tylko przez alias hostido w trybie BatchMode" '[ -z "$(grep -v "^-o BatchMode=yes -o ConnectTimeout=30 hostido " "$R/ssh.log" | grep "^-o")" ]'
 L1=$(wc -l < "$R/ssh.log")
