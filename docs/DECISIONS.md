@@ -2679,3 +2679,27 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Podstawą jest informacja właściciela o otrzymanej pozytywnej odpowiedzi prawnej. Treść opinii nie została przekazana ani zweryfikowana przy tym wpisie; nie przypisuje się prawnikowi dalszych ustaleń ani warunków. Ocena dotyczy wyłącznie tej kwestii.
 - **Źródło:** rozmowa właściciela z 2026-12-14
 - **Status:** Zatwierdzona
+
+### D-316 – Hostido produkcja: serwer
+- **Data:** 2026-12-14
+- **Obszar:** proces / hosting
+- **Opis:**
+  - (1) Jednorazowa sesja konfiguracji zaplecza produkcyjnego w zakresie „serwer”: utworzenie wymaganej kopii, przygotowanie i wgranie kodu aplikacji formularza poza `public_html`, ustawienie niezbędnych uprawnień, kontrola kompletności plików, sprawdzenie odseparowania od `/pre/` i `/test/`, przygotowanie mechanizmu przywrócenia aplikacji.
+  - (2) Bez zmiany zawartości `public_html` i działającej konfiguracji innych domen. Zgoda nie obejmuje DNS, wyłączenia DNSSEC, publikacji ani wycofania witryny.
+  - (3) Wiersz `serwer D-316` w `wydanie/prod/autoryzacja.txt` istnieje tylko na czas sesji i jest usuwany także po błędzie.
+- **Uzasadnienie:** Przygotowanie zaplecza przed migracją DNS i publikacją.
+- **Źródło:** rozmowa właściciela z 2026-12-14
+- **Status:** Zatwierdzona
+
+### D-317 – Hostido produkcja: wiadomosci
+- **Data:** 2026-12-14
+- **Obszar:** proces / hosting / formularz
+- **Opis:**
+  - (1) Zaplecze wiadomości w zakresie „wiadomosci”: konfiguracja SMTP, jednorazowa inicjalizacja bazy SQLite, włączenie crona produkcyjnego i sprawdzenie jego działania, kontrola uprawnień i logów technicznych.
+  - (2) Hasło SMTP wpisuje wyłącznie właściciel we własnym terminalu; nie trafia do repozytorium, logów ani raportów.
+  - (3) Wyłącznie model D-261: osobna skrzynka techniczna nadawcy (propozycja `formularz@kasiadent.pl`), przekierowanie do bezpłatnego Gmaila, odpowiedzi z Gmaila, bez aliasu do wysyłania z Gmaila, bez załączników i bazy wiadomości, standardowe zabezpieczenia antyspamowe.
+  - (4) Próby wyłącznie z fikcyjną treścią, po uprzedzeniu właściciela. Do publikacji formularz pozostaje niedostępny publicznie. Istniejące zadania crona bez zmian.
+  - (5) Wiersz `wiadomosci D-317` istnieje tylko na czas sesji. Zgoda nie obejmuje DNS, DNSSEC ani publikacji.
+- **Uzasadnienie:** Przygotowanie przekazywania wiadomości przed publikacją.
+- **Źródło:** rozmowa właściciela z 2026-12-14
+- **Status:** Zatwierdzona

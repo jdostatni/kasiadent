@@ -119,6 +119,35 @@ opis_konfiguracji() {   # $1 PHP, $2 plik: kontrola backendu – tylko wartości
     "$(dla_php "$D")" "$(dla_php "$2")"
 }
 
+smtp_sprawdz() {   # $1 PHP – tylko połączenie, TLS i logowanie; żadnej wiadomości
+  local PHP wynik kod=0
+  PHP=$(php_cli "$1")
+  sciezki; wymaga_konfiguracji
+  wynik=$("$PHP" -d display_errors=0 -r '
+    require $argv[1] . "/vendor/autoload.php";
+    try { $s = KasiaDent\Kontakt\Konfiguracja::zPliku($argv[2])->smtp; }
+    catch (Throwable $e) { echo "konfiguracja ODRZUCONA\n"; exit(1); }
+    $m = new PHPMailer\PHPMailer\PHPMailer(true);
+    $m->isSMTP(); $m->Host = $s["host"]; $m->Port = $s["port"]; $m->Timeout = $s["limit_czasu"]; $m->SMTPSecure = $s["secure"];
+    $m->SMTPAuth = true; $m->Username = $s["uzytkownik"]; $m->Password = $s["haslo"];
+    try { if (!$m->smtpConnect()) { throw new RuntimeException("brak połączenia"); } $m->smtpClose(); }
+    catch (Throwable $e) { echo "SMTP: NIEUDANE – ", $e->getMessage(), "\n"; exit(1); }
+    echo "SMTP: połączenie szyfrowane i logowanie udane (nic nie wysłano)\n";' \
+    "$(dla_php "$D")" "$(dla_php "$KONF")" 2>&1) || kod=$?
+  printf '%s\n' "$wynik" | bez_danych
+  return "$kod"
+}
+
+sumy_aplikacji() {   # odczyt: sumy i liczba elementów o uprawnieniach innych niż 700/600
+  local k
+  sciezki; wymaga_aplikacji
+  for k in $ELEMENTY; do [ -e "$D/$k" ] && [ ! -L "$D/$k" ] || stop "brak „$k” albo dowiązanie"; done
+  cd "$D"
+  [ -z "$(find $ELEMENTY -type l -print -quit)" ] || stop "dowiązania symboliczne w aplikacji"
+  echo "uprawnienia_odbiegajace=$(($(find $ELEMENTY \( -type d ! -perm 700 -o -type f ! -perm 600 \) -print | wc -l)))"
+  find $ELEMENTY -type f -print0 | sort -z | xargs -0 sha256sum
+}
+
 czyszczenie() {   # $1 PHP, dalej opcje; wypisuje wynik bez danych osobowych, zwraca kod skryptu
   local php=$1 kod=0 wynik
   shift
@@ -286,6 +315,10 @@ rozpoznanie() {   # tylko odczyt; $1 PHP
     echo "== aplikacja: znacznik=$([ -f "$ZNAK" ] && echo jest || echo brak) konfiguracja=$([ -f "$KONF" ] && echo jest || echo brak) baza=$([ -f "$D/dane/limity.sqlite" ] && echo jest || echo brak)"
     echo "== ~/wydania: $([ -d "$W" ] && echo jest || echo brak); ten sam dysk: $([ ! -d "$W" ] || [ "$(stat -c %d "$W")" = "$(stat -c %d "$D")" ] && echo tak || echo NIE)"
   fi
+  if [ -d "$H/domains" ]; then
+    echo "stan_inne_domeny=$(cd "$H/domains" && find . -mindepth 1 -path ./kasiadent.pl -prune -o -path './*/public_html/*' -printf '%p|%y|%s|%T@|%m\n' | sort | sha256sum | cut -c1-64)"
+  fi
+  echo "cron_inne=$({ crontab_teraz | grep -v '# kasiadent-prod$' || true; } | sha256sum | cut -c1-64)"
   echo "== cron: kasiadent-prod=$(wpisy kasiadent-prod) kasiadent-pre=$(wpisy kasiadent-pre) innych zadań=$(crontab_teraz | grep -vcE '^[[:space:]]*(#|$)|# kasiadent-p(re|rod)$' || true)"
   echo "== PHP dostępne: $({ ls -d /opt/alt/php8*/usr/bin/php 2>/dev/null || true; } | tr '\n' ' ')"
   if p=$(command -v "$1"); then
@@ -331,6 +364,8 @@ case "${1:-}" in
   lista) ls -l "$W" ;;
   rozpoznanie) rozpoznanie "${2:-php}" ;;
   status) status "${2:-php}" ;;
+  sumy-aplikacji) sumy_aplikacji ;;
+  smtp-sprawdz) smtp_sprawdz "${2:-php}" ;;
   aplikacja) instaluj_aplikacje "${2:-}" "${3:-php}" ;;
   aplikacja-przywroc) przywroc_aplikacje "${2:-}" "${3:-php}" ;;
   kopia) kopia_konfiguracji ;;
