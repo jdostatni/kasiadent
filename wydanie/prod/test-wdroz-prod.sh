@@ -36,11 +36,12 @@ sleep 1
 export KD_PROD_ADRES=http://127.0.0.1:18411
 K=0
 wdroz() { KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh "$@" > "$R/log.txt" 2>&1; K=$?; }
-wyd() { wdroz strona "$1" "$(suma "$1")"; }
+odcisk() { local o; o=$(cat ../pre/tryb.sh prod-serwer.sh | tr -d '\r' | HOME="$H" bash -s -- stan 2>/dev/null); [[ "$o" =~ ^[0-9a-f]{64}$ ]] || o=$(printf '%064d' 0); echo "$o"; }
+wyd() { wdroz strona "$1" "$(suma "$1")" "$(odcisk)"; }
 S0=$(stan)
 
 echo "== odmowy przed wysyłką"
-env -u KD_PROD_LOKALNIE bash wdroz-prod.sh strona "$WY" "$(suma "$WY")" > "$R/log.txt" 2>&1; K=$?
+env -u KD_PROD_LOKALNIE bash wdroz-prod.sh strona "$WY" "$(suma "$WY")" "$(printf '%064d' 1)" < /dev/null > "$R/log.txt" 2>&1; K=$?
 sprawdz "bez atrapy: odmowa (kod 3), żadnego połączenia" '[ $K -eq 3 ]'
 wyd "$PE"
 sprawdz "pełne strony O mnie zablokowane przed wysyłką" '[ $K -eq 2 ] && grep -q BLOKADA "$R/log.txt" && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
@@ -61,6 +62,9 @@ sprawdz "nadmiarowy plik przy zgodnej liczbie wierszy (powtórzony wiersz): odmo
 Z=$(kopia zmiana); echo x >> "$Z/public_html/cennik.html"; wyd "$Z"
 sprawdz "zmieniony plik: odmowa" '[ $K -eq 2 ] && [ "$(stan)" = "$S0" ]'
 
+wdroz strona "$WY" "$(suma "$WY")"
+sprawdz "bez odcisku bieżącego public_html (rozpoznanie): odmowa" '[ $K -eq 2 ] && grep -q odcisk "$R/log.txt" && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
+
 echo "== ścieżki i dostęp"
 H0=$H; H="$R/home-bez-domeny"; mkdir -p "$H"; wyd "$WY"; H=$H0
 sprawdz "brak katalogu domeny: odmowa z jasnym powodem, nic nie utworzono na WWW" '[ $K -ne 0 ] && grep -q "brak katalogu domeny" "$R/log.txt" && [ ! -e "$R/home-bez-domeny/domains" ]'
@@ -77,13 +81,13 @@ sprawdz ".well-known zachowany w nowej wersji" '[ -f "$LIVE/.well-known/atrapa" 
 S1STAN=$(stan)
 wdroz porownaj "$WY"
 sprawdz "porównanie stanu produkcji z wydaniem: zgodny" '[ $K -eq 0 ] && [ "$(stan)" = "$S1STAN" ]'
-sleep 1; (tar() { case "${1:-}" in -xzf) return 2 ;; *) command tar "$@" ;; esac; }; export -f tar; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")") > "$R/log.txt" 2>&1; K=$?
+sleep 1; (tar() { case "${1:-}" in -xzf) return 2 ;; *) command tar "$@" ;; esac; }; export -f tar; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")" "$(odcisk)") > "$R/log.txt" 2>&1; K=$?
 sprawdz "przerwane przesyłanie: błąd, strona bez zmian" '[ $K -ne 0 ] && [ "$(stan)" = "$S1STAN" ]'
-sleep 1; (mv() { case "${1:-}" in */prod-nowe-*) return 1 ;; *) command mv "$@" ;; esac; }; export -f mv; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")") > "$R/log.txt" 2>&1; K=$?
+sleep 1; (mv() { case "${1:-}" in */prod-nowe-*) return 1 ;; *) command mv "$@" ;; esac; }; export -f mv; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")" "$(odcisk)") > "$R/log.txt" 2>&1; K=$?
 sprawdz "nieudana zamiana katalogów: przywrócona poprzednia wersja" '[ $K -ne 0 ] && [ "$(stan)" = "$S1STAN" ]'
-sleep 1; (mv() { case "${1:-}" in */prod-nowe-*) kill -TERM $$; sleep 2; return 1 ;; *) command mv "$@" ;; esac; }; export -f mv; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")") > "$R/log.txt" 2>&1; K=$?
+sleep 1; (mv() { case "${1:-}" in */prod-nowe-*) kill -TERM $$; sleep 2; return 1 ;; *) command mv "$@" ;; esac; }; export -f mv; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")" "$(odcisk)") > "$R/log.txt" 2>&1; K=$?
 sprawdz "przerwanie sygnałem w trakcie zamiany: przywrócona poprzednia wersja" '[ $K -ne 0 ] && [ "$(stan)" = "$S1STAN" ]'
-sleep 1; (mv() { case "${1:-}" in */prod-nowe-*) kill -KILL $$; sleep 2 ;; *) command mv "$@" ;; esac; }; export -f mv; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")") > "$R/log.txt" 2>&1; K=$?
+sleep 1; (mv() { case "${1:-}" in */prod-nowe-*) kill -KILL $$; sleep 2 ;; *) command mv "$@" ;; esac; }; export -f mv; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")" "$(odcisk)") > "$R/log.txt" 2>&1; K=$?
 sprawdz "twarde przerwanie (kill -9) w trakcie zamiany: strona zniknęła, kopia istnieje" '[ $K -ne 0 ] && [ ! -e "$LIVE" ] && ls -d "$W"/prod-poprzednie-* >/dev/null'
 kopia_na_serwerze() { (cd "$W" && ls -d prod-"$1"-* | grep -v '\.sha256$' | tail -1); }
 P=$(kopia_na_serwerze poprzednie)
@@ -96,6 +100,10 @@ sprawdz "po przywróceniu można wdrożyć ponownie" '[ $K -eq 0 ] && [ "$(stan)
 : > "$R/awaria"; sleep 1; wyd "$WY"
 sprawdz "awaria kontroli po podmianie → przywrócona poprzednia zgodna wersja" '[ $K -eq 1 ] && grep -q "wycofanie do" "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
 mv "$R/awaria" "$R/awaria.2"
+
+O=$(odcisk); echo "zmiana na serwerze" > "$LIVE/dopisany-recznie.txt"; S3=$(stan); sleep 1; wdroz strona "$WY" "$(suma "$WY")" "$O"
+sprawdz "public_html zmieniony po rozpoznaniu: odmowa na serwerze, nic nie podmieniono" '[ $K -eq 9 ] && grep -q "od rozpoznania" "$R/log.txt" && [ "$(stan)" = "$S3" ]'
+mv "$LIVE/dopisany-recznie.txt" "$R/zle/dopisany-recznie.txt"
 
 echo "== kontrola bezpieczeństwa na serwerze"
 Z=$(kopia hsts); printf 'Header always set Strict-Transport-Security "max-age=1"\n' >> "$Z/public_html/.htaccess"; manifest "$Z"; sleep 1; wyd "$Z"

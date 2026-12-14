@@ -1,35 +1,88 @@
 #!/usr/bin/env bash
-# PROJEKT wdrożenia produkcyjnego – NIEZATWIERDZONY, działa wyłącznie na atrapie serwera (KD_PROD_LOKALNIE).
-# Połączenie z prawdziwym serwerem jest celowo niezaimplementowane; dodaje się je osobnym PR po zgodzie właściciela.
-#   bash wdroz-prod.sh strona KATALOG_WYDANIA SUMA   wydanie z wykluczenie_nazwiska.py buduj (public_html + manifest.sha256);
-#                                                    SUMA = SHA-256 pliku manifest.sha256 wydania zatwierdzonego przez właściciela
-#   bash wdroz-prod.sh porownaj KATALOG_WYDANIA      tylko odczyt: pliki na serwerze (sumy) wobec manifestu
-#   bash wdroz-prod.sh wycofaj NAZWA            przywrócenie ~/wydania/NAZWA
-#   bash wdroz-prod.sh lista
-# Blokada trybu (D-303) przed wysyłką oraz na serwerze przed podmianą i przywróceniem (../pre/tryb.sh). Niczego nie usuwa.
-# Zmienne: KD_PROD_LOKALNIE (katalog domowy atrapy), KD_PROD_ADRES (adres kontroli), KD_PROD_TRYB, KD_PROD_REJESTR.
-# Kody: 1 błąd (przywrócono poprzednią), 2 blokada lub złe wydanie, 3 brak zgody, 4 kontrola po podmianie nieudana, a poprzedniej nie wolno przywrócić.
+# Wdrożenie produkcyjne kasiadent.pl na Hostido. Połączenie z prawdziwym serwerem jest ZABLOKOWANE, dopóki właściciel nie dopisze
+# zgody w autoryzacja.txt (zakresy: odczyt, serwer, wiadomosci, publikacja). Git Bash; klucz SSH w agencie Windows (ładuje właściciel).
+# Odczyt:
+#   rozpoznanie                              stan konta: domena, dowiązania, public_html (z odciskiem), PHP, cron (bez zapisu)
+#   porownaj KATALOG_WYDANIA                 pliki na serwerze (sumy) wobec manifestu
+#   status                                   cron, baza, konfiguracja, uprawnienia, pliki prywatne w public_html (bez danych osobowych)
+#   lista                                    wersje i kopie w ~/wydania
+# Serwer (bez zmiany publicznej strony):
+#   aplikacja | aplikacja-przywroc NAZWA     kod formularza do ~/domains/kasiadent.pl (poza public_html); poprzedni zostaje w ~/wydania
+#   kopia                                    kopia konfiguracji i crontaba do ~/wydania (bazy limitów nie kopiujemy – D-278)
+# Wiadomości:
+#   konfiguracja HOST PORT ssl|tls UZYTKOWNIK NADAWCA   config/konfiguracja.php; hasło SMTP wpisuje właściciel w ukrytym polu
+#   konfiguracja-wycofaj | konfiguracja-przywroc NAZWA  wyłączenie formularza (503) / przywrócenie
+#   inicjuj [po-utracie]                     jednorazowe utworzenie bazy limitów
+#   cron-wlacz | cron-wylacz                 wpis „# kasiadent-prod” (inne wpisy bez zmian)
+# Publikacja:
+#   strona KATALOG_WYDANIA SUMA ODCISK       SUMA = SHA-256 manifest.sha256 zatwierdzonego wydania; ODCISK = stan_public_html z rozpoznania
+#   wycofaj NAZWA                            przywrócenie ~/wydania/NAZWA
+# Blokada trybu (D-303) przed wysyłką oraz na serwerze (../pre/tryb.sh). Niczego nie usuwa.
+# Próba lokalna (test-wdroz-prod.sh, test-aplikacja-prod.sh): KD_PROD_LOKALNIE=<katalog domowy atrapy> – bez SSH i bez zgód;
+# tylko wtedy działają KD_PROD_ADRES, KD_PROD_TRYB, KD_PROD_REJESTR. KD_PHP_CLI: PHP CLI na serwerze (domyślnie PHP 8.3 Hostido).
+# Kody: 1 błąd (przywrócono poprzednią), 2 błędne dane / blokada / złe wydanie, 3 brak zgody, 4 kontrola po podmianie nieudana,
+# a poprzedniej nie wolno przywrócić, 9 odmowa na serwerze.
 set -euo pipefail
 cd "$(dirname "$0")"
-[ -n "${KD_PROD_LOKALNIE:-}" ] || { echo "STOP: wdrożenie produkcyjne nie jest zatwierdzone – skrypt działa tylko na atrapie (KD_PROD_LOKALNIE)."; exit 3; }
-[ -d "$KD_PROD_LOKALNIE" ] || { echo "brak katalogu atrapy"; exit 3; }
 . ../pre/tryb.sh
-TRYB=$(tryb_wydania "${KD_PROD_TRYB:-../tryb-wydania.txt}" "${KD_PROD_REJESTR:-../../docs/DECISIONS.md}")
-ADRES=${KD_PROD_ADRES:?adres kontroli atrapy}
-CZAS=$(date +%Y%m%d-%H%M%S)-$$
 
-zdalnie() { HOME="$KD_PROD_LOKALNIE" bash -c "$*"; }
-serwer() {
-  local a; for a in "$@"; do [[ "$a" =~ ^[A-Za-z0-9.-]+$ ]] || { echo "niedozwolony argument: $a"; exit 2; }; done
+zgody() {   # $1 autoryzacja.txt, $2 DECISIONS.md; wypisuje przyznane zakresy (każda wątpliwość = brak zgody)
+  local w z d reszta
+  w=$(sed -E 's/\r$//; /^[[:space:]]*(#|$)/d' "$1" 2>/dev/null) || return 0
+  while read -r z d reszta; do
+    [[ "$z" =~ ^(odczyt|serwer|wiadomosci|publikacja)$ && "$d" =~ ^D-[0-9]+$ && -z "$reszta" ]] || continue
+    if sed 's/\r$//' "$2" 2>/dev/null | grep -Fx "### $d – Hostido produkcja: $z" >/dev/null; then echo "$z"; fi
+  done <<< "$w"
+}
+
+uzycie() { sed -n '2,/^set -euo/p' "$0" | sed '$d'; }
+POL=${1:-}
+case "$POL" in
+  rozpoznanie|porownaj|status|lista) ZAKRES=odczyt ;;
+  aplikacja|aplikacja-przywroc|kopia) ZAKRES=serwer ;;
+  konfiguracja|konfiguracja-wycofaj|konfiguracja-przywroc|inicjuj|cron-wlacz|cron-wylacz) ZAKRES=wiadomosci ;;
+  strona|wycofaj) ZAKRES=publikacja ;;
+  *) uzycie; exit 2 ;;
+esac
+
+if [ -n "${KD_PROD_LOKALNIE:-}" ]; then
+  [ -d "$KD_PROD_LOKALNIE" ] || { echo "brak katalogu atrapy"; exit 3; }
+  TRYB=$(tryb_wydania "${KD_PROD_TRYB:-../tryb-wydania.txt}" "${KD_PROD_REJESTR:-../../docs/DECISIONS.md}")
+  ADRES=${KD_PROD_ADRES:-}
+  PHP=${KD_PHP_CLI:-php}
+  zdalnie() { HOME="$KD_PROD_LOKALNIE" PATH="$KD_PROD_LOKALNIE/../bin:$PATH" bash -c "$*"; }
+else
+  Z=$(zgody autoryzacja.txt ../../docs/DECISIONS.md)
+  if [ -z "$Z" ] || { [ "$ZAKRES" != odczyt ] && ! grep -Fx "$ZAKRES" <<< "$Z" >/dev/null; }; then
+    echo "STOP: połączenie z Hostido jest ZABLOKOWANE – brak zgody właściciela na zakres „$ZAKRES” (wydanie/prod/autoryzacja.txt)."
+    exit 3
+  fi
+  TRYB=$(tryb_wydania ../tryb-wydania.txt ../../docs/DECISIONS.md)
+  ADRES=https://www.kasiadent.pl
+  PHP=${KD_PHP_CLI:-/opt/alt/php83/usr/bin/php}
+  SSH=/c/Windows/System32/OpenSSH/ssh.exe
+  [ -x "$SSH" ] || { echo "STOP: brak Windows OpenSSH (klucz jest w agencie Windows)"; exit 3; }
+  zdalnie() { "$SSH" -o BatchMode=yes -o ConnectTimeout=30 hostido "$@"; }
+fi
+CZAS=$(date +%Y%m%d-%H%M%S)-$$
+BACKEND=../../backend
+
+serwer() {   # część serwerowa przez standardowe wejście; końce wierszy CRLF usuwane przed wysłaniem
+  local a; for a in "$@"; do [[ "$a" =~ ^[A-Za-z0-9._/:-]+$ ]] || { echo "niedozwolony argument: $a"; exit 2; }; done
   { echo "KD_TRYB_ZWERYFIKOWANY=$TRYB"; cat ../pre/tryb.sh prod-serwer.sh; } | tr -d '\r' | zdalnie "bash -s -- $*"
 }
+wyslij_plik() {   # stdin -> ~/wydania/$1 (0600), bez nadpisywania
+  [[ "$1" =~ ^[a-z0-9-]+\.(tgz|sha256|php)$ ]] || exit 2
+  zdalnie "umask 077; test ! -L \"\$HOME/wydania\" && mkdir -p \"\$HOME/wydania\" && test ! -e \"\$HOME/wydania/$1\" && cat > \"\$HOME/wydania/$1\""
+}
+bez_dowiazan() { [ -z "$(find "$@" -type l -print -quit)" ] || { echo "STOP: dowiązania symboliczne w $*"; exit 2; }; }
 kod() { curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$1" 2>/dev/null || true; }
-normalny() { tr -d '\r' | sed -E 's/^([0-9a-f]{64}) [ *](\.\/)?/\1  /'; }   # wiersze „suma  ścieżka”
+sumy() { tr -d '\r' | sed -E 's/^([0-9a-f]{64}) [ *](\.\/)?/\1  /'; }   # wiersze „suma  ścieżka” (Git Bash dodaje „*”)
 wydanie() {   # $1 katalog wydania: poprawny manifest, zgodne sumy i identyczna pełna lista plików
   [ -f "$1/manifest.sha256" ] && [ -f "$1/public_html/.htaccess" ] || { echo "to nie jest katalog wydania: $1"; exit 2; }
-  [ -z "$(find "$1/public_html" -type l -print -quit)" ] || { echo "STOP: dowiązania symboliczne"; exit 2; }
+  bez_dowiazan "$1/public_html"
   (cd "$1/public_html" && tr -d '\r' < ../manifest.sha256 | sha256sum -c --quiet --strict -) || { echo "STOP: wydanie niezgodne z manifestem"; exit 2; }
-  [ "$(cd "$1/public_html" && find . -type f | sed 's#^\./##' | LC_ALL=C sort)" = "$(normalny < "$1/manifest.sha256" | cut -c67- | LC_ALL=C sort)" ] \
+  [ "$(cd "$1/public_html" && find . -type f | sed 's#^\./##' | LC_ALL=C sort)" = "$(sumy < "$1/manifest.sha256" | cut -c67- | LC_ALL=C sort)" ] \
     || { echo "STOP: lista plików różni się od manifestu (plik spoza manifestu, brakujący albo powtórzony wiersz)"; exit 2; }
 }
 kontrola_po() {   # strona główna i obie strony O mnie odpowiadają; w trybie wykluczenia strony O mnie mają noindex
@@ -40,24 +93,84 @@ kontrola_po() {   # strona główna i obie strony O mnie odpowiadają; w trybie 
     if [ "$TRYB" != pelny ]; then case "$t" in *'content="noindex, follow"'*) ;; *) echo "/$u bez noindex"; return 1 ;; esac; fi
   done
 }
+terminal_wlasciciela() {   # na prawdziwym serwerze publikację i hasło wpisuje człowiek w swoim terminalu
+  [ -n "${KD_PROD_LOKALNIE:-}" ] || [ -t 0 ] || { echo "STOP: to polecenie uruchamia właściciel we własnym terminalu (wymaga wpisania z klawiatury)"; exit 3; }
+}
 
-case "${1:-}" in
+case "$POL" in
+  rozpoznanie) serwer rozpoznanie "$PHP" ;;
+  status) serwer status "$PHP" ;;
+  lista) serwer lista ;;
+  porownaj)
+    W=${2:?podaj katalog wydania}; wydanie "$W"
+    Z=$(serwer sumy)
+    R=$(awk 'NR == FNR { m[substr($0, 67)] = substr($0, 1, 64); next }
+             { p = substr($0, 67); if (!(p in m)) print "nadmiarowy: " p; else { if (m[p] != substr($0, 1, 64)) print "zmieniony: " p; delete m[p] } }
+             END { for (p in m) print "brakujący: " p }' <(sumy < "$W/manifest.sha256") <(printf '%s\n' "$Z" | sumy))
+    [ -z "$R" ] || { echo "$R"; echo "RÓŻNICE między serwerem a wydaniem"; exit 1; }
+    echo "ZGODNE: pliki na serwerze = wydanie (bez .well-known)" ;;
+
+  aplikacja)
+    ELEM=(src bin vendor composer.json composer.lock)
+    for k in "${ELEM[@]}"; do [ -e "$BACKEND/$k" ] || { echo "brak $BACKEND/$k (composer install --no-dev)"; exit 2; }; done
+    (cd "$BACKEND" && bez_dowiazan "${ELEM[@]}")
+    N="aplikacja-nowa-$CZAS"
+    (cd "$BACKEND" && find "${ELEM[@]}" -type f -print0 | sort -z | xargs -0 sha256sum) | sumy | wyslij_plik "$N.sha256"
+    tar -czf - -C "$BACKEND" "${ELEM[@]}" | wyslij_plik "$N.tgz"
+    serwer aplikacja "$N" "$PHP" ;;
+  aplikacja-przywroc) serwer aplikacja-przywroc "${2:?podaj aplikacja-… z ~/wydania}" "$PHP" ;;
+  kopia) serwer kopia ;;
+
+  konfiguracja)
+    SH=${2:?host SMTP z panelu}; SP=${3:?port 465 albo 587}; SS=${4:?ssl albo tls}; SU=${5:?użytkownik SMTP}; SO=${6:?adres nadawcy}
+    [[ "$SH" =~ ^[a-z0-9.-]+$ ]] || { echo "niepoprawny host SMTP"; exit 2; }
+    [[ "$SP $SS" =~ ^(465\ ssl|587\ tls)$ ]] || { echo "port i szyfrowanie: „465 ssl” albo „587 tls”"; exit 2; }
+    [[ "$SU" =~ ^[A-Za-z0-9._+-]+(@[a-z0-9.-]+)?$ ]] || { echo "niepoprawny użytkownik SMTP"; exit 2; }
+    [[ "$SO" =~ ^[A-Za-z0-9._+-]+@[a-z0-9.-]+$ ]] || { echo "niepoprawny adres nadawcy"; exit 2; }
+    terminal_wlasciciela
+    serwer konfiguracja-sprawdz "$PHP"
+    F="ustaw-konfiguracje-$CZAS.php"; WZ="konfiguracja-wzor-$CZAS.php"
+    wyslij_plik "$F" < ustaw-konfiguracje.php
+    wyslij_plik "$WZ" < konfiguracja-prod.wzor.php
+    IFS= read -rsp 'Hasło skrzynki SMTP (niewidoczne): ' H1; echo
+    IFS= read -rsp 'Powtórz hasło: ' H2; echo
+    [ -n "$H1" ] && [ "$H1" = "$H2" ] || { unset H1 H2; echo "STOP: hasła puste albo różne – konfiguracji nie utworzono"; exit 2; }
+    R=0   # hasło idzie wyłącznie standardowym wejściem (printf to wbudowane polecenie powłoki – nie ma go w liście procesów)
+    printf '%s' "$H1" | zdalnie "\"$PHP\" \"\$HOME/wydania/$F\" \"\$HOME/domains/kasiadent.pl\" \"\$HOME/wydania/$WZ\" '$SH' '$SP' '$SS' '$SU' '$SO'" || R=$?
+    unset H1 H2
+    exit "$R" ;;
+  konfiguracja-wycofaj) serwer konfiguracja-wycofaj ;;
+  konfiguracja-przywroc) serwer konfiguracja-przywroc "${2:?podaj kopia-… albo konfiguracja-wycofana-…}" "$PHP" ;;
+  inicjuj)
+    case "${2:-}" in ''|po-utracie) ;; *) echo "inicjuj [po-utracie]"; exit 2 ;; esac
+    serwer inicjuj "$PHP" ${2:-} ;;
+  cron-wlacz) serwer cron-wlacz "$PHP" ;;
+  cron-wylacz) serwer cron-wylacz ;;
+
   strona)
     W=${2:?podaj katalog wydania}
     wydanie "$W"
     S=$(printf '%s' "${3:-}" | tr 'A-F' 'a-f')
     [ "$S" = "$(sha256sum "$W/manifest.sha256" | cut -c1-64)" ] || { echo "STOP: brak albo niezgodna suma zatwierdzonego manifestu – to nie jest zatwierdzone wydanie"; exit 2; }
+    ODCISK=${4:-}
+    [[ "$ODCISK" =~ ^[0-9a-f]{64}$ ]] || { echo "STOP: podaj odcisk bieżącego public_html (stan_public_html z polecenia rozpoznanie)"; exit 2; }
     if [ "$TRYB" != pelny ]; then
       B=$(bledy_wykluczenia "$W/public_html")
       [ -z "$B" ] || { echo "STOP: BLOKADA – obowiązuje tryb „Wykluczenie nazwiska” (D-303):"; echo "$B"; exit 2; }
     fi
+    terminal_wlasciciela
+    if [ -z "${KD_PROD_LOKALNIE:-}" ]; then
+      read -rp "PUBLIKACJA strony pod $ADRES. Wpisz PUBLIKUJ, aby kontynuować: " P
+      [ "$P" = PUBLIKUJ ] || { echo "przerwano – nic nie zmieniono"; exit 2; }
+    fi
     # przed zmianą: adres kontroli musi odpowiadać (dowolny kod HTTP) – inaczej po podmianie nie byłoby czego sprawdzić ani dokąd wrócić
-    curl -sS -o /dev/null --max-time 30 "$ADRES/" 2>/dev/null || { echo "STOP: adres kontroli nie odpowiada (DNS, certyfikat albo serwer) – nic nie zmieniono"; exit 2; }
+    [ -n "$ADRES" ] && curl -sS -o /dev/null --max-time 30 "$ADRES/" 2>/dev/null \
+      || { echo "STOP: adres kontroli nie odpowiada (DNS, certyfikat albo serwer) – nic nie zmieniono"; exit 2; }
     N="prod-nowe-$CZAS"
     zdalnie "umask 077; mkdir -p \"\$HOME/wydania\" && mkdir \"\$HOME/wydania/$N\""
     tar -czf - -C "$W/public_html" . | zdalnie "tar -xzf - -C \"\$HOME/wydania/$N\""
-    tr -d '\r' < "$W/manifest.sha256" | sed -E 's/^([0-9a-f]{64}) \*/\1  /' | zdalnie "cat > \"\$HOME/wydania/$N.sha256\""
-    WYNIK=$(serwer zamien "$N"); echo "$WYNIK"
+    sumy < "$W/manifest.sha256" | zdalnie "cat > \"\$HOME/wydania/$N.sha256\""
+    WYNIK=$(serwer zamien "$N" "$ODCISK"); echo "$WYNIK"
     P=${WYNIK##*zastapiona=}
     if ! kontrola_po; then
       echo "AWARIA: kontrola po podmianie – wycofanie do: $P"
@@ -65,18 +178,8 @@ case "${1:-}" in
       echo "ALARM: nie przywrócono poprzedniej wersji ($P; powód wyżej) – zostaje nowe wydanie (zgodne z trybem); wymagana decyzja właściciela"
       exit 4
     fi
-    echo "wdrożone (atrapa); poprzednia: $P" ;;
+    echo "wdrożone; poprzednia: $P" ;;
   wycofaj)
     P=${2:?podaj nazwę katalogu prod-… z ~/wydania}
     serwer przywroc "$P"; kontrola_po ;;
-  porownaj)
-    W=${2:?podaj katalog wydania}; wydanie "$W"
-    Z=$(serwer sumy)
-    R=$(awk 'NR == FNR { m[substr($0, 67)] = substr($0, 1, 64); next }
-             { p = substr($0, 67); if (!(p in m)) print "nadmiarowy: " p; else { if (m[p] != substr($0, 1, 64)) print "zmieniony: " p; delete m[p] } }
-             END { for (p in m) print "brakujący: " p }' <(normalny < "$W/manifest.sha256") <(printf '%s\n' "$Z" | normalny))
-    [ -z "$R" ] || { echo "$R"; echo "RÓŻNICE między serwerem a wydaniem"; exit 1; }
-    echo "ZGODNE: pliki na serwerze = wydanie (bez .well-known)" ;;
-  lista) serwer lista ;;
-  *) sed -n '2,13p' "$0"; exit 2 ;;
 esac
