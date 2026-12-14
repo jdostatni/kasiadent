@@ -100,11 +100,14 @@ Blokada sprawdza to samo co `sprawdz --tryb wykluczenie`, z wyjątkiem odnośnik
 
 `wydanie/prod/wdroz-prod.sh` i `prod-serwer.sh`. Skrypt odmawia pracy bez atrapy serwera i nie zawiera połączenia z Hostido.
 
-1. Lokalnie: kompletność wydania względem manifestu i blokada trybu.
-2. Wysyłka obok katalogu WWW, na serwerze ponowna kontrola sum, wymagań produkcji (przekierowanie na `www`, brak hasła i `noindex` testowego, brak HSTS) i trybu.
-3. Podmiana katalogu przez zmianę nazwy; `.well-known` (certyfikat) przechodzi do nowej wersji; poprzednia trafia do `~/wydania`.
+1. Lokalnie: poprawny manifest, sumy i identyczna **pełna lista** plików; suma SHA-256 manifestu równa sumie zatwierdzonego wydania (drugi argument `strona`); blokada trybu; adres kontroli musi odpowiadać po HTTPS.
+2. Wysyłka obok katalogu WWW, na serwerze ponowna kontrola katalogu domeny (musi istnieć, bez dowiązań), sum, listy plików, wymagań produkcji (przekierowanie na `www`, brak hasła i `noindex` testowego, brak HSTS) i trybu.
+3. Zapis sum zastępowanej wersji i podmiana katalogu przez zmianę nazwy; przy błędzie lub sygnale w trakcie zamiany poprzednia wersja wraca. `.well-known` (certyfikat) przechodzi do nowej wersji; poprzednia trafia do `~/wydania`.
 4. Kontrola po podmianie: strona główna i obie strony O mnie. Błąd przywraca poprzednią wersję, jeśli jest zgodna z trybem.
 5. Jeśli poprzedniej nie wolno przywrócić, nowe wydanie zostaje, a skrypt kończy się alarmem (kod 4). Wyłączenie witryny wymagałoby decyzji właściciela.
+6. Wycofanie sprawdza, czy kopia nie zmieniła się od zapisania. Po przerwaniu, po którym brak `public_html`, wdrożenie odmawia i wskazuje wycofanie.
+
+Polecenia tylko do odczytu: `wdroz-prod.sh porownaj <wydanie>` (pliki na serwerze wobec manifestu) i `kontrola-prod.py <wydanie> [--php]` (certyfikat, przekierowania, nagłówki, CSP, cache, 404, pliki niedostępne).
 
 Do ustalenia przed użyciem: ścieżka domeny po jej dodaniu w panelu, połączenie SSH, wdrożenie aplikacji formularza i jej konfiguracji.
 

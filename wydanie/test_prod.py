@@ -20,6 +20,13 @@ class ProjektProdukcji(unittest.TestCase):
         for n in ("wdroz-prod.sh", "prod-serwer.sh"):
             self.assertIsNone(re.search(r"\brm\b|\brmdir\b|--force|\bunlink\b|find [^|]*-delete", kod(n)), n)
 
+    def test_wymagana_suma_zatwierdzonego_manifestu(self):
+        self.assertIn('sha256sum "$W/manifest.sha256"', kod("wdroz-prod.sh"))
+
+    def test_kontrola_po_wdrozeniu_tylko_czyta(self):
+        t = (PROD / "kontrola-prod.py").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'\.request\("(\w+)"', t), ["GET"])
+
     def test_blokada_trybu_w_obu_czesciach(self):
         for n in ("wdroz-prod.sh", "prod-serwer.sh"):
             self.assertIn("bledy_wykluczenia", kod(n), n)
