@@ -90,7 +90,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Lokalizacja serwerów (D-222 pkt 3): publiczna informacja Hostido – serwerownia w Gdańsku (odczyt 2026-12-14); przyjmowana razem z akceptacją tekstów polityk.
 - [ ] Prawdziwe urządzenia: kontrast hero Endodoncji w Safari (D-156), dolny pasek a pola formularza na iPhonie (D-182), klawiatura w Safari (D-195), cennik w czytniku ekranu (D-193).
 - [ ] Weryfikacja medyczna artykułów bloga i daty publikacji (D-192, D-195) – w rejestrze brak potwierdzenia zamknięcia; pola `datePublished` są puste.
-- [ ] Dane strukturalne `BlogPosting` z rzeczywistymi datami (D-074, D-195) – generator ich jeszcze nie tworzy; po ustaleniu dat nowe wydanie.
+- [ ] Dane strukturalne `BlogPosting` (D-074, D-195) – generator je tworzy od 2026-12-14 (bez daty, autor i wydawca „dr KASIA DENT” jako organizacja). W dniu publikacji wpisać `datePublished` w `content/blog-*.md` (6 plików) i zbudować wydanie.
 - [ ] Rozstrzygnięcie FAQ (decyzja 23, D-086, D-195).
 - Otwarte decyzje właściciela: `docs/DECYZJE_PRZED_PUBLIKACJA.md`. Przebieg uruchomienia, DNS i telefony: `docs/URUCHOMIENIE_PRODUKCJI.md`; procedura techniczna: `docs/WDROZENIE_PRODUKCYJNE.md`; kolejność i odpowiedzialność: `docs/HARMONOGRAM_PUBLIKACJI.md`; prawnik: `docs/PYTANIA_DO_PRAWNIKA.md`; Hostido: `docs/HOSTIDO_ODPOWIEDZI.md`; utrzymanie: `docs/MONITORING_PLAN.md`.
 

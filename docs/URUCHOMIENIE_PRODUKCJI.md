@@ -1,6 +1,6 @@
 # Uruchomienie produkcyjne – przebieg, domena i poczta, telefony, decyzje właściciela
 
-**Stan:** 2026-12-14. **Nic z tego nie zostało wykonane na Hostido, w DNS ani w poczcie.** Dokument nie zastępuje decyzji ani zgód z `CLAUDE.md`. Szczegóły techniczne: `docs/WDROZENIE_PRODUKCYJNE.md`.
+**Stan:** 2026-12-14. Wykonane: odczyt (D-311) i zaplecze serwera (D-316) – kopia i kod formularza poza `public_html` (107 plików zgodnych z repozytorium, uprawnienia 700/600); `public_html`, `/pre/`, `/test/` i cudze wpisy crona bez zmian. Skrzynki, konfiguracji SMTP, bazy i crona produkcji jeszcze nie ma; DNS i publiczna strona bez zmian. **Czynności właściciela: `docs/INSTRUKCJA_WLASCICIELA.md`.** Dokument nie zastępuje decyzji ani zgód z `CLAUDE.md`. Szczegóły techniczne: `docs/WDROZENIE_PRODUKCYJNE.md`.
 
 ## 1. Etapy i zgody
 
@@ -27,9 +27,9 @@ Polecenia w PowerShell z katalogu repozytorium; `$b = 'C:\Program Files\Git\bin\
 | Nr | Kto uruchamia | Polecenie (`& $b wydanie/prod/…`) | Kryterium przejścia dalej |
 |---|---|---|---|
 | 1 | Claude | `wdroz-prod.sh rozpoznanie` | domena jest; dowiązania zrozumiałe; PHP 8.3 z rozszerzeniami; zapisany `stan_public_html` |
-| 2 | Claude | `wdroz-prod.sh aplikacja` | „aplikacja podmieniona” |
-| 3 | **właściciel** | `wdroz-prod.sh konfiguracja <host-SMTP> 465 ssl <użytkownik> <nadawca>` | „konfiguracja produkcyjna utworzona” (hasło wpisane dwa razy, niewidoczne) |
-| 4 | Claude | `wdroz-prod.sh inicjuj`, `cron-wlacz`, po 2 min `status` | baza zainicjowana; 1 wpis crona; brak błędów; 0 plików prywatnych w `public_html` |
+| 2 | Claude | `wdroz-prod.sh aplikacja`, `porownaj-aplikacja` – **wykonane 2026-12-14** | „ZGODNE” |
+| 3 | **właściciel** | `sesja-wiadomosci.sh` (D-317: konfiguracja, próba logowania SMTP bez wysyłania, `inicjuj`, `cron-wlacz`, `status`) | „GOTOWE” (hasło wpisane dwa razy, niewidoczne) |
+| 4 | Claude | po 24 h `wdroz-prod.sh status` | 1 wpis crona; brak błędów; 0 plików prywatnych w `public_html` |
 | 5 | Claude | `wdroz-prod.sh rozpoznanie` | świeży `stan_public_html` |
 | 6 | **właściciel** | `wdroz-prod.sh strona <wydanie> <suma> <stan_public_html>` i słowo `PUBLIKUJ` | „wdrożone” |
 | 7 | Claude | `wdroz-prod.sh porownaj <wydanie>`; `python wydanie/prod/kontrola-prod.py <wydanie> --php` | „ZGODNE” i 0 błędów |
@@ -54,21 +54,33 @@ Polecenia w PowerShell z katalogu repozytorium; `$b = 'C:\Program Files\Git\bin\
 
 **Rekomendacja: A.** Przy jednym hostingu i poczcie u tego samego dostawcy mniej jest ręcznych rekordów, a to one najczęściej psują pocztę. Warunek: silne hasło i logowanie dwuskładnikowe do Panelu Klienta (o ile dostępne). Sprawdzić w AfterMarket, czy domena nie ma włączonego DNSSEC – jeśli tak, wyłączyć przed zmianą serwerów nazw.
 
-### 3.2 Instrukcja drogi A (etap B – nie wykonywać przed decyzją)
+### 3.2 Stan zmierzony 2026-12-14 i migracja (droga A – nie przełączać przed zgodą)
 
-Stan przed zmianą (odczyt publiczny 2026-12-13, obie domeny): NS `ns1/ns2.aftermarket.pl`; A `185.253.212.22` (domena i `www`); MX `10 blackhole.aftermarket.pl`; TXT `v=spf1 mx -all`; `_dmarc` `v=DMARC1; p=reject; adkim=s; aspf=s`. Wycofanie = przywrócenie serwerów nazw AfterMarket.
+| Rekord | AfterMarket (publicznie teraz) | Strefa Hostido (już obsługiwana przez `ns1–ns3.hostido.net.pl`) |
+|---|---|---|
+| A, `www` | `185.253.212.22` | `185.110.48.173` (serwer konta) |
+| MX | `10 blackhole.aftermarket.pl` | `10 mail.kasiadent.pl` (także dla aliasu) |
+| SPF | `v=spf1 mx -all` | `v=spf1 a mx include:spf.hostido.pl -all` |
+| DMARC | `p=reject; adkim=s; aspf=s` | `p=quarantine; adkim=s; aspf=s` → ustawić `reject` |
+| DKIM `x._domainkey` | brak | jest (obie domeny) |
+| DNSSEC | **włączony**: DS w rejestrze `.pl` (TTL 86400 s; tagi 11872 i 12365), DNSKEY | brak (strefa niepodpisana) |
 
-1. Domeny dodane wcześniej wg pkt 7; wybrać PHP 8.3.
-2. Serwery DNS Hostido (publiczna baza wiedzy, potwierdzić w panelu): `ns1.hostido.net.pl`, `ns2.hostido.net.pl`, `ns3.hostido.net.pl`.
-3. AfterMarket: dla obu domen zrobić zrzut obecnych rekordów, wyłączyć parkowanie, wpisać serwery nazw z kroku 2.
-4. Poczekać na propagację (zwykle kilka godzin, do 48).
-5. Panel Hostido: certyfikat Let's Encrypt dla `kasiadent.pl`, `www.kasiadent.pl`, `drkasiadent.pl`, `www.drkasiadent.pl`.
-6. Panel Hostido → DNS: sprawdzić A, MX, SPF; włączyć **DKIM** dla `kasiadent.pl`; dodać `_dmarc` TXT `v=DMARC1; p=reject; adkim=s; aspf=s` (panel zwykle go nie zakłada).
-7. Poczta (D-261): skrzynka techniczna nadawcy (propozycja `formularz@kasiadent.pl`, hasło zna tylko właściciel); `kontakt@kasiadent.pl` z przekierowaniem na adres Gmail gabinetu (bez kopii na serwerze dopiero, gdy doręczanie działa – D-261 pkt 4); w Gmailu filtr „nigdy nie oznaczaj jako spam” dla nadawcy technicznego.
-8. Odczytać serwer i port SMTP → *wartość z panelu* (465 `ssl` albo 587 `tls`).
-9. Przed formularzem: jedna wiadomość próbna ze skrzynki nadawcy na `kontakt@` – w Gmailu `dkim=pass` z `d=kasiadent.pl`.
+TTL w AfterMarket: NS 86400 s, A 21600 s, MX i SPF 300 s, DNSKEY 3600 s. Docelowo `drkasiadent.pl` bez poczty: SPF `v=spf1 -all`, DMARC `reject`.
 
-`drkasiadent.pl`: tylko strona i przekierowanie na `www.kasiadent.pl`; poczty na tej domenie nie konfigurujemy, obecne rekordy SPF i DMARC (odrzucające) warto zachować.
+**Kontrola:** `python wydanie/prod/kontrola-dns.py` – pyta wszystkie serwery rejestru `.pl`, resolvery publiczne, AfterMarket i trzy serwery Hostido; zapisuje zrzut do `kasiadent-witryna/dns/` i podaje dwa werdykty (DNSSEC, strefa Hostido). Uruchamiany ręcznie, niczego nie planuje.
+
+**Kolejność (osobna zgoda na DNS):**
+
+1. Poprawki stref w panelu Hostido (`docs/INSTRUKCJA_WLASCICIELA.md`, część A) → werdykt „strefa Hostido: kompletna”.
+2. Wyłączenie DNSSEC w AfterMarket dla obu domen. AfterMarket nie opisuje publicznie, czy po wyłączeniu nadal podpisuje strefę; jeśli przestanie od razu, domeny mogą do 24 h nie rozwiązywać się u części dostawców. Przed publikacją nic naszego pod nimi nie działa.
+3. Czekać na werdykt „DS wygasł”: żaden serwer rejestru i resolver nie podaje DS **oraz** od pierwszego takiego pomiaru minął TTL rekordu. Samo „minęła doba od kliknięcia” nie wystarcza. Pierwszy pomiar zrobić od razu po wyłączeniu.
+4. Zmiana serwerów nazw obu domen; starej strefy w AfterMarket nie usuwać (stare odpowiedzi żyją w pamięciach do 24 h, propagacja do 48 h).
+5. Certyfikaty Let's Encrypt dla czterech nazw; kontrola z serwera: `wdroz-prod.sh tls-sprawdz 185.110.48.173 kasiadent.pl:443 www.kasiadent.pl:443 drkasiadent.pl:443 www.drkasiadent.pl:443`. Stan przed migracją: pod czterema nazwami certyfikat ogólny serwera (niezgodna nazwa) i strona domyślna hostingu; alias pokazuje ten sam katalog co `kasiadent.pl`. Lokalny antywirus podmienia certyfikaty, więc z komputera gabinetu HTTPS nie jest miarodajny.
+6. Próba poczty `formularz@` → `kontakt@` → Gmail (`dkim=pass`, `dmarc=pass`).
+
+**Przywrócenie delegacji:** w AfterMarket z powrotem `ns1/ns2.aftermarket.pl`; rekordy tam zostają. DNSSEC włączyć dopiero po powrocie. DNSSEC w Hostido – osobna decyzja po starcie.
+
+**Poczta (D-261):** nadawca `formularz@kasiadent.pl` (skrzynka), `kontakt@` jako samo przekierowanie do Gmaila; SMTP `host126812.xce.pl`, 465 `ssl` (certyfikat Let's Encrypt zgodny z nazwą – sprawdzony z serwera; `mail.kasiadent.pl` nie ma zgodnego certyfikatu).
 
 ## 4. Test na prawdziwych telefonach (właściciel)
 

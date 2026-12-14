@@ -212,10 +212,10 @@ def main():
         ds_res = {}
         for ip in RESOLVERY:
             r, a = rekordy(ip, d, 'DS', True), rekordy(ip, d, 'A', True)
-            ds_res[ip] = None if r is None else r['dane']
+            ds_res[ip] = None if r is None or r['rcode'] != 0 else r['dane']
             z['resolver ' + ip] = {'DS': ds_res[ip], 'A': a and a['dane'], 'rcode A': a and a['rcode']}
             print('resolver %-8s DS: %-28s A: %s%s' % (
-                ip, 'brak odpowiedzi' if r is None else ('jest, jeszcze %d s' % max(t for t, _ in r['dane']) if r['dane'] else 'nie ma'),
+                ip, 'brak odpowiedzi' if ds_res[ip] is None else ('jest, jeszcze %d s' % max(t for t, _ in r['dane']) if r['dane'] else 'nie ma'),
                 a and ', '.join(w for _, w in a['dane']), '  SERVFAIL!' if a and a['rcode'] == 2 else ''))
 
         for h, ip in old[:1]:

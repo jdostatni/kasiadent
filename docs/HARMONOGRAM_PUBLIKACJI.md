@@ -32,7 +32,7 @@ Gotowe, gdy znamy ścieżki, PHP, cron, uprawnienia i zawartość konta.
 |---|---|---|
 | delegacja DNS, certyfikaty | właściciel | DNS |
 | skrzynki, przekierowanie, SPF/DKIM/DMARC | właściciel | poczta |
-| kod formularza poza `public_html` | Claude | `serwer` |
+| kod formularza poza `public_html` – **wykonane 2026-12-14** | Claude | `serwer` (D-316) |
 | konfiguracja SMTP (hasło wpisuje właściciel), baza, cron | właściciel, Claude | `wiadomosci` |
 
 Gotowe, gdy HTTPS działa na obu domenach, `status` po dobie jest poprawny, a `public_html` nie zawiera jeszcze strony gabinetu.
