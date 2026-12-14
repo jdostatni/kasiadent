@@ -7,6 +7,7 @@
 #   status                                   cron, baza, konfiguracja, uprawnienia, pliki prywatne w public_html (bez danych osobowych)
 #   lista                                    wersje i kopie w ~/wydania
 #   porownaj-aplikacja                       kod formularza na serwerze (sumy, uprawnienia) wobec backend/
+#   tls-sprawdz ADRES NAZWA:PORT…            certyfikaty widziane z serwera (443, 465, 587) – bez logowania i bez wysyłania
 # Serwer (bez zmiany publicznej strony):
 #   aplikacja | aplikacja-przywroc NAZWA     kod formularza do ~/domains/kasiadent.pl (poza public_html); poprzedni zostaje w ~/wydania
 #   kopia                                    kopia konfiguracji i crontaba do ~/wydania (bazy limitów nie kopiujemy – D-278)
@@ -40,7 +41,7 @@ zgody() {   # $1 autoryzacja.txt, $2 DECISIONS.md; wypisuje przyznane zakresy (k
 uzycie() { sed -n '2,/^set -euo/p' "$0" | sed '$d'; }
 POL=${1:-}
 case "$POL" in
-  rozpoznanie|porownaj|porownaj-aplikacja|status|lista) ZAKRES=odczyt ;;
+  rozpoznanie|porownaj|porownaj-aplikacja|tls-sprawdz|status|lista) ZAKRES=odczyt ;;
   aplikacja|aplikacja-przywroc|kopia) ZAKRES=serwer ;;
   konfiguracja|konfiguracja-wycofaj|konfiguracja-przywroc|smtp-sprawdz|inicjuj|cron-wlacz|cron-wylacz) ZAKRES=wiadomosci ;;
   strona|wycofaj) ZAKRES=publikacja ;;
@@ -104,6 +105,7 @@ case "$POL" in
   rozpoznanie) serwer rozpoznanie "$PHP" ;;
   status) serwer status "$PHP" ;;
   lista) serwer lista ;;
+  tls-sprawdz) [ $# -ge 3 ] || { echo "tls-sprawdz ADRES NAZWA:PORT…"; exit 2; }; shift; serwer tls-sprawdz "$PHP" "$@" ;;
   porownaj)
     W=${2:?podaj katalog wydania}; wydanie "$W"
     Z=$(serwer sumy)

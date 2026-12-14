@@ -106,6 +106,9 @@ wdroz rozpoznanie
 I1=$(grep -E '^(stan_inne_domeny|cron_inne)=' "$R/log.txt")
 sprawdz "rozpoznanie: odciski innych domen i cudzych wpisów crona" '[ $K -eq 0 ] && [ "$(grep -Ec "^(stan_inne_domeny|cron_inne)=[0-9a-f]{64}" "$R/log.txt")" = 2 ]'
 
+wdroz tls-sprawdz 127.0.0.1 smtp.atrapa.test:465
+sprawdz "tls-sprawdz bez serwera: komunikat o braku połączenia" '[ $K -eq 0 ] && grep -q "smtp.atrapa.test:465  BRAK POŁĄCZENIA TLS" "$R/log.txt"'
+
 echo "== konfiguracja i hasło"
 konfiguruj "$HASLO" "inne"
 sprawdz "różne hasła: brak konfiguracji" '[ $K -eq 2 ] && [ ! -e "$D/config/konfiguracja.php" ]'

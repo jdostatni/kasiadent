@@ -138,6 +138,36 @@ smtp_sprawdz() {   # $1 PHP – tylko połączenie, TLS i logowanie; żadnej wia
   return "$kod"
 }
 
+tls_sprawdz() {   # $1 PHP, $2 adres serwera, dalej NAZWA:PORT – tylko uzgodnienie TLS i odczyt certyfikatu
+  local PHP
+  PHP=$(php_cli "$1"); shift
+  "$PHP" -d display_errors=0 -r '
+    $ip = $argv[1];
+    $proba = static function (string $nazwa, int $port, bool $weryfikuj) use ($ip) {
+      $k = stream_context_create(["ssl" => ["capture_peer_cert" => true, "verify_peer" => $weryfikuj, "verify_peer_name" => $weryfikuj,
+        "allow_self_signed" => false, "peer_name" => $nazwa, "SNI_enabled" => true]]);
+      $s = @stream_socket_client(($port === 587 ? "tcp" : "ssl") . "://$ip:$port", $e, $t, 8, STREAM_CLIENT_CONNECT, $k);
+      if (!$s) { return null; }
+      stream_set_timeout($s, 8);
+      if ($port === 587) {
+        $czytaj = static function () use ($s) { do { $w = (string) fgets($s, 600); } while (strlen($w) > 3 && $w[3] === "-"); return $w; };
+        $czytaj(); fwrite($s, "EHLO kontrola.invalid\r\n"); $czytaj(); fwrite($s, "STARTTLS\r\n"); $czytaj();
+        if (!@stream_socket_enable_crypto($s, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) { return null; }
+      }
+      $c = stream_context_get_params($s)["options"]["ssl"]["peer_certificate"] ?? null;
+      fclose($s);
+      return $c ? openssl_x509_parse($c) : null;
+    };
+    foreach (array_slice($argv, 2) as $cel) {
+      [$nazwa, $port] = explode(":", $cel) + [1 => "443"];
+      $dobry = $proba($nazwa, (int) $port, true);
+      $c = $dobry ?? $proba($nazwa, (int) $port, false);
+      if (!$c) { echo "$cel  BRAK POŁĄCZENIA TLS\n"; continue; }
+      echo "$cel  ", $dobry ? "ZAUFANY, nazwa zgodna" : "NIEZAUFANY albo niezgodna nazwa", "; wystawca: ", $c["issuer"]["O"] ?? $c["issuer"]["CN"] ?? "?",
+        "; CN: ", $c["subject"]["CN"] ?? "?", "; nazwy: ", $c["extensions"]["subjectAltName"] ?? "-", "; ważny do ", gmdate("Y-m-d", $c["validTo_time_t"]), "\n";
+    }' "$@"
+}
+
 sumy_aplikacji() {   # odczyt: sumy i liczba elementów o uprawnieniach innych niż 700/600
   local k
   sciezki; wymaga_aplikacji
@@ -365,6 +395,7 @@ case "${1:-}" in
   rozpoznanie) rozpoznanie "${2:-php}" ;;
   status) status "${2:-php}" ;;
   sumy-aplikacji) sumy_aplikacji ;;
+  tls-sprawdz) shift; tls_sprawdz "$@" ;;
   smtp-sprawdz) smtp_sprawdz "${2:-php}" ;;
   aplikacja) instaluj_aplikacje "${2:-}" "${3:-php}" ;;
   aplikacja-przywroc) przywroc_aplikacje "${2:-}" "${3:-php}" ;;
