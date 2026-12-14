@@ -1,17 +1,21 @@
 #!/usr/bin/env bash
 # Próba lokalna projektu wdrożenia produkcyjnego na atrapie serwera. Nic poza nowym katalogiem roboczym nie jest zmieniane.
 #   KD_PYTHON=… bash test-wdroz-prod.sh <wydanie-w-trybie> <pełne-wydanie> <NOWY-katalog-roboczy>
+# Awarie wstrzykiwane są funkcjami powłoki (mv, tar) dziedziczonymi przez część serwerową. Sprawdzany jest stan plików, nie tylko komunikaty.
 set -uo pipefail
 cd "$(dirname "$0")"
-WY=$1; PE=$2; R=$3
+WY=$(cd "$1" && pwd); PE=$(cd "$2" && pwd); R=$3
 [ ! -e "$R" ] || { echo "katalog roboczy już istnieje"; exit 2; }
 PY=${KD_PYTHON:?ścieżka Pythona}
 mkdir -p "$R/home/domains/kasiadent.pl/public_html/.well-known"
-R=$(cd "$R" && pwd -P); H="$R/home"; LIVE="$H/domains/kasiadent.pl/public_html"
+R=$(cd "$R" && pwd -P); H="$R/home"; LIVE="$H/domains/kasiadent.pl/public_html"; W="$H/wydania"
 echo "strona hostingu" > "$LIVE/index.html"; echo "token" > "$LIVE/.well-known/atrapa"
 OK=0; BL=0
-sprawdz() { if eval "$2"; then OK=$((OK + 1)); echo "  ok   $1"; else BL=$((BL + 1)); echo "  BŁĄD $1"; fi; }
-stan() { (cd "$LIVE" && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum); }
+sprawdz() { if eval "$2"; then OK=$((OK + 1)); echo "  ok   $1"; else BL=$((BL + 1)); echo "  BŁĄD $1 (kod=$K)"; sed -n '1,6p' "$R/log.txt" | sed 's/^/         /'; fi; }
+stan() { (cd "$LIVE" 2>/dev/null && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum) || echo brak-public_html; }
+suma() { sha256sum "$1/manifest.sha256" | cut -c1-64; }
+manifest() { (cd "$1/public_html" && find . -type f | sed 's#^\./##' | LC_ALL=C sort | tr '\n' '\0' | xargs -0 sha256sum | sed 's/ \*/  /') > "$1/manifest.sha256"; }
+kopia() { mkdir -p "$R/zle/$1"; cp -r "$WY/public_html" "$WY/manifest.sha256" "$R/zle/$1/"; echo "$R/zle/$1"; }
 
 # serwer HTTP atrapy: adresy bez .html jak na Apache; plik „awaria” obok katalogu domowego wymusza 500
 cat > "$R/serwer.py" <<'EOF'
@@ -30,38 +34,108 @@ EOF
 trap 'kill $S1 2>/dev/null' EXIT
 sleep 1
 export KD_PROD_ADRES=http://127.0.0.1:18411
-wdroz() { KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh "$@" > "$R/log.txt" 2>&1; }
+K=0
+wdroz() { KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh "$@" > "$R/log.txt" 2>&1; K=$?; }
+wyd() { wdroz strona "$1" "$(suma "$1")"; }
 S0=$(stan)
 
-env -u KD_PROD_LOKALNIE bash wdroz-prod.sh strona "$WY" > "$R/log.txt" 2>&1
-sprawdz "bez atrapy: odmowa (kod 3), żadnego połączenia" '[ $? -eq 3 ]'
-wdroz strona "$PE"
-sprawdz "pełne wydanie zablokowane przed wysyłką" '[ $? -eq 2 ] && grep -q BLOKADA "$R/log.txt" && [ ! -e "$H/wydania" ] && [ "$(stan)" = "$S0" ]'
-: > "$R/awaria"; wdroz strona "$WY"
-sprawdz "pierwsze wdrożenie z awarią: strony hostingu nie wolno przywrócić → kod 4 i alarm" '[ $? -eq 4 ] && grep -q ALARM "$R/log.txt"'
+echo "== odmowy przed wysyłką"
+env -u KD_PROD_LOKALNIE bash wdroz-prod.sh strona "$WY" "$(suma "$WY")" > "$R/log.txt" 2>&1; K=$?
+sprawdz "bez atrapy: odmowa (kod 3), żadnego połączenia" '[ $K -eq 3 ]'
+wyd "$PE"
+sprawdz "pełne strony O mnie zablokowane przed wysyłką" '[ $K -eq 2 ] && grep -q BLOKADA "$R/log.txt" && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
+wdroz strona "$WY"
+sprawdz "bez sumy zatwierdzonego manifestu: odmowa" '[ $K -eq 2 ] && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
+wdroz strona "$WY" "$(suma "$PE")"
+sprawdz "niezatwierdzone wydanie (inna suma manifestu): odmowa" '[ $K -eq 2 ] && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
+KD_PROD_ADRES=http://127.0.0.1:1 wyd "$WY"
+sprawdz "adres kontroli nie odpowiada (DNS, certyfikat, serwer): odmowa przed wysyłką" '[ $K -eq 2 ] && grep -q "nie odpowiada" "$R/log.txt" && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
+Z=$(kopia manifest); echo "to nie jest wiersz sumy" >> "$Z/manifest.sha256"; wyd "$Z"
+sprawdz "nieprawidłowy manifest: odmowa" '[ $K -eq 2 ] && [ "$(stan)" = "$S0" ]'
+Z=$(kopia brak); mv "$Z/public_html/cennik.html" "$R/zle/odlozony-cennik"; wyd "$Z"
+sprawdz "brakujący plik: odmowa" '[ $K -eq 2 ] && [ "$(stan)" = "$S0" ]'
+Z=$(kopia nadmiar); echo obcy > "$Z/public_html/obcy.php"; wyd "$Z"
+sprawdz "nadmiarowy plik: odmowa" '[ $K -eq 2 ] && [ "$(stan)" = "$S0" ]'
+Z=$(kopia nadmiar2); echo obcy > "$Z/public_html/obcy.php"; sed -n '1p' "$Z/manifest.sha256" >> "$Z/manifest.sha256"; wyd "$Z"
+sprawdz "nadmiarowy plik przy zgodnej liczbie wierszy (powtórzony wiersz): odmowa" '[ $K -eq 2 ] && [ "$(stan)" = "$S0" ]'
+Z=$(kopia zmiana); echo x >> "$Z/public_html/cennik.html"; wyd "$Z"
+sprawdz "zmieniony plik: odmowa" '[ $K -eq 2 ] && [ "$(stan)" = "$S0" ]'
+
+echo "== ścieżki i dostęp"
+H0=$H; H="$R/home-bez-domeny"; mkdir -p "$H"; wyd "$WY"; H=$H0
+sprawdz "brak katalogu domeny: odmowa z jasnym powodem, nic nie utworzono na WWW" '[ $K -ne 0 ] && grep -q "brak katalogu domeny" "$R/log.txt" && [ ! -e "$R/home-bez-domeny/domains" ]'
+H="$R/home-bez-dostepu"; mkdir -p "$H/domains/kasiadent.pl/public_html"; echo hosting > "$H/domains/kasiadent.pl/public_html/index.html"; echo plik > "$H/wydania"; wyd "$WY"; H=$H0
+sprawdz "brak dostępu do katalogu wydań: błąd, strona bez zmian" '[ $K -ne 0 ] && [ "$(cat "$R/home-bez-dostepu/domains/kasiadent.pl/public_html/index.html")" = hosting ]'
+
+echo "== wdrożenie, awarie, przerwania"
+: > "$R/awaria"; wyd "$WY"
+sprawdz "pierwsze wdrożenie z awarią kontroli: strony hostingu nie wolno przywrócić → kod 4 i alarm" '[ $K -eq 4 ] && grep -q ALARM "$R/log.txt"'
 mv "$R/awaria" "$R/awaria.1"
-sleep 1; wdroz strona "$WY"
-sprawdz "wydanie w trybie wdrożone i sprawdzone" '[ $? -eq 0 ] && grep -q blad-404 "$LIVE/o-mnie.html"'
+sleep 1; wyd "$WY"
+sprawdz "poprawne wdrożenie zatwierdzonego wydania" '[ $K -eq 0 ] && grep -q blad-404 "$LIVE/o-mnie.html" && (cd "$LIVE" && tr -d "\r" < "$WY/manifest.sha256" | sha256sum -c --quiet -)'
 sprawdz ".well-known zachowany w nowej wersji" '[ -f "$LIVE/.well-known/atrapa" ]'
 S1STAN=$(stan)
-: > "$R/awaria"; sleep 1; wdroz strona "$WY"
-sprawdz "awaria kontroli po podmianie → przywrócona poprzednia zgodna wersja" '[ $? -eq 1 ] && grep -q "wycofanie do" "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
+wdroz porownaj "$WY"
+sprawdz "porównanie stanu produkcji z wydaniem: zgodny" '[ $K -eq 0 ] && [ "$(stan)" = "$S1STAN" ]'
+sleep 1; (tar() { case "${1:-}" in -xzf) return 2 ;; *) command tar "$@" ;; esac; }; export -f tar; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")") > "$R/log.txt" 2>&1; K=$?
+sprawdz "przerwane przesyłanie: błąd, strona bez zmian" '[ $K -ne 0 ] && [ "$(stan)" = "$S1STAN" ]'
+sleep 1; (mv() { case "${1:-}" in */prod-nowe-*) return 1 ;; *) command mv "$@" ;; esac; }; export -f mv; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")") > "$R/log.txt" 2>&1; K=$?
+sprawdz "nieudana zamiana katalogów: przywrócona poprzednia wersja" '[ $K -ne 0 ] && [ "$(stan)" = "$S1STAN" ]'
+sleep 1; (mv() { case "${1:-}" in */prod-nowe-*) kill -TERM $$; sleep 2; return 1 ;; *) command mv "$@" ;; esac; }; export -f mv; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")") > "$R/log.txt" 2>&1; K=$?
+sprawdz "przerwanie sygnałem w trakcie zamiany: przywrócona poprzednia wersja" '[ $K -ne 0 ] && [ "$(stan)" = "$S1STAN" ]'
+sleep 1; (mv() { case "${1:-}" in */prod-nowe-*) kill -KILL $$; sleep 2 ;; *) command mv "$@" ;; esac; }; export -f mv; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh strona "$WY" "$(suma "$WY")") > "$R/log.txt" 2>&1; K=$?
+sprawdz "twarde przerwanie (kill -9) w trakcie zamiany: strona zniknęła, kopia istnieje" '[ $K -ne 0 ] && [ ! -e "$LIVE" ] && ls -d "$W"/prod-poprzednie-* >/dev/null'
+kopia_na_serwerze() { (cd "$W" && ls -d prod-"$1"-* | grep -v '\.sha256$' | tail -1); }
+P=$(kopia_na_serwerze poprzednie)
+sleep 1; wyd "$WY"
+sprawdz "ponowne wdrożenie po twardym przerwaniu: odmowa ze wskazaniem wycofania" '[ $K -ne 0 ] && grep -q "wycofaj" "$R/log.txt" && [ ! -e "$LIVE" ]'
+sleep 1; wdroz wycofaj "$P"
+sprawdz "po przerwaniu: wycofanie przywraca stronę z .well-known" '[ $K -eq 0 ] && [ "$(stan)" = "$S1STAN" ] && [ -f "$LIVE/.well-known/atrapa" ]'
+sleep 1; wyd "$WY"
+sprawdz "po przywróceniu można wdrożyć ponownie" '[ $K -eq 0 ] && [ "$(stan)" = "$S1STAN" ]'
+: > "$R/awaria"; sleep 1; wyd "$WY"
+sprawdz "awaria kontroli po podmianie → przywrócona poprzednia zgodna wersja" '[ $K -eq 1 ] && grep -q "wycofanie do" "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
 mv "$R/awaria" "$R/awaria.2"
-# pełna wersja podłożona na serwerze (z pominięciem skryptu): ani podmiana, ani wycofanie jej nie włączą
+
+echo "== kontrola bezpieczeństwa na serwerze"
+Z=$(kopia hsts); printf 'Header always set Strict-Transport-Security "max-age=1"\n' >> "$Z/public_html/.htaccess"; manifest "$Z"; sleep 1; wyd "$Z"
+sprawdz "HSTS w .htaccess: blokada na serwerze" '[ $K -ne 0 ] && grep -q "HSTS" "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
+Z=$(kopia haslo); printf 'AuthType Basic\n' >> "$Z/public_html/.htaccess"; manifest "$Z"; sleep 1; wyd "$Z"
+sprawdz "wariant środowiska testowego (AuthType): blokada na serwerze" '[ $K -ne 0 ] && [ "$(stan)" = "$S1STAN" ]'
+
+echo "== wycofanie"
+Z=$(kopia druga); echo "<!-- druga -->" >> "$Z/public_html/cennik.html"; manifest "$Z"; sleep 1; wyd "$Z"
+sprawdz "wdrożenie kolejnego wydania" '[ $K -eq 0 ] && grep -q "<!-- druga -->" "$LIVE/cennik.html"'
+S2STAN=$(stan); P=$(sed -n 's/.*poprzednia: //p' "$R/log.txt")
+sleep 1; wdroz wycofaj "$P"
+sprawdz "wycofanie do poprzedniego wydania: pliki identyczne jak przed wdrożeniem" '[ $K -eq 0 ] && [ "$(stan)" = "$S1STAN" ]'
+P2=$(kopia_na_serwerze wycofane)
+echo naruszenie >> "$W/$P2/index.html"; sleep 1; wdroz wycofaj "$P2"
+sprawdz "naruszona kopia zapasowa: wycofanie odmawia, strona bez zmian" '[ $K -ne 0 ] && grep -q "sumy" "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
+sleep 1; wyd "$Z"; P=$(sed -n 's/.*poprzednia: //p' "$R/log.txt")
+sleep 1; (mv() { case "${2:-}" in */public_html) return 1 ;; *) command mv "$@" ;; esac; }; export -f mv; KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh wycofaj "$P") > "$R/log.txt" 2>&1; K=$?
+sprawdz "błąd podczas przywracania (nie da się odtworzyć katalogu): alarm z nazwą kopii" '[ $K -ne 0 ] && grep -q "ALARM" "$R/log.txt" && grep -q "prod-wycofane-" "$R/log.txt"'
+sleep 1; wdroz wycofaj "$P"
+sprawdz "ponowienie wycofania po błędzie przywraca stronę" '[ $K -eq 0 ] && [ "$(stan)" = "$S1STAN" ]'
+echo zmiana >> "$LIVE/cennik.html"; echo obcy > "$LIVE/obcy.txt"; mv "$LIVE/404.html" "$R/zle/odlozone-404"; wdroz porownaj "$WY"
+sprawdz "porównanie wykrywa plik zmieniony, nadmiarowy i brakujący" '[ $K -ne 0 ] && grep -q cennik.html "$R/log.txt" && grep -q obcy.txt "$R/log.txt" && grep -q 404.html "$R/log.txt"'
+
+echo "== tryb „Wykluczenie nazwiska” na serwerze"
+S1STAN=$(stan)
 N=prod-nowe-20000101-000000-1
-cp -r "$PE/public_html" "$H/wydania/$N"; tr -d '\r' < "$PE/manifest.sha256" | sed -E 's/^([0-9a-f]{64}) \*/\1  /' > "$H/wydania/$N.sha256"
+cp -r "$PE/public_html" "$W/$N"; tr -d '\r' < "$PE/manifest.sha256" | sed -E 's/^([0-9a-f]{64}) \*/\1  /' > "$W/$N.sha256"
 for pol in "zamien $N" "zamien $N pelny" "przywroc $N" "przywroc $N pelny"; do
-  cat ../pre/tryb.sh prod-serwer.sh | tr -d '\r' | HOME="$H" bash -s -- $pol > "$R/log.txt" 2>&1
-  sprawdz "ręczne wywołanie serwera zablokowane: ${pol/$N/N}" '[ $? -eq 9 ] && grep -q BLOKADA "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
+  cat ../pre/tryb.sh prod-serwer.sh | tr -d '\r' | HOME="$H" bash -s -- $pol > "$R/log.txt" 2>&1; K=$?
+  sprawdz "ręczne wywołanie serwera zablokowane: ${pol/$N/N}" '[ $K -eq 9 ] && grep -q BLOKADA "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
 done
 wdroz wycofaj "$N"
-sprawdz "rollback do pełnego wydania zablokowany" '[ $? -ne 0 ] && grep -q BLOKADA "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
+sprawdz "rollback do pełnego wydania zablokowany" '[ $K -ne 0 ] && grep -q BLOKADA "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
 echo "pelny D-999" > "$R/tryb.txt"
-KD_PROD_TRYB="$R/tryb.txt" wdroz strona "$PE"
-sprawdz "tryb „pelny” bez decyzji → blokada" '[ $? -eq 2 ] && [ "$(stan)" = "$S1STAN" ]'
-KD_PROD_TRYB="$R/brak.txt" wdroz strona "$PE"
-sprawdz "brak pliku trybu → blokada" '[ $? -eq 2 ] && [ "$(stan)" = "$S1STAN" ]'
+KD_PROD_TRYB="$R/tryb.txt" wyd "$PE"
+sprawdz "tryb „pelny” bez decyzji → blokada" '[ $K -eq 2 ] && [ "$(stan)" = "$S1STAN" ]'
+KD_PROD_TRYB="$R/brak.txt" wyd "$PE"
+sprawdz "brak pliku trybu → blokada" '[ $K -eq 2 ] && [ "$(stan)" = "$S1STAN" ]'
 echo "### D-999 – Zakończenie trybu „Wykluczenie nazwiska”" > "$R/rejestr.md"
-sleep 1; KD_PROD_TRYB="$R/tryb.txt" KD_PROD_REJESTR="$R/rejestr.md" wdroz strona "$PE"
-sprawdz "po formalnej decyzji pełne wydanie przyjęte (odwracalność)" '[ $? -eq 0 ] && grep -q canonical "$LIVE/o-mnie.html"'
+sleep 1; KD_PROD_TRYB="$R/tryb.txt" KD_PROD_REJESTR="$R/rejestr.md" wyd "$PE"
+sprawdz "po formalnej decyzji pełne wydanie przyjęte (odwracalność)" '[ $K -eq 0 ] && grep -q canonical "$LIVE/o-mnie.html"'
 echo; echo "Zaliczone: $OK, niezaliczone: $BL"; [ "$BL" -eq 0 ]
