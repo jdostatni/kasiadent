@@ -158,8 +158,8 @@ W obu: adresów i kluczy nie zgadujemy – kopiujemy z panelu. DMARC `p=reject` 
 
 ### 5.5 Kopie, dzienniki, certyfikat
 
-- Kopie: automatyczne kopie Hostido (retencja do potwierdzenia, `docs/HOSTIDO_ZAPYTANIE_KOPIE.md`); lokalnie zatwierdzone wydanie z manifestem i kod w Git; `~/wydania` na serwerze. Konfiguracji z hasłem nie kopiujemy poza serwer.
-- Dzienniki: aplikacja 30 dni (bez danych osobowych); logi hostingu – retencja do potwierdzenia.
+- Kopie: standardowe kopie Hostido pakietu NVME 2 – do 14 dni wstecz (publiczna dokumentacja, 2026-12-14; D-308); lokalnie zatwierdzone wydanie z manifestem i kod w Git; `~/wydania` na serwerze. Konfiguracji z hasłem nie kopiujemy poza serwer.
+- Dzienniki: aplikacja 30 dni (bez danych osobowych); logi hostingu wg publicznej dokumentacji: WWW 14 dni, WAF 4 tygodnie, SMTP 6 miesięcy (D-309).
 - Monitoring: `docs/MONITORING_PLAN.md`.
 
 ## 6. Co da się zrobić jednym etapem po zgodzie, a co wymaga właściciela

@@ -1,11 +1,11 @@
-# Warunki uruchomienia produkcyjnego (stan: 2026-12-13)
+# Warunki uruchomienia produkcyjnego (stan: 2026-12-14)
 
 Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed publikacją. Nie zmienia zasad zgód z `CLAUDE.md`. Wdrożenie, poczta i DNS wymagają osobnej zgody właściciela. Publikacja nastąpi jednocześnie w wersji PL i EN (D-296).
 
 ## 1. RODO i prawo
-- [ ] Weryfikacja prawna retencji: logi 30 dni (`logi_retencja_dni`) i dane limitów (pseudonimy IP HMAC, okno 24 h).
-- [ ] Umowy powierzenia przetwarzania z hostingiem (Hostido) i dostawcą poczty/SMTP (pytanie 9 do Hostido).
-- [ ] Gmail jako skrzynka odbiorcza: ocena transferu poza EOG i ryzyka danych zdrowotnych w wiadomościach (formularz zabrania ich podawania – D-213).
+- [ ] Weryfikacja prawna polityk PL i EN, w tym retencji (logi 30 dni, dane limitów 24 h) i danych dotyczących zdrowia – pytanie 3 w `docs/PYTANIA_DO_PRAWNIKA.md`.
+- [x] Umowa powierzenia z Hostido (hosting i poczta): nr 407/2026 z 14.12.2026 (D-307). Rozbieżność w § 2 ust. 3 – do oceny prawnej (pytanie 3).
+- [ ] Gmail jako skrzynka odbiorcza: ocena prawna (pytanie 1 w `docs/PYTANIA_DO_PRAWNIKA.md`); formularz zabrania podawania danych o zdrowiu (D-213).
 - [ ] Polityka prywatności zgodna z faktycznym przetwarzaniem (formularz, logi, limity, hosting, poczta). Strona ma `noindex`.
 - [ ] Mapa Google na Kontakcie (D-304, D-305, wariant A – od 2026-12-13 na chronionym `/pre/`, nieopublikowana): ocena prawna zgody i ról (pytania: `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` pkt 9) oraz uzupełnienie polityk PL i EN **przed publikacją**. Jeżeli zgoda jest wymagana – mechanizm zgody (D-216, D-217) albo wariant B. Przed publikacją także test mapy na prawdziwym telefonie (dotąd tylko emulacja).
 - [ ] Cennik (D-306): weryfikacja prawna przed publikacją (D-188, `docs/WZORZEC_CENNIKA.md` pkt 6). Cennik od 2026-12-13 na chronionym `/pre/`, nieopublikowany.
@@ -54,8 +54,9 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Dokument błędu EN na docelowej domenie: powtórzyć kontrolę 404 PL i EN po wdrożeniu produkcyjnym (razem z D-299/D-301).
 
 ## 5. Kopie zapasowe
-- [ ] Wysłanie zapytania rozszerzonego o pięć pytań (D-302; gotowe w PR #57, brakuje podpisu) i odpowiedź Hostido (`docs/HOSTIDO_ZAPYTANIE_KOPIE.md`): kopie, logi, lokalizacja serwera i przekierowanie poczty.
-- [ ] Standardowe kopie Hostido bez wyłączania bazy limitów i bez dodatkowej rotacji klucza HMAC – zaakceptowane **warunkowo** (D-302). Warunek otwarty: rzeczywista retencja, zakres danych, zabezpieczenia i ocena prawna.
+- [x] Zapytania do Hostido nie wysyłamy i nie czekamy na odpowiedź (D-308). Zapis historyczny: `docs/HOSTIDO_ZAPYTANIE_KOPIE.md`.
+- [x] Standardowe kopie pakietu NVME 2 (do 14 dni wstecz), bez wyłączania katalogów i dodatkowej rotacji klucza (D-308); opis w polityce do oceny prawnej.
+- [x] ModSecurity włączone, bez zmian konfiguracji logów (D-309).
 
 ## 6. Wygląd, treść i wydajność – decyzje
 - [x] Tekst alternatywny obrazu OG zatwierdzony (D-292).
@@ -84,10 +85,12 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Osobna zgoda na jednoczesną publiczną publikację PL + EN (D-296).
 
 ## 9. Zadania z wcześniejszych decyzji i nowe dokumenty (dopisane 2026-12-14, Pakiet A)
-- [ ] **Wymiana zdjęcia „Diagnostyka RTG”** (hero i kafelek, PL i EN) z akceptacją lekarza i właściciela (D-161, D-167). W wydaniu jest nadal dotychczasowe.
+- [x] Zdjęcie „Diagnostyka RTG”: obecne zostaje, wymiana nie blokuje publikacji (D-310). Prawa do jego publicznego wykorzystania – razem z pozostałymi fotografiami.
+- [ ] CEIDG: adres gabinetu w Redzie (warunek z D-222; wydruk z 2026-12-04 go nie zawierał).
+- [ ] Lokalizacja serwerów (warunek z D-222 pkt 3): publiczna informacja Hostido wskazuje serwerownię w Gdańsku – do uznania przez właściciela.
 - [ ] Prawdziwe urządzenia: kontrast hero Endodoncji w Safari (D-156), dolny pasek a pola formularza na iPhonie (D-182), klawiatura w Safari (D-195), cennik w czytniku ekranu (D-193).
 - [ ] Weryfikacja medyczna artykułów bloga i daty publikacji (D-192, D-195) – w rejestrze brak potwierdzenia zamknięcia; pola `datePublished` są puste.
 - [ ] Dane strukturalne `BlogPosting` z rzeczywistymi datami (D-074, D-195) – generator ich jeszcze nie tworzy; po ustaleniu dat nowe wydanie.
 - [ ] Rozstrzygnięcie FAQ (decyzja 23, D-086, D-195).
-- Przebieg uruchomienia, DNS, telefony i decyzje: `docs/URUCHOMIENIE_PRODUKCJI.md`; procedura techniczna: `docs/WDROZENIE_PRODUKCYJNE.md`; kolejność i odpowiedzialność: `docs/HARMONOGRAM_PUBLIKACJI.md`; prawnik: `docs/PYTANIA_DO_PRAWNIKA.md`; Hostido: `docs/HOSTIDO_ODPOWIEDZI.md`; utrzymanie: `docs/MONITORING_PLAN.md`.
+- Otwarte decyzje właściciela: `docs/DECYZJE_PRZED_PUBLIKACJA.md`. Przebieg uruchomienia, DNS i telefony: `docs/URUCHOMIENIE_PRODUKCJI.md`; procedura techniczna: `docs/WDROZENIE_PRODUKCYJNE.md`; kolejność i odpowiedzialność: `docs/HARMONOGRAM_PUBLIKACJI.md`; prawnik: `docs/PYTANIA_DO_PRAWNIKA.md`; Hostido: `docs/HOSTIDO_ODPOWIEDZI.md`; utrzymanie: `docs/MONITORING_PLAN.md`.
 

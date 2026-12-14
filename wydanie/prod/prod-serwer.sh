@@ -269,6 +269,11 @@ kopia_konfiguracji() {
 rozpoznanie() {   # tylko odczyt; $1 PHP
   local k p
   echo "== czas (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "== domeny na koncie:"
+  for k in "$H"/domains/*; do
+    if [ -d "$k" ]; then echo "  ${k##*/} (uprawnienia $(stat -c %a "$k")): $(ls -A "$k" | tr '\n' ' ')"; fi
+  done
+  echo "== uprawnienia konta: katalog domowy=$(stat -c %a "$H") domains=$([ -d "$H/domains" ] && stat -c %a "$H/domains" || echo brak) wydania=$([ -d "$W" ] && stat -c %a "$W" || echo brak)"
   echo "== katalog domeny kasiadent.pl: $([ -d "$D" ] && echo jest || echo BRAK)"
   if [ -d "$D" ]; then
     echo "== uprawnienia: $(for k in "$D" "$LIVE" "$D/private_html"; do if [ -e "$k" ]; then printf '%s=%s ' "${k#"$H"/}" "$(stat -c %a "$k")"; fi; done)"
@@ -281,7 +286,7 @@ rozpoznanie() {   # tylko odczyt; $1 PHP
     echo "== aplikacja: znacznik=$([ -f "$ZNAK" ] && echo jest || echo brak) konfiguracja=$([ -f "$KONF" ] && echo jest || echo brak) baza=$([ -f "$D/dane/limity.sqlite" ] && echo jest || echo brak)"
     echo "== ~/wydania: $([ -d "$W" ] && echo jest || echo brak); ten sam dysk: $([ ! -d "$W" ] || [ "$(stat -c %d "$W")" = "$(stat -c %d "$D")" ] && echo tak || echo NIE)"
   fi
-  echo "== cron: kasiadent-prod=$(wpisy kasiadent-prod) kasiadent-pre=$(wpisy kasiadent-pre)"
+  echo "== cron: kasiadent-prod=$(wpisy kasiadent-prod) kasiadent-pre=$(wpisy kasiadent-pre) innych zadań=$(crontab_teraz | grep -vcE '^[[:space:]]*(#|$)|# kasiadent-p(re|rod)$' || true)"
   echo "== PHP dostępne: $({ ls -d /opt/alt/php8*/usr/bin/php 2>/dev/null || true; } | tr '\n' ' ')"
   if p=$(command -v "$1"); then
     "$p" -r 'echo "== PHP ", PHP_VERSION, " (", $argv[1], "):"; foreach (["pdo_sqlite","mbstring","openssl","ctype","filter","hash"] as $r) { echo " ", $r, "=", extension_loaded($r) ? "tak" : "NIE"; } echo "\n";' "$1"

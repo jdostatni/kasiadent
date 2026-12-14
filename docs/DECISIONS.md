@@ -1338,7 +1338,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) **Decyzja właściciela z 28.11.2026:** obecna fotografia `rtg-hero.png` tymczasowo zaakceptowana na potrzeby dalszych prac. Akceptacja dotyczy wyglądu, kompozycji, kadrowania i gradientu; nie oznacza potwierdzenia poprawności anatomicznej przedstawionych zębów i korzeni – poprawność anatomiczna pozostaje niepotwierdzona. (2) **Zakres zmiany D-148:** niniejsza decyzja zastępuje wyłącznie warunek z D-148 pkt 2 dotyczący terminu wymaganej oceny fotografii RTG (ostateczna akceptacja fotografii przez lekarza przed zamknięciem podstrony „Diagnostyka RTG”). Brak potwierdzenia poprawności anatomicznej obecnej fotografii nie blokuje formalnego zamknięcia P2.3, dalszych etapów P2, przygotowania wersji EN ani przeniesienia podstron do katalogu docelowego zgodnie z D-155. Pozostałe ustalenia D-148 bez zmian; treść D-148 bez zmian; zgodnie z modelem rejestru (statusy wyłącznie dla całych decyzji) status D-148 pozostaje bez zmian, a relację opisuje niniejsza decyzja. (3) **Obowiązkowo przed publikacją strony:** (a) wymiana `rtg-hero.png` na fotografię z poprawnym anatomicznie obrazem RTG; (b) akceptacja nowej fotografii przez lekarza dentystę; (c) przygotowanie nowych kopii WebP; (d) kontrola kadrowania, kontrastu i regresji odpowiednich podstron PL i EN, jeżeli obie wersje będą już istniały; (e) przedstawienie nowej fotografii i wyniku zmian do akceptacji właściciela. Zmiana zaakceptowanej podstrony wyłącznie procedurą kontrolowanej aktualizacji (D-154); podstrona pozostaje zablokowana w generatorze do czasu takiej aktualizacji. (4) Wymiana fotografii pozostaje na liście zadań odłożonych (`docs/WZORZEC_PODSTRON_USLUG.md`, pkt 7), ale jest obowiązkowa przed publikacją. Obecnej fotografii nie oznacza się jako poprawnej anatomicznie i nie retuszuje się jej ani nie zastępuje bez osobnej decyzji właściciela.
 - **Uzasadnienie:** Wcześniej zgłoszone wątpliwości dotyczące poprawności anatomicznej przedstawionych zębów i korzeni; plansza `p2-3-rtg-ocena-anatomiczna.png` (oryginał i zbliżenie bez gradientu); odłożenie wymiany, aby nie blokować prac projektowych, przy zachowaniu obowiązku wymiany przed publikacją.
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT)
-- **Status:** Zatwierdzona
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-310 w zakresie obowiązku wymiany fotografii przed publikacją
 
 ### D-162 – Ustalenia techniczne etapu P2.3: kontrolowana aktualizacja linków siedmiu usług PL i zablokowanie wszystkich usług w generatorze
 - **Data:** 2026-11-28
@@ -1386,7 +1386,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Opis:** (1) Istniejące zadanie z D-161 zostaje rozszerzone – bez tworzenia drugiego zadania dotyczącego tej samej fotografii. Obowiązkowa wymiana fotografii `rtg-hero.png` przed publikacją strony PL obejmuje: hero podstrony „Diagnostyka RTG” PL; kafelek „Diagnostyka RTG” na zbiorczej stronie „Usługi” PL; odpowiednie elementy przyszłej wersji EN (hero podstrony i kafelek strony „Services”), jeżeli będą już istniały. (2) Wymogi bez zmian: poprawność anatomiczna obrazu RTG; akceptacja nowej fotografii przez lekarza dentystę; przygotowanie nowych kopii WebP; kontrola kadrowania (hero i kafelek) oraz kontrastu; regresja wszystkich stron wykorzystujących fotografię; przedstawienie wyniku do osobnej akceptacji właściciela; zmiana zaakceptowanych stron wyłącznie kontrolowaną aktualizacją (D-154). (3) Obecna fotografia pozostaje tymczasowo zaakceptowana wizualnie, bez potwierdzenia poprawności anatomicznej; nie wymienia się jej bez osobnej decyzji. Pozostałe ustalenia D-161 bez zmian.
 - **Uzasadnienie:** Wykorzystanie fotografii RTG także w kafelku zbiorczej strony „Usługi” (D-164).
 - **Źródło:** własna decyzja właściciela (po konsultacji z ChatGPT)
-- **Status:** Zatwierdzona
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-310 w zakresie obowiązku wymiany fotografii przed publikacją
 
 ### D-168 – Strategia testowania A/B/C
 - **Data:** 2026-11-28
@@ -2523,7 +2523,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
   - (3) **PP-3 – zaakceptowana.** Zapytanie do Hostido rozszerza się o pięć pytań. Wiadomość ma być gotowa do wysłania, bez wysyłania i bez wymyślania danych konta.
 - **Uzasadnienie:** Polityka musi opisywać rzeczywiste przetwarzanie danych, a okresy przechowywania i model poczty wymagają potwierdzenia przez hosting i prawnika.
 - **Źródło:** rozmowa właściciela z 2026-12-12 (decyzje do PR #57)
-- **Status:** Zatwierdzona
+- **Status:** Zatwierdzona; częściowo zastąpiona przez D-308 w zakresie warunku PP-2 i zapytania do Hostido (PP-3)
 
 ### D-303 – Tryb wydania „Wykluczenie nazwiska”
 - **Data:** 2026-12-12
@@ -2576,4 +2576,50 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
   - (6) Wdrożenie na `/pre/`, merge i publikacja wymagają osobnych zgód.
 - **Uzasadnienie:** Nowy cennik gabinetu obowiązujący od 01.12.2026.
 - **Źródło:** rozmowa właściciela z 2026-12-13
+- **Status:** Zatwierdzona
+
+### D-307 – Hosting: pakiet NVME 2 i umowa powierzenia z Hostido
+- **Data:** 2026-12-14
+- **Obszar:** hosting / RODO
+- **Opis:**
+  - (1) Konto Hostido host126812, pakiet NVME 2 (10 GB).
+  - (2) Umowa powierzenia przetwarzania danych osobowych nr 407/2026 z 14.12.2026. Podmiot przetwarzający: Hostido.pl Gałązka Spółka jawna, ul. Kartuska 5, 80-103 Gdańsk. Umowa obejmuje standardowe kategorie osób, dane kontaktowe, techniczne i dane szczególnej kategorii.
+  - (3) § 2 ust. 3 umowy odwołuje się do art. 9 ust. 2 lit. b RODO, niedostosowanego do działalności stomatologicznej. Umowa zostaje; nie żąda się od Hostido indywidualnej korekty. Rozbieżność pozostaje do wąskiej oceny prawnej.
+  - (4) Egzemplarz umowy przechowuje właściciel; nie trafia do repozytorium.
+- **Uzasadnienie:** Uregulowanie powierzenia przetwarzania z dostawcą hostingu i poczty.
+- **Źródło:** rozmowa właściciela z 2026-12-14
+- **Status:** Zatwierdzona
+
+### D-308 – Standardowe kopie zapasowe Hostido i rezygnacja z zapytania do Hostido
+- **Data:** 2026-12-14
+- **Obszar:** hosting / RODO / proces
+- **Opis:**
+  - (1) Zostają standardowe kopie zapasowe pakietu NVME 2. Nie wyłącza się katalogów z kopii i nie wprowadza dodatkowej rotacji klucza HMAC.
+  - (2) Nie wysyła się dziewięciu pytań ani żadnego nowego zapytania do Hostido; odpowiedź Hostido nie jest warunkiem dalszych prac ani publikacji. Przygotowany tekst zostaje jako archiwalny.
+  - (3) Politykę prywatności opisuje się na podstawie umowy i publicznej dokumentacji Hostido, ostrożnie i bez wymyślania okresów. Ocena prawna tekstu pozostaje.
+- **Uzasadnienie:** Wystarczające są standardowe warunki usługi; czekanie na odpowiedź blokowałoby publikację.
+- **Źródło:** rozmowa właściciela z 2026-12-14
+- **Status:** Zatwierdzona
+
+### D-309 – ModSecurity włączone i ostrożne założenie co do logów
+- **Data:** 2026-12-14
+- **Obszar:** hosting / bezpieczeństwo / RODO
+- **Opis:**
+  - (1) ModSecurity pozostaje włączone. Nie zamawia się indywidualnej zmiany konfiguracji logów.
+  - (2) Przyjmuje się ostrożnie, że logi bezpieczeństwa mogą zawierać dane techniczne, fragmenty żądań albo pełne dane przesyłane przez formularz.
+  - (3) Nie twierdzi się, że Hostido rzeczywiście zapisuje treść wiadomości – nie ma takiego potwierdzenia.
+- **Uzasadnienie:** Ochrona serwera jest ważniejsza niż indywidualna konfiguracja; polityka ma obejmować możliwe sytuacje.
+- **Źródło:** rozmowa właściciela z 2026-12-14
+- **Status:** Zatwierdzona
+
+### D-310 – Obecne zdjęcie Diagnostyki RTG zostaje do publikacji (częściowo zastępuje D-161 i D-167)
+- **Data:** 2026-12-14
+- **Obszar:** materiały graficzne / proces
+- **Opis:**
+  - (1) Zostają obecne zdjęcia hero i kafelka „Diagnostyka RTG” w wersjach PL i EN. Nie wymienia się ich przed uruchomieniem.
+  - (2) Obowiązek wymiany przed publikacją i związane z nią czynności (D-161 pkt 3–4, D-167) przestają być warunkiem publikacji; wymiana nie blokuje publikacji.
+  - (3) Nadal wymagane są prawa do publicznego wykorzystania obecnego zdjęcia.
+  - (4) Poprawność anatomiczna pozostaje niepotwierdzona (D-161); zdjęcia nie oznacza się jako poprawnego anatomicznie.
+- **Uzasadnienie:** Wymiana fotografii nie może opóźniać uruchomienia strony.
+- **Źródło:** rozmowa właściciela z 2026-12-14
 - **Status:** Zatwierdzona

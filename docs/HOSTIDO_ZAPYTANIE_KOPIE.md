@@ -1,4 +1,6 @@
-# Zapytanie do Hostido – kopie zapasowe, logi i przekierowanie poczty (GOTOWE, NIEWYSŁANE)
+# Zapytanie do Hostido – kopie zapasowe, logi i przekierowanie poczty (ARCHIWALNE – NIE WYSYŁAĆ)
+
+> **D-308 (2026-12-14):** tego zapytania nie wysyłamy i nie jest ono warunkiem publikacji. Poniższy tekst zostaje wyłącznie jako historia.
 
 Wersja rozszerzona 2026-12-12 na podstawie decyzji PP-2 i PP-3 właściciela (`docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md`, pkt 2). Zastępuje wersję z 2026-12-06.
 
