@@ -33,7 +33,7 @@ grep -q "SSH=$R/bin/ssh-atrapa" "$PR/wdroz-prod.sh" || { echo "nie podstawiono a
 
 OK=0; BL=0; K=0
 sprawdz() { if eval "$2"; then OK=$((OK + 1)); echo "  ok   $1"; else BL=$((BL + 1)); echo "  BŁĄD $1 (kod=$K)"; sed -n '1,8p' "$R/log.txt" | sed 's/^/         /'; fi; }
-prawdziwy() { env -u KD_PROD_LOKALNIE KD_PHP_CLI="$PHP" bash "$PR/wdroz-prod.sh" "$@" < /dev/null > "$R/log.txt" 2>&1; K=$?; }
+prawdziwy() { env -u KD_PROD_LOKALNIE -u KD_PHP_CLI bash "$PR/wdroz-prod.sh" "$@" < /dev/null > "$R/log.txt" 2>&1; K=$?; }
 wdroz() { KD_PROD_LOKALNIE="$H" KD_PHP_CLI="$PHP" bash "$PR/wdroz-prod.sh" "$@" > "$R/log.txt" 2>&1 < /dev/null; K=$?; }
 HASLO='Fikcyjne "haslo" z $znakami \ i '"'"'apostrofem'"'"' zażółć'
 konfiguruj() {   # $1 hasło, $2 powtórzenie, $3 host SMTP
@@ -52,10 +52,20 @@ done
 echo "odczyt D-998" >> "$PR/autoryzacja.txt"
 prawdziwy rozpoznanie
 sprawdz "zgoda bez wpisu w rejestrze decyzji: zablokowane" '[ $K -eq 3 ] && bez_ssh'
-printf '### D-998 – Hostido produkcja: serwer\n' >> "$R/repo/docs/DECISIONS.md"
+wpis() { printf '### %s – Hostido produkcja: %s\n- **Status:** %s\n' "$1" "$2" "${3:-Zatwierdzona}"; }
+rejestr() { { echo "# rejestr próbny"; wpis "$@"; } > "$R/repo/docs/DECISIONS.md"; }
+rejestr D-998 serwer
 prawdziwy rozpoznanie
 sprawdz "wpis o innym zakresie niż w pliku zgód: zablokowane" '[ $K -eq 3 ] && bez_ssh'
-printf '### D-998 – Hostido produkcja: odczyt\n' >> "$R/repo/docs/DECISIONS.md"
+for s in Uchylona "Zastąpiona przez D-999" Propozycja ""; do
+  rejestr D-998 odczyt "${s:- }"; prawdziwy rozpoznanie
+  sprawdz "wpis bez statusu „Zatwierdzona” (${s:-pusty}): zablokowane" '[ $K -eq 3 ] && bez_ssh'
+done
+rejestr D-998 odczyt; wpis D-998 odczyt >> "$R/repo/docs/DECISIONS.md"; prawdziwy rozpoznanie
+sprawdz "dwa wpisy o tym samym numerze: zablokowane" '[ $K -eq 3 ] && bez_ssh'
+rejestr D-998 odczyt
+env -u KD_PROD_LOKALNIE KD_PHP_CLI=/usr/bin/rm bash "$PR/wdroz-prod.sh" rozpoznanie < /dev/null > "$R/log.txt" 2>&1; K=$?
+sprawdz "obcy program w KD_PHP_CLI: odmowa przed połączeniem" '[ $K -eq 2 ] && bez_ssh'
 PRZED=$(cd "$H" && find . | LC_ALL=C sort)
 prawdziwy rozpoznanie
 sprawdz "zgoda na odczyt: rozpoznanie przez ssh, z odciskiem public_html" '[ $K -eq 0 ] && grep -Eq "^stan_public_html=[0-9a-f]{64}" "$R/log.txt" && [ -s "$R/ssh.log" ]'
@@ -66,12 +76,15 @@ for p in aplikacja cron-wlacz "strona $WY"; do
   prawdziwy $p
   sprawdz "sama zgoda na odczyt nie pozwala na: ${p%% *}" '[ $K -eq 3 ] && [ "$(wc -l < "$R/ssh.log")" = "$L1" ]'
 done
-printf '### D-997 – Hostido produkcja: wiadomosci\n### D-996 – Hostido produkcja: publikacja\n' >> "$R/repo/docs/DECISIONS.md"
+{ wpis D-997 wiadomosci; wpis D-996 publikacja; } >> "$R/repo/docs/DECISIONS.md"
 printf 'wiadomosci D-997\npublikacja D-996\n' >> "$PR/autoryzacja.txt"
 prawdziwy konfiguracja smtp.atrapa.test 465 ssl formularz@kasiadent.pl formularz@kasiadent.pl
 sprawdz "hasło wpisuje tylko człowiek w terminalu (bez terminala: odmowa przed połączeniem)" '[ $K -eq 3 ] && grep -q terminalu "$R/log.txt" && [ "$(wc -l < "$R/ssh.log")" = "$L1" ]'
 prawdziwy strona "$WY" "$(sha256sum "$WY/manifest.sha256" | cut -c1-64)" "$(printf '%064d' 1)"
 sprawdz "publikacja wymaga terminala właściciela (bez terminala: odmowa przed połączeniem)" '[ $K -eq 3 ] && grep -q terminalu "$R/log.txt" && [ "$(wc -l < "$R/ssh.log")" = "$L1" ]'
+
+prawdziwy wycofaj prod-poprzednie-20260101-000000-1
+sprawdz "wycofanie wymaga terminala właściciela (bez terminala: odmowa przed połączeniem)" '[ $K -eq 3 ] && grep -q terminalu "$R/log.txt" && [ "$(wc -l < "$R/ssh.log")" = "$L1" ]'
 
 echo "== aplikacja"
 konfiguruj "$HASLO" "$HASLO"
@@ -98,6 +111,8 @@ sprawdz "ponowna konfiguracja: bez nadpisywania" '[ $K -eq 9 ] && grep -q "już 
 
 echo "== baza i cron"
 printf '# cudzy wpis\n0 3 * * * /bin/true\n* * * * * /bin/bash /x/cron-pre.sh # kasiadent-pre\n' > "$H/.crontab"; cp "$H/.crontab" "$R/crontab-przed"
+PRZED=$(odcisk_katalogu "$H"); wdroz status
+sprawdz "status przy niezainicjowanej bazie niczego nie zapisuje" '[ $K -eq 0 ] && grep -q "magazyn_niezainicjowany" "$R/log.txt" && [ "$(odcisk_katalogu "$H")" = "$PRZED" ]'
 wdroz cron-wlacz
 sprawdz "cron przed inicjalizacją bazy: odmowa" '[ $K -eq 9 ] && cmp -s "$H/.crontab" "$R/crontab-przed"'
 sleep 1; wdroz inicjuj

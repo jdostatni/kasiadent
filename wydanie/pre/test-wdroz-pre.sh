@@ -111,7 +111,7 @@ done
 echo "pelny D-999" > "$R/tryb-bez-decyzji.txt"
 KD_PRE_TRYB="$R/tryb-bez-decyzji.txt" bash wdroz-pre.sh strona "$R/wariant-pelny" > "$R/log-16.txt" 2>&1
 sprawdz "„pelny” bez wpisu w rejestrze decyzji nie zdejmuje blokady" '[ $? -ne 0 ] && grep -q "BLOKADA" "$R/log-16.txt" && [ "$(stan)" = "$STAN" ]'
-echo "### D-999 – Zakończenie trybu „Wykluczenie nazwiska”" > "$R/rejestr.md"
+printf '%s\n' "### D-999 – Zakończenie trybu „Wykluczenie nazwiska”" "- **Status:** Zatwierdzona" > "$R/rejestr.md"
 KD_PRE_TRYB="$R/tryb-bez-decyzji.txt" KD_PRE_REJESTR="$R/rejestr.md" bash wdroz-pre.sh strona "$R/wariant-pelny" > "$R/log-17.txt" 2>&1
 sprawdz "„pelny” z wpisem w rejestrze: pełna strona przyjęta (powrót działa)" '[ $? -eq 0 ] && grep -q canonical "$DOM/pre/o-mnie.html"'
 # na serwerze jest teraz pełna wersja: nowe wydanie w trybie wykluczenia z awarią hasła nie może do niej wrócić

@@ -1,5 +1,5 @@
 # Połączenie z prawdziwym Hostido – zgody właściciela dla wdroz-prod.sh. Brak wiersza z zakresem = połączenie ZABLOKOWANE.
-# Wiersz: ZAKRES D-NNN – w docs/DECISIONS.md musi istnieć wpis o tytule „### D-NNN – Hostido produkcja: ZAKRES”.
+# Wiersz: ZAKRES D-NNN – w docs/DECISIONS.md musi istnieć jeden wpis o tytule „### D-NNN – Hostido produkcja: ZAKRES” ze statusem „Zatwierdzona”.
 #   odczyt      rozpoznanie, porównanie plików, status (niczego nie zapisuje; zawarty w każdym innym zakresie)
 #   serwer      kod aplikacji formularza poza public_html i kopie (bez zmiany publicznej strony)
 #   wiadomosci  konfiguracja SMTP, baza, cron – od tego momentu formularz na opublikowanej stronie przekazuje wiadomości

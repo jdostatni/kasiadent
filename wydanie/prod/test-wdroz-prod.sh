@@ -143,7 +143,7 @@ KD_PROD_TRYB="$R/tryb.txt" wyd "$PE"
 sprawdz "tryb „pelny” bez decyzji → blokada" '[ $K -eq 2 ] && [ "$(stan)" = "$S1STAN" ]'
 KD_PROD_TRYB="$R/brak.txt" wyd "$PE"
 sprawdz "brak pliku trybu → blokada" '[ $K -eq 2 ] && [ "$(stan)" = "$S1STAN" ]'
-echo "### D-999 – Zakończenie trybu „Wykluczenie nazwiska”" > "$R/rejestr.md"
+printf '%s\n' "### D-999 – Zakończenie trybu „Wykluczenie nazwiska”" "- **Status:** Zatwierdzona" > "$R/rejestr.md"
 sleep 1; KD_PROD_TRYB="$R/tryb.txt" KD_PROD_REJESTR="$R/rejestr.md" wyd "$PE"
 sprawdz "po formalnej decyzji pełne wydanie przyjęte (odwracalność)" '[ $K -eq 0 ] && grep -q canonical "$LIVE/o-mnie.html"'
 echo; echo "Zaliczone: $OK, niezaliczone: $BL"; [ "$BL" -eq 0 ]

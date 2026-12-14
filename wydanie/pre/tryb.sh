@@ -2,11 +2,19 @@
 # Blokada publikacji pełnych stron O mnie w trybie „Wykluczenie nazwiska” (D-303). Tylko funkcje: wdroz-pre.sh używa ich lokalnie
 # przed wysyłką i dołącza do pre-serwer.sh na serwerze. Odpowiednik w Pythonie: wydanie/wykluczenie_nazwiska.py.
 
+wpis_zatwierdzony() {   # $1 DECISIONS.md, $2 D-NNN, $3 tytuł: dokładnie jeden wpis o tym numerze, z tym tytułem i „Status: Zatwierdzona”
+  sed 's/\r$//' "$1" 2>/dev/null | awk -v numer="### $2 " -v tytul="### $2 – $3" '
+    /^##/ { w = 0 }
+    index($0, numer) == 1 { n++; if ($0 == tytul) w = 1 }
+    w && /^- \*\*Status:\*\*/ { s++; if ($0 == "- **Status:** Zatwierdzona") z++ }
+    END { exit !(n == 1 && s == 1 && z == 1) }'
+}
+
 tryb_wydania() {   # $1 tryb-wydania.txt, $2 DECISIONS.md; wypisuje „pelny” albo „wykluczenie” (każda wątpliwość = wykluczenie)
   local w
   w=$(sed -E 's/\r$//; /^[[:space:]]*(#|$)/d' "$1" 2>/dev/null) || w=""
   if [[ "$w" =~ ^pelny\ (D-[0-9]+)$ ]] \
-    && sed 's/\r$//' "$2" 2>/dev/null | grep -Fx "### ${BASH_REMATCH[1]} – Zakończenie trybu „Wykluczenie nazwiska”" >/dev/null; then
+    && wpis_zatwierdzony "$2" "${BASH_REMATCH[1]}" 'Zakończenie trybu „Wykluczenie nazwiska”'; then
     echo pelny
   else
     echo wykluczenie

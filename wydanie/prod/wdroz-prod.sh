@@ -31,7 +31,7 @@ zgody() {   # $1 autoryzacja.txt, $2 DECISIONS.md; wypisuje przyznane zakresy (k
   w=$(sed -E 's/\r$//; /^[[:space:]]*(#|$)/d' "$1" 2>/dev/null) || return 0
   while read -r z d reszta; do
     [[ "$z" =~ ^(odczyt|serwer|wiadomosci|publikacja)$ && "$d" =~ ^D-[0-9]+$ && -z "$reszta" ]] || continue
-    if sed 's/\r$//' "$2" 2>/dev/null | grep -Fx "### $d – Hostido produkcja: $z" >/dev/null; then echo "$z"; fi
+    if wpis_zatwierdzony "$2" "$d" "Hostido produkcja: $z"; then echo "$z"; fi
   done <<< "$w"
 }
 
@@ -60,6 +60,7 @@ else
   TRYB=$(tryb_wydania ../tryb-wydania.txt ../../docs/DECISIONS.md)
   ADRES=https://www.kasiadent.pl
   PHP=${KD_PHP_CLI:-/opt/alt/php83/usr/bin/php}
+  [[ "$PHP" =~ ^/opt/alt/php8[0-9]/usr/bin/php$ ]] || { echo "STOP: KD_PHP_CLI – na serwerze dozwolone tylko /opt/alt/php8x/usr/bin/php"; exit 2; }
   SSH=/c/Windows/System32/OpenSSH/ssh.exe
   [ -x "$SSH" ] || { echo "STOP: brak Windows OpenSSH (klucz jest w agencie Windows)"; exit 3; }
   zdalnie() { "$SSH" -o BatchMode=yes -o ConnectTimeout=30 hostido "$@"; }
@@ -93,8 +94,8 @@ kontrola_po() {   # strona główna i obie strony O mnie odpowiadają; w trybie 
     if [ "$TRYB" != pelny ]; then case "$t" in *'content="noindex, follow"'*) ;; *) echo "/$u bez noindex"; return 1 ;; esac; fi
   done
 }
-terminal_wlasciciela() {   # na prawdziwym serwerze publikację i hasło wpisuje człowiek w swoim terminalu
-  [ -n "${KD_PROD_LOKALNIE:-}" ] || [ -t 0 ] || { echo "STOP: to polecenie uruchamia właściciel we własnym terminalu (wymaga wpisania z klawiatury)"; exit 3; }
+terminal_wlasciciela() {   # na prawdziwym serwerze publikację, wycofanie i hasło uruchamia człowiek w swoim terminalu
+  [ -n "${KD_PROD_LOKALNIE:-}" ] || [ -t 0 ] || { echo "STOP: to polecenie uruchamia właściciel we własnym terminalu (wymaga terminala z klawiaturą)"; exit 3; }
 }
 
 case "$POL" in
@@ -132,6 +133,7 @@ case "$POL" in
     F="ustaw-konfiguracje-$CZAS.php"; WZ="konfiguracja-wzor-$CZAS.php"
     wyslij_plik "$F" < ustaw-konfiguracje.php
     wyslij_plik "$WZ" < konfiguracja-prod.wzor.php
+    set +x   # hasło nie może trafić do śladu powłoki (bash -x)
     IFS= read -rsp 'Hasło skrzynki SMTP (niewidoczne): ' H1; echo
     IFS= read -rsp 'Powtórz hasło: ' H2; echo
     [ -n "$H1" ] && [ "$H1" = "$H2" ] || { unset H1 H2; echo "STOP: hasła puste albo różne – konfiguracji nie utworzono"; exit 2; }
@@ -181,5 +183,6 @@ case "$POL" in
     echo "wdrożone; poprzednia: $P" ;;
   wycofaj)
     P=${2:?podaj nazwę katalogu prod-… z ~/wydania}
+    terminal_wlasciciela
     serwer przywroc "$P"; kontrola_po ;;
 esac

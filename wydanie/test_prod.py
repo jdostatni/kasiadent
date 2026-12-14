@@ -28,7 +28,7 @@ class ProjektProdukcji(unittest.TestCase):
         self.assertIn("IFS= read -rsp", kod("wdroz-prod.sh"))
 
     def test_publikacja_i_haslo_tylko_z_terminala_wlasciciela(self):
-        self.assertEqual(kod("wdroz-prod.sh").count("    terminal_wlasciciela\n"), 2)
+        self.assertEqual(kod("wdroz-prod.sh").count("    terminal_wlasciciela\n"), 3)
 
     def test_nic_nie_jest_usuwane(self):
         for n in ("wdroz-prod.sh", "prod-serwer.sh", "ustaw-konfiguracje.php"):

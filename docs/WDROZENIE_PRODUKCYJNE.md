@@ -29,7 +29,7 @@ Obecny kandydat: `kasiadent-witryna/cennik-main-a0f008b/wydanie` (115 plików, t
 
 ## 3. Wdrożenie
 
-**Blokada połączenia.** Bez zgody skrypt kończy się kodem 3 przed jakimkolwiek połączeniem. Zgoda na zakres to wpis w `docs/DECISIONS.md` o tytule `### D-NNN – Hostido produkcja: <zakres>` i wiersz `<zakres> D-NNN` w `wydanie/prod/autoryzacja.txt`.
+**Blokada połączenia.** Bez zgody skrypt kończy się kodem 3 przed jakimkolwiek połączeniem. Zgoda na zakres to jeden wpis w `docs/DECISIONS.md` o tytule `### D-NNN – Hostido produkcja: <zakres>` ze statusem „Zatwierdzona” i wiersz `<zakres> D-NNN` w `wydanie/prod/autoryzacja.txt`.
 
 | Zakres | Polecenia |
 |---|---|
@@ -38,7 +38,7 @@ Obecny kandydat: `kasiadent-witryna/cennik-main-a0f008b/wydanie` (115 plików, t
 | `wiadomosci` | `konfiguracja`, `konfiguracja-wycofaj`, `konfiguracja-przywroc`, `inicjuj`, `cron-wlacz`, `cron-wylacz` |
 | `publikacja` | `strona`, `wycofaj` |
 
-Połączenie: Windows OpenSSH, alias `hostido` w `~/.ssh/config`, klucz w agencie Windows, `BatchMode` (bez pytań o hasło). Skrypt nie kopiuje ani nie zapisuje kluczy. `konfiguracja` i `strona` wymagają klawiatury (uruchamia je właściciel w swoim terminalu).
+Połączenie: Windows OpenSSH, alias `hostido` w `~/.ssh/config`, klucz w agencie Windows, `BatchMode` (bez pytań o hasło). Skrypt nie kopiuje ani nie zapisuje kluczy. `konfiguracja`, `strona` i `wycofaj` wymagają klawiatury (uruchamia je właściciel w swoim terminalu).
 
 1. Kontrola lokalna wydania:
 
