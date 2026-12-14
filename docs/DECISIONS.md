@@ -2624,6 +2624,17 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** rozmowa właściciela z 2026-12-14
 - **Status:** Zatwierdzona
 
+### D-311 – Hostido produkcja: odczyt
+- **Data:** 2026-12-14
+- **Obszar:** proces / hosting
+- **Opis:**
+  - (1) Jednorazowa zgoda na jedną sesję odczytu konta Hostido (zakres „odczyt”): `wdroz-prod.sh rozpoznanie` i `wdroz-prod.sh lista`, z zapisem wyników lokalnie, poza repozytorium.
+  - (2) Bez zapisu na serwerze. Zgoda nie obejmuje zakresów `serwer`, `wiadomosci`, `publikacja`, panelu, DNS ani poczty.
+  - (3) Wiersz `odczyt D-311` w `wydanie/prod/autoryzacja.txt` istnieje tylko na czas sesji; kolejna sesja wymaga nowej zgody.
+- **Uzasadnienie:** Ustalenie stanu początkowego przed konfiguracją produkcyjną.
+- **Źródło:** rozmowa właściciela z 2026-12-14
+- **Status:** Zatwierdzona
+
 ### D-312 – Bezpłatny Gmail: pozytywna odpowiedź prawna przekazana przez właściciela
 - **Data:** 2026-12-14
 - **Obszar:** RODO / poczta
