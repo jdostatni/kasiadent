@@ -1,28 +1,36 @@
 # Polityka prywatności PL i EN – propozycja korekty (2026-12-12, aktualizacja 2026-12-14)
 
-**Status: wersja robocza do weryfikacji prawnej** (decyzje właściciela z 2026-12-12 – pkt 2). Nie jest to zgoda na publikację. Zatwierdzone teksty (`content/polityka-prywatnosci_pl.md`, `content/polityka-prywatnosci_en.md`, D-222) nie zostały zmienione. Dokument nie jest opinią prawną.
+**Status: teksty w załącznikach A i B gotowe do akceptacji właściciela.** Pozytywną odpowiedź prawną przekazał właściciel (D-312–D-315). Nie jest to zgoda na publikację. Zatwierdzone teksty (`content/polityka-prywatnosci_pl.md`, `content/polityka-prywatnosci_en.md`, D-222) nie zostały zmienione. Dokument nie jest opinią prawną.
 
-## 1. Najważniejsze wnioski
+## 1. Stan i różnice względem obecnej polityki
 
-- Obecna polityka jest niezgodna z modelem poczty D-261: nie mówi, że **każda** wiadomość z formularza trafia do Gmaila (sekcje 4, 6 i 7).
-- Pomija też identyfikatory tworzone z adresu IP, konkretne okresy przechowywania i kopie zapasowe (sekcje 2, 5 i 9). O cookies mówi „może wykorzystywać”, choć strona ich nie używa.
-- Proponuję 11 poprawek (Z1–Z11) w sekcjach 2–7 i 9; Z10 to mapa Google (pkt 9), Z11 – dzienniki bezpieczeństwa Hostido. Układ 11 sekcji oraz sekcje 1, 8, 10 i 11 pozostają bez zmian.
-- **Aktualizacja 2026-12-14 (D-307–D-309):** potwierdzony dostawca i umowa powierzenia, pakiet NVME 2 (kopie do 14 dni), okresy logów z publicznej dokumentacji Hostido, ostrożny opis dzienników bezpieczeństwa. **Nie rozstrzyga to** bezpłatnego Gmaila, automatycznego ładowania mapy, rozbieżności w § 2 ust. 3 umowy ani podstaw przetwarzania danych o zdrowiu.
-- Tekst opisuje model **docelowy**. Poczta nie jest jeszcze skonfigurowana, więc polityki nie można opublikować przed jej uruchomieniem i sprawdzeniem.
-- **Najważniejsza blokada to bezpłatny Gmail.** Nie znalazłem warunków powierzenia danych (art. 28 RODO), które obejmowałyby bezpłatne konto Gmail. Dodatek Google o przetwarzaniu danych dotyczy klientów usług firmowych, np. Google Workspace. Zgodnie z D-261 pkt 7 bez pozytywnej oceny prawnej formularz nie może ruszyć dla pacjentów. Sama poprawka polityki tego nie rozwiązuje.
+- **Do akceptacji:** załącznik A (PL) i załącznik B (EN, brytyjski angielski). `content/` bez zmian.
+- **Odpowiedź prawna przekazana przez właściciela:** Gmail (D-312), mapa (D-313), dane identyfikacyjne (D-314), formularz i polityka (D-315).
+- **Przed publikacją:** kontrole T1 (brak własnych cookies na domenie) i T2 (przekierowanie do Gmaila). Inny wynik oznacza zmianę tekstu i ponowną akceptację.
+
+| Sekcja | Zmiana wobec obecnej polityki |
+|---|---|
+| 2 | identyfikator utworzony z adresu IP i czas próby wysłania formularza |
+| 3 | ochrona formularza przed spamem; podstawa dla mapy |
+| 4 | droga wiadomości Hostido → Gmail; możliwy zapis w dziennikach bezpieczeństwa |
+| 5 | konkretne okresy: 180 dni z przeglądem, 24 h, 30 dni, logi Hostido, kopie do 14 dni, Gmail |
+| 6 | pełna nazwa Hostido; Google jako odbiorca wiadomości i przy mapie |
+| 7 | przekazywanie poza EOG przez Gmail, z podstawami |
+| 9 | brak własnych cookies, mapa Google, dzienniki bezpieczeństwa, limity i dziennik formularza |
+| 1, 8, 10, 11 | bez zmian |
 
 ### Oznaczenia w tekstach
 
-Znaczniki w nawiasach wskazują fragmenty, których nie wolno opublikować bez potwierdzenia. Przed publikacją się je usuwa.
+Znaczniki zostają w opisie poprawek (pkt 3) jako ślad. Załączniki A i B ich nie mają. Otwarte są tylko T1 i T2.
 
-| Znacznik | Co trzeba potwierdzić | Kto |
+| Znacznik | Czego dotyczył | Stan / kto |
 |---|---|---|
-| [H1] | lokalizacja serwerów w Polsce: publiczna informacja Hostido (serwerownia w Gdańsku), nie wynika z umowy; warunek D-222 pkt 3 | właściciel |
-| [P1] | dopuszczalność bezpłatnego Gmaila i rola Google | prawnik |
-| [P2] | podstawa przekazywania danych do Google poza EOG | prawnik |
-| [P3] | podstawa prawna i okresy: limity 24 h, dziennik 30 dni, korespondencja 180 dni z przeglądem | prawnik |
-| [P4] | mapa Google ładowana bez zgody; teksty z tym znacznikiem zostają tylko po pozytywnej ocenie | prawnik |
-| [T1] | brak cookies na docelowej domenie | kontrola techniczna przed publikacją |
+| [H1] | lokalizacja serwerów w Polsce: publiczna informacja Hostido (serwerownia w Gdańsku), nie wynika z umowy; warunek D-222 pkt 3 | przyjmowana razem z akceptacją tekstów |
+| [P1] | dopuszczalność bezpłatnego Gmaila i rola Google | pozytywna odpowiedź przekazana przez właściciela (D-312) |
+| [P2] | podstawa przekazywania danych do Google poza EOG | pozytywna odpowiedź przekazana przez właściciela (D-312, D-315) |
+| [P3] | podstawa prawna i okresy: limity 24 h, dziennik 30 dni, korespondencja 180 dni z przeglądem | pozytywna odpowiedź przekazana przez właściciela (D-315) |
+| [P4] | mapa Google ładowana bez zgody; bez mechanizmu aktywowania kliknięciem | pozytywna odpowiedź przekazana przez właściciela (D-313) |
+| [T1] | brak własnych cookies na docelowej domenie | kontrola techniczna przed publikacją |
 | [T2] | przekierowanie do Gmaila działa zgodnie z opisem | kontrola techniczna po konfiguracji poczty |
 
 ## 2. Decyzje właściciela (2026-12-12, D-302)
@@ -33,7 +41,7 @@ Znaczniki w nawiasach wskazują fragmenty, których nie wolno opublikować bez p
 | PP-2 | Preferowane są standardowe kopie zapasowe Hostido, bez wyłączania bazy limitów i bez dodatkowej rotacji klucza HMAC. | **Zaakceptowana warunkowo – warunek OTWARTY** |
 | PP-3 | Rozszerzenie zapytania do Hostido o pięć pytań. Wiadomość jest gotowa w `docs/HOSTIDO_ZAPYTANIE_KOPIE.md`, niewysłana. | **Zaakceptowana** |
 
-> **2026-12-14:** D-308 zastępuje warunek PP-2 i zapytanie z PP-3: zostają standardowe kopie, do Hostido niczego nie wysyłamy. Otwarta pozostaje ocena prawna.
+> **2026-12-14:** D-308 zastępuje warunek PP-2 i zapytanie z PP-3: zostają standardowe kopie, do Hostido niczego nie wysyłamy. Ocenę prawną modelu przekazał właściciel (D-315).
 
 **Warunek PP-2 (zapis z 2026-12-12, historyczny):**
 
@@ -240,13 +248,11 @@ Po weryfikacji prawnej potrzebna będzie osobna decyzja: zatwierdzenie ostateczn
 
 **PL – propozycja:**
 
-> Strona internetowa nie zapisuje własnych plików cookies na urządzeniu użytkownika ani nie korzysta z podobnych technologii, takich jak pamięć lokalna przeglądarki; mapę Google na stronie „Kontakt” opisano niżej. [T1]
+> Strona internetowa nie zapisuje własnych plików cookies na urządzeniu użytkownika, w tym analitycznych ani reklamowych, i nie korzysta z pamięci lokalnej przeglądarki. Osadzona na stronie „Kontakt” mapa Google może jednak przetwarzać dane użytkownika i wykorzystywać pliki cookies lub podobne technologie (opis poniżej). [T1]
 >
 > Pliki cookies to niewielkie informacje zapisywane na urządzeniu użytkownika podczas korzystania ze strony internetowej.
 >
-> Strona nie korzysta z własnych narzędzi reklamowych ani analitycznych.
->
-> Użytkownik może zarządzać plikami cookies za pomocą ustawień swojej przeglądarki internetowej. Jeżeli strona zacznie korzystać z plików cookies lub podobnych technologii, polityka prywatności zostanie wcześniej zaktualizowana, a gdy będzie to wymagane, użytkownik zostanie poproszony o zgodę.
+> Użytkownik może zarządzać plikami cookies za pomocą ustawień swojej przeglądarki internetowej. Jeżeli strona zacznie korzystać z własnych plików cookies lub podobnych technologii, polityka prywatności zostanie wcześniej zaktualizowana, a gdy będzie to wymagane, użytkownik zostanie poproszony o zgodę.
 
 **EN – obecnie:**
 
@@ -260,13 +266,11 @@ Po weryfikacji prawnej potrzebna będzie osobna decyzja: zatwierdzenie ostateczn
 
 **EN – propozycja:**
 
-> The website itself does not store cookies on the user's device and does not use similar technologies such as the browser's local storage; the Google map on the “Contact” page is described below. [T1]
+> The website does not store its own cookies on the user's device, including analytics or advertising cookies, and does not use the browser's local storage. The Google map embedded on the “Contact” page may, however, process user data and use cookies or similar technologies (described below). [T1]
 >
 > Cookies are small pieces of information stored on the user's device while using the website.
 >
-> The website does not use advertising or analytics tools of its own.
->
-> Users can manage cookies through their browser settings. If the website starts using cookies or similar technologies, this privacy policy will be updated beforehand and, where required, users will be asked for their consent.
+> Users can manage cookies through their browser settings. If the website starts using its own cookies or similar technologies, this privacy policy will be updated beforehand and, where required, users will be asked for their consent.
 
 ### Z9 – sekcja 9: Limity wysyłek i dziennik zdarzeń
 
@@ -349,7 +353,7 @@ Polityka rozróżnia: bazę limitów formularza i dziennik techniczny formularza
 
 ## 5. Pytania do prawnika
 
-> Przed publikacją zadajemy trzy pytania z początku `docs/PYTANIA_DO_PRAWNIKA.md`; poniższa lista to materiał pomocniczy. Umowa z Hostido w § 2 ust. 3 odwołuje się do art. 9 ust. 2 lit. b RODO (D-307).
+> **Zamknięte 2026-12-14** (D-312–D-315); niczego nie wysyłamy. Lista zostaje jako materiał historyczny.
 
 1. **Bezpłatny Gmail:** czy gabinet może odbierać i przechowywać w nim wiadomości pacjentów bez umowy powierzenia? Jaką rolę ma Google? Jeśli nie może – jaki wariant jest dopuszczalny (np. Google Workspace z umową albo poczta wyłącznie na Hostido)?
 2. **Przekazywanie poza EOG:** czy powołanie się na decyzję o Data Privacy Framework i klauzule umowne jest właściwe dla bezpłatnego konta? Od wyroku Sądu UE podtrzymującego tę decyzję wniesiono odwołanie (C-703/25 P). Nie znalazłem rozstrzygnięcia, więc aktualny stan trzeba sprawdzić.
@@ -369,7 +373,7 @@ Nie wysyłamy ich (D-308). Treść zostaje w `docs/HOSTIDO_ZAPYTANIE_KOPIE.md` j
 
 1. Decyzje PP-1–PP-3 – podjęte; PP-2 i PP-3 zmienione przez D-308.
 2. Umowa powierzenia – zawarta (D-307).
-3. Akceptacja projektu PL i EN przez właściciela oraz wąska weryfikacja prawna.
+3. Ocena prawna – przekazana (D-312–D-315). Akceptacja tekstów PL i EN przez właściciela.
 4. Konfiguracja poczty i test doręczenia – po osobnej zgodzie (D-261 pkt 5). Potwierdzenie [T2].
 5. Kontrola cookies na docelowej domenie. Potwierdzenie [T1].
 6. Ostateczne brzmienie bez znaczników, decyzja właściciela, dopiero potem zmiana `content/` i nowe wydanie.
@@ -384,7 +388,7 @@ Późniejsze zmiany – GA4 (D-209) i IQdental (D-211) – wymagają kolejnej ak
 
 ## Załącznik A. Pełny tekst PL z poprawkami
 
-Metadane (`metaTitle`, `metaDescription`) bez zmian. Sekcja 1 z danymi administratora pozostaje bez zmian.
+Tekst do publikacji. Metadane (`metaTitle`, `metaDescription`) i sekcja 1 bez zmian. Po konfiguracji domeny i poczty sprawdzamy T1 (sekcja 9) i T2 (sekcja 4).
 
 ### Polityka prywatności
 
@@ -425,7 +429,8 @@ Dane osobowe przetwarzane są w celu:
 
 - obsługi zapytań i prowadzenia korespondencji – na podstawie prawnie uzasadnionego interesu administratora, polegającego na zapewnieniu kontaktu z gabinetem (art. 6 ust. 1 lit. f RODO);
 - podejmowania działań na żądanie osoby zainteresowanej przed zawarciem umowy o świadczenie usług (art. 6 ust. 1 lit. b RODO);
-- zapewnienia prawidłowego działania i bezpieczeństwa strony internetowej, w tym ochrony formularza kontaktowego przed spamem i nadużyciami (art. 6 ust. 1 lit. f RODO); [P3]
+- zapewnienia prawidłowego działania i bezpieczeństwa strony internetowej, w tym ochrony formularza kontaktowego przed spamem i nadużyciami (art. 6 ust. 1 lit. f RODO);
+- prezentowania położenia gabinetu na mapie i ułatwienia dojazdu – na podstawie prawnie uzasadnionego interesu administratora (art. 6 ust. 1 lit. f RODO);
 - wypełniania obowiązków wynikających z przepisów prawa (art. 6 ust. 1 lit. c RODO);
 - ustalenia, dochodzenia lub obrony roszczeń (art. 6 ust. 1 lit. f RODO).
 
@@ -439,7 +444,7 @@ Prosimy nie podawać informacji dotyczących stanu zdrowia ani danych zawartych 
 
 Podanie danych jest dobrowolne, jednak podanie informacji oznaczonych jako obowiązkowe jest niezbędne do przesłania formularza i obsługi zapytania.
 
-Wiadomości przesłane za pomocą formularza wysyłane są przez serwer pocztowy dostawcy usług hostingowych (Hostido) na adres gabinetu w domenie kasiadent.pl, a następnie automatycznie przekierowywane do skrzynki gabinetu w usłudze Gmail (drkasiadent@gmail.com). Administrator odczytuje wiadomości i odpowiada na nie w usłudze Gmail. [T2] Strona internetowa nie przechowuje dodatkowych kopii wiadomości w bazie danych. Dane z formularza mogą natomiast zostać zarejestrowane w dziennikach bezpieczeństwa dostawcy usług hostingowych (sekcja 9).
+Wiadomości przesłane za pomocą formularza wysyłane są przez serwer pocztowy dostawcy usług hostingowych (Hostido) na adres gabinetu w domenie kasiadent.pl, a następnie automatycznie przekierowywane do skrzynki gabinetu w usłudze Gmail (drkasiadent@gmail.com). Administrator odczytuje wiadomości i odpowiada na nie w usłudze Gmail. Strona internetowa nie przechowuje dodatkowych kopii wiadomości w bazie danych. Dane z formularza mogą natomiast zostać zarejestrowane w dziennikach bezpieczeństwa dostawcy usług hostingowych (sekcja 9).
 
 W przypadku kontaktu bezpośrednio za pośrednictwem poczty elektronicznej przetwarzane są również dane zawarte w przesłanej korespondencji.
 
@@ -447,7 +452,7 @@ Jeżeli mimo powyższego ostrzeżenia wiadomość zawiera dane dotyczące zdrowi
 
 #### 5. Okres przechowywania danych
 
-Dane osobowe zawarte w zwykłej korespondencji organizacyjnej przechowywane są przez 180 dni od zakończenia korespondencji. Wiadomości usuwane są podczas comiesięcznego przeglądu, dlatego usunięcie może nastąpić do miesiąca po upływie tego okresu. [P3]
+Dane osobowe zawarte w zwykłej korespondencji organizacyjnej przechowywane są przez 180 dni od zakończenia korespondencji. Wiadomości usuwane są podczas comiesięcznego przeglądu, dlatego usunięcie może nastąpić do miesiąca po upływie tego okresu.
 
 Okres ten może zostać wydłużony, jeżeli dalsze przechowywanie danych jest niezbędne ze względu na obowiązujące przepisy prawa lub konieczność ustalenia, dochodzenia albo obrony roszczeń.
 
@@ -455,8 +460,8 @@ Dane stanowiące część dokumentacji medycznej przechowywane są zgodnie z odr
 
 Dane techniczne związane z działaniem strony przechowywane są przez następujące okresy:
 
-- spseudonimizowane identyfikatory służące do ograniczania liczby wysyłek formularza – przez 24 godziny, po czym są automatycznie usuwane, co do zasady w ciągu kilku minut; [P3]
-- dziennik zdarzeń technicznych formularza, który nie zawiera adresów IP, danych kontaktowych ani treści wiadomości – przez 30 dni, z dokładnością do jednej doby; [P3]
+- spseudonimizowane identyfikatory służące do ograniczania liczby wysyłek formularza – przez 24 godziny, po czym są automatycznie usuwane, co do zasady w ciągu kilku minut;
+- dziennik zdarzeń technicznych formularza, który nie zawiera adresów IP, danych kontaktowych ani treści wiadomości – przez 30 dni, z dokładnością do jednej doby;
 - logi prowadzone przez dostawcę usług hostingowych – według jego informacji: logi strony internetowej do 14 dni, logi zapory zabezpieczającej (mogą zawierać dane z formularza, sekcja 9) do 4 tygodni, logi serwera poczty do 6 miesięcy.
 
 Dane zapisane na serwerze hostingowym, w tym logi, mogą ponadto – także po upływie powyższych okresów – pozostawać w standardowych kopiach zapasowych dostawcy usług hostingowych. Według jego informacji kopie są dostępne do 14 dni wstecz.
@@ -468,19 +473,19 @@ Po usunięciu wiadomości z poczty Gmail jej kopie mogą przez ograniczony czas 
 Dane osobowe mogą być przekazywane podmiotom wspierającym administratora w zakresie niezbędnym do funkcjonowania strony internetowej i obsługi korespondencji, w szczególności:
 
 - dostawcy usług hostingowych i poczty elektronicznej – Hostido.pl Gałązka Spółka jawna z siedzibą w Gdańsku (Hostido);
-- dostawcy usługi poczty elektronicznej Gmail – Google Ireland Limited, w zakresie wiadomości z formularza przekierowywanych do Gmaila, wiadomości wysłanych bezpośrednio na adres Gmail gabinetu oraz odpowiedzi na nie; [P1]
-- dostawcy mapy osadzonej na stronie „Kontakt” – Google Ireland Limited; [P4]
+- dostawcy usługi poczty elektronicznej Gmail – Google Ireland Limited, w zakresie wiadomości z formularza przekierowywanych do Gmaila, wiadomości wysłanych bezpośrednio na adres Gmail gabinetu oraz odpowiedzi na nie;
+- dostawcy mapy osadzonej na stronie „Kontakt” – Google Ireland Limited;
 - podmiotom świadczącym usługi informatyczne, jeżeli ich udział jest niezbędny.
 
 Dane mogą być również udostępniane podmiotom uprawnionym do ich otrzymania na podstawie obowiązujących przepisów prawa.
 
 #### 7. Przekazywanie danych poza Europejski Obszar Gospodarczy
 
-Serwery wykorzystywane do hostingu strony internetowej znajdują się w Polsce. [H1]
+Serwery wykorzystywane do hostingu strony internetowej znajdują się w Polsce.
 
 Wiadomości z formularza i pozostała korespondencja e-mail przechowywane są w usłudze Gmail. Google może przetwarzać dane na serwerach znajdujących się poza Europejskim Obszarem Gospodarczym, w tym w Stanach Zjednoczonych.
 
-Według informacji Google przekazywanie danych odbywa się na podstawie decyzji Komisji Europejskiej stwierdzających odpowiedni stopień ochrony, w tym decyzji dotyczącej Ram ochrony danych UE–USA (Data Privacy Framework), a w pozostałych przypadkach na podstawie standardowych klauzul umownych. [P2] Szczegóły opisuje strona policies.google.com/privacy/frameworks.
+Według informacji Google przekazywanie danych odbywa się na podstawie decyzji Komisji Europejskiej stwierdzających odpowiedni stopień ochrony, w tym decyzji dotyczącej Ram ochrony danych UE–USA (Data Privacy Framework), a w pozostałych przypadkach na podstawie standardowych klauzul umownych. Szczegóły opisuje strona policies.google.com/privacy/frameworks.
 
 #### 8. Prawa osób, których dane dotyczą
 
@@ -502,13 +507,11 @@ Dane osobowe nie są wykorzystywane do zautomatyzowanego podejmowania decyzji, w
 
 #### 9. Pliki cookies i dane techniczne
 
-Strona internetowa nie zapisuje własnych plików cookies na urządzeniu użytkownika ani nie korzysta z podobnych technologii, takich jak pamięć lokalna przeglądarki; mapę Google na stronie „Kontakt” opisano niżej. [T1]
+Strona internetowa nie zapisuje własnych plików cookies na urządzeniu użytkownika, w tym analitycznych ani reklamowych, i nie korzysta z pamięci lokalnej przeglądarki. Osadzona na stronie „Kontakt” mapa Google może jednak przetwarzać dane użytkownika i wykorzystywać pliki cookies lub podobne technologie (opis poniżej).
 
 Pliki cookies to niewielkie informacje zapisywane na urządzeniu użytkownika podczas korzystania ze strony internetowej.
 
-Strona nie korzysta z własnych narzędzi reklamowych ani analitycznych.
-
-Użytkownik może zarządzać plikami cookies za pomocą ustawień swojej przeglądarki internetowej. Jeżeli strona zacznie korzystać z plików cookies lub podobnych technologii, polityka prywatności zostanie wcześniej zaktualizowana, a gdy będzie to wymagane, użytkownik zostanie poproszony o zgodę.
+Użytkownik może zarządzać plikami cookies za pomocą ustawień swojej przeglądarki internetowej. Jeżeli strona zacznie korzystać z własnych plików cookies lub podobnych technologii, polityka prywatności zostanie wcześniej zaktualizowana, a gdy będzie to wymagane, użytkownik zostanie poproszony o zgodę.
 
 Korzystanie ze strony może wiązać się z automatycznym zapisywaniem danych technicznych w logach serwera, takich jak adres IP, data i godzina połączenia, adres odwiedzanej podstrony oraz informacje o przeglądarce.
 
@@ -520,7 +523,7 @@ Przy próbie wysłania formularza serwer tworzy na podstawie adresu IP, za pomoc
 
 Strona prowadzi także dziennik zdarzeń technicznych formularza. Zapisywane są w nim wyłącznie czas i rodzaj zdarzenia, na przykład wysłanie wiadomości lub błąd.
 
-Na stronie „Kontakt” znajduje się mapa Google, która ładuje się automatycznie. Przeglądarka użytkownika łączy się wtedy z serwerami Google i przekazuje m.in. adres IP, informacje o przeglądarce i urządzeniu oraz adres witryny. Google może zapisywać lub odczytywać pliki cookies i podobne dane, zwłaszcza jeżeli użytkownik korzysta z konta Google, i może przetwarzać dane poza Europejskim Obszarem Gospodarczym. Zasady opisuje Polityka prywatności Google: https://policies.google.com/privacy [P4]
+Na stronie „Kontakt” znajduje się mapa Google, która ładuje się automatycznie. Przeglądarka użytkownika łączy się wtedy z serwerami Google i przekazuje m.in. adres IP, informacje o przeglądarce i urządzeniu oraz adres witryny. Google może zapisywać lub odczytywać pliki cookies i podobne dane, zwłaszcza jeżeli użytkownik korzysta z konta Google, i może przetwarzać dane poza Europejskim Obszarem Gospodarczym. Zasady opisuje Polityka prywatności Google: https://policies.google.com/privacy
 
 #### 10. Odnośniki do zewnętrznych stron internetowych
 
@@ -534,7 +537,7 @@ Aktualna wersja polityki prywatności jest dostępna na stronie www.kasiadent.pl
 
 ## Załącznik B. Pełny tekst EN z poprawkami
 
-Metadane bez zmian. Zdanie o pierwszeństwie wersji polskiej pozostaje. Sekcja 1 z danymi administratora pozostaje bez zmian.
+Tekst do publikacji. Metadane, zdanie o pierwszeństwie wersji polskiej i sekcja 1 bez zmian. Te same kontrole T1 i T2.
 
 ### Privacy policy
 
@@ -577,7 +580,8 @@ Personal data are processed in order to:
 
 - handle enquiries and conduct correspondence – on the basis of the controller's legitimate interest in ensuring contact with the practice (Article 6(1)(f) GDPR);
 - take steps at the request of the person concerned prior to entering into a contract for the provision of services (Article 6(1)(b) GDPR);
-- ensure the proper functioning and security of the website, including protection of the contact form against spam and abuse (Article 6(1)(f) GDPR); [P3]
+- ensure the proper functioning and security of the website, including protection of the contact form against spam and abuse (Article 6(1)(f) GDPR);
+- show the location of the practice on a map and make it easier to get there – on the basis of the controller's legitimate interest (Article 6(1)(f) GDPR);
 - comply with legal obligations (Article 6(1)(c) GDPR);
 - establish, exercise or defend legal claims (Article 6(1)(f) GDPR).
 
@@ -591,7 +595,7 @@ Please do not provide information about your health or data contained in medical
 
 Providing data is voluntary; however, the information marked as required is necessary to send the form and handle the enquiry.
 
-Messages sent using the form are sent by the mail server of the hosting service provider (Hostido) to the practice's address in the kasiadent.pl domain and are then automatically forwarded to the practice's Gmail mailbox (drkasiadent@gmail.com). The controller reads and answers messages in Gmail. [T2] The website does not store additional copies of messages in a database. Data from the form may, however, be recorded in the hosting service provider's security logs (section 9).
+Messages sent using the form are sent by the mail server of the hosting service provider (Hostido) to the practice's address in the kasiadent.pl domain and are then automatically forwarded to the practice's Gmail mailbox (drkasiadent@gmail.com). The controller reads and answers messages in Gmail. The website does not store additional copies of messages in a database. Data from the form may, however, be recorded in the hosting service provider's security logs (section 9).
 
 When you contact us directly by email, the data contained in the correspondence sent are also processed.
 
@@ -599,7 +603,7 @@ If, despite the above warning, a message contains health data, the controller li
 
 #### 5. Data retention period
 
-Personal data contained in routine organisational correspondence are kept for 180 days from the end of the correspondence. Messages are deleted during a monthly review, so deletion may take place up to one month after the end of this period. [P3]
+Personal data contained in routine organisational correspondence are kept for 180 days from the end of the correspondence. Messages are deleted during a monthly review, so deletion may take place up to one month after the end of this period.
 
 This period may be extended if further storage of the data is necessary under applicable law or in order to establish, exercise or defend legal claims.
 
@@ -607,8 +611,8 @@ Data forming part of medical records are kept in accordance with separate regula
 
 Technical data related to the operation of the website are kept for the following periods:
 
-- pseudonymised identifiers used to limit the number of form submissions – for 24 hours, after which they are deleted automatically, as a rule within a few minutes; [P3]
-- the form's technical event log, which does not contain IP addresses, contact details or message content – for 30 days, to within one day; [P3]
+- pseudonymised identifiers used to limit the number of form submissions – for 24 hours, after which they are deleted automatically, as a rule within a few minutes;
+- the form's technical event log, which does not contain IP addresses, contact details or message content – for 30 days, to within one day;
 - logs kept by the hosting service provider – according to the provider: website logs for up to 14 days, security firewall logs (which may contain form data, section 9) for up to 4 weeks, mail server logs for up to 6 months.
 
 Data stored on the hosting server, including logs, may also remain – even after the above periods have ended – in the hosting service provider's standard backups. According to the provider, backups go back up to 14 days.
@@ -620,19 +624,19 @@ After a message is deleted from Gmail, copies may remain in Google's systems for
 Personal data may be transferred to entities supporting the controller to the extent necessary for the operation of the website and the handling of correspondence, in particular:
 
 - the hosting and email service provider – Hostido.pl Gałązka Spółka jawna, based in Gdańsk, Poland (Hostido);
-- the Gmail email service provider – Google Ireland Limited, with regard to form messages forwarded to Gmail, messages sent directly to the practice's Gmail address and replies to them; [P1]
-- the provider of the map embedded on the “Contact” page – Google Ireland Limited; [P4]
+- the Gmail email service provider – Google Ireland Limited, with regard to form messages forwarded to Gmail, messages sent directly to the practice's Gmail address and replies to them;
+- the provider of the map embedded on the “Contact” page – Google Ireland Limited;
 - entities providing IT services, if their involvement is necessary.
 
 The data may also be disclosed to entities authorised to receive them under applicable law.
 
 #### 7. Transfer of data outside the European Economic Area
 
-The servers used to host the website are located in Poland. [H1]
+The servers used to host the website are located in Poland.
 
 Form messages and other email correspondence are stored in Gmail. Google may process data on servers located outside the European Economic Area, including in the United States.
 
-According to Google, data are transferred on the basis of European Commission adequacy decisions, including the decision on the EU-U.S. Data Privacy Framework, and in other cases on the basis of standard contractual clauses. [P2] Details are available at policies.google.com/privacy/frameworks.
+According to Google, data are transferred on the basis of European Commission adequacy decisions, including the decision on the EU-U.S. Data Privacy Framework, and in other cases on the basis of standard contractual clauses. Details are available at policies.google.com/privacy/frameworks.
 
 #### 8. Rights of data subjects
 
@@ -654,13 +658,11 @@ Personal data are not used for automated decision-making, including profiling.
 
 #### 9. Cookies and technical data
 
-The website itself does not store cookies on the user's device and does not use similar technologies such as the browser's local storage; the Google map on the “Contact” page is described below. [T1]
+The website does not store its own cookies on the user's device, including analytics or advertising cookies, and does not use the browser's local storage. The Google map embedded on the “Contact” page may, however, process user data and use cookies or similar technologies (described below).
 
 Cookies are small pieces of information stored on the user's device while using the website.
 
-The website does not use advertising or analytics tools of its own.
-
-Users can manage cookies through their browser settings. If the website starts using cookies or similar technologies, this privacy policy will be updated beforehand and, where required, users will be asked for their consent.
+Users can manage cookies through their browser settings. If the website starts using its own cookies or similar technologies, this privacy policy will be updated beforehand and, where required, users will be asked for their consent.
 
 Using the website may involve technical data being automatically recorded in server logs, such as the IP address, the date and time of the connection, the address of the page visited and browser information.
 
@@ -672,7 +674,7 @@ When an attempt is made to send the form, the server uses a secret key to create
 
 The website also keeps a technical event log for the form. It records only the time and type of event, for example a message being sent or an error.
 
-The “Contact” page contains a Google map that loads automatically. The user's browser then connects to Google servers and sends, among other things, the IP address, information about the browser and device, and the address of the website. Google may store or read cookies and similar data, especially if the user uses a Google account, and may process data outside the European Economic Area. Details are set out in the Google Privacy Policy: https://policies.google.com/privacy [P4]
+The “Contact” page contains a Google map that loads automatically. The user's browser then connects to Google servers and sends, among other things, the IP address, information about the browser and device, and the address of the website. Google may store or read cookies and similar data, especially if the user uses a Google account, and may process data outside the European Economic Area. Details are set out in the Google Privacy Policy: https://policies.google.com/privacy
 
 #### 10. Links to external websites
 
@@ -686,21 +688,21 @@ The current version of the privacy policy is available at www.kasiadent.pl.
 
 ## 9. Mapa Google na stronie Kontakt (D-304, D-305) – propozycja uzupełnienia (Z10)
 
-**Do weryfikacji prawnej. Nie zmienia `content/`.** Stan faktyczny (pomiar, `docs/MAPA_GOOGLE.md`): po wejściu na Kontakt przeglądarka łączy się z serwerami Google bez działania użytkownika; w świeżym profilu nie zapisano cookies ani danych w pamięci przeglądarki, czego nie można uogólnić.
+**Nie zmienia `content/`.** Stan faktyczny (pomiar, `docs/MAPA_GOOGLE.md`): po wejściu na Kontakt przeglądarka łączy się z serwerami Google bez działania użytkownika; w świeżym profilu nie zapisano cookies ani danych w pamięci przeglądarki, czego nie można uogólnić.
 
-### 9.1. Do rozstrzygnięcia przez prawnika przed publikacją
+### 9.1. Ocena prawna
 
-1. Czy automatyczne załadowanie mapy wymaga uprzedniej zgody (art. 399 Prawa komunikacji elektronicznej – zapis i odczyt informacji na urządzeniu; cookies Google u zalogowanych użytkowników)?
-2. Podstawa przekazania adresu IP i danych przeglądarki do Google (art. 6 ust. 1 lit. a albo f RODO).
-3. Rola Google: odrębny administrator czy współadministrowanie osadzonym elementem (wyrok TSUE C-40/17, Fashion ID); czy potrzebne są uzgodnienia z art. 26 RODO.
-4. Przekazywanie poza EOG (Data Privacy Framework, standardowe klauzule).
-5. Czy wystarcza informacja w polityce, czy potrzebna także przy mapie.
+Właściciel przekazał pozytywną odpowiedź w sprawie automatycznego ładowania mapy (D-313). Mapa zostaje bez mechanizmu aktywowania kliknięciem.
 
-**Jeżeli zgoda jest wymagana**, wariant A nie może być opublikowany bez mechanizmu zgody uruchomionego przed mapą (D-217 pkt 4, D-216). Możliwości: baner zgody przy zachowaniu A po wyrażeniu zgody albo wariant B.
+### 9.2. Teksty o mapie
 
-### 9.2. Proponowany tekst (jeżeli prawnik dopuści mapę bez zgody)
+Są w załącznikach A i B. Zdanie o podstawie prawnej w sekcji 3 to propozycja redakcyjna – nie wynika z przekazanej odpowiedzi prawnej.
 
-Teksty są już w załącznikach A i B ze znacznikiem [P4]. Jeżeli zgoda okaże się wymagana, trzeba je zmienić razem z mechanizmem mapy. Podstawę prawną dopisać w sekcji 3 po odpowiedzi na pytanie 2.
+Sekcja 3, nowy punkt listy celów:
+
+> - prezentowania położenia gabinetu na mapie i ułatwienia dojazdu – na podstawie prawnie uzasadnionego interesu administratora (art. 6 ust. 1 lit. f RODO);
+
+> - show the location of the practice on a map and make it easier to get there – on the basis of the controller's legitimate interest (Article 6(1)(f) GDPR);
 
 Sekcja 6, nowy punkt listy odbiorców:
 

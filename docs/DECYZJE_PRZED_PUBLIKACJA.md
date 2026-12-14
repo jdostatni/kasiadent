@@ -4,39 +4,32 @@ Jedno miejsce na otwarte decyzje właściciela. Propozycje nie są zatwierdzonym
 
 ## 1. Rozstrzygnięte – nie wracamy do tego
 
-- Hosting NVME 2 i umowa powierzenia nr 407/2026 (D-307).
-- Standardowe kopie zapasowe, bez zapytania do Hostido (D-308).
-- ModSecurity włączone, bez zmian logów (D-309).
-- Obecne zdjęcie „Diagnostyka RTG” zostaje (D-310); potrzebne są tylko prawa do jego publicznego użycia.
+- Umowa powierzenia, kopie, ModSecurity, zdjęcie RTG (D-307–D-310); bez zapytań do Hostido.
+- Ocena prawna: bezpłatny Gmail, automatyczna mapa, dane identyfikacyjne, formularz i polityka – pozytywne odpowiedzi przekazane przez właściciela (D-312–D-315).
 - Bez Google Analytics (D-217), bez pełnych stron „O mnie” (D-303), poczta wg D-261.
-- Dane `BlogPosting` (D-074, D-192): autor „dr KASIA DENT”, rzeczywiste daty, niewidoczne na stronie. Przy budowie finalnego wydania podasz tylko planowany dzień publikacji.
+- `BlogPosting` (D-074, D-192): autor „dr KASIA DENT”, rzeczywista data publikacji, niewidoczne. Datę podasz dopiero przy wyborze terminu uruchomienia.
 
 ## 2. Do decyzji
 
 | Nr | Sprawa | Propozycja |
 |---|---|---|
-| 1 | **Końcowa akceptacja tekstów EN** (`docs/EN_PAKIET_AKCEPTACJI.md`; cennik EN zmieniony później wg D-306). Polityka EN osobno (poz. 7). | „Akceptuję teksty EN i etykiety”. |
-| 2 | **Znieczulenie 50 zł a usunięcie zęba mlecznego** (220 i 260 zł). | Jeśli pacjent płaci łącznie 220 albo 260 zł: „ceny zawierają znieczulenie” – strona bez zmian. Jeśli 50 zł się dolicza: zaproponujemy jedno zdanie objaśnienia. |
-| 3 | **FAQ** – miejsce i forma zatwierdzone (decyzje 23, 24; D-086), treści brak; D-195 wymaga rozstrzygnięcia. | Start bez FAQ; pytania dopisujemy po uruchomieniu, po Twojej akceptacji treści. |
-| 4 | **DNS** | Delegować obie domeny do Hostido (`docs/URUCHOMIENIE_PRODUKCJI.md` pkt 3). Zmiana dopiero w etapie B, za osobną zgodą. |
-| 5 | **Weryfikacja medyczna** bloga i treści EN – już wymagana (D-195). | Potwierdzenie po przeczytaniu przez lekarza albo lista poprawek. |
-| 6 | **Prawa do fotografii** użytych na stronie, także zdjęcia RTG i obrazu udostępniania (D-236, D-255, D-289, D-310). | Po sprawdzeniu licencji i zgód: „potwierdzam prawa do publicznej publikacji”. Dokumenty poza repozytorium. |
-| 7 | **Polityki prywatności PL i EN** – projekt w `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md`. | Przeczytać, przekazać prawnikowi z trzema pytaniami, zatwierdzić po odpowiedzi. |
-| 8 | **Warunki z D-222:** adres gabinetu w CEIDG; lokalizacja serwerów. | Potwierdzić, że CEIDG zawiera adres w Redzie. Lokalizację uznać za potwierdzoną publiczną informacją Hostido (serwerownia w Gdańsku). |
-| 9 | **Cennik:** D-188 przewiduje weryfikację prawną przed publikacją; nie ma jej w trzech pytaniach do prawnika. | Zadać przy tej samej okazji pytanie E1 (czy cennik nie jest reklamą) albo świadomie zdjąć ten warunek. |
-| 10 | **Odczyt konta Hostido** (pkt 4). | Udzielić zgody D-311. |
+| 1 | **Teksty polityk PL i EN** – `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md`, załączniki A i B. Obejmują też zdanie o serwerach w Polsce (publiczna informacja Hostido: Gdańsk; D-222 pkt 3) i dopisaną podstawę dla mapy w sekcji 3 (nie z odpowiedzi prawnej). | „Akceptuję teksty polityk PL i EN”. |
+| 2 | **Teksty EN** strony (`docs/EN_PAKIET_AKCEPTACJI.md`; cennik EN zmieniony później wg D-306). | „Akceptuję teksty EN i etykiety”. |
+| 3 | **Weryfikacja medyczna** artykułów bloga i tłumaczeń (D-195). | Potwierdzenie po przeczytaniu przez lekarza albo lista poprawek. |
+| 4 | **Prawa do zdjęć** użytych na stronie, także RTG i obrazu udostępniania (D-255, D-289, D-310). | „Potwierdzam prawa do publicznej publikacji”. Dokumenty poza repozytorium. |
+| 5 | **Znieczulenie 50 zł** przy usunięciu zęba mlecznego (220 i 260 zł). | Jeśli ceny je zawierają – strona bez zmian. Jeśli 50 zł się dolicza – jedno zdanie objaśnienia. |
+| 6 | **FAQ** (decyzje 23, 24; D-086). | Start bez FAQ. |
+| 7 | **CEIDG:** adres gabinetu w Redzie (warunek D-222, nadal obowiązuje). | Potwierdzić, że wpis go zawiera. |
+| 8 | **Cennik:** D-188 przewiduje weryfikację prawną przed publikacją; nie było jej wśród czterech potwierdzonych kwestii. | Potwierdzić ocenę cennika albo zdjąć ten warunek nową decyzją. |
+| 9 | **Zgody produkcyjne:** odczyt (D-311), potem serwer, DNS, poczta, wiadomości; osobno publikacja PL + EN (D-296). | Teraz tylko D-311 (pkt 3). DNS: delegacja do Hostido – w etapie B. |
 
-## 3. Ocena prawna przed publikacją
-
-Trzy pytania (Gmail, mapa Google, polityki PL i EN z danymi o zdrowiu i rozbieżnością w umowie) są na początku `docs/PYTANIA_DO_PRAWNIKA.md`. Pozostałe zagadnienia to załącznik referencyjny. Niczego nie wysłano.
-
-## 4. Wniosek o zgodę na zakres „odczyt”
+## 3. Wniosek o zgodę na zakres „odczyt”
 
 Co zrobić w panelu i co sprawdzi skrypt: `docs/URUCHOMIENIE_PRODUKCJI.md` pkt 7.
 
 **Treść zgody (wystarczy przesłać):**
 
-> Zatwierdzam D-311: jednorazowy odczyt Hostido (zakres „odczyt”). Dopisz wpis do rejestru i wiersz do autoryzacja.txt na gałęzi, wykonaj rozpoznanie i lista, usuń wiersz, a sam wpis scal do main.
+> Zatwierdzam D-311 – Hostido produkcja: odczyt. Jednorazowa zgoda na `rozpoznanie` i `lista`, bez zapisu na serwerze. Dopisz wpis do rejestru i wiersz `odczyt D-311` do autoryzacja.txt na gałęzi, wykonaj odczyt, usuń wiersz, a sam wpis scal do main.
 
 **Wpis do `docs/DECISIONS.md` (po zgodzie):**
 

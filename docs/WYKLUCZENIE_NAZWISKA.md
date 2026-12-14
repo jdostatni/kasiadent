@@ -46,6 +46,8 @@ Pytania do prawnika:
 
 Pytanie o tożsamość administratora jest też na liście dla prawnika w PR #57.
 
+**2026-12-14:** właściciel przekazał pozytywną odpowiedź prawną o obecnym sposobie prezentowania danych identyfikacyjnych (D-314). Nic nie zmieniamy; tryb trwa.
+
 ## 4. Jak działa tryb
 
 ### 4.1. Budowa wydania
