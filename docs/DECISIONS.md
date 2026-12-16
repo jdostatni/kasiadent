@@ -2715,3 +2715,86 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Sprawdzenie, czy izolacja PHP włączona dla domeny pozwala formularzowi korzystać z zaplecza poza `public_html`.
 - **Źródło:** rozmowa właściciela z 2026-12-16
 - **Status:** Zatwierdzona
+
+### D-319 – Polityki prywatności PL i EN: akceptacja pełnych tekstów
+- **Data:** 2026-12-16
+- **Obszar:** prywatność / treści
+- **Opis:** Zatwierdzono pełne teksty z załączników A (PL) i B (EN) `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md`; przeniesione do `content/polityka-prywatnosci_pl.md` i `content/polityka-prywatnosci_en.md` (metadane bez zmian). Model bez zmian: bezpłatny Gmail, przekierowanie Hostido → Gmail (D-261), automatycznie ładowana mapa Google (D-313), standardowe kopie zapasowe Hostido, ModSecurity włączony (D-309), bez Google Analytics (D-217), tryb D-303. Kontrole T1 (brak własnych cookies na domenie) i T2 (przekierowanie do Gmaila) pozostają warunkami technicznymi przed publikacją.
+- **Uzasadnienie:** Teksty zgodne ze stanem faktycznym po pozytywnych odpowiedziach prawnych (D-312–D-315).
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zamknięcie PR #77 i finalne wydanie, pkt 2)
+- **Status:** Zatwierdzona
+
+### D-320 – Wersja angielska: końcowa akceptacja tekstów i etykiet
+- **Data:** 2026-12-16
+- **Obszar:** wersje językowe / treści
+- **Opis:** Zatwierdzono teksty EN strony i etykiety (`docs/EN_PAKIET_AKCEPTACJI.md`, `docs/UI_LABELS_PL_EN.md`, cennik EN wg D-306) – końcowa ocena przewidziana w D-300 D1. Bez ponownego tłumaczenia.
+- **Uzasadnienie:** Zamknięcie pakietu EN przed wspólną publikacją PL + EN.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zamknięcie PR #77 i finalne wydanie, pkt 2)
+- **Status:** Zatwierdzona
+
+### D-321 – Weryfikacja medyczna artykułów i tłumaczeń
+- **Data:** 2026-12-16
+- **Obszar:** treści / medycyna
+- **Opis:** Właściciel potwierdza weryfikację medyczną artykułów bloga i ich tłumaczeń EN (warunek D-195).
+- **Uzasadnienie:** Warunek publikacji treści medycznych.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zamknięcie PR #77 i finalne wydanie, pkt 2)
+- **Status:** Zatwierdzona
+
+### D-322 – Prawa do zdjęć w finalnym wydaniu
+- **Data:** 2026-12-16
+- **Obszar:** fotografie / prawa
+- **Opis:** Właściciel potwierdza prawa do publicznego wykorzystania wszystkich zdjęć w finalnym wydaniu, w tym zdjęcia RTG (D-310) i obrazu udostępniania (D-289). Dokumenty pozostają poza repozytorium.
+- **Uzasadnienie:** Warunek publikacji fotografii (D-255, D-289).
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zamknięcie PR #77 i finalne wydanie, pkt 2)
+- **Status:** Zatwierdzona
+
+### D-323 – Publikacja bez FAQ
+- **Data:** 2026-12-16
+- **Obszar:** treści / SEO
+- **Opis:** Witryna zostaje opublikowana bez FAQ; FAQ (D-086) może zostać dodane później osobnym zadaniem.
+- **Uzasadnienie:** FAQ nie blokuje publikacji.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zamknięcie PR #77 i finalne wydanie, pkt 2)
+- **Status:** Zatwierdzona
+
+### D-324 – CEIDG: adres gabinetu w Redzie
+- **Data:** 2026-12-16
+- **Obszar:** prywatność / dane identyfikacyjne
+- **Opis:** Właściciel potwierdza dodanie adresu gabinetu w Redzie do wpisu w CEIDG (warunek D-222).
+- **Uzasadnienie:** Spójność danych identyfikacyjnych w polityce prywatności i w rejestrze.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zamknięcie PR #77 i finalne wydanie, pkt 2)
+- **Status:** Zatwierdzona
+
+### D-325 – Cennik: bez dodatkowej konsultacji prawnej jako warunku publikacji
+- **Data:** 2026-12-16
+- **Obszar:** cennik / proces
+- **Opis:** Właściciel rezygnuje z dodatkowej konsultacji prawnej cennika jako warunku publikacji wynikającego z D-188. Decyzja nie oznacza, że cennik uzyskał opinię prawną.
+- **Uzasadnienie:** Decyzja właściciela.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zamknięcie PR #77 i finalne wydanie, pkt 2)
+- **Status:** Zatwierdzona
+
+### D-326 – Znieczulenie przy usunięciu zęba mlecznego płatne dodatkowo
+- **Data:** 2026-12-16
+- **Obszar:** cennik
+- **Opis:** Przy usunięciu zęba mlecznego (220 zł i 260 zł) znieczulenie miejscowe jest płatne dodatkowo: 50 zł. Ceny 50, 220 i 260 zł bez zmian. Brzmienie objaśnienia na stronie PL i EN wymaga osobnej akceptacji (propozycja w PR).
+- **Uzasadnienie:** Rozstrzygnięcie kwestii otwartej w `docs/CENNIK_2026-12.md`.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zamknięcie PR #77 i finalne wydanie, pkt 2)
+- **Status:** Zatwierdzona
+
+### D-327 – Cennik: brzmienie objaśnienia o dodatkowo płatnym znieczuleniu
+- **Data:** 2026-12-16
+- **Obszar:** cennik / treści
+- **Opis:** Zatwierdzono brzmienie dopisku w informacjach końcowych cennika (uzupełnia D-326). PL: „Przy usunięciu zęba mlecznego (220 zł i 260 zł) znieczulenie miejscowe jest płatne dodatkowo: 50 zł.” EN: “For the extraction of a baby tooth (PLN 220 and PLN 260), local anaesthesia is charged additionally: PLN 50.” Ceny bazowe 220 zł i 260 zł bez zmian. Nazwy pozycji bez zmian.
+- **Uzasadnienie:** Jednoznaczna informacja o dopłacie.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zatwierdzenie cennika i zamknięcie PR #79)
+- **Status:** Zatwierdzona
+
+### D-328 – Cennik: dopłata za znieczulenie w nazwach pozycji usunięcia zęba mlecznego
+- **Data:** 2026-12-16
+- **Obszar:** cennik / treści
+- **Opis:**
+  - (1) Nazwy PL: „Usunięcie zęba mlecznego w znieczuleniu powierzchniowym (+ 50 zł za znieczulenie)”, „Usunięcie zęba mlecznego w znieczuleniu nasiękowym (+ 50 zł za znieczulenie)”.
+  - (2) Nazwy EN: “Extraction of a baby tooth with topical anaesthesia (+ PLN 50 for anaesthesia)”, “Extraction of a baby tooth with local infiltration (+ PLN 50 for anaesthesia)”.
+  - (3) Ceny podstawowe 220 zł i 260 zł bez zmian; akapit objaśniający z D-327 zostaje; w tekście polskim twarde spacje między liczbą a „zł”. Inne usługi i ceny bez zmian.
+- **Uzasadnienie:** Dopłata widoczna przy samej pozycji, także na telefonie.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zatwierdzenie korekty cennika)
+- **Status:** Zatwierdzona
