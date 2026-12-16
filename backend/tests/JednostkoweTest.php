@@ -132,7 +132,7 @@ test('konfiguracja: nieznane i ujemne limity odrzucone; zatwierdzone wartości d
     rowne(3, $k->limity['min_czas_wypelnienia_s']);
     rowne(3, $k->limity['wysylki_ip_60min']);
     rowne(5, $k->limity['wysylki_ip_24h']);
-    rowne(100, $k->limity['wysylki_globalnie_24h']);
+    rowne(8, $k->limity['wysylki_globalnie_24h']);
     rowne(2000, $k->limity['wiadomosc_max_znakow']);
     wyjatek(fn () => konfig(['tajne_klucze' => ['dG9rcsK0']]), \InvalidArgumentException::class, 'zbyt krótki klucz');
 });

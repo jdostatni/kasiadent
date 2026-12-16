@@ -65,7 +65,7 @@ test('konfiguracja: produkcja z wartościami domyślnymi używa tylko zatwierdzo
     foreach ($d280 as $klucz => $wartosc) {
         rowne($wartosc, Konfiguracja::ZATWIERDZONE[$klucz], $klucz);
     }
-    rowne(['min_czas_wypelnienia_s' => 3, 'wysylki_ip_60min' => 3, 'wysylki_ip_24h' => 5, 'wysylki_globalnie_24h' => 100, 'wiadomosc_max_znakow' => 2000] + $d280, Konfiguracja::ZATWIERDZONE);
+    rowne(['min_czas_wypelnienia_s' => 3, 'wysylki_ip_60min' => 3, 'wysylki_ip_24h' => 5, 'wysylki_globalnie_24h' => 8, 'wiadomosc_max_znakow' => 2000] + $d280, Konfiguracja::ZATWIERDZONE);
     rowne(['cron_max_cisza_s', 'cron_start_tolerancja_s'], Konfiguracja::WARUNKOWE);
 });
 
@@ -449,17 +449,17 @@ test('znacznik: ponowne użycie tego samego znacznika nie omija limitów per IP'
     rowne(3, count($t->wyslane));
 });
 
-test('znacznik: jeden znacznik i 105 różnych IP – globalny limit 100 / 24 h nadal obowiązuje', function () {
+test('znacznik: jeden znacznik i 13 różnych IP – globalny limit 8 / 24 h nadal obowiązuje', function () {
     [$e, $t, $z, $k] = srodowisko(['limity' => ['presja_zadan_na_min' => 100000]]);
     $p = poprawnePola($k, $z->t);
     $kody = [];
-    for ($i = 0; $i < 105; $i++) {
+    for ($i = 0; $i < 13; $i++) {
         $kody[] = $e->obsluz(zadanie($p, ['adres' => '10.' . intdiv($i, 250) . '.' . ($i % 250) . '.1']))->status;
     }
     $licz = array_count_values($kody);
-    rowne(100, $licz[200] ?? 0);
+    rowne(8, $licz[200] ?? 0);
     rowne(5, $licz[429] ?? 0);
-    rowne(100, count($t->wyslane));
+    rowne(8, count($t->wyslane));
 });
 
 test('znacznik: równoległe żądania z tym samym znacznikiem i IP – dokładnie 3 wysyłki', function () {

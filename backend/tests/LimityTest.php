@@ -53,15 +53,15 @@ test('limity: 5 wysyłek / 24 h z IP – granica pełnego okna', function () {
     prawda($l->zarezerwujWysylke(['a'], T0 + 86400)->ok, 'po pełnych 24 h');
 });
 
-test('limity: limit globalny 100 / 24 h obejmuje różne IP, wiersz globalny bez IP', function () {
+test('limity: limit globalny 8 / 24 h obejmuje różne IP, wiersz globalny bez IP', function () {
     [$l, , $baza] = limity();
-    for ($i = 0; $i < 100; $i++) {
+    for ($i = 0; $i < 8; $i++) {
         prawda($l->zarezerwujWysylke(['ip' . $i], T0 + $i)->ok, "i=$i");
     }
     $d = $l->zarezerwujWysylke(['nowe'], T0 + 200);
     prawda(!$d->ok);
     rowne('limit_wysylek', $d->kod);
-    rowne(100, liczWpisy($baza, "typ='wys_g' AND ip IS NULL"));
+    rowne(8, liczWpisy($baza, "typ='wys_g' AND ip IS NULL"));
     rowne(0, liczWpisy($baza, "typ='wys_g' AND ip IS NOT NULL"));
     prawda($l->zarezerwujWysylke(['nowe'], T0 + 86400)->ok, 'okno globalne też pełne 24 h; wpis T0 wygasł');
 });

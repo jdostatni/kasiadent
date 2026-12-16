@@ -15,7 +15,7 @@ final class Konfiguracja
         'min_czas_wypelnienia_s' => 3,          // D-263
         'wysylki_ip_60min' => 3,                // D-263
         'wysylki_ip_24h' => 5,                  // D-263
-        'wysylki_globalnie_24h' => 100,         // D-263
+        'wysylki_globalnie_24h' => 8,           // D-263; limit Hostido 20 wiadomości dziennie dla konta – PROPOZYCJA, wymaga decyzji
         'wiadomosc_max_znakow' => 2000,         // D-118
         'max_rozmiar_zadania_b' => 32768,       // D-280
         'zadania_ip_10min' => 20,               // D-280
