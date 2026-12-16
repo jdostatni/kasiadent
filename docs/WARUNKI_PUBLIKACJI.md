@@ -23,7 +23,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 
 ## 2. Poczta i SMTP
 - [x] SMTP Hostido `host126812.xce.pl:465` (TLS, certyfikat zaufany; sprawdzone z serwera).
-- [ ] Skrzynka nadawcy i odbiorcy; hasło wyłącznie w `config/konfiguracja.php` poza Git i poza `public_html`.
+- [x] Skrzynka nadawcy i odbiorcy; hasło wyłącznie w `config/konfiguracja.php` poza Git i poza `public_html` (2026-12-16).
 - [ ] SPF, DKIM i DMARC dla domeny nadawczej; sprawdzenie dostarczalności do Gmaila.
 - [ ] Jednorazowy test prawdziwej wiadomości po wdrożeniu (wymaga zgody).
 
@@ -34,9 +34,9 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 
 ## 4. Konfiguracja Hostido
 - [x] PHP 8.3 z `pdo_sqlite`, `mbstring`, `openssl` dla WWW (sonda D-318, z izolacją PHP) i dla crona.
-- [ ] Cron co minutę (`bin/czyszczenie.php`) jako ten sam użytkownik co WWW; potwierdzenie warunkuje `cron_max_cisza_s` 180 i `cron_start_tolerancja_s` 300 (D-280).
+- [x] Cron co minutę (`bin/czyszczenie.php`) jako ten sam użytkownik co WWW (włączony 2026-12-16; kontrola po dobie od 2026-12-17 19:35).
 - [x] `src/`, `bin/`, `vendor/` poza `public_html` (0700/0600, D-316); PHP strony ma do nich dostęp mimo izolacji (D-318); `KD_KORZEN` zbędny. Baza i konfiguracja – sesja właściciela (D-317).
-- [ ] `composer install --no-dev` i wgranie `vendor/`; jednorazowo `php bin/czyszczenie.php --inicjuj` (bez tego formularz zwraca 503).
+- [x] `vendor/` wgrany z aplikacją; baza zainicjowana (2026-12-16).
 - [ ] `mod_rewrite` i `AllowOverride` dla `.htaccess`; `.htaccess` i pliki `.ht*` niedostępne z WWW; `ErrorDocument 404`.
 - [ ] Wymuszony HTTPS (sprawdzany na `/pre/`); kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/AUDYT_P5.md`, pkt 2–3). Przygotowane w `.htaccess` przez `wydanie/optymalizuj.py`; na Hostido sprawdzić CSP, kompresję, cache i odpowiedzi 304.
 - [ ] Retencja i dostęp do logów hostingu (logi dostępu).
@@ -69,7 +69,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Końcowe testy witryny PL + EN (na `/pre/`), w tym na prawdziwym telefonie (cennik i mapa: dotąd tylko emulacja), w Safari i Firefoksie.
 
 ## 7. Ryzyka otwarte
-- [ ] Globalny limit 100 wysyłek / 24 h (D-263) przekracza limit Hostido 20 wiadomości dziennie dla konta: przed publicznym formularzem obniżenie limitu aplikacji (propozycja 8/24 h, PR do akceptacji) po pomiarze licznika przy próbie poczty.
+- [x] Globalny limit 8 wysyłek / 24 h (D-329), wdrożony 2026-12-16; do ponownej analizy po pomiarze licznika Hostido.
 - [ ] Monitoring: cron i przegląd miesięczny (D-262), Search Console i Bing Webmaster po uruchomieniu.
 - [ ] Plan wycofania wdrożenia i kopia poprzedniego stanu hostingu.
 

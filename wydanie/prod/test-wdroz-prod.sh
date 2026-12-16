@@ -154,4 +154,15 @@ sprawdz "brak pliku trybu → blokada" '[ $K -eq 2 ] && [ "$(stan)" = "$S1STAN" 
 printf '%s\n' "### D-999 – Zakończenie trybu „Wykluczenie nazwiska”" "- **Status:** Zatwierdzona" > "$R/rejestr.md"
 sleep 1; KD_PROD_TRYB="$R/tryb.txt" KD_PROD_REJESTR="$R/rejestr.md" wyd "$PE"
 sprawdz "po formalnej decyzji pełne wydanie przyjęte (odwracalność)" '[ $K -eq 0 ] && grep -q canonical "$LIVE/o-mnie.html"'
+echo "== sesja publikacji właściciela"
+mkdir -p "$R/sesja/prod" "$R/sesja/pre" "$R/sesja-dzienniki"
+cp wdroz-prod.sh prod-serwer.sh sesja-publikacja.sh autoryzacja.txt "$R/sesja/prod/"; cp ../pre/tryb.sh "$R/sesja/pre/"
+cp "$R/sesja/prod/autoryzacja.txt" "$R/sesja-autoryzacja-przed"
+sesja() { KD_PROD_LOKALNIE="$H" KD_PROD_REJESTR="$1" KD_PROD_TRYB="$R/brak.txt" KD_DZIENNIK_SESJI="$R/sesja-dzienniki" bash "$R/sesja/prod/sesja-publikacja.sh" "$WY" "$(suma "$WY")" > "$R/log.txt" 2>&1 < /dev/null; K=$?; }
+printf '%s\n' "### D-998 – Hostido produkcja: publikacja" "- **Status:** Propozycja" > "$R/rejestr-bez-zgody.md"
+printf '%s\n' "### D-998 – Hostido produkcja: publikacja" "- **Status:** Zatwierdzona" > "$R/rejestr-ze-zgoda.md"
+S4=$(stan); sleep 1; sesja "$R/rejestr-bez-zgody.md"
+sprawdz "sesja publikacji bez zatwierdzonej decyzji: odmowa" '[ $K -eq 3 ] && [ "$(stan)" = "$S4" ]'
+sleep 1; sesja "$R/rejestr-ze-zgoda.md"
+sprawdz "sesja publikacji: odcisk z serwera, publikacja, porównanie, autoryzacja usunięta" '[ $K -eq 0 ] && grep -q OPUBLIKOWANO "$R/log.txt" && grep -q ZGODNE "$R/log.txt" && cmp -s "$R/sesja/prod/autoryzacja.txt" "$R/sesja-autoryzacja-przed"'
 echo; echo "Zaliczone: $OK, niezaliczone: $BL"; [ "$BL" -eq 0 ]
