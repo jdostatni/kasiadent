@@ -2787,3 +2787,14 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Jednoznaczna informacja o dopłacie.
 - **Źródło:** rozmowa właściciela z 2026-12-16 (zatwierdzenie cennika i zamknięcie PR #79)
 - **Status:** Zatwierdzona
+
+### D-328 – Cennik: dopłata za znieczulenie w nazwach pozycji usunięcia zęba mlecznego
+- **Data:** 2026-12-16
+- **Obszar:** cennik / treści
+- **Opis:**
+  - (1) Nazwy PL: „Usunięcie zęba mlecznego w znieczuleniu powierzchniowym (+ 50 zł za znieczulenie)”, „Usunięcie zęba mlecznego w znieczuleniu nasiękowym (+ 50 zł za znieczulenie)”.
+  - (2) Nazwy EN: “Extraction of a baby tooth with topical anaesthesia (+ PLN 50 for anaesthesia)”, “Extraction of a baby tooth with local infiltration (+ PLN 50 for anaesthesia)”.
+  - (3) Ceny podstawowe 220 zł i 260 zł bez zmian; akapit objaśniający z D-327 zostaje; w tekście polskim twarde spacje między liczbą a „zł”. Inne usługi i ceny bez zmian.
+- **Uzasadnienie:** Dopłata widoczna przy samej pozycji, także na telefonie.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zatwierdzenie korekty cennika)
+- **Status:** Zatwierdzona

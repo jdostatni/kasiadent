@@ -72,8 +72,8 @@ metaDescription: "Orientacyjne ceny usług stomatologicznych w gabinecie dr KASI
 | Wypełnienie zęba mlecznego | 270 zł |
 | Fluoryzacja | 220 zł |
 | Lakowanie bruzd zęba stałego (za ząb) | 150 zł |
-| Usunięcie zęba mlecznego w znieczuleniu powierzchniowym | 220 zł |
-| Usunięcie zęba mlecznego w znieczuleniu nasiękowym | 260 zł |
+| Usunięcie zęba mlecznego w znieczuleniu powierzchniowym (+ 50 zł za znieczulenie) | 220 zł |
+| Usunięcie zęba mlecznego w znieczuleniu nasiękowym (+ 50 zł za znieczulenie) | 260 zł |
 | Lapisowanie 1–2 zębów | 60 zł |
 | Lapisowanie 3–5 zębów | 80 zł |
 | Lapisowanie 6 lub więcej zębów | 100 zł |
