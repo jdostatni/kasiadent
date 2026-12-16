@@ -168,6 +168,18 @@ tls_sprawdz() {   # $1 PHP, $2 adres serwera, dalej NAZWA:PORT – tylko uzgodni
     }' "$@"
 }
 
+php_web() {   # tylko odczyt: co konto może zobaczyć o ograniczeniach PHP strony; katalog domowy skracany do ~
+  local u f b
+  u="${KD_DA_KATALOG:-/usr/local/directadmin/data/users/$(id -un)}"
+  echo "== w katalogu domeny: $(ls -A "$D" 2>/dev/null | tr '\n' ' ')"
+  echo "== private_html: $([ -L "$D/private_html" ] && echo dowiązanie || { [ -d "$D/private_html" ] && echo katalog || echo brak; })"
+  for f in "$D/.user.ini" "$LIVE/.user.ini" "$D/.php.ini" "$LIVE/php.ini" "$u/httpd.conf" "$u/domains/kasiadent.pl.conf" "$u/user.conf" "$u/php.conf"; do
+    b=${f/#$H/\~}
+    if [ -r "$f" ]; then echo "== $b: czytelny"; { grep -iE 'open_basedir|isolat|izolac|jail|php[0-9]?_(select|fpm|ver)' "$f" || true; } | sed "s#$H#~#g" | sort | uniq -c
+    else echo "== $b: $([ -e "$f" ] && echo 'niedostępny' || echo 'brak albo niewidoczny')"; fi
+  done
+}
+
 sumy_aplikacji() {   # odczyt: sumy i liczba elementów o uprawnieniach innych niż 700/600
   local k
   sciezki; wymaga_aplikacji
@@ -395,6 +407,7 @@ case "${1:-}" in
   rozpoznanie) rozpoznanie "${2:-php}" ;;
   status) status "${2:-php}" ;;
   sumy-aplikacji) sumy_aplikacji ;;
+  php-web) php_web ;;
   tls-sprawdz) shift; tls_sprawdz "$@" ;;
   smtp-sprawdz) smtp_sprawdz "${2:-php}" ;;
   aplikacja) instaluj_aplikacje "${2:-}" "${3:-php}" ;;

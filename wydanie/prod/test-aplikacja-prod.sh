@@ -109,6 +109,9 @@ sprawdz "rozpoznanie: odciski innych domen i cudzych wpisów crona" '[ $K -eq 0 
 wdroz tls-sprawdz 127.0.0.1 smtp.atrapa.test:465
 sprawdz "tls-sprawdz bez serwera: komunikat o braku połączenia" '[ $K -eq 0 ] && grep -q "smtp.atrapa.test:465  BRAK POŁĄCZENIA TLS" "$R/log.txt"'
 
+PRZED=$(odcisk_katalogu "$H"); wdroz php-web
+sprawdz "php-web: tylko odczyt" '[ $K -eq 0 ] && grep -q "^== private_html: brak" "$R/log.txt" && [ "$(odcisk_katalogu "$H")" = "$PRZED" ]'
+
 echo "== konfiguracja i hasło"
 konfiguruj "$HASLO" "inne"
 sprawdz "różne hasła: brak konfiguracji" '[ $K -eq 2 ] && [ ! -e "$D/config/konfiguracja.php" ]'
@@ -175,6 +178,8 @@ sprawdz "sesja przy niedziałającym SMTP: konfiguracja wycofana, wiersz zgody u
 sprawdz "dziennik sesji bez hasła" '! grep -rqF apostrofem "$R/dzienniki"'
 echo "odczyt D-998" >> "$PR/autoryzacja.txt"; sleep 1; sesja
 sprawdz "sesja przy otwartej innej zgodzie: odmowa bez zmian" '[ $K -eq 3 ] && grep -q "aktywny wiersz" "$R/log.txt" && grep -q "^odczyt D-998" "$PR/autoryzacja.txt"'
+cp "$R/autoryzacja-czysta" "$PR/autoryzacja.txt"; echo "wiadomosci D-317" >> "$PR/autoryzacja.txt"; sleep 1; sesja
+sprawdz "sesja po przerwanej sesji: pozostały wiersz usunięty, po sesji plik czysty" '[ $K -eq 1 ] && grep -q "pozostały po przerwanej sesji" "$R/log.txt" && cmp -s "$PR/autoryzacja.txt" "$R/autoryzacja-czysta"'
 cp "$R/autoryzacja-kopia" "$PR/autoryzacja.txt"
 sleep 1; wdroz konfiguracja-przywroc "$(ls "$W" | sed -n 's/^\(konfiguracja-wycofana-[0-9-]*\)\.php$/\1/p' | tail -1)"
 

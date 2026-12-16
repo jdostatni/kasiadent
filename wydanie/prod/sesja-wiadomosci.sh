@@ -10,9 +10,15 @@ cd "$(dirname "$0")"
 HOST=${1:-host126812.xce.pl}
 NADAWCA=formularz@kasiadent.pl
 [ -n "${KD_PROD_LOKALNIE:-}" ] || [ -t 0 ] || { echo "STOP: ten skrypt uruchamia właściciel we własnym terminalu"; exit 3; }
-! grep -Evq '^[[:space:]]*(#|$)' <(tr -d '\r' < autoryzacja.txt) || { echo "STOP: w autoryzacja.txt jest już aktywny wiersz – inna sesja nie została zamknięta"; exit 3; }
+AKTYWNE=$(tr -d '\r' < autoryzacja.txt | grep -Ev '^[[:space:]]*(#|$)' || true)
+[ -z "$AKTYWNE" ] || [ "$AKTYWNE" = "wiadomosci D-317" ] || { echo "STOP: w autoryzacja.txt jest już aktywny wiersz – inna sesja nie została zamknięta"; exit 3; }
 
 KOPIA=$(mktemp) && cp autoryzacja.txt "$KOPIA" || exit 1
+if [ -n "$AKTYWNE" ]; then   # sam nasz wiersz = pozostałość po przerwanej sesji (np. zamknięte okno, sprzątanie się nie wykonało)
+  grep -v '^wiadomosci D-317' autoryzacja.txt > "$KOPIA"
+  cp "$KOPIA" autoryzacja.txt || exit 1
+  echo "usunięto wiersz pozostały po przerwanej sesji"
+fi
 zamknij() { cp "$KOPIA" autoryzacja.txt && echo "autoryzacja „wiadomosci” usunięta" || echo "ALARM: usuń ręcznie wiersz „wiadomosci D-317” z wydanie/prod/autoryzacja.txt"; }
 trap zamknij EXIT
 trap 'exit 9' HUP INT TERM

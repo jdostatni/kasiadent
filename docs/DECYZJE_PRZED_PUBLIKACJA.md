@@ -22,3 +22,4 @@ Jedno miejsce na otwarte decyzje właściciela. Propozycje nie są zatwierdzonym
 | 7 | **CEIDG:** adres gabinetu w Redzie (warunek D-222, nadal obowiązuje). | Potwierdzić, że wpis go zawiera. |
 | 8 | **Cennik:** D-188 przewiduje weryfikację prawną przed publikacją; nie było jej wśród czterech potwierdzonych kwestii. | Potwierdzić ocenę cennika albo zdjąć ten warunek nową decyzją. |
 | 9 | **Zgody produkcyjne:** wykorzystane D-311 (odczyt) i D-316 (serwer); D-317 (wiadomości) czeka na sesję właściciela; brak zgody na DNS i na publikację PL + EN (D-296). | Po sesji wiadomości: osobno DNS i publikacja. |
+| 10 | **Limit formularza wobec limitu Hostido** 20 wiadomości dziennie dla konta. Dziś 100/24 h (D-263). | 8 wysyłek na 24 h (nawet licząc po 2 na wiadomość zostają 4 na próby i inną pocztę); limity z jednego IP (3/60 min, 5/24 h) bez zmian. |
