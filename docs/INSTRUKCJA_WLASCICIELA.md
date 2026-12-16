@@ -54,6 +54,6 @@ W AfterMarket wpisz z powrotem serwery `ns1.aftermarket.pl` i `ns2.aftermarket.p
 
 Osobna zgoda (D-296), po akceptacji treści. Polecenie `strona …` z gotowymi wartościami dostaniesz w chwili uruchomienia; wpisujesz słowo `PUBLIKUJ`.
 
-## Izolacja PHP – na razie bez zmian
+## Izolacja PHP – zostaje włączona
 
-Nie wyłączaj jej teraz. Czy formularz z nią działa, pokaże jednorazowa sonda (osobna zgoda). Gdyby blokowała zaplecze, najbezpieczniej wyłączyć ją **tylko dla `kasiadent.pl`** – zaplecze zostaje poza `public_html`.
+Sonda z 2026-12-16 potwierdziła, że formularz z izolacją ma dostęp do swojego zaplecza, a nie widzi innych katalogów konta. Niczego nie zmieniaj.

@@ -4,4 +4,5 @@
 #   serwer      kod aplikacji formularza poza public_html i kopie (bez zmiany publicznej strony)
 #   wiadomosci  konfiguracja SMTP, baza, cron – od tego momentu formularz na opublikowanej stronie przekazuje wiadomości
 #   publikacja  podmiana public_html (publikacja strony) i wycofanie
+#   sonda       chwilowy plik diagnostyczny w public_html przed publikacją (sonda-php)
 # Dopisuje wyłącznie właściciel albo PR scalony za jego zgodą. Usunięcie wiersza ponownie blokuje zakres.

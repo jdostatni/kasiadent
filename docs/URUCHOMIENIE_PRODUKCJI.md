@@ -84,7 +84,7 @@ TTL w AfterMarket: NS 86400 s, A 21600 s, MX i SPF 300 s, DNSKEY 3600 s. Docelow
 
 **Limit Hostido (informacja właściciela, 2026-12-16):** 20 wiadomości dziennie dla całego konta. Zatwierdzony limit globalny formularza to 100/24 h (D-263) i konfiguracja produkcyjna nie może go nadpisać, więc przed publikacją potrzebna jest decyzja i zmiana w kodzie. Nie wiadomo, czy przekierowanie do Gmaila liczy się jako druga wiadomość (sprawdzić licznikiem przy próbie poczty). Po przekroczeniu limitu przy wysyłce formularz pokaże błąd z telefonem i e-mailem; odrzucenie samego przekierowania nie byłoby widoczne dla pacjenta.
 
-**Izolacja PHP** (włączona 2026-12-16 dla obu domen): ustawień WWW konto nie może odczytać (`wdroz-prod.sh php-web`), więc zgodność z zapleczem poza `public_html` (układ sprawdzony na `/pre/` bez izolacji) wymaga sondy przed publikacją. Cron działa w PHP CLI i izolacja go nie dotyczy.
+**Izolacja PHP** (włączona 2026-12-16 dla obu domen) – **zgodna z zapleczem** (sonda D-318, 2026-12-16): PHP strony 8.3.37 (LiteSpeed), `open_basedir` = katalog domeny `~/domains/kasiadent.pl/` i ścieżki systemowe; kod formularza wczytany, plik konfiguracji poza `public_html` czytelny, SQLite poza `public_html` z zapisem i transakcją, połączenie TLS z SMTP; druga domena i `~/wydania` niewidoczne dla PHP strony. Izolacja zostaje włączona. Cron działa w PHP CLI i izolacja go nie dotyczy.
 
 ## 4. Test na prawdziwych telefonach (właściciel)
 

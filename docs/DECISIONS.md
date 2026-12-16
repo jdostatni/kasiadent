@@ -2703,3 +2703,15 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Przygotowanie przekazywania wiadomości przed publikacją.
 - **Źródło:** rozmowa właściciela z 2026-12-14
 - **Status:** Zatwierdzona
+
+### D-318 – Hostido produkcja: sonda
+- **Data:** 2026-12-16
+- **Obszar:** proces / hosting / formularz
+- **Opis:**
+  - (1) Jedna sesja sondy PHP (`wdroz-prod.sh sonda-php`) przed publikacją: chwilowy plik o losowej nazwie w `public_html` domeny `kasiadent.pl` i chwilowy katalog próbny obok `public_html`; jedno żądanie diagnostyczne (open_basedir, wczytanie kodu formularza, odczyt pliku konfiguracji próbnej, zapis SQLite poza `public_html`, połączenie TLS z serwerem SMTP).
+  - (2) Plik odpowiada wyłącznie na żądanie z jednorazowym kluczem i najdłużej 2 minuty, w pozostałych przypadkach 404. Odpowiedź bez haseł, ścieżek prywatnych i treści konfiguracji. Nic nie jest wysyłane.
+  - (3) Pozostałe pliki `public_html`, `.htaccess`, DNS, `/pre/` i `/test/` bez zmian. Po sesji plik sondy i katalog próbny są bezwarunkowo wynoszone do `~/wydania`, a zawartość `public_html` jest porównywana bajtowo ze stanem sprzed sondy. Osierocone pliki sondy są wynoszone przed próbą.
+  - (4) Wiersz `sonda D-318` istnieje w `autoryzacja.txt` tylko na czas sesji. Zgoda nie obejmuje wyłączenia izolacji PHP; przy blokadzie zaplecza Claude przedstawia najmniejszą zmianę tylko dla `kasiadent.pl`.
+- **Uzasadnienie:** Sprawdzenie, czy izolacja PHP włączona dla domeny pozwala formularzowi korzystać z zaplecza poza `public_html`.
+- **Źródło:** rozmowa właściciela z 2026-12-16
+- **Status:** Zatwierdzona

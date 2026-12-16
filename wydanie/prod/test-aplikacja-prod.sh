@@ -45,7 +45,7 @@ S_WWW=$(odcisk_katalogu "$D/public_html")
 bez_ssh() { [ ! -e "$R/ssh.log" ]; }
 
 echo "== blokada połączenia (tryb prawdziwy, atrapa ssh)"
-for p in rozpoznanie porownaj-aplikacja smtp-sprawdz status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
+for p in rozpoznanie porownaj-aplikacja smtp-sprawdz sonda-php status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
   prawdziwy $p
   sprawdz "bez zgód zablokowane: ${p%% *}" '[ $K -eq 3 ] && grep -q ZABLOKOWANE "$R/log.txt" && bez_ssh'
 done
@@ -72,10 +72,15 @@ sprawdz "zgoda na odczyt: rozpoznanie przez ssh, z odciskiem public_html" '[ $K 
 sprawdz "rozpoznanie niczego nie zapisuje na serwerze" '[ "$(cd "$H" && find . | LC_ALL=C sort)" = "$PRZED" ]'
 sprawdz "połączenie tylko przez alias hostido w trybie BatchMode" '[ -z "$(grep -v "^-o BatchMode=yes -o ConnectTimeout=30 hostido " "$R/ssh.log" | grep "^-o")" ]'
 L1=$(wc -l < "$R/ssh.log")
-for p in aplikacja cron-wlacz "strona $WY"; do
+for p in aplikacja cron-wlacz sonda-php "strona $WY"; do
   prawdziwy $p
   sprawdz "sama zgoda na odczyt nie pozwala na: ${p%% *}" '[ $K -eq 3 ] && [ "$(wc -l < "$R/ssh.log")" = "$L1" ]'
 done
+wpis D-995 serwer >> "$R/repo/docs/DECISIONS.md"; echo "serwer D-995" >> "$PR/autoryzacja.txt"; prawdziwy sonda-php
+sprawdz "zgoda „serwer” nie pozwala na sondę" '[ $K -eq 3 ] && [ "$(wc -l < "$R/ssh.log")" = "$L1" ]'
+wpis D-994 sonda >> "$R/repo/docs/DECISIONS.md"; echo "sonda D-994" >> "$PR/autoryzacja.txt"; prawdziwy sonda-php
+sprawdz "zgoda „sonda” łączy (na pustej atrapie odmowa już na serwerze)" '[ $K -eq 9 ] && [ "$(wc -l < "$R/ssh.log")" -gt "$L1" ]'
+L1=$(wc -l < "$R/ssh.log")
 { wpis D-997 wiadomosci; wpis D-996 publikacja; } >> "$R/repo/docs/DECISIONS.md"
 printf 'wiadomosci D-997\npublikacja D-996\n' >> "$PR/autoryzacja.txt"
 prawdziwy konfiguracja smtp.atrapa.test 465 ssl formularz@kasiadent.pl formularz@kasiadent.pl
@@ -159,6 +164,16 @@ K=$(kod http://127.0.0.1:18433/kontakt-znacznik.php)
 sprawdz "znacznik: 200 i JSON (konfiguracja wczytana przez PHP WWW)" '[ "$K" = 200 ] && grep -q "\"znacznik\"" "$R/log.txt"'
 K=$(kod http://127.0.0.1:18433/kontakt-wyslij.php)
 sprawdz "wysyłka GET: 405 (baza i konfiguracja poprawne, nic nie wysłano)" '[ "$K" = 405 ]'
+S_SONDA=$(odcisk_katalogu "$D/public_html"); sleep 1
+echo "<?php" > "$D/public_html/kd-sonda-pozostalosc.php"; wdroz sonda-php
+sprawdz "sonda-php: kod, konfiguracja i SQLite poza public_html dostępne, bez klucza 404" '[ $K -eq 0 ] && grep -q "^kod_aplikacji_wczytany=1" "$R/log.txt" && grep -q "^konfiguracja_poza_public_html=1" "$R/log.txt" && grep -q "^sqlite_poza_public_html=1" "$R/log.txt" && grep -q "^bez_klucza=HTTP 404" "$R/log.txt"'
+sprawdz "sonda-php: pozostałość i plik sondy wyniesione, public_html bajtowo jak przed" 'grep -q "^sondy_osierocone=1" "$R/log.txt" && grep -q "bajtowo_bez_zmian=tak pliki_sondy_w_public_html=0" "$R/log.txt" && [ -z "$(ls "$D/public_html" | grep kd-sonda)" ] && [ -z "$(ls "$D" | grep kd-sonda)" ] && [ "$(odcisk_katalogu "$D/public_html")" = "$S_SONDA" ]'
+sprawdz "sonda-php: bez haseł, klucza i ścieżki katalogu domowego w odpowiedzi" '! grep -Fq "$H" "$R/log.txt" && ! grep -Fq Fikcyjne "$R/log.txt" && ! grep -qi "x-kd-sonda" "$R/log.txt"'
+sleep 1; KD_SONDA_PORT=18499 wdroz sonda-php
+sprawdz "sonda-php bez odpowiedzi serwera: błąd, mimo to nic nie zostaje" '[ $K -eq 9 ] && [ -z "$(ls "$D/public_html" | grep kd-sonda)" ] && [ -z "$(ls "$D" | grep kd-sonda)" ] && [ "$(odcisk_katalogu "$D/public_html")" = "$S_SONDA" ]'
+printf 'RewriteCond %%{HTTP_HOST} !^www\\.kasiadent\\.pl$\n' > "$D/public_html/.htaccess"; sleep 1; wdroz sonda-php
+sprawdz "sonda-php po publikacji: odmowa bez zapisu" '[ $K -eq 9 ] && grep -q "tylko przed publikacją" "$R/log.txt" && [ -z "$(ls "$D/public_html" | grep kd-sonda)" ]'
+mv "$D/public_html/.htaccess" "$R/odlozony-htaccess"
 sleep 1; wdroz konfiguracja-wycofaj
 P=$(sed -n 's/.*(formularz odpowiada 503): //p' "$R/log.txt")
 K=$(kod http://127.0.0.1:18433/kontakt-wyslij.php)
