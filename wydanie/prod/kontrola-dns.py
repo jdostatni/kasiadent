@@ -256,7 +256,8 @@ def main():
         braki = braki_strefy(d, z['ns1.hostido.net.pl'])
 
         # ---------- werdykty ----------
-        brak_ds = bool(rejestr) and len(ds_rejestr) == len(rejestr) and not z_ds and all(v == [] for v in ds_res.values())
+        brak_ds = bool(rejestr) and len(ds_rejestr) == len(rejestr) and not z_ds   # zegar TTL biegnie od zniknięcia DS z rejestru
+        kopie = [ip for ip, v in ds_res.items() if v != []]
         if z_ds:
             stan_ds[d] = {'ttl': ds_ttl}
             w = 'DS opublikowany – NIE zmieniaj serwerów nazw'
@@ -264,8 +265,9 @@ def main():
             wpis = stan_ds.setdefault(d, {'ttl': ds_ttl})
             od = datetime.datetime.fromisoformat(wpis.setdefault('nieobecny_od', teraz.isoformat()))
             po = od + datetime.timedelta(seconds=wpis['ttl'])
-            w = ('DS wygasł (nieobecny od %s, TTL %d s) – można zmieniać serwery nazw' % (od.isoformat(), wpis['ttl']) if teraz >= po
-                 else 'DS usunięty, ale kopie mogą jeszcze żyć – ponów po %s' % po.isoformat())
+            w = ('DS wygasł (nieobecny od %s, TTL %d s) – można zmieniać serwery nazw' % (od.isoformat(), wpis['ttl']) if teraz >= po and not kopie
+                 else 'DS usunięty z rejestru, ale kopie mogą jeszcze żyć%s – NIE zmieniaj serwerów nazw, ponów po %s'
+                      % (' (mają je: %s)' % ', '.join(kopie) if kopie else '', po.isoformat()))
         else:
             w = 'nie można potwierdzić braku DS (brak odpowiedzi albo resolver nadal go ma) – NIE zmieniaj serwerów nazw'
         podpis = z.get('aftermarket', {}).get('DNSKEY')

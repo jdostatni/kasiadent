@@ -7,6 +7,7 @@ Jedno miejsce na otwarte sprawy właściciela. Propozycje nie są zatwierdzonymi
 - Umowa powierzenia, kopie, ModSecurity, zdjęcie RTG (D-307–D-310); ocena prawna Gmaila, mapy, danych identyfikacyjnych, formularza i polityki (D-312–D-315).
 - Bez Google Analytics (D-217), bez pełnych stron „O mnie” (D-303), poczta wg D-261.
 - Polityki PL i EN (D-319), teksty EN (D-320), weryfikacja medyczna (D-321), prawa do zdjęć (D-322), bez FAQ (D-323), CEIDG (D-324), cennik bez dodatkowej konsultacji prawnej (D-325), znieczulenie 50 zł dodatkowo (D-326) z zatwierdzonym dopiskiem (D-327).
+- Narzędzia publikacji: PR #81 scalony za zgodą właściciela 2026-12-16 (`main` = `edc57fd`); bez publikacji i bez wysyłki.
 - Limit formularza 8/24 h (D-329, wdrożony 2026-12-16); data artykułów = dzień uruchomienia (D-331); SMTP, baza i cron skonfigurowane (D-317).
 - Izolacja PHP zgodna z zapleczem formularza (sonda D-318).
 

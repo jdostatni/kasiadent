@@ -331,6 +331,22 @@ formularz_proba() {   # $1 PHP, $2 odrzucenia|wyslij, $3 pl|en – ta sama obsł
   return "$kod"
 }
 
+szukaj_sekretow() {   # pliki z wpisem 'haslo' na koncie: tylko ścieżka, prawa, data i ocena – wartości nigdy nie są wypisywane
+  local f o n=0
+  # potok zamiast podstawiania procesu: na serwerze nie ma /dev/fd
+  find "$HOME" \( -name vendor -o -name node_modules \) -prune -o -type f \( -name '*.php' -o -name '*.bak' -o -name '*.old' -o -name '*~' \) -size -200k -print 2>/dev/null | {
+  while IFS= read -r f; do
+    grep -Eq "'haslo'[[:space:]]*=>" "$f" 2>/dev/null || continue
+    if grep -Eq "'haslo'[[:space:]]*=>[[:space:]]*(''|'?__HASLO__'?)[[:space:]]*," "$f"; then o="bez hasła (pusty albo wzór)"
+    elif grep -Eq "'zablokowana'[[:space:]]*=>[[:space:]]*true" "$f"; then o="wpis hasła, wysyłka zablokowana (środowisko testowe)"
+    else o="ZAWIERA HASŁO"; fi
+    echo "$o | $(stat -c '%a %y' "$f" | cut -c1-20) | ${f#"$HOME"/}"
+    n=$((n + 1))
+  done
+  echo "plików z wpisem hasła: $n"
+  } || true
+}
+
 sumy_aplikacji() {   # odczyt: sumy i liczba elementów o uprawnieniach innych niż 700/600
   local k
   sciezki; wymaga_aplikacji
@@ -567,6 +583,7 @@ case "${1:-}" in
   aplikacja) instaluj_aplikacje "${2:-}" "${3:-php}" ;;
   aplikacja-przywroc) przywroc_aplikacje "${2:-}" "${3:-php}" ;;
   kopia) kopia_konfiguracji ;;
+  sekrety) szukaj_sekretow ;;
   konfiguracja-sprawdz) przygotuj_konfiguracje "${2:-php}" ;;
   konfiguracja-wycofaj)
     sciezki_aplikacji; [ -f "$KONF" ] || stop "brak konfiguracji"

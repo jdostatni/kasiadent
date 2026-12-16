@@ -45,7 +45,7 @@ S_WWW=$(odcisk_katalogu "$D/public_html")
 bez_ssh() { [ ! -e "$R/ssh.log" ]; }
 
 echo "== blokada połączenia (tryb prawdziwy, atrapa ssh)"
-for p in rozpoznanie porownaj-aplikacja smtp-sprawdz formularz-odrzucenia formularz-proba sonda-php status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
+for p in rozpoznanie porownaj-aplikacja smtp-sprawdz sekrety formularz-odrzucenia formularz-proba sonda-php status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
   prawdziwy $p
   sprawdz "bez zgód zablokowane: ${p%% *}" '[ $K -eq 3 ] && grep -q ZABLOKOWANE "$R/log.txt" && bez_ssh'
 done
@@ -166,6 +166,10 @@ K=$(kod http://127.0.0.1:18433/kontakt-znacznik.php)
 sprawdz "znacznik: 200 i JSON (konfiguracja wczytana przez PHP WWW)" '[ "$K" = 200 ] && grep -q "\"znacznik\"" "$R/log.txt"'
 K=$(kod http://127.0.0.1:18433/kontakt-wyslij.php)
 sprawdz "wysyłka GET: 405 (baza i konfiguracja poprawne, nic nie wysłano)" '[ "$K" = 405 ]'
+printf "<?php return ['smtp' => ['haslo' => 'TajneTajne77']];\n" > "$H/wydania/konfiguracja-wycofana-20260101-000000-1.php"
+printf "<?php return ['smtp' => ['haslo' => __HASLO__,]];\n" > "$H/wydania/konfiguracja-wzor-20260101-000000-1.php"
+sleep 1; wdroz sekrety
+sprawdz "sekrety: pliki z hasłem wskazane, wzór rozpoznany, żadnej wartości w wyjściu" '[ $K -eq 0 ] && grep -q "ZAWIERA HASŁO.*konfiguracja-wycofana-20260101" "$R/log.txt" && grep -q "bez hasła.*konfiguracja-wzor-20260101" "$R/log.txt" && ! grep -q TajneTajne77 "$R/log.txt"'
 sleep 1; wdroz formularz-odrzucenia
 sprawdz "formularz-odrzucenia: pięć złych żądań odrzuconych, nic nie wysłano" '[ $K -eq 0 ] && [ "$(grep -c "^ok " "$R/log.txt")" = 5 ] && grep -q "nic nie wysłano" "$R/log.txt"'
 sleep 1; wdroz formularz-proba en
