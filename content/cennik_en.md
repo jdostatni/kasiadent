@@ -72,8 +72,8 @@ metaDescription: "Indicative prices of dental services at dr KASIA DENT in Reda:
 | Filling of a baby tooth | PLN 270 |
 | Fluoride treatment | PLN 220 |
 | Fissure sealing of a permanent tooth (per tooth) | PLN 150 |
-| Extraction of a baby tooth with topical anaesthesia | PLN 220 |
-| Extraction of a baby tooth with local infiltration anaesthesia | PLN 260 |
+| Extraction of a baby tooth with topical anaesthesia (+ PLN 50 for anaesthesia) | PLN 220 |
+| Extraction of a baby tooth with local infiltration (+ PLN 50 for anaesthesia) | PLN 260 |
 | Silver diamine treatment (1–2 teeth) | PLN 60 |
 | Silver diamine treatment (3–5 teeth) | PLN 80 |
 | Silver diamine treatment (6 or more teeth) | PLN 100 |
