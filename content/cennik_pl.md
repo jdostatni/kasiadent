@@ -84,6 +84,8 @@ metaDescription: "Orientacyjne ceny usług stomatologicznych w gabinecie dr KASI
 |---|---:|
 | Punktowe zdjęcie RTG zęba | 50 zł |
 
+Przy usunięciu zęba mlecznego (220 zł i 260 zł) znieczulenie miejscowe jest płatne dodatkowo: 50 zł.
+
 Gabinet prowadzi wyłącznie leczenie prywatne (nie realizujemy świadczeń na NFZ). Akceptujemy płatności gotówką, kartą i BLIK-iem.
 
 *Wszystkie ceny mają charakter orientacyjny, a ostateczną kwotę dla każdego z przypadków ustala lekarz po zbadaniu pacjenta. [Umów konsultację](/kontakt) lub zadzwoń: [505 518 718](tel:+48505518718).*
