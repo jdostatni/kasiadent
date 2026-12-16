@@ -10,7 +10,7 @@ WY=$(cd "$1" && pwd); R=$2
 PHP=${KD_PHP:?ścieżka PHP (posix)}
 mkdir -p "$R/bin" "$R/home/domains/kasiadent.pl/public_html" "$R/repo/wydanie/prod" "$R/repo/wydanie/pre" "$R/repo/docs" "$R/repo/backend"
 R=$(cd "$R" && pwd -P); H="$R/home"; D="$H/domains/kasiadent.pl"; PR="$R/repo/wydanie/prod"; W="$H/wydania"
-cp wdroz-prod.sh prod-serwer.sh autoryzacja.txt konfiguracja-prod.wzor.php ustaw-konfiguracje.php "$PR/"
+cp wdroz-prod.sh sesja-wiadomosci.sh prod-serwer.sh autoryzacja.txt konfiguracja-prod.wzor.php ustaw-konfiguracje.php "$PR/"
 cp ../pre/tryb.sh "$R/repo/wydanie/pre/"; cp ../tryb-wydania.txt "$R/repo/wydanie/"
 cp -r ../../backend/{src,bin,vendor,composer.json,composer.lock} "$R/repo/backend/"
 echo "# rejestr próbny" > "$R/repo/docs/DECISIONS.md"
@@ -45,7 +45,7 @@ S_WWW=$(odcisk_katalogu "$D/public_html")
 bez_ssh() { [ ! -e "$R/ssh.log" ]; }
 
 echo "== blokada połączenia (tryb prawdziwy, atrapa ssh)"
-for p in rozpoznanie status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
+for p in rozpoznanie porownaj-aplikacja smtp-sprawdz status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
   prawdziwy $p
   sprawdz "bez zgód zablokowane: ${p%% *}" '[ $K -eq 3 ] && grep -q ZABLOKOWANE "$R/log.txt" && bez_ssh'
 done
@@ -97,6 +97,21 @@ sleep 1; wdroz aplikacja
 sprawdz "pierwsza instalacja: komplet elementów poza public_html" '[ $K -eq 0 ] && [ -f "$D/vendor/autoload.php" ] && [ -f "$D/src/Endpoint.php" ] && [ -f "$D/bin/czyszczenie.php" ] && [ -f "$D/composer.lock" ] && [ -f "$D/.kasiadent-aplikacja" ]'
 sprawdz "public_html bez zmian" '[ "$(odcisk_katalogu "$D/public_html")" = "$S_WWW" ]'
 
+sleep 1; wdroz porownaj-aplikacja
+sprawdz "porownaj-aplikacja: zgodne sumy po instalacji" '[ $K -eq 0 ] && grep -q "^ZGODNE: aplikacja" "$R/log.txt" && grep -q "^uprawnienia_odbiegajace=" "$R/log.txt"'
+printf '\n// obca zmiana\n' >> "$D/src/Aplikacja.php"; wdroz porownaj-aplikacja
+sprawdz "porownaj-aplikacja wykrywa zmieniony plik na serwerze" '[ $K -eq 1 ] && grep -q "RÓŻNICE" "$R/log.txt"'
+sleep 1; wdroz aplikacja
+wdroz rozpoznanie
+I1=$(grep -E '^(stan_inne_domeny|cron_inne)=' "$R/log.txt")
+sprawdz "rozpoznanie: odciski innych domen i cudzych wpisów crona" '[ $K -eq 0 ] && [ "$(grep -Ec "^(stan_inne_domeny|cron_inne)=[0-9a-f]{64}" "$R/log.txt")" = 2 ]'
+
+wdroz tls-sprawdz 127.0.0.1 smtp.atrapa.test:465
+sprawdz "tls-sprawdz bez serwera: komunikat o braku połączenia" '[ $K -eq 0 ] && grep -q "smtp.atrapa.test:465  BRAK POŁĄCZENIA TLS" "$R/log.txt"'
+
+PRZED=$(odcisk_katalogu "$H"); wdroz php-web
+sprawdz "php-web: tylko odczyt" '[ $K -eq 0 ] && grep -q "^== private_html: brak" "$R/log.txt" && [ "$(odcisk_katalogu "$H")" = "$PRZED" ]'
+
 echo "== konfiguracja i hasło"
 konfiguruj "$HASLO" "inne"
 sprawdz "różne hasła: brak konfiguracji" '[ $K -eq 2 ] && [ ! -e "$D/config/konfiguracja.php" ]'
@@ -119,6 +134,8 @@ sleep 1; wdroz inicjuj
 sprawdz "inicjalizacja bazy" '[ $K -eq 0 ] && grep -q magazyn_zainicjowany "$R/log.txt" && [ -s "$D/dane/limity.sqlite" ]'
 sleep 1; wdroz inicjuj
 sprawdz "druga inicjalizacja odrzucona" '[ $K -eq 9 ] && grep -q juz_zainicjowana "$R/log.txt"'
+wdroz smtp-sprawdz
+sprawdz "smtp-sprawdz bez serwera: komunikat o niepowodzeniu, bez hasła i adresów" '[ $K -ne 0 ] && grep -q "SMTP: NIEUDANE" "$R/log.txt" && ! grep -qF apostrofem "$R/log.txt" && ! grep -q "@" "$R/log.txt"'
 sleep 1; wdroz cron-wlacz
 sprawdz "cron włączony, inne wpisy bez zmian" '[ $K -eq 0 ] && [ "$(grep -c "# kasiadent-prod$" "$H/.crontab")" = 1 ] && [ "$(grep -v "# kasiadent-prod$" "$H/.crontab")" = "$(cat "$R/crontab-przed")" ]'
 sleep 1; wdroz cron-wlacz
@@ -150,6 +167,21 @@ sleep 1; wdroz konfiguracja-przywroc "$P"
 K2=$K; K=$(kod http://127.0.0.1:18433/kontakt-wyslij.php)
 sprawdz "konfiguracja-przywroc: formularz znów działa (405)" '[ "$K" = 405 ]'
 kill $SP 2>/dev/null
+
+echo "== sesja właściciela (sesja-wiadomosci.sh)"
+grep -Ev '^[[:space:]]*(#|$)' "$PR/autoryzacja.txt" > "$R/zgody-przed-sesja" || true
+cp "$PR/autoryzacja.txt" "$R/autoryzacja-kopia"; grep -E '^[[:space:]]*#' "$R/autoryzacja-kopia" > "$PR/autoryzacja.txt"
+cp "$PR/autoryzacja.txt" "$R/autoryzacja-czysta"; mkdir -p "$R/dzienniki"
+sesja() { env -u KD_PROD_LOKALNIE KD_PROD_LOKALNIE="$H" KD_PHP_CLI="$PHP" KD_CZEKAJ=0 KD_DZIENNIK_SESJI="$R/dzienniki" bash "$PR/sesja-wiadomosci.sh" smtp.atrapa.test > "$R/log.txt" 2>&1 < /dev/null; K=$?; }
+sleep 1; sesja
+sprawdz "sesja przy niedziałającym SMTP: konfiguracja wycofana, wiersz zgody usunięty" '[ $K -eq 1 ] && grep -q "konfigurację wycofano" "$R/log.txt" && [ ! -e "$D/config/konfiguracja.php" ] && cmp -s "$PR/autoryzacja.txt" "$R/autoryzacja-czysta"'
+sprawdz "dziennik sesji bez hasła" '! grep -rqF apostrofem "$R/dzienniki"'
+echo "odczyt D-998" >> "$PR/autoryzacja.txt"; sleep 1; sesja
+sprawdz "sesja przy otwartej innej zgodzie: odmowa bez zmian" '[ $K -eq 3 ] && grep -q "aktywny wiersz" "$R/log.txt" && grep -q "^odczyt D-998" "$PR/autoryzacja.txt"'
+cp "$R/autoryzacja-czysta" "$PR/autoryzacja.txt"; echo "wiadomosci D-317" >> "$PR/autoryzacja.txt"; sleep 1; sesja
+sprawdz "sesja po przerwanej sesji: pozostały wiersz usunięty, po sesji plik czysty" '[ $K -eq 1 ] && grep -q "pozostały po przerwanej sesji" "$R/log.txt" && cmp -s "$PR/autoryzacja.txt" "$R/autoryzacja-czysta"'
+cp "$R/autoryzacja-kopia" "$PR/autoryzacja.txt"
+sleep 1; wdroz konfiguracja-przywroc "$(ls "$W" | sed -n 's/^\(konfiguracja-wycofana-[0-9-]*\)\.php$/\1/p' | tail -1)"
 
 echo "== kopie, aktualizacja i przywracanie aplikacji"
 sleep 1; wdroz kopia

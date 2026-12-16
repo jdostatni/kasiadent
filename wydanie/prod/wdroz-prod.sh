@@ -6,6 +6,9 @@
 #   porownaj KATALOG_WYDANIA                 pliki na serwerze (sumy) wobec manifestu
 #   status                                   cron, baza, konfiguracja, uprawnienia, pliki prywatne w public_html (bez danych osobowych)
 #   lista                                    wersje i kopie w ~/wydania
+#   php-web                                  ustawienia PHP strony dla domeny (open_basedir, izolacja), jeśli konto może je czytać
+#   porownaj-aplikacja                       kod formularza na serwerze (sumy, uprawnienia) wobec backend/
+#   tls-sprawdz ADRES NAZWA:PORT…            certyfikaty widziane z serwera (443, 465, 587) – bez logowania i bez wysyłania
 # Serwer (bez zmiany publicznej strony):
 #   aplikacja | aplikacja-przywroc NAZWA     kod formularza do ~/domains/kasiadent.pl (poza public_html); poprzedni zostaje w ~/wydania
 #   kopia                                    kopia konfiguracji i crontaba do ~/wydania (bazy limitów nie kopiujemy – D-278)
@@ -14,6 +17,7 @@
 #   konfiguracja-wycofaj | konfiguracja-przywroc NAZWA  wyłączenie formularza (503) / przywrócenie
 #   inicjuj [po-utracie]                     jednorazowe utworzenie bazy limitów
 #   cron-wlacz | cron-wylacz                 wpis „# kasiadent-prod” (inne wpisy bez zmian)
+#   smtp-sprawdz                             połączenie TLS i logowanie SMTP z konfiguracji – niczego nie wysyła
 # Publikacja:
 #   strona KATALOG_WYDANIA SUMA ODCISK       SUMA = SHA-256 manifest.sha256 zatwierdzonego wydania; ODCISK = stan_public_html z rozpoznania
 #   wycofaj NAZWA                            przywrócenie ~/wydania/NAZWA
@@ -38,9 +42,9 @@ zgody() {   # $1 autoryzacja.txt, $2 DECISIONS.md; wypisuje przyznane zakresy (k
 uzycie() { sed -n '2,/^set -euo/p' "$0" | sed '$d'; }
 POL=${1:-}
 case "$POL" in
-  rozpoznanie|porownaj|status|lista) ZAKRES=odczyt ;;
+  rozpoznanie|porownaj|porownaj-aplikacja|tls-sprawdz|php-web|status|lista) ZAKRES=odczyt ;;
   aplikacja|aplikacja-przywroc|kopia) ZAKRES=serwer ;;
-  konfiguracja|konfiguracja-wycofaj|konfiguracja-przywroc|inicjuj|cron-wlacz|cron-wylacz) ZAKRES=wiadomosci ;;
+  konfiguracja|konfiguracja-wycofaj|konfiguracja-przywroc|smtp-sprawdz|inicjuj|cron-wlacz|cron-wylacz) ZAKRES=wiadomosci ;;
   strona|wycofaj) ZAKRES=publikacja ;;
   *) uzycie; exit 2 ;;
 esac
@@ -102,6 +106,8 @@ case "$POL" in
   rozpoznanie) serwer rozpoznanie "$PHP" ;;
   status) serwer status "$PHP" ;;
   lista) serwer lista ;;
+  php-web) serwer php-web ;;
+  tls-sprawdz) [ $# -ge 3 ] || { echo "tls-sprawdz ADRES NAZWA:PORT…"; exit 2; }; shift; serwer tls-sprawdz "$PHP" "$@" ;;
   porownaj)
     W=${2:?podaj katalog wydania}; wydanie "$W"
     Z=$(serwer sumy)
@@ -110,6 +116,15 @@ case "$POL" in
              END { for (p in m) print "brakujący: " p }' <(sumy < "$W/manifest.sha256") <(printf '%s\n' "$Z" | sumy))
     [ -z "$R" ] || { echo "$R"; echo "RÓŻNICE między serwerem a wydaniem"; exit 1; }
     echo "ZGODNE: pliki na serwerze = wydanie (bez .well-known)" ;;
+
+  porownaj-aplikacja)
+    ELEM=(src bin vendor composer.json composer.lock)
+    Z=$(serwer sumy-aplikacji)
+    grep '^uprawnienia_odbiegajace=' <<< "$Z"
+    L=$( (cd "$BACKEND" && find "${ELEM[@]}" -type f -print0 | sort -z | xargs -0 sha256sum) | sumy | LC_ALL=C sort)
+    S=$(printf '%s\n' "$Z" | grep -v '^uprawnienia_' | sumy | LC_ALL=C sort)
+    [ "$L" = "$S" ] || { echo "RÓŻNICE między aplikacją na serwerze a backend/"; exit 1; }
+    echo "ZGODNE: aplikacja na serwerze = backend/ (plików: $(grep -c . <<< "$L"))" ;;
 
   aplikacja)
     ELEM=(src bin vendor composer.json composer.lock)
@@ -142,6 +157,7 @@ case "$POL" in
     unset H1 H2
     exit "$R" ;;
   konfiguracja-wycofaj) serwer konfiguracja-wycofaj ;;
+  smtp-sprawdz) serwer smtp-sprawdz "$PHP" ;;
   konfiguracja-przywroc) serwer konfiguracja-przywroc "${2:?podaj kopia-… albo konfiguracja-wycofana-…}" "$PHP" ;;
   inicjuj)
     case "${2:-}" in ''|po-utracie) ;; *) echo "inicjuj [po-utracie]"; exit 2 ;; esac
