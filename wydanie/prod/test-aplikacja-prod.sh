@@ -10,7 +10,7 @@ WY=$(cd "$1" && pwd); R=$2
 PHP=${KD_PHP:?ścieżka PHP (posix)}
 mkdir -p "$R/bin" "$R/home/domains/kasiadent.pl/public_html" "$R/repo/wydanie/prod" "$R/repo/wydanie/pre" "$R/repo/docs" "$R/repo/backend"
 R=$(cd "$R" && pwd -P); H="$R/home"; D="$H/domains/kasiadent.pl"; PR="$R/repo/wydanie/prod"; W="$H/wydania"
-cp wdroz-prod.sh sesja-wiadomosci.sh prod-serwer.sh autoryzacja.txt konfiguracja-prod.wzor.php ustaw-konfiguracje.php "$PR/"
+cp wdroz-prod.sh sesja-wiadomosci.sh sesja-proba-poczty.sh prod-serwer.sh autoryzacja.txt konfiguracja-prod.wzor.php ustaw-konfiguracje.php "$PR/"
 cp ../pre/tryb.sh "$R/repo/wydanie/pre/"; cp ../tryb-wydania.txt "$R/repo/wydanie/"
 cp -r ../../backend/{src,bin,vendor,composer.json,composer.lock} "$R/repo/backend/"
 echo "# rejestr próbny" > "$R/repo/docs/DECISIONS.md"
@@ -45,7 +45,7 @@ S_WWW=$(odcisk_katalogu "$D/public_html")
 bez_ssh() { [ ! -e "$R/ssh.log" ]; }
 
 echo "== blokada połączenia (tryb prawdziwy, atrapa ssh)"
-for p in rozpoznanie porownaj-aplikacja smtp-sprawdz sonda-php status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
+for p in rozpoznanie porownaj-aplikacja smtp-sprawdz formularz-odrzucenia formularz-proba sonda-php status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
   prawdziwy $p
   sprawdz "bez zgód zablokowane: ${p%% *}" '[ $K -eq 3 ] && grep -q ZABLOKOWANE "$R/log.txt" && bez_ssh'
 done
@@ -88,6 +88,8 @@ sprawdz "hasło wpisuje tylko człowiek w terminalu (bez terminala: odmowa przed
 prawdziwy strona "$WY" "$(sha256sum "$WY/manifest.sha256" | cut -c1-64)" "$(printf '%064d' 1)"
 sprawdz "publikacja wymaga terminala właściciela (bez terminala: odmowa przed połączeniem)" '[ $K -eq 3 ] && grep -q terminalu "$R/log.txt" && [ "$(wc -l < "$R/ssh.log")" = "$L1" ]'
 
+prawdziwy formularz-proba
+sprawdz "próbną wiadomość wysyła tylko właściciel w terminalu" '[ $K -eq 3 ] && grep -q terminalu "$R/log.txt" && [ "$(wc -l < "$R/ssh.log")" = "$L1" ]'
 prawdziwy wycofaj prod-poprzednie-20260101-000000-1
 sprawdz "wycofanie wymaga terminala właściciela (bez terminala: odmowa przed połączeniem)" '[ $K -eq 3 ] && grep -q terminalu "$R/log.txt" && [ "$(wc -l < "$R/ssh.log")" = "$L1" ]'
 
@@ -164,6 +166,15 @@ K=$(kod http://127.0.0.1:18433/kontakt-znacznik.php)
 sprawdz "znacznik: 200 i JSON (konfiguracja wczytana przez PHP WWW)" '[ "$K" = 200 ] && grep -q "\"znacznik\"" "$R/log.txt"'
 K=$(kod http://127.0.0.1:18433/kontakt-wyslij.php)
 sprawdz "wysyłka GET: 405 (baza i konfiguracja poprawne, nic nie wysłano)" '[ "$K" = 405 ]'
+sleep 1; wdroz formularz-odrzucenia
+sprawdz "formularz-odrzucenia: pięć złych żądań odrzuconych, nic nie wysłano" '[ $K -eq 0 ] && [ "$(grep -c "^ok " "$R/log.txt")" = 5 ] && grep -q "nic nie wysłano" "$R/log.txt"'
+sleep 1; wdroz formularz-proba en
+sprawdz "formularz-proba na atrapie: próba SMTP (serwer nieistniejący) kończy się błędem wysyłki, bez danych w wyjściu" '[ $K -ne 0 ] && grep -q "HTTP 503 wysylka" "$R/log.txt" && ! grep -q "@" "$R/log.txt" && ! grep -Fq Fikcyjne "$R/log.txt"'
+cp "$PR/autoryzacja.txt" "$R/autoryzacja-przed-proba"; grep -v "^[a-z]" "$R/autoryzacja-przed-proba" > "$PR/autoryzacja.txt"
+cp "$PR/autoryzacja.txt" "$R/autoryzacja-czysta-proba"
+KD_PROD_LOKALNIE="$H" KD_PHP_CLI="$PHP" KD_DZIENNIK_SESJI="$R/dzienniki" bash "$PR/sesja-proba-poczty.sh" pl > "$R/log.txt" 2>&1 < /dev/null; K=$?
+sprawdz "sesja próby poczty: nieudana wysyłka zgłoszona, autoryzacja usunięta" '[ $K -eq 1 ] && grep -q "nie wysłano" "$R/log.txt" && cmp -s "$PR/autoryzacja.txt" "$R/autoryzacja-czysta-proba"'
+cp "$R/autoryzacja-przed-proba" "$PR/autoryzacja.txt"
 S_SONDA=$(odcisk_katalogu "$D/public_html"); sleep 1
 echo "<?php" > "$D/public_html/kd-sonda-pozostalosc.php"; wdroz sonda-php
 sprawdz "sonda-php: kod, konfiguracja i SQLite poza public_html dostępne, bez klucza 404" '[ $K -eq 0 ] && grep -q "^kod_aplikacji_wczytany=1" "$R/log.txt" && grep -q "^konfiguracja_poza_public_html=1" "$R/log.txt" && grep -q "^sqlite_poza_public_html=1" "$R/log.txt" && grep -q "^bez_klucza=HTTP 404" "$R/log.txt"'

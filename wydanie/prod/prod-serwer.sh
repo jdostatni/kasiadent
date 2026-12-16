@@ -288,6 +288,49 @@ PHP
   [ "$k" = 0 ] && grep -q '^koniec' <<< "$wynik" && [ "$bez" = 404 ] || stop "brak pełnej odpowiedzi sondy albo nieograniczony dostęp"
 }
 
+formularz_proba() {   # $1 PHP, $2 odrzucenia|wyslij, $3 pl|en – ta sama obsługa co kontakt-wyslij.php (bez warstwy HTTP)
+  local PHP wynik kod=0
+  [[ "$2" =~ ^(odrzucenia|wyslij)$ && "$3" =~ ^(pl|en)$ ]] || stop "formularz-proba: odrzucenia|wyslij pl|en"
+  PHP=$(php_cli "$1")
+  sciezki; wymaga_konfiguracji
+  # „odrzucenia” dostaje transport zablokowany, więc nie może niczego wysłać; dane zawsze fikcyjne.
+  wynik=$("$PHP" -d display_errors=0 -r '
+    require $argv[1] . "/vendor/autoload.php";
+    [, $korzen, $tryb, $jezyk] = $argv;
+    try {
+      $k = KasiaDent\Kontakt\Aplikacja::konfiguracja($korzen);
+      $e = KasiaDent\Kontakt\Aplikacja::endpoint($k, $tryb === "wyslij" ? null : new KasiaDent\Kontakt\TransportZablokowany());
+      $z = new KasiaDent\Kontakt\Znacznik($k->tajneKlucze);
+      $pola = fn (array $inne = []) => http_build_query($inne + ["imie" => "Test formularza", "email" => "test@example.com",
+          "telefon" => "000000000", "wiadomosc" => "TEST – wiadomość próbna z serwera, dane fikcyjne. Proszę zignorować.",
+          "jezyk" => $jezyk, "adres_www" => "", "znacznik" => $z->wystaw(time() - 30)]);
+      $zad = fn (string $cialo, string $origin = "https://www.kasiadent.pl", string $metoda = "POST") =>
+          new KasiaDent\Kontakt\Zadanie($metoda, "application/x-www-form-urlencoded", strlen($cialo), $cialo, $origin, null, "127.0.0.1");
+      if ($tryb === "wyslij") {
+        $o = $e->obsluz($zad($pola()));
+        echo "formularz (", $jezyk, "): HTTP ", $o->status, " ", $o->status === 200 ? "wiadomość przyjęta przez serwer SMTP" : ($o->dane["blad"] ?? "?"), "\n";
+        exit($o->status === 200 ? 0 : 1);
+      }
+      $proby = [["zła metoda", 405, $zad($pola(), "https://www.kasiadent.pl", "GET")],
+                ["obcy Origin", 403, $zad($pola(), "https://example.org")],
+                ["pole pułapka", 422, $zad($pola(["adres_www" => "x"]))],
+                ["za szybkie wypełnienie", 422, $zad($pola(["znacznik" => $z->wystaw(time())]))],
+                ["braki w polach", 422, $zad($pola(["imie" => "", "email" => "x"]))]];
+      $zle = 0;
+      foreach ($proby as [$nazwa, $oczekiwany, $zadanie]) {
+        $o = $e->obsluz($zadanie);
+        $ok = $o->status === $oczekiwany;
+        $zle += $ok ? 0 : 1;
+        echo $ok ? "ok   " : "BŁĄD ", $nazwa, ": HTTP ", $o->status, " (oczekiwane ", $oczekiwany, ")\n";
+      }
+      echo "nic nie wysłano\n";
+      exit($zle === 0 ? 0 : 1);
+    } catch (Throwable $x) { echo "formularz: awaria (szczegóły w dzienniku aplikacji)\n"; exit(1); }' \
+    "$(dla_php "$D")" "$2" "$3" 2>&1) || kod=$?
+  printf '%s\n' "$wynik" | bez_danych
+  return "$kod"
+}
+
 sumy_aplikacji() {   # odczyt: sumy i liczba elementów o uprawnieniach innych niż 700/600
   local k
   sciezki; wymaga_aplikacji
@@ -520,6 +563,7 @@ case "${1:-}" in
   php-web) php_web ;;
   tls-sprawdz) shift; tls_sprawdz "$@" ;;
   smtp-sprawdz) smtp_sprawdz "${2:-php}" ;;
+  formularz-proba) formularz_proba "${2:-php}" "${3:-}" "${4:-}" ;;
   aplikacja) instaluj_aplikacje "${2:-}" "${3:-php}" ;;
   aplikacja-przywroc) przywroc_aplikacje "${2:-}" "${3:-php}" ;;
   kopia) kopia_konfiguracji ;;

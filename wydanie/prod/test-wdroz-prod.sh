@@ -51,6 +51,10 @@ wdroz strona "$WY" "$(suma "$PE")"
 sprawdz "niezatwierdzone wydanie (inna suma manifestu): odmowa" '[ $K -eq 2 ] && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
 KD_PROD_ADRES=http://127.0.0.1:1 wyd "$WY"
 sprawdz "adres kontroli nie odpowiada (DNS, certyfikat, serwer): odmowa przed wysyłką" '[ $K -eq 2 ] && grep -q "nie odpowiada" "$R/log.txt" && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
+KD_PROD_IP=10.255.255.1 wyd "$WY"
+sprawdz "adres wskazuje inny serwer (DNS nieprzełączony): odmowa przed wysyłką" '[ $K -eq 2 ] && grep -q "inny serwer" "$R/log.txt" && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
+wdroz strona "$WY" "$(suma "$WY")" "$(odcisk)" cokolwiek
+sprawdz "nieznany parametr publikacji: odmowa" '[ $K -eq 2 ] && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
 Z=$(kopia manifest); echo "to nie jest wiersz sumy" >> "$Z/manifest.sha256"; wyd "$Z"
 sprawdz "nieprawidłowy manifest: odmowa" '[ $K -eq 2 ] && [ "$(stan)" = "$S0" ]'
 Z=$(kopia brak); mv "$Z/public_html/cennik.html" "$R/zle/odlozony-cennik"; wyd "$Z"
@@ -117,6 +121,10 @@ sprawdz "wdrożenie kolejnego wydania" '[ $K -eq 0 ] && grep -q "<!-- druga -->"
 S2STAN=$(stan); P=$(sed -n 's/.*poprzednia: //p' "$R/log.txt")
 sleep 1; wdroz wycofaj "$P"
 sprawdz "wycofanie do poprzedniego wydania: pliki identyczne jak przed wdrożeniem" '[ $K -eq 0 ] && [ "$(stan)" = "$S1STAN" ]'
+sleep 1; KD_PROD_ADRES=http://www.kasiadent.pl:18411 wdroz strona "$Z" "$(suma "$Z")" "$(odcisk)" przed-dns
+sprawdz "publikacja „przed-dns”: kontrola pod adresem serwera, choć nazwa wskazuje jeszcze gdzie indziej" '[ $K -eq 0 ] && [ "$(stan)" = "$S2STAN" ]'
+P3=$(sed -n 's/.*poprzednia: //p' "$R/log.txt"); sleep 1; wdroz wycofaj "$P3"
+sprawdz "wycofanie po publikacji „przed-dns”" '[ $K -eq 0 ] && [ "$(stan)" = "$S1STAN" ]'
 P2=$(kopia_na_serwerze wycofane)
 echo naruszenie >> "$W/$P2/index.html"; sleep 1; wdroz wycofaj "$P2"
 sprawdz "naruszona kopia zapasowa: wycofanie odmawia, strona bez zmian" '[ $K -ne 0 ] && grep -q "sumy" "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
