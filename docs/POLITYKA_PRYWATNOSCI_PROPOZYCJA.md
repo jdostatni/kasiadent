@@ -1,6 +1,6 @@
 # Polityka prywatności PL i EN – propozycja korekty (2026-12-12, aktualizacja 2026-12-14)
 
-**Status: teksty w załącznikach A i B gotowe do akceptacji właściciela.** Pozytywną odpowiedź prawną przekazał właściciel (D-312–D-315). Nie jest to zgoda na publikację. Zatwierdzone teksty (`content/polityka-prywatnosci_pl.md`, `content/polityka-prywatnosci_en.md`, D-222) nie zostały zmienione. Dokument nie jest opinią prawną.
+**Status: teksty z załączników A i B zaakceptowane (D-319, 2026-12-16) i przeniesione do `content/polityka-prywatnosci_pl.md` i `content/polityka-prywatnosci_en.md`.** Dokument pozostaje zapisem historycznym; nie jest opinią prawną.
 
 ## 1. Stan i różnice względem obecnej polityki
 

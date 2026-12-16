@@ -33,7 +33,8 @@ In connection with the use of the website and contact with the practice, the fol
 - email address;
 - phone number;
 - message content;
-- technical data related to the use of the website, including IP address, browser and device information.
+- technical data related to the use of the website, including IP address, browser and device information;
+- a pseudonymised identifier derived from the IP address and the time of the attempt to send the form (section 9).
 
 The scope of data processed depends on how the website is used and on the chosen form of contact.
 
@@ -43,7 +44,8 @@ Personal data are processed in order to:
 
 - handle enquiries and conduct correspondence – on the basis of the controller's legitimate interest in ensuring contact with the practice (Article 6(1)(f) GDPR);
 - take steps at the request of the person concerned prior to entering into a contract for the provision of services (Article 6(1)(b) GDPR);
-- ensure the proper functioning and security of the website (Article 6(1)(f) GDPR);
+- ensure the proper functioning and security of the website, including protection of the contact form against spam and abuse (Article 6(1)(f) GDPR);
+- show the location of the practice on a map and make it easier to get there – on the basis of the controller's legitimate interest (Article 6(1)(f) GDPR);
 - comply with legal obligations (Article 6(1)(c) GDPR);
 - establish, exercise or defend legal claims (Article 6(1)(f) GDPR).
 
@@ -57,7 +59,7 @@ Please do not provide information about your health or data contained in medical
 
 Providing data is voluntary; however, the information marked as required is necessary to send the form and handle the enquiry.
 
-Messages sent using the form are delivered to the practice's mailbox maintained by the hosting service provider. The website does not store additional copies of messages in a database.
+Messages sent using the form are sent by the mail server of the hosting service provider (Hostido) to the practice's address in the kasiadent.pl domain and are then automatically forwarded to the practice's Gmail mailbox (drkasiadent@gmail.com). The controller reads and answers messages in Gmail. The website does not store additional copies of messages in a database. Data from the form may, however, be recorded in the hosting service provider's security logs (section 9).
 
 When you contact us directly by email, the data contained in the correspondence sent are also processed.
 
@@ -65,20 +67,29 @@ If, despite the above warning, a message contains health data, the controller li
 
 ## 5. Data retention period
 
-Personal data contained in routine organisational correspondence are kept for 180 days from the end of the correspondence.
+Personal data contained in routine organisational correspondence are kept for 180 days from the end of the correspondence. Messages are deleted during a monthly review, so deletion may take place up to one month after the end of this period.
 
 This period may be extended if further storage of the data is necessary under applicable law or in order to establish, exercise or defend legal claims.
 
 Data forming part of medical records are kept in accordance with separate regulations on medical records.
 
-Technical data related to the operation of the website are kept for as long as necessary to ensure its proper functioning and security.
+Technical data related to the operation of the website are kept for the following periods:
+
+- pseudonymised identifiers used to limit the number of form submissions – for 24 hours, after which they are deleted automatically, as a rule within a few minutes;
+- the form's technical event log, which does not contain IP addresses, contact details or message content – for 30 days, to within one day;
+- logs kept by the hosting service provider – according to the provider: website logs for up to 14 days, security firewall logs (which may contain form data, section 9) for up to 4 weeks, mail server logs for up to 6 months.
+
+Data stored on the hosting server, including logs, may also remain – even after the above periods have ended – in the hosting service provider's standard backups. According to the provider, backups go back up to 14 days.
+
+After a message is deleted from Gmail, copies may remain in Google's systems for a limited time. According to Google, deletion usually takes around two months, and data may remain in encrypted backups for up to six months.
 
 ## 6. Recipients of personal data
 
 Personal data may be transferred to entities supporting the controller to the extent necessary for the operation of the website and the handling of correspondence, in particular:
 
-- the hosting and email service provider – Hostido;
-- the Gmail email service provider – Google, when contact is made via the practice's Gmail address;
+- the hosting and email service provider – Hostido.pl Gałązka Spółka jawna, based in Gdańsk, Poland (Hostido);
+- the Gmail email service provider – Google Ireland Limited, with regard to form messages forwarded to Gmail, messages sent directly to the practice's Gmail address and replies to them;
+- the provider of the map embedded on the “Contact” page – Google Ireland Limited;
 - entities providing IT services, if their involvement is necessary.
 
 The data may also be disclosed to entities authorised to receive them under applicable law.
@@ -87,9 +98,9 @@ The data may also be disclosed to entities authorised to receive them under appl
 
 The servers used to host the website are located in Poland.
 
-The use of external service providers, in particular Gmail email, may involve processing data outside the European Economic Area.
+Form messages and other email correspondence are stored in Gmail. Google may process data on servers located outside the European Economic Area, including in the United States.
 
-In such cases, data are transferred on the basis of appropriate grounds and safeguards provided for in the GDPR.
+According to Google, data are transferred on the basis of European Commission adequacy decisions, including the decision on the EU-U.S. Data Privacy Framework, and in other cases on the basis of standard contractual clauses. Details are available at policies.google.com/privacy/frameworks.
 
 ## 8. Rights of data subjects
 
@@ -111,17 +122,23 @@ Personal data are not used for automated decision-making, including profiling.
 
 ## 9. Cookies and technical data
 
-The website may use cookies and similar technologies necessary for its proper functioning and security.
+The website does not store its own cookies on the user's device, including analytics or advertising cookies, and does not use the browser's local storage. The Google map embedded on the “Contact” page may, however, process user data and use cookies or similar technologies (described below).
 
 Cookies are small pieces of information stored on the user's device while using the website.
 
-The website does not use cookies for advertising or analytics.
-
-Users can manage cookies through their browser settings. Restricting the use of certain cookies may affect how the website works.
+Users can manage cookies through their browser settings. If the website starts using its own cookies or similar technologies, this privacy policy will be updated beforehand and, where required, users will be asked for their consent.
 
 Using the website may involve technical data being automatically recorded in server logs, such as the IP address, the date and time of the connection, the address of the page visited and browser information.
 
 These data are used to ensure security, diagnose errors and keep the website functioning properly.
+
+The hosting service provider uses mechanisms that protect the website against unauthorised access, attacks and misuse. As part of these mechanisms, security logs may record technical data and data sent in requests to the server, including parts or all of the data entered into the contact form. These data may be processed in order to ensure the security of the IT infrastructure, detect threats and diagnose security-related events.
+
+When an attempt is made to send the form, the server uses a secret key to create an identifier (HMAC) from the IP address. Only this identifier, the type of event and its time are stored in the limits database – without the IP address or message content. This makes it possible to limit the number of messages sent from one connection and to protect the form against spam. The identifier is pseudonymised, not anonymous, and is therefore protected as personal data.
+
+The website also keeps a technical event log for the form. It records only the time and type of event, for example a message being sent or an error.
+
+The “Contact” page contains a Google map that loads automatically. The user's browser then connects to Google servers and sends, among other things, the IP address, information about the browser and device, and the address of the website. Google may store or read cookies and similar data, especially if the user uses a Google account, and may process data outside the European Economic Area. Details are set out in the Google Privacy Policy: https://policies.google.com/privacy
 
 ## 10. Links to external websites
 
