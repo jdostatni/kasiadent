@@ -10,7 +10,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Polityka zgodna z faktycznym przetwarzaniem – kontrola po konfiguracji: brak własnych cookies na domenie (T1) i przekierowanie do Gmaila (T2).
 - [x] Mapa Google na Kontakcie (D-304, D-305): pozytywna odpowiedź przekazana przez właściciela (D-313); ładuje się automatycznie, bez kliknięcia. Tekst o mapie jest w projektach polityk. Zostaje test na prawdziwym telefonie.
 - [x] Cennik: bez dodatkowej konsultacji prawnej jako warunku publikacji (D-325; nie jest to opinia prawna).
-- [x] Znieczulenie 50 zł przy usunięciu zęba mlecznego płatne dodatkowo (D-326). [ ] Akceptacja brzmienia objaśnienia PL i EN (propozycja w `docs/CENNIK_2026-12.md`).
+- [x] Znieczulenie 50 zł przy usunięciu zęba mlecznego płatne dodatkowo (D-326). Brzmienie objaśnienia PL i EN zatwierdzone (D-327).
 - [x] Prawa do publicznego wykorzystania wszystkich zdjęć finalnego wydania, w tym RTG i obrazu OG (D-322).
 - [x] CEIDG: adres gabinetu w Redzie dodany (D-324).
 - [x] Polityka prywatności EN (D-300 D2): ocena modelu przekazana (D-315); dopisek o pierwszeństwie wersji polskiej zostaje. Akceptacja tekstu – wyżej.

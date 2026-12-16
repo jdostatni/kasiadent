@@ -53,4 +53,4 @@ W AfterMarket wpisz z powrotem serwery `ns1.aftermarket.pl` i `ns2.aftermarket.p
 
 ## E. Publikacja
 
-Osobna zgoda (D-296) po: akceptacji zdania o znieczuleniu, decyzji o limicie formularza (i ponownym wgraniu aplikacji), certyfikatach i próbie poczty. Polecenie `strona …` z gotowymi wartościami dostaniesz w chwili uruchomienia; wpisujesz słowo `PUBLIKUJ`.
+Osobna zgoda (D-296) po: decyzji o limicie formularza (i ponownym wgraniu aplikacji), certyfikatach i próbie poczty. Polecenie `strona …` z gotowymi wartościami dostaniesz w chwili uruchomienia; wpisujesz słowo `PUBLIKUJ`.

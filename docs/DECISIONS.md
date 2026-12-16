@@ -2779,3 +2779,11 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Rozstrzygnięcie kwestii otwartej w `docs/CENNIK_2026-12.md`.
 - **Źródło:** rozmowa właściciela z 2026-12-16 (zamknięcie PR #77 i finalne wydanie, pkt 2)
 - **Status:** Zatwierdzona
+
+### D-327 – Cennik: brzmienie objaśnienia o dodatkowo płatnym znieczuleniu
+- **Data:** 2026-12-16
+- **Obszar:** cennik / treści
+- **Opis:** Zatwierdzono brzmienie dopisku w informacjach końcowych cennika (uzupełnia D-326). PL: „Przy usunięciu zęba mlecznego (220 zł i 260 zł) znieczulenie miejscowe jest płatne dodatkowo: 50 zł.” EN: “For the extraction of a baby tooth (PLN 220 and PLN 260), local anaesthesia is charged additionally: PLN 50.” Ceny bazowe 220 zł i 260 zł bez zmian. Nazwy pozycji bez zmian.
+- **Uzasadnienie:** Jednoznaczna informacja o dopłacie.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zatwierdzenie cennika i zamknięcie PR #79)
+- **Status:** Zatwierdzona
