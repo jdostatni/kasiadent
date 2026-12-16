@@ -11,6 +11,7 @@
 #   tls-sprawdz ADRES NAZWA:PORT…            certyfikaty widziane z serwera (443, 465, 587) – bez logowania i bez wysyłania
 # Serwer (bez zmiany publicznej strony):
 #   aplikacja | aplikacja-przywroc NAZWA     kod formularza do ~/domains/kasiadent.pl (poza public_html); poprzedni zostaje w ~/wydania
+#   sonda-php                                chwilowy plik w public_html (przed publikacją): open_basedir i dostęp PHP strony do zaplecza
 #   kopia                                    kopia konfiguracji i crontaba do ~/wydania (bazy limitów nie kopiujemy – D-278)
 # Wiadomości:
 #   konfiguracja HOST PORT ssl|tls UZYTKOWNIK NADAWCA   config/konfiguracja.php; hasło SMTP wpisuje właściciel w ukrytym polu
@@ -43,7 +44,7 @@ uzycie() { sed -n '2,/^set -euo/p' "$0" | sed '$d'; }
 POL=${1:-}
 case "$POL" in
   rozpoznanie|porownaj|porownaj-aplikacja|tls-sprawdz|php-web|status|lista) ZAKRES=odczyt ;;
-  aplikacja|aplikacja-przywroc|kopia) ZAKRES=serwer ;;
+  aplikacja|aplikacja-przywroc|kopia|sonda-php) ZAKRES=serwer ;;
   konfiguracja|konfiguracja-wycofaj|konfiguracja-przywroc|smtp-sprawdz|inicjuj|cron-wlacz|cron-wylacz) ZAKRES=wiadomosci ;;
   strona|wycofaj) ZAKRES=publikacja ;;
   *) uzycie; exit 2 ;;
@@ -136,6 +137,9 @@ case "$POL" in
     serwer aplikacja "$N" "$PHP" ;;
   aplikacja-przywroc) serwer aplikacja-przywroc "${2:?podaj aplikacja-… z ~/wydania}" "$PHP" ;;
   kopia) serwer kopia ;;
+  sonda-php)
+    if [ -n "${KD_PROD_LOKALNIE:-}" ]; then serwer sonda-php 127.0.0.1 "${KD_SONDA_PORT:-18433}" http "host126812.xce.pl:465"
+    else serwer sonda-php 185.110.48.173 443 https host126812.xce.pl:465; fi ;;
 
   konfiguracja)
     SH=${2:?host SMTP z panelu}; SP=${3:?port 465 albo 587}; SS=${4:?ssl albo tls}; SU=${5:?użytkownik SMTP}; SO=${6:?adres nadawcy}

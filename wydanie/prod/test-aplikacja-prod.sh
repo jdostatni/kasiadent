@@ -45,7 +45,7 @@ S_WWW=$(odcisk_katalogu "$D/public_html")
 bez_ssh() { [ ! -e "$R/ssh.log" ]; }
 
 echo "== blokada połączenia (tryb prawdziwy, atrapa ssh)"
-for p in rozpoznanie porownaj-aplikacja smtp-sprawdz status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
+for p in rozpoznanie porownaj-aplikacja smtp-sprawdz sonda-php status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
   prawdziwy $p
   sprawdz "bez zgód zablokowane: ${p%% *}" '[ $K -eq 3 ] && grep -q ZABLOKOWANE "$R/log.txt" && bez_ssh'
 done
@@ -159,6 +159,11 @@ K=$(kod http://127.0.0.1:18433/kontakt-znacznik.php)
 sprawdz "znacznik: 200 i JSON (konfiguracja wczytana przez PHP WWW)" '[ "$K" = 200 ] && grep -q "\"znacznik\"" "$R/log.txt"'
 K=$(kod http://127.0.0.1:18433/kontakt-wyslij.php)
 sprawdz "wysyłka GET: 405 (baza i konfiguracja poprawne, nic nie wysłano)" '[ "$K" = 405 ]'
+S_SONDA=$(odcisk_katalogu "$D/public_html"); sleep 1; wdroz sonda-php
+sprawdz "sonda-php: odpowiedź o dostępie do zaplecza, plik wyniesiony z public_html" '[ $K -eq 0 ] && grep -q "^dane/limity.sqlite: jest=1 odczyt=1 zapis=1" "$R/log.txt" && grep -q "^open_basedir=" "$R/log.txt" && [ -z "$(ls "$D/public_html" | grep kd-sonda)" ] && [ "$(odcisk_katalogu "$D/public_html")" = "$S_SONDA" ]'
+printf 'RewriteCond %%{HTTP_HOST} !^www\\.kasiadent\\.pl$\n' > "$D/public_html/.htaccess"; sleep 1; wdroz sonda-php
+sprawdz "sonda-php po publikacji: odmowa bez zapisu" '[ $K -eq 9 ] && grep -q "tylko przed publikacją" "$R/log.txt" && [ -z "$(ls "$D/public_html" | grep kd-sonda)" ]'
+mv "$D/public_html/.htaccess" "$R/odlozony-htaccess"
 sleep 1; wdroz konfiguracja-wycofaj
 P=$(sed -n 's/.*(formularz odpowiada 503): //p' "$R/log.txt")
 K=$(kod http://127.0.0.1:18433/kontakt-wyslij.php)

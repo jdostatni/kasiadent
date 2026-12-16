@@ -180,6 +180,44 @@ php_web() {   # tylko odczyt: co konto może zobaczyć o ograniczeniach PHP stro
   done
 }
 
+sonda_php() {   # $1 adres serwera, $2 port, $3 schemat, $4 host:port SMTP. Plik o losowej nazwie, po próbie wyniesiony do ~/wydania.
+  local n f k=0 wynik
+  sciezki_aplikacji; wymaga_aplikacji
+  [ -d "$LIVE" ] || stop "brak public_html"
+  ! grep -qF 'www\.kasiadent\.pl' "$LIVE/.htaccess" 2>/dev/null || stop "strona już opublikowana – sonda tylko przed publikacją"
+  n="kd-sonda-$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n').php"
+  f="$LIVE/$n"
+  [ ! -e "$f" ] || stop "plik sondy już istnieje"
+  trap 'if [ -e "$f" ]; then mv "$f" "$W/sonda-$CZAS.php" && echo "sonda usunięta z public_html"; fi' EXIT
+  trap 'exit 9' HUP INT TERM PIPE
+  cat > "$f" <<'PHP'
+<?php
+ini_set('display_errors', '0');
+header('Content-Type: text/plain; charset=utf-8');
+header('Cache-Control: no-store');
+$d = dirname(__DIR__);
+$dom = dirname($d, 2);
+echo 'PHP=', PHP_VERSION, ' SAPI=', PHP_SAPI, "\n";
+echo 'open_basedir=', str_replace($dom, '~', (string) ini_get('open_basedir')) ?: '(brak)', "\n";
+foreach (['vendor/autoload.php', 'src/Endpoint.php', 'config', 'config/konfiguracja.php', 'dane', 'dane/limity.sqlite', 'dane/dziennik'] as $p) {
+    $s = "$d/$p";
+    echo $p, ': jest=', (int) @file_exists($s), ' odczyt=', (int) @is_readable($s), ' zapis=', (int) @is_writable($s), "\n";
+}
+echo 'rozszerzenia=', implode(',', array_filter(['pdo_sqlite', 'mbstring', 'openssl'], 'extension_loaded')), "\n";
+$c = @stream_socket_client('ssl://__SMTP__', $e, $t, 8);
+echo 'polaczenie_smtp=', $c ? 'tak' : 'nie', "\n";
+echo "koniec\n";
+PHP
+  sed -i "s#__SMTP__#$4#" "$f"
+  chmod 644 "$f"
+  wynik=$(curl -sSk --max-time 40 --resolve "kasiadent.pl:$2:$1" -w '\nHTTP=%{http_code}' "$3://kasiadent.pl:$2/$n" 2>&1) || k=$?
+  printf '%s\n' "$wynik" | head -20
+  mv "$f" "$W/sonda-$CZAS.php" || stop "ALARM: nie można wynieść pliku sondy: $f"
+  trap - EXIT HUP INT TERM PIPE
+  echo "sonda usunięta z public_html; stan_public_html=$(stan_live)"
+  [ "$k" = 0 ] && grep -q '^koniec$' <<< "$wynik" || stop "brak pełnej odpowiedzi sondy"
+}
+
 sumy_aplikacji() {   # odczyt: sumy i liczba elementów o uprawnieniach innych niż 700/600
   local k
   sciezki; wymaga_aplikacji
@@ -407,6 +445,7 @@ case "${1:-}" in
   rozpoznanie) rozpoznanie "${2:-php}" ;;
   status) status "${2:-php}" ;;
   sumy-aplikacji) sumy_aplikacji ;;
+  sonda-php) shift; sonda_php "$@" ;;
   php-web) php_web ;;
   tls-sprawdz) shift; tls_sprawdz "$@" ;;
   smtp-sprawdz) smtp_sprawdz "${2:-php}" ;;
