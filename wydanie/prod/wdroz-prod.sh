@@ -20,8 +20,12 @@
 #   inicjuj [po-utracie]                     jednorazowe utworzenie bazy limitów
 #   cron-wlacz | cron-wylacz                 wpis „# kasiadent-prod” (inne wpisy bez zmian)
 #   smtp-sprawdz                             połączenie TLS i logowanie SMTP z konfiguracji – niczego nie wysyła
+#   formularz-odrzucenia                     zabezpieczenia formularza na serwerze (5 złych żądań, transport zablokowany)
+#   formularz-proba [pl|en]                  JEDNA fikcyjna wiadomość tą samą drogą co formularz; uruchamia właściciel, słowo WYSLIJ
 # Publikacja:
-#   strona KATALOG_WYDANIA SUMA ODCISK       SUMA = SHA-256 manifest.sha256 zatwierdzonego wydania; ODCISK = stan_public_html z rozpoznania
+#   strona KATALOG_WYDANIA SUMA ODCISK [przed-dns]   SUMA = SHA-256 manifest.sha256 zatwierdzonego wydania; ODCISK = stan_public_html z rozpoznania.
+#                                            Domyślnie adres musi już wskazywać serwer Hostido (z ważnym certyfikatem); „przed-dns” publikuje na serwer
+#                                            przed zmianą DNS i sprawdza go pod adresem serwera (certyfikat jeszcze niewymagany).
 #   wycofaj NAZWA                            przywrócenie ~/wydania/NAZWA
 # Blokada trybu (D-303) przed wysyłką oraz na serwerze (../pre/tryb.sh). Niczego nie usuwa.
 # Próba lokalna (test-wdroz-prod.sh, test-aplikacja-prod.sh): KD_PROD_LOKALNIE=<katalog domowy atrapy> – bez SSH i bez zgód;
@@ -47,7 +51,7 @@ case "$POL" in
   rozpoznanie|porownaj|porownaj-aplikacja|tls-sprawdz|php-web|status|lista) ZAKRES=odczyt ;;
   aplikacja|aplikacja-przywroc|kopia) ZAKRES=serwer ;;
   sonda-php) ZAKRES=sonda ;;
-  konfiguracja|konfiguracja-wycofaj|konfiguracja-przywroc|smtp-sprawdz|inicjuj|cron-wlacz|cron-wylacz) ZAKRES=wiadomosci ;;
+  konfiguracja|konfiguracja-wycofaj|konfiguracja-przywroc|smtp-sprawdz|inicjuj|cron-wlacz|cron-wylacz|formularz-odrzucenia|formularz-proba) ZAKRES=wiadomosci ;;
   strona|wycofaj) ZAKRES=publikacja ;;
   *) uzycie; exit 2 ;;
 esac
@@ -56,6 +60,7 @@ if [ -n "${KD_PROD_LOKALNIE:-}" ]; then
   [ -d "$KD_PROD_LOKALNIE" ] || { echo "brak katalogu atrapy"; exit 3; }
   TRYB=$(tryb_wydania "${KD_PROD_TRYB:-../tryb-wydania.txt}" "${KD_PROD_REJESTR:-../../docs/DECISIONS.md}")
   ADRES=${KD_PROD_ADRES:-}
+  SERWER_IP=${KD_PROD_IP:-127.0.0.1}
   PHP=${KD_PHP_CLI:-php}
   zdalnie() { HOME="$KD_PROD_LOKALNIE" PATH="$KD_PROD_LOKALNIE/../bin:$PATH" bash -c "$*"; }
 else
@@ -66,6 +71,7 @@ else
   fi
   TRYB=$(tryb_wydania ../tryb-wydania.txt ../../docs/DECISIONS.md)
   ADRES=https://www.kasiadent.pl
+  SERWER_IP=185.110.48.173
   PHP=${KD_PHP_CLI:-/opt/alt/php83/usr/bin/php}
   [[ "$PHP" =~ ^/opt/alt/php8[0-9]/usr/bin/php$ ]] || { echo "STOP: KD_PHP_CLI – na serwerze dozwolone tylko /opt/alt/php8x/usr/bin/php"; exit 2; }
   SSH=/c/Windows/System32/OpenSSH/ssh.exe
@@ -84,7 +90,9 @@ wyslij_plik() {   # stdin -> ~/wydania/$1 (0600), bez nadpisywania
   zdalnie "umask 077; test ! -L \"\$HOME/wydania\" && mkdir -p \"\$HOME/wydania\" && test ! -e \"\$HOME/wydania/$1\" && cat > \"\$HOME/wydania/$1\""
 }
 bez_dowiazan() { [ -z "$(find "$@" -type l -print -quit)" ] || { echo "STOP: dowiązania symboliczne w $*"; exit 2; }; }
-kod() { curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$1" 2>/dev/null || true; }
+OPCJE=()   # „przed-dns”: połączenie prosto z serwerem, bez czekania na DNS i certyfikat
+pobierz() { curl ${OPCJE[@]+"${OPCJE[@]}"} -sS --max-time 30 "$@"; }
+kod() { pobierz -o /dev/null -w '%{http_code}' "$1" 2>/dev/null || true; }
 sumy() { tr -d '\r' | sed -E 's/^([0-9a-f]{64}) [ *](\.\/)?/\1  /'; }   # wiersze „suma  ścieżka” (Git Bash dodaje „*”)
 wydanie() {   # $1 katalog wydania: poprawny manifest, zgodne sumy i identyczna pełna lista plików
   [ -f "$1/manifest.sha256" ] && [ -f "$1/public_html/.htaccess" ] || { echo "to nie jest katalog wydania: $1"; exit 2; }
@@ -97,7 +105,7 @@ kontrola_po() {   # strona główna i obie strony O mnie odpowiadają; w trybie 
   local u t
   [ "$(kod "$ADRES/")" = 200 ] || { echo "strona główna nie odpowiada 200"; return 1; }
   for u in o-mnie en/about; do
-    t=$(curl -sS --fail --max-time 30 "$ADRES/$u" 2>/dev/null) || { echo "/$u nie odpowiada 200"; return 1; }
+    t=$(pobierz --fail "$ADRES/$u" 2>/dev/null) || { echo "/$u nie odpowiada 200"; return 1; }
     if [ "$TRYB" != pelny ]; then case "$t" in *'content="noindex, follow"'*) ;; *) echo "/$u bez noindex"; return 1 ;; esac; fi
   done
 }
@@ -143,6 +151,15 @@ case "$POL" in
     if [ -n "${KD_PROD_LOKALNIE:-}" ]; then serwer sonda-php 127.0.0.1 "${KD_SONDA_PORT:-18433}" http "host126812.xce.pl:465"
     else serwer sonda-php 185.110.48.173 443 https host126812.xce.pl:465; fi ;;
 
+  formularz-odrzucenia) serwer formularz-proba "$PHP" odrzucenia pl ;;
+  formularz-proba)
+    J=${2:-pl}; [[ "$J" =~ ^(pl|en)$ ]] || { echo "język: pl albo en"; exit 2; }
+    terminal_wlasciciela
+    if [ -z "${KD_PROD_LOKALNIE:-}" ]; then
+      read -rp "Wyśle JEDNĄ fikcyjną wiadomość na skrzynkę gabinetu (liczy się do limitów). Wpisz WYSLIJ: " P
+      [ "$P" = WYSLIJ ] || { echo "przerwano – nic nie wysłano"; exit 2; }
+    fi
+    serwer formularz-proba "$PHP" wyslij "$J" ;;
   konfiguracja)
     SH=${2:?host SMTP z panelu}; SP=${3:?port 465 albo 587}; SS=${4:?ssl albo tls}; SU=${5:?użytkownik SMTP}; SO=${6:?adres nadawcy}
     [[ "$SH" =~ ^[a-z0-9.-]+$ ]] || { echo "niepoprawny host SMTP"; exit 2; }
@@ -174,6 +191,13 @@ case "$POL" in
   strona)
     W=${2:?podaj katalog wydania}
     wydanie "$W"
+    case "${5:-}" in
+      "") ;;
+      przed-dns) G=${ADRES#*://}; G=${G%%/*}; PORT=443; case "$ADRES" in http://*) PORT=80 ;; esac
+                 case "$G" in *:*) PORT=${G##*:}; G=${G%:*} ;; esac
+                 OPCJE=(-k --resolve "$G:$PORT:$SERWER_IP") ;;
+      *) echo "STOP: nieznany parametr „$5” (dozwolony: przed-dns)"; exit 2 ;;
+    esac
     S=$(printf '%s' "${3:-}" | tr 'A-F' 'a-f')
     [ "$S" = "$(sha256sum "$W/manifest.sha256" | cut -c1-64)" ] || { echo "STOP: brak albo niezgodna suma zatwierdzonego manifestu – to nie jest zatwierdzone wydanie"; exit 2; }
     ODCISK=${4:-}
@@ -187,9 +211,10 @@ case "$POL" in
       read -rp "PUBLIKACJA strony pod $ADRES. Wpisz PUBLIKUJ, aby kontynuować: " P
       [ "$P" = PUBLIKUJ ] || { echo "przerwano – nic nie zmieniono"; exit 2; }
     fi
-    # przed zmianą: adres kontroli musi odpowiadać (dowolny kod HTTP) – inaczej po podmianie nie byłoby czego sprawdzić ani dokąd wrócić
-    [ -n "$ADRES" ] && curl -sS -o /dev/null --max-time 30 "$ADRES/" 2>/dev/null \
+    # przed zmianą: adres kontroli musi odpowiadać (dowolny kod HTTP) i być TYM serwerem – inaczej po podmianie sprawdzalibyśmy coś innego
+    [ -n "$ADRES" ] && IP=$(pobierz -o /dev/null -w '%{remote_ip}' "$ADRES/" 2>/dev/null) \
       || { echo "STOP: adres kontroli nie odpowiada (DNS, certyfikat albo serwer) – nic nie zmieniono"; exit 2; }
+    [ "$IP" = "$SERWER_IP" ] || { echo "STOP: $ADRES wskazuje inny serwer ($IP, oczekiwany $SERWER_IP): DNS nieprzełączony albo stary w pamięci komputera – nic nie zmieniono"; exit 2; }
     N="prod-nowe-$CZAS"
     zdalnie "umask 077; mkdir -p \"\$HOME/wydania\" && mkdir \"\$HOME/wydania/$N\""
     tar -czf - -C "$W/public_html" . | zdalnie "tar -xzf - -C \"\$HOME/wydania/$N\""

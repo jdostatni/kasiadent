@@ -136,7 +136,7 @@ def strefa(ip, d, opis):
     wynik = {}
     for klucz, nazwa, typ in [('SOA', d, 'SOA'), ('NS', d, 'NS'), ('A', d, 'A'), ('AAAA', d, 'AAAA'), ('www A', 'www.' + d, 'A'),
                               ('MX', d, 'MX'), ('TXT', d, 'TXT'), ('DMARC', '_dmarc.' + d, 'TXT'),
-                              ('DKIM x', 'x._domainkey.' + d, 'TXT'), ('DNSKEY', d, 'DNSKEY')]:
+                              ('DKIM x', 'x._domainkey.' + d, 'TXT'), ('mail A', 'mail.' + d, 'A'), ('DNSKEY', d, 'DNSKEY')]:
         r = rekordy(ip, nazwa, typ, opis=opis)
         wynik[klucz] = None if r is None else sorted(w for _, w in r['dane'])
         if r and r['dane']:
@@ -168,6 +168,27 @@ def braki_strefy(d, s):
         if (s.get('MX') or []) not in ([], ['0 .', '0 ']):
             b.append('MX „0 .” – pusty MX (RFC 7505), domena bez poczty (jest: %s)' % ' | '.join(s.get('MX')))
     return b
+
+
+def braki_aftermarket(d, am, hostido):
+    """Wariant bez zmiany serwerów nazw: rekordy w AfterMarket. Zwraca (braki poczty, braki strony)."""
+    poczta, strona = [], [k for k in ('A', 'www A') if am.get(k) != [ADRES]]
+    spf = [t for t in (am.get('TXT') or []) if t.startswith('v=spf1')]
+    if 'p=reject' not in ' '.join(am.get('DMARC') or []).replace(' ', ''):
+        poczta.append('DMARC p=reject')
+    if d == 'kasiadent.pl':
+        if am.get('MX') != ['10 mail.kasiadent.pl']:
+            poczta.append('MX „10 mail.kasiadent.pl”')
+        if am.get('mail A') != [ADRES]:
+            poczta.append('A dla mail')
+        if len(spf) != 1 or 'include:spf.hostido.pl' not in spf[0] or not spf[0].endswith(('-all', '~all')):
+            poczta.append('SPF z include:spf.hostido.pl')
+        if not am.get('DKIM x') or am.get('DKIM x') != hostido.get('DKIM x'):
+            poczta.append('DKIM x._domainkey (inny niż w Hostido albo brak)')
+    else:
+        if spf != ['v=spf1 -all']:
+            poczta.append('SPF „v=spf1 -all”')
+    return poczta, strona
 
 
 def main():
@@ -255,7 +276,11 @@ def main():
         print('WERDYKT DNSSEC: ' + w)
         print('WERDYKT strefa Hostido: %s%s' % ('kompletna' if not braki else 'do poprawy: ' + '; '.join(braki),
                                                  '; serwery ns2/ns3 różnią się od ns1: %s' % rozne if rozne else ''))
-        z['werdykt'] = {'dnssec': w, 'braki': braki}
+        am_poczta, am_strona = braki_aftermarket(d, z.get('aftermarket', {}), z['ns1.hostido.net.pl'])
+        print('WERDYKT AfterMarket (bez zmiany serwerów nazw): poczta %s; strona %s' % (
+            'gotowa' if not am_poczta else '– do poprawy: ' + ', '.join(am_poczta),
+            'wskazuje serwer Hostido' if not am_strona else '– jeszcze nie przełączona (%s)' % ', '.join(am_strona)))
+        z['werdykt'] = {'dnssec': w, 'braki': braki, 'aftermarket': {'poczta': am_poczta, 'strona': am_strona}}
 
     with open(plik_ds, 'w', encoding='utf-8') as f:
         json.dump(stan_ds, f, indent=1)

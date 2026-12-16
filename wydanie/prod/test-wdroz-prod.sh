@@ -51,6 +51,10 @@ wdroz strona "$WY" "$(suma "$PE")"
 sprawdz "niezatwierdzone wydanie (inna suma manifestu): odmowa" '[ $K -eq 2 ] && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
 KD_PROD_ADRES=http://127.0.0.1:1 wyd "$WY"
 sprawdz "adres kontroli nie odpowiada (DNS, certyfikat, serwer): odmowa przed wysyłką" '[ $K -eq 2 ] && grep -q "nie odpowiada" "$R/log.txt" && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
+KD_PROD_IP=10.255.255.1 wyd "$WY"
+sprawdz "adres wskazuje inny serwer (DNS nieprzełączony): odmowa przed wysyłką" '[ $K -eq 2 ] && grep -q "inny serwer" "$R/log.txt" && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
+wdroz strona "$WY" "$(suma "$WY")" "$(odcisk)" cokolwiek
+sprawdz "nieznany parametr publikacji: odmowa" '[ $K -eq 2 ] && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
 Z=$(kopia manifest); echo "to nie jest wiersz sumy" >> "$Z/manifest.sha256"; wyd "$Z"
 sprawdz "nieprawidłowy manifest: odmowa" '[ $K -eq 2 ] && [ "$(stan)" = "$S0" ]'
 Z=$(kopia brak); mv "$Z/public_html/cennik.html" "$R/zle/odlozony-cennik"; wyd "$Z"
@@ -117,6 +121,10 @@ sprawdz "wdrożenie kolejnego wydania" '[ $K -eq 0 ] && grep -q "<!-- druga -->"
 S2STAN=$(stan); P=$(sed -n 's/.*poprzednia: //p' "$R/log.txt")
 sleep 1; wdroz wycofaj "$P"
 sprawdz "wycofanie do poprzedniego wydania: pliki identyczne jak przed wdrożeniem" '[ $K -eq 0 ] && [ "$(stan)" = "$S1STAN" ]'
+sleep 1; KD_PROD_ADRES=http://www.kasiadent.pl:18411 wdroz strona "$Z" "$(suma "$Z")" "$(odcisk)" przed-dns
+sprawdz "publikacja „przed-dns”: kontrola pod adresem serwera, choć nazwa wskazuje jeszcze gdzie indziej" '[ $K -eq 0 ] && [ "$(stan)" = "$S2STAN" ]'
+P3=$(sed -n 's/.*poprzednia: //p' "$R/log.txt"); sleep 1; wdroz wycofaj "$P3"
+sprawdz "wycofanie po publikacji „przed-dns”" '[ $K -eq 0 ] && [ "$(stan)" = "$S1STAN" ]'
 P2=$(kopia_na_serwerze wycofane)
 echo naruszenie >> "$W/$P2/index.html"; sleep 1; wdroz wycofaj "$P2"
 sprawdz "naruszona kopia zapasowa: wycofanie odmawia, strona bez zmian" '[ $K -ne 0 ] && grep -q "sumy" "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
@@ -146,4 +154,15 @@ sprawdz "brak pliku trybu → blokada" '[ $K -eq 2 ] && [ "$(stan)" = "$S1STAN" 
 printf '%s\n' "### D-999 – Zakończenie trybu „Wykluczenie nazwiska”" "- **Status:** Zatwierdzona" > "$R/rejestr.md"
 sleep 1; KD_PROD_TRYB="$R/tryb.txt" KD_PROD_REJESTR="$R/rejestr.md" wyd "$PE"
 sprawdz "po formalnej decyzji pełne wydanie przyjęte (odwracalność)" '[ $K -eq 0 ] && grep -q canonical "$LIVE/o-mnie.html"'
+echo "== sesja publikacji właściciela"
+mkdir -p "$R/sesja/prod" "$R/sesja/pre" "$R/sesja-dzienniki"
+cp wdroz-prod.sh prod-serwer.sh sesja-publikacja.sh autoryzacja.txt "$R/sesja/prod/"; cp ../pre/tryb.sh "$R/sesja/pre/"
+cp "$R/sesja/prod/autoryzacja.txt" "$R/sesja-autoryzacja-przed"
+sesja() { KD_PROD_LOKALNIE="$H" KD_PROD_REJESTR="$1" KD_PROD_TRYB="$R/brak.txt" KD_DZIENNIK_SESJI="$R/sesja-dzienniki" bash "$R/sesja/prod/sesja-publikacja.sh" "$WY" "$(suma "$WY")" > "$R/log.txt" 2>&1 < /dev/null; K=$?; }
+printf '%s\n' "### D-998 – Hostido produkcja: publikacja" "- **Status:** Propozycja" > "$R/rejestr-bez-zgody.md"
+printf '%s\n' "### D-998 – Hostido produkcja: publikacja" "- **Status:** Zatwierdzona" > "$R/rejestr-ze-zgoda.md"
+S4=$(stan); sleep 1; sesja "$R/rejestr-bez-zgody.md"
+sprawdz "sesja publikacji bez zatwierdzonej decyzji: odmowa" '[ $K -eq 3 ] && [ "$(stan)" = "$S4" ]'
+sleep 1; sesja "$R/rejestr-ze-zgoda.md"
+sprawdz "sesja publikacji: odcisk z serwera, publikacja, porównanie, autoryzacja usunięta" '[ $K -eq 0 ] && grep -q OPUBLIKOWANO "$R/log.txt" && grep -q ZGODNE "$R/log.txt" && cmp -s "$R/sesja/prod/autoryzacja.txt" "$R/sesja-autoryzacja-przed"'
 echo; echo "Zaliczone: $OK, niezaliczone: $BL"; [ "$BL" -eq 0 ]
