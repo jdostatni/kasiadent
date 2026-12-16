@@ -15,6 +15,6 @@ Jedno miejsce na otwarte sprawy właściciela. Propozycje nie są zatwierdzonymi
 
 | Nr | Sprawa | Propozycja |
 |---|---|---|
-| 1 | **Droga DNS** przed publikacją. | Tylko rekordy w AfterMarket, bez zmiany serwerów nazw i bez wyłączania DNSSEC (`docs/INSTRUKCJA_WLASCICIELA.md`). |
+| 1 | **Rekordy pocztowe w AfterMarket** (DNS wg D-332). | Najpierw zrzut obecnych wpisów, potem etap 1 z `docs/INSTRUKCJA_WLASCICIELA.md`. |
 | 2 | **Próba poczty** (wysyłka fikcyjnej wiadomości). | Po etapie 1 instrukcji; uruchomienie skryptu przez właściciela jest zgodą. |
 | 3 | **Publikacja PL + EN** (D-296), potem przełączenie rekordów A. | Po udanej próbie poczty. |

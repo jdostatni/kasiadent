@@ -2831,3 +2831,15 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Skrócenie czasu do uruchomienia bez obniżania bezpieczeństwa i jakości.
 - **Źródło:** rozmowa właściciela z 2026-12-16 (kolejny etap – przygotowanie i publikacja)
 - **Status:** Zatwierdzona
+
+### D-332 – DNS obu domen zostaje w AfterMarket
+- **Data:** 2026-12-16
+- **Obszar:** hosting / domeny / poczta
+- **Opis:**
+  - (1) Obsługa DNS `kasiadent.pl` i `drkasiadent.pl` zostaje w AfterMarket; serwerów nazw nie zmieniamy na Hostido.
+  - (2) DNSSEC nie jest teraz ponownie włączany.
+  - (3) Rekordy pocztowe w AfterMarket wg `docs/INSTRUKCJA_WLASCICIELA.md`; najpierw sprawdzenie istniejących rekordów i możliwości ich edycji.
+  - (4) Zmiana rekordów A witryny, próbna wysyłka i publikacja wymagają osobnych zgód.
+- **Uzasadnienie:** Szybsza i łatwiej odwracalna droga do publikacji.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (zatwierdzenie wariantu A)
+- **Status:** Zatwierdzona
