@@ -2798,3 +2798,36 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Dopłata widoczna przy samej pozycji, także na telefonie.
 - **Źródło:** rozmowa właściciela z 2026-12-16 (zatwierdzenie korekty cennika)
 - **Status:** Zatwierdzona
+
+### D-329 – Formularz: globalny limit 8 wiadomości na 24 godziny (częściowo zastępuje D-263)
+- **Data:** 2026-12-16
+- **Obszar:** formularz / bezpieczeństwo
+- **Opis:**
+  - (1) Globalny limit wysyłek z formularza: 8 na 24 godziny (zastępuje wyłącznie wartość 100 / 24 h z D-263).
+  - (2) Pozostałe limity antyspamowe bez zmian (D-263, D-270, D-280).
+  - (3) Po próbie poczty i sprawdzeniu, jak Hostido liczy wiadomości, wysokość limitu globalnego może zostać ponownie przeanalizowana.
+- **Uzasadnienie:** Hostido ogranicza wysyłkę do 20 wiadomości dziennie dla całego konta.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (kolejny etap – przygotowanie i publikacja)
+- **Status:** Zatwierdzona
+
+### D-330 – Hostido produkcja: serwer
+- **Data:** 2026-12-16
+- **Obszar:** proces / hosting / formularz
+- **Opis:**
+  - (1) Jedno ponowne wdrożenie wyłącznie aplikacji formularza (`wdroz-prod.sh aplikacja`) z limitem z D-329; istniejąca konfiguracja SMTP, klucze, baza SQLite i cron bez zmian.
+  - (2) Po wdrożeniu kontrola i raport. Bez zmian w `public_html`, DNS, `/pre/` i `/test/`; bez wysyłania wiadomości.
+  - (3) Wiersz `serwer D-330` istnieje w `autoryzacja.txt` tylko na czas sesji.
+- **Uzasadnienie:** Wprowadzenie D-329 na serwerze.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (kolejny etap – przygotowanie i publikacja)
+- **Status:** Zatwierdzona
+
+### D-331 – Termin publikacji i data artykułów
+- **Data:** 2026-12-16
+- **Obszar:** proces / treści
+- **Opis:**
+  - (1) Publikacja PL + EN możliwie szybko, gdy strona będzie technicznie gotowa; bez sztywnej daty 21.12.2026.
+  - (2) `datePublished` sześciu artykułów = rzeczywista data uruchomienia strony.
+  - (3) Sama publikacja, zmiany DNS, wyłączenie DNSSEC i próbna wysyłka nadal wymagają osobnych zgód.
+- **Uzasadnienie:** Skrócenie czasu do uruchomienia bez obniżania bezpieczeństwa i jakości.
+- **Źródło:** rozmowa właściciela z 2026-12-16 (kolejny etap – przygotowanie i publikacja)
+- **Status:** Zatwierdzona
