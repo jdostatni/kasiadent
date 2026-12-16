@@ -162,8 +162,11 @@ def braki_strefy(d, s):
             b.append('SPF')
         if not any('p=' in t for t in (s.get('DKIM x') or [])):
             b.append('DKIM')
-    elif spf != ['v=spf1 -all']:
-        b.append('SPF „v=spf1 -all” (domena bez poczty; jest: %s)' % (spf[0] if spf else 'brak'))
+    else:
+        if spf != ['v=spf1 -all']:
+            b.append('SPF „v=spf1 -all” (domena bez poczty; jest: %s)' % (spf[0] if spf else 'brak'))
+        if (s.get('MX') or []) not in ([], ['0 .', '0 ']):
+            b.append('MX „0 .” – pusty MX (RFC 7505), domena bez poczty (jest: %s)' % ' | '.join(s.get('MX')))
     return b
 
 
@@ -244,6 +247,11 @@ def main():
                  else 'DS usunięty, ale kopie mogą jeszcze żyć – ponów po %s' % po.isoformat())
         else:
             w = 'nie można potwierdzić braku DS (brak odpowiedzi albo resolver nadal go ma) – NIE zmieniaj serwerów nazw'
+        podpis = z.get('aftermarket', {}).get('DNSKEY')
+        if podpis is not None:
+            print('podpisywanie strefy AfterMarket: %s' % ('TAK (DNSKEY jest)' if podpis else 'NIE (brak DNSKEY)'))
+        if not podpis and podpis is not None and (z_ds or any(ds_res.values())):
+            w = 'ALARM: AfterMarket już nie podpisuje strefy, a DS nadal istnieje (rejestr albo pamięć resolverów) – walidujące resolvery mogą zwracać SERVFAIL do wygaśnięcia DS; NIE zmieniaj serwerów nazw'
         print('WERDYKT DNSSEC: ' + w)
         print('WERDYKT strefa Hostido: %s%s' % ('kompletna' if not braki else 'do poprawy: ' + '; '.join(braki),
                                                  '; serwery ns2/ns3 różnią się od ns1: %s' % rozne if rozne else ''))
