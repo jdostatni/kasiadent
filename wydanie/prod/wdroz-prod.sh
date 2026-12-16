@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Wdrożenie produkcyjne kasiadent.pl na Hostido. Połączenie z prawdziwym serwerem jest ZABLOKOWANE, dopóki właściciel nie dopisze
-# zgody w autoryzacja.txt (zakresy: odczyt, serwer, wiadomosci, publikacja). Git Bash; klucz SSH w agencie Windows (ładuje właściciel).
+# zgody w autoryzacja.txt (zakresy: odczyt, serwer, wiadomosci, publikacja, sonda). Git Bash; klucz SSH w agencie Windows (ładuje właściciel).
 # Odczyt:
 #   rozpoznanie                              stan konta: domena, dowiązania, public_html (z odciskiem), PHP, cron (bez zapisu)
 #   porownaj KATALOG_WYDANIA                 pliki na serwerze (sumy) wobec manifestu
@@ -11,8 +11,9 @@
 #   tls-sprawdz ADRES NAZWA:PORT…            certyfikaty widziane z serwera (443, 465, 587) – bez logowania i bez wysyłania
 # Serwer (bez zmiany publicznej strony):
 #   aplikacja | aplikacja-przywroc NAZWA     kod formularza do ~/domains/kasiadent.pl (poza public_html); poprzedni zostaje w ~/wydania
-#   sonda-php                                chwilowy plik w public_html (przed publikacją): open_basedir i dostęp PHP strony do zaplecza
 #   kopia                                    kopia konfiguracji i crontaba do ~/wydania (bazy limitów nie kopiujemy – D-278)
+# Sonda (zakres „sonda”, przed publikacją):
+#   sonda-php                                chwilowy plik w public_html: open_basedir i dostęp PHP strony do zaplecza; potem wynoszony
 # Wiadomości:
 #   konfiguracja HOST PORT ssl|tls UZYTKOWNIK NADAWCA   config/konfiguracja.php; hasło SMTP wpisuje właściciel w ukrytym polu
 #   konfiguracja-wycofaj | konfiguracja-przywroc NAZWA  wyłączenie formularza (503) / przywrócenie
@@ -35,7 +36,7 @@ zgody() {   # $1 autoryzacja.txt, $2 DECISIONS.md; wypisuje przyznane zakresy (k
   local w z d reszta
   w=$(sed -E 's/\r$//; /^[[:space:]]*(#|$)/d' "$1" 2>/dev/null) || return 0
   while read -r z d reszta; do
-    [[ "$z" =~ ^(odczyt|serwer|wiadomosci|publikacja)$ && "$d" =~ ^D-[0-9]+$ && -z "$reszta" ]] || continue
+    [[ "$z" =~ ^(odczyt|serwer|wiadomosci|publikacja|sonda)$ && "$d" =~ ^D-[0-9]+$ && -z "$reszta" ]] || continue
     if wpis_zatwierdzony "$2" "$d" "Hostido produkcja: $z"; then echo "$z"; fi
   done <<< "$w"
 }
@@ -44,7 +45,8 @@ uzycie() { sed -n '2,/^set -euo/p' "$0" | sed '$d'; }
 POL=${1:-}
 case "$POL" in
   rozpoznanie|porownaj|porownaj-aplikacja|tls-sprawdz|php-web|status|lista) ZAKRES=odczyt ;;
-  aplikacja|aplikacja-przywroc|kopia|sonda-php) ZAKRES=serwer ;;
+  aplikacja|aplikacja-przywroc|kopia) ZAKRES=serwer ;;
+  sonda-php) ZAKRES=sonda ;;
   konfiguracja|konfiguracja-wycofaj|konfiguracja-przywroc|smtp-sprawdz|inicjuj|cron-wlacz|cron-wylacz) ZAKRES=wiadomosci ;;
   strona|wycofaj) ZAKRES=publikacja ;;
   *) uzycie; exit 2 ;;

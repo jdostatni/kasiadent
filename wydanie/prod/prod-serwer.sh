@@ -180,42 +180,112 @@ php_web() {   # tylko odczyt: co konto może zobaczyć o ograniczeniach PHP stro
   done
 }
 
-sonda_php() {   # $1 adres serwera, $2 port, $3 schemat, $4 host:port SMTP. Plik o losowej nazwie, po próbie wyniesiony do ~/wydania.
-  local n f k=0 wynik
+# ---------- sonda PHP (jednorazowo, przed publikacją) ----------
+
+losowe() { od -An -N16 -tx1 /dev/urandom | tr -d ' \n'; }
+pliki_sondy() { find "$LIVE" -maxdepth 1 -name 'kd-sonda-*' 2>/dev/null | wc -l; }
+
+sprzataj_sondy() {   # pozostałości po przerwanej sondzie (np. zerwane połączenie) → ~/wydania; nic nie jest usuwane
+  local p n=0
+  for p in "$LIVE"/kd-sonda-* "$D"/kd-sonda-tmp-*; do
+    [ -e "$p" ] || [ -L "$p" ] || continue
+    mv "$p" "$W/osierocona-$CZAS-$n-$(basename "$p")" || stop "nie można wynieść pozostałości sondy"
+    n=$((n + 1))
+  done
+  echo "sondy_osierocone=$n"
+}
+
+odcisk_tresci() {   # public_html bajt w bajt: nazwy, typy, uprawnienia, dowiązania i zawartość plików (bez czasów)
+  [ -d "$LIVE" ] || { echo brak; return 0; }
+  (cd "$LIVE" && { find . -mindepth 1 -printf '%p|%y|%m|%l\n' | sort; find . -type f -print0 | sort -z | xargs -0 -r sha256sum; } | sha256sum | cut -c1-64)
+}
+
+wynies_sonde() {   # zawsze: plik sondy i katalog próbny trafiają do ~/wydania
+  trap '' PIPE
+  local k=0
+  [ ! -e "$SONDA" ] || mv "$SONDA" "$W/sonda-$CZAS.php" || k=1
+  [ ! -e "$PROBNY" ] || mv "$PROBNY" "$W/sonda-katalog-$CZAS" || k=1
+  [ "$k" = 0 ] || echo "ALARM: nie można wynieść plików sondy z $SONDA" >&2
+  return "$k"
+}
+
+sonda_php() {   # $1 adres serwera, $2 port, $3 schemat, $4 host:port SMTP. Niczego nie wysyła.
+  local n t h przed po kod url wynik="" bez="" k=0
   sciezki_aplikacji; wymaga_aplikacji
   [ -d "$LIVE" ] || stop "brak public_html"
   ! grep -qF 'www\.kasiadent\.pl' "$LIVE/.htaccess" 2>/dev/null || stop "strona już opublikowana – sonda tylko przed publikacją"
-  n="kd-sonda-$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n').php"
-  f="$LIVE/$n"
-  [ ! -e "$f" ] || stop "plik sondy już istnieje"
-  trap 'if [ -e "$f" ]; then mv "$f" "$W/sonda-$CZAS.php" && echo "sonda usunięta z public_html"; fi' EXIT
-  trap 'exit 9' HUP INT TERM PIPE
-  cat > "$f" <<'PHP'
+  sprzataj_sondy
+  przed=$(odcisk_tresci)
+  n=$(losowe); t=$(losowe)
+  h=$(printf '%s' "$t" | sha256sum | cut -c1-64)
+  SONDA="$LIVE/kd-sonda-$n.php"; PROBNY="$D/kd-sonda-tmp-$n"
+  [ ! -e "$SONDA" ] && [ ! -e "$PROBNY" ] || stop "plik sondy już istnieje"
+  # Bez nagłówka z jednorazowym kluczem albo po 2 minutach plik odpowiada 404 i niczego nie ujawnia.
+  IFS= read -r -d '' kod <<'PHP' || true
 <?php
 ini_set('display_errors', '0');
+if (time() > __DO__ || !hash_equals('__SKROT__', hash('sha256', (string) ($_SERVER['HTTP_X_KD_SONDA'] ?? '')))) {
+    http_response_code(404);
+    exit;
+}
 header('Content-Type: text/plain; charset=utf-8');
 header('Cache-Control: no-store');
-$d = dirname(__DIR__);
-$dom = dirname($d, 2);
+$d = dirname(__DIR__);      // katalog domeny (obok public_html)
+$dom = dirname($d, 2);      // katalog domowy konta – w odpowiedzi „~”
+$p = "$d/__PROBNY__";       // chwilowy katalog poza public_html, o uprawnieniach jak config/ i dane/
 echo 'PHP=', PHP_VERSION, ' SAPI=', PHP_SAPI, "\n";
 echo 'open_basedir=', str_replace($dom, '~', (string) ini_get('open_basedir')) ?: '(brak)', "\n";
-foreach (['vendor/autoload.php', 'src/Endpoint.php', 'config', 'config/konfiguracja.php', 'dane', 'dane/limity.sqlite', 'dane/dziennik'] as $p) {
-    $s = "$d/$p";
-    echo $p, ': jest=', (int) @file_exists($s), ' odczyt=', (int) @is_readable($s), ' zapis=', (int) @is_writable($s), "\n";
+$klasy = $konf = $baza = false;
+try {
+    if (@is_readable("$d/vendor/autoload.php")) {
+        require "$d/vendor/autoload.php";
+        $klasy = class_exists('KasiaDent\\Kontakt\\Endpoint');
+    }
+} catch (Throwable $e) {
 }
+try {
+    $konf = @is_readable("$p/konfiguracja.php") && (include "$p/konfiguracja.php") === 'odczyt';
+} catch (Throwable $e) {
+}
+try {
+    $db = new PDO("sqlite:$p/proba.sqlite", null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $db->exec('CREATE TABLE t (x INTEGER)');
+    $db->exec('BEGIN IMMEDIATE');
+    $db->exec('INSERT INTO t VALUES (7)');
+    $db->exec('COMMIT');
+    $baza = (int) $db->query('SELECT x FROM t')->fetchColumn() === 7;
+    $db = null;
+} catch (Throwable $e) {
+}
+echo 'kod_aplikacji_wczytany=', (int) $klasy, "\n";
+echo 'konfiguracja_poza_public_html=', (int) $konf, "\n";
+echo 'sqlite_poza_public_html=', (int) $baza, "\n";
+echo 'druga_domena_widoczna=', (int) @is_dir("$dom/domains/host126812.xce.pl"), "\n";
+echo 'wydania_widoczne=', (int) @is_dir("$dom/wydania"), "\n";
 echo 'rozszerzenia=', implode(',', array_filter(['pdo_sqlite', 'mbstring', 'openssl'], 'extension_loaded')), "\n";
-$c = @stream_socket_client('ssl://__SMTP__', $e, $t, 8);
+$c = @stream_socket_client('ssl://__SMTP__', $en, $es, 8);
 echo 'polaczenie_smtp=', $c ? 'tak' : 'nie', "\n";
 echo "koniec\n";
 PHP
-  sed -i "s#__SMTP__#$4#" "$f"
-  chmod 644 "$f"
-  wynik=$(curl -sSk --max-time 40 --resolve "kasiadent.pl:$2:$1" -w '\nHTTP=%{http_code}' "$3://kasiadent.pl:$2/$n" 2>&1) || k=$?
-  printf '%s\n' "$wynik" | head -20
-  mv "$f" "$W/sonda-$CZAS.php" || stop "ALARM: nie można wynieść pliku sondy: $f"
+  kod=${kod//__DO__/$(($(date +%s) + 120))}
+  kod=${kod//__SKROT__/$h}
+  kod=${kod//__PROBNY__/kd-sonda-tmp-$n}
+  kod=${kod//__SMTP__/$4}
+  trap wynies_sonde EXIT
+  trap 'exit 9' HUP INT TERM PIPE
+  (umask 077; mkdir "$PROBNY" && printf "<?php return 'odczyt';\n" > "$PROBNY/konfiguracja.php") || stop "nie można utworzyć katalogu próbnego"
+  printf '%s' "$kod" > "$SONDA"; chmod 644 "$SONDA"
+  url="$3://kasiadent.pl:$2/kd-sonda-$n.php"
+  bez=$(curl -sSk --max-time 20 --resolve "kasiadent.pl:$2:$1" -o /dev/null -w '%{http_code}' "$url" 2>/dev/null) || true
+  wynik=$(printf 'header = "X-Kd-Sonda: %s"\n' "$t" | curl -sSk --config - --max-time 40 --resolve "kasiadent.pl:$2:$1" -w '\nHTTP=%{http_code}' "$url" 2>&1) || k=$?
+  wynies_sonde || stop "ALARM: sonda została w public_html"
   trap - EXIT HUP INT TERM PIPE
-  echo "sonda usunięta z public_html; stan_public_html=$(stan_live)"
-  [ "$k" = 0 ] && grep -q '^koniec$' <<< "$wynik" || stop "brak pełnej odpowiedzi sondy"
+  printf '%s\n' "$wynik" | head -20
+  echo "bez_klucza=HTTP $bez"
+  po=$(odcisk_tresci)
+  [ "$po" = "$przed" ] || stop "ALARM: public_html różni się od stanu sprzed sondy"
+  echo "public_html_bajtowo_bez_zmian=tak pliki_sondy_w_public_html=$(pliki_sondy)"
+  [ "$k" = 0 ] && grep -q '^koniec' <<< "$wynik" && [ "$bez" = 404 ] || stop "brak pełnej odpowiedzi sondy albo nieograniczony dostęp"
 }
 
 sumy_aplikacji() {   # odczyt: sumy i liczba elementów o uprawnieniach innych niż 700/600
@@ -412,6 +482,7 @@ status() {   # $1 PHP
   local PHP k n
   PHP=$(php_cli "$1")
   sciezki; wymaga_aplikacji
+  echo "== pliki sondy w public_html: $(pliki_sondy)"
   echo "== cron: wpisów kasiadent-prod=$(wpisy kasiadent-prod); uruchamiacz: $([ -x "$D/cron-prod.sh" ] && echo jest || echo brak)"
   echo "== ostatnie błędy crona"; if [ -f "$D/dane/cron-bledy.log" ]; then tail -n 20 "$D/dane/cron-bledy.log" | bez_danych; else echo "(brak)"; fi
   echo "== konfiguracja"; if [ -f "$KONF" ]; then opis_konfiguracji "$PHP" "$KONF" || true; else echo brak; fi
