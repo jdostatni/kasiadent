@@ -84,6 +84,8 @@ metaDescription: "Indicative prices of dental services at dr KASIA DENT in Reda:
 |---|---:|
 | Intraoral X-ray of a tooth | PLN 50 |
 
+For the extraction of a baby tooth (PLN 220 and PLN 260), local anaesthesia is charged additionally: PLN 50.
+
 We provide private dental treatment only (we do not offer services funded by Poland's National Health Fund, NFZ). We accept cash, card and BLIK payments.
 
 *All prices are indicative. The final cost in each individual case is determined by the dentist after examining the patient. [Book a consultation](/en/contact) or call: [+48 505 518 718](tel:+48505518718).*
