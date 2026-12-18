@@ -41,6 +41,8 @@ Polecenia w PowerShell z katalogu repozytorium; `$b = 'C:\Program Files\Git\bin\
 
 ## 3. Domena, DNS i poczta
 
+**Od 2026-12-16 obowiązuje D-332: DNS zostaje w AfterMarket.** To wariant oznaczony w tabeli poniżej literą **B** (w rozmowie nazywany „wariantem A”). Aktualne kroki: `docs/INSTRUKCJA_WLASCICIELA.md`. Opis migracji serwerów nazw poniżej jest historyczny i nie jest wykonywany.
+
 ### 3.1 Dwie drogi
 
 | Kryterium | **A – DNS w Hostido** (zmiana serwerów nazw w AfterMarket) | B – DNS zostaje w AfterMarket |

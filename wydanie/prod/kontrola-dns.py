@@ -23,6 +23,9 @@ ADRES = '185.110.48.173'                       # serwer konta Hostido (A w stref
 HOSTIDO = ['ns1.hostido.net.pl', 'ns2.hostido.net.pl', 'ns3.hostido.net.pl']
 AFTERMARKET = ['ns1.aftermarket.pl', 'ns2.aftermarket.pl']
 RESOLVERY = ['1.1.1.1', '8.8.8.8', '9.9.9.9']
+# Klucz publiczny DKIM z DirectAdmin (potwierdzony przez właściciela 18.12.2026). Serwery ns*.hostido publikują inny,
+# nieaktualny – nie są wzorcem, bo DNS domen obsługuje AfterMarket (D-332).
+DKIM = 'v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzyjwuH78L7H13wTh2QUpAqEXeltoUiT0Pp1KML6qnALDCu03+2AN/VACKVibz8s/pmAZH9q/soxnemGnLjP8gTUI6DlHVtWJt8ZRdZyRHHG12HRCKrd1MqHz5G+B2N7Js+Kn+QRN4hklLLxMEOGGybt+sRu7G2A1CmdTCYyw5628tSYglmbZSOaRm11DX96h0QEuDyc+MqupTOOe3DmsxDDdKEuBZQhnG/L432bNpNSgpcPFHJ/20RUuOXl/AayoL/dR65WzxcPVBUDid4IIyVN4FKwwvjda+M48/ed39eJZSj6+bbS4wtK6X3O9OVrvG8RQxmFkshzTeKEY5+cq1wIDAQAB'
 TTL_DS_ZAPAS = 86400                           # zmierzony 2026-12-14; używany, gdy DS już zniknął przed pierwszym pomiarem
 TYPY = {'A': 1, 'NS': 2, 'CNAME': 5, 'SOA': 6, 'MX': 15, 'TXT': 16, 'AAAA': 28, 'DS': 43, 'DNSKEY': 48}
 NAZWY = {v: k for k, v in TYPY.items()}
@@ -181,10 +184,10 @@ def braki_aftermarket(d, am, hostido):
             poczta.append('MX „10 mail.kasiadent.pl”')
         if am.get('mail A') != [ADRES]:
             poczta.append('A dla mail')
-        if len(spf) != 1 or 'include:spf.hostido.pl' not in spf[0] or not spf[0].endswith(('-all', '~all')):
-            poczta.append('SPF z include:spf.hostido.pl')
-        if not am.get('DKIM x') or am.get('DKIM x') != hostido.get('DKIM x'):
-            poczta.append('DKIM x._domainkey (inny niż w Hostido albo brak)')
+        if spf != ['v=spf1 include:spf.hostido.pl -all']:     # bez „a”: rekord A bywa adresem parkingu AfterMarket
+            poczta.append('SPF „v=spf1 include:spf.hostido.pl -all”')
+        if am.get('DKIM x') != [DKIM]:
+            poczta.append('DKIM x._domainkey (inny niż w DirectAdmin albo brak)')
     else:
         if spf != ['v=spf1 -all']:
             poczta.append('SPF „v=spf1 -all”')
@@ -256,7 +259,8 @@ def main():
         braki = braki_strefy(d, z['ns1.hostido.net.pl'])
 
         # ---------- werdykty ----------
-        brak_ds = bool(rejestr) and len(ds_rejestr) == len(rejestr) and not z_ds and all(v == [] for v in ds_res.values())
+        brak_ds = bool(rejestr) and len(ds_rejestr) == len(rejestr) and not z_ds   # zegar TTL biegnie od zniknięcia DS z rejestru
+        kopie = [ip for ip, v in ds_res.items() if v != []]
         if z_ds:
             stan_ds[d] = {'ttl': ds_ttl}
             w = 'DS opublikowany – NIE zmieniaj serwerów nazw'
@@ -264,8 +268,9 @@ def main():
             wpis = stan_ds.setdefault(d, {'ttl': ds_ttl})
             od = datetime.datetime.fromisoformat(wpis.setdefault('nieobecny_od', teraz.isoformat()))
             po = od + datetime.timedelta(seconds=wpis['ttl'])
-            w = ('DS wygasł (nieobecny od %s, TTL %d s) – można zmieniać serwery nazw' % (od.isoformat(), wpis['ttl']) if teraz >= po
-                 else 'DS usunięty, ale kopie mogą jeszcze żyć – ponów po %s' % po.isoformat())
+            w = ('DS wygasł (nieobecny od %s, TTL %d s) – można zmieniać serwery nazw' % (od.isoformat(), wpis['ttl']) if teraz >= po and not kopie
+                 else 'DS usunięty z rejestru, ale kopie mogą jeszcze żyć%s – NIE zmieniaj serwerów nazw, ponów po %s'
+                      % (' (mają je: %s)' % ', '.join(kopie) if kopie else '', po.isoformat()))
         else:
             w = 'nie można potwierdzić braku DS (brak odpowiedzi albo resolver nadal go ma) – NIE zmieniaj serwerów nazw'
         podpis = z.get('aftermarket', {}).get('DNSKEY')

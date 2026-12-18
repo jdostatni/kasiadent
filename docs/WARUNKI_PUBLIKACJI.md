@@ -24,8 +24,8 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 ## 2. Poczta i SMTP
 - [x] SMTP Hostido `host126812.xce.pl:465` (TLS, certyfikat zaufany; sprawdzone z serwera).
 - [x] Skrzynka nadawcy i odbiorcy; hasło wyłącznie w `config/konfiguracja.php` poza Git i poza `public_html` (2026-12-16).
-- [ ] SPF, DKIM i DMARC dla domeny nadawczej; sprawdzenie dostarczalności do Gmaila.
-- [ ] Jednorazowy test prawdziwej wiadomości po wdrożeniu (wymaga zgody).
+- [ ] SPF, DKIM i DMARC: próba 2026-12-18 (D-333) – SPF PASS, DMARC PASS, **DKIM FAIL** (w diagnostyce).
+- [x] Jednorazowy test prawdziwej wiadomości (2026-12-18, D-333): doręczona; 2 jednostki limitu Hostido na wiadomość.
 
 ## 3. DNS i domeny
 - [ ] Rekordy dla `kasiadent.pl` i `www.kasiadent.pl`; host kanoniczny `www`.
