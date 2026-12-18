@@ -2892,3 +2892,16 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Zapis wykonanych poprawek.
 - **Źródło:** rozmowa właściciela z 2026-12-18 (zakończenie przygotowań i publikacja produkcyjna)
 - **Status:** Zatwierdzona
+
+### D-337 – Incydent przy pierwszym wgraniu (18.12): fałszywy alarm kontroli, wydanie zostaje
+- **Data:** 2026-12-18
+- **Obszar:** publikacja / narzędzia
+- **Opis:**
+  - (1) Wgranie 18.12 ok. 18:46 zamieniło `public_html`, po czym kontrola zgłosiła „/o-mnie nie odpowiada 200” (kod 4). Odmowa wycofania: kopią była strona zastępcza hostingu bez `.htaccess`.
+  - (2) Odczyt po incydencie (ok. 18:48): 115 plików zgodnych z manifestem, prawa 755/644, `/o-mnie` i pozostałe adresy odpowiadają 200, przekierowania 16/16, strony i pliki prywatne 51/51, kopia `prod-poprzednie-20261218-184654-1487655` kompletna (1 plik), konfiguracja, baza, cron i SMTP bez zmian.
+  - (3) Przyczyna `/o-mnie`: błąd przejściowy tuż po zamianie katalogu. Najbardziej prawdopodobne: serwer przez chwilę nie stosował nowego `.htaccess` (strona główna działa bez reguł, `/o-mnie` ich wymaga). Nie udowodnione – bieżący dziennik serwera WWW jest niedostępny dla konta.
+  - (4) Poprawki: kontrola po podmianie ponawia do 6 razy co 10 s i podaje kod odpowiedzi (wymagania bez zmian); strony zastępczej nadal nie przywracamy, komunikat mówi dlaczego i jak wrócić (rekordy A).
+  - (5) Wgrane wydanie zostaje; ponownej publikacji nie wykonujemy. Zmiana rekordów A i certyfikat – po decyzji właściciela.
+- **Uzasadnienie:** Zapis incydentu i poprawek przed przełączeniem DNS.
+- **Źródło:** rozmowa właściciela z 2026-12-18 (awaria pierwszego wdrożenia – diagnostyka i naprawa)
+- **Status:** Zatwierdzona

@@ -80,7 +80,9 @@ def sprawdz(pobierz):
         kod = zapytaj(sciezka)[0]
         dodaj(kod == 404, '404 %s: %d' % (sciezka, kod))
     for sciezka in PRYWATNE:
-        kod = zapytaj(sciezka)[0]
+        kod, naglowki, _ = zapytaj(sciezka)
+        if kod == 301 and naglowki.get('location', '').startswith(BAZA + '/'):   # np. ukośnik na końcu: liczy się cel
+            kod = zapytaj(naglowki['location'][len(BAZA):])[0]
         dodaj(kod in (403, 404), 'plik prywatny %s: %d' % (sciezka, kod))
     kod = zapytaj('/kontakt-wyslij.php')[0]
     dodaj(kod == 405, 'formularz, zła metoda: %d' % kod)

@@ -64,17 +64,11 @@ Let's Encrypt wymaga, by nazwa wskazywała serwer, więc certyfikat wydajemy po 
 3. Błąd? Nie ponawiaj więcej niż raz (limit Let's Encrypt), prześlij komunikat.
 4. Sprawdzam certyfikat z serwera (`tls-sprawdz`).
 
-## 6. Publikacja (zatwierdzona, D-335)
+## 6. Publikacja (D-335)
 
-### 6a. Wgranie na serwer – uruchamiasz Ty (PowerShell), 18.12
+### 6a. Wgranie na serwer – wykonane 18.12 ok. 18:46
 
-```powershell
-& 'C:\Program Files\Git\bin\bash.exe' C:\Kuguar\Strona\kasiadent\wydanie\prod\sesja-publikacja.sh C:/Kuguar/Strona/kasiadent-witryna/kandydat-publikacja-2026-12-18-181032/wydanie c6439ca1effc902700068f2c9fbfb744ed38ad586c3260052b043f3e4d646cea przed-dns
-```
-
-Na pytanie wpisz `PUBLIKUJ`. Koniec powinien brzmieć `ZGODNE: pliki na serwerze = wydanie` i `OPUBLIKOWANO`. Skrypt sam robi kopię poprzedniej zawartości (`~/wydania/prod-poprzednie-…`). Przy `AWARIA` lub `STOP` nie ponawiaj – przekaż komunikat.
-
-Po publikacji sprawdzam: `kontrola-witryny.py --ip 185.110.48.173`, `kontrola-po-publikacji.py --ip 185.110.48.173`, sumy, uprawnienia, cron i SMTP. **Inny dzień niż 18.12 = nowe wydanie i nowe polecenie.**
+Wydanie jest na serwerze i przeszło kontrole (D-337). Komunikat `AWARIA` przy wgraniu był skutkiem błędu przejściowego. **Nie uruchamiaj publikacji ponownie.** Kopia poprzedniej zawartości: `~/wydania/prod-poprzednie-20261218-184654-1487655`.
 
 ### 6b. Rekordy A – dopiero po moim potwierdzeniu
 

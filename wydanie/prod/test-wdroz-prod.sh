@@ -25,7 +25,12 @@ class O(http.server.SimpleHTTPRequestHandler):
     def __init__(s, *a, **k): super().__init__(*a, directory=baza, **k)
     def do_GET(s):
         if os.path.exists(sys.argv[3]): s.send_response(500); s.end_headers(); return
-        if not os.path.exists(s.translate_path(s.path)) and os.path.exists(s.translate_path(s.path + ".html")): s.path += ".html"
+        if not os.path.exists(s.translate_path(s.path)) and os.path.exists(s.translate_path(s.path + ".html")):
+            stare = os.path.join(os.path.dirname(sys.argv[3]), "opoznienie")   # tyle żądań serwer stosuje jeszcze stare reguły
+            n = int(open(stare).read()) if os.path.exists(stare) else 0
+            if n > 0:
+                open(stare, "w").write(str(n - 1)); s.send_response(404); s.end_headers(); return
+            s.path += ".html"
         super().do_GET()
     def log_message(s, *a): pass
 http.server.ThreadingHTTPServer(("127.0.0.1", port), O).serve_forever()
@@ -77,8 +82,15 @@ sprawdz "brak dostępu do katalogu wydań: błąd, strona bez zmian" '[ $K -ne 0
 
 echo "== wdrożenie, awarie, przerwania"
 : > "$R/awaria"; wyd "$WY"
-sprawdz "pierwsze wdrożenie z awarią kontroli: strony hostingu nie wolno przywrócić → kod 4 i alarm" '[ $K -eq 4 ] && grep -q ALARM "$R/log.txt"'
+sprawdz "pierwsze wdrożenie z awarią kontroli: strony zastępczej nie przywracamy → kod 4, alarm, powód i kod HTTP" '[ $K -eq 4 ] && grep -q ALARM "$R/log.txt" && grep -q "strona zastępcza" "$R/log.txt" && grep -q "kod 500" "$R/log.txt"'
+sprawdz "po nieudanej kontroli zostaje całe nowe wydanie, kopia strony zastępczej zachowana" '(cd "$LIVE" && tr -d "\r" < "$WY/manifest.sha256" | sha256sum -c --quiet -) && grep -qx "strona hostingu" "$W"/prod-poprzednie-*/index.html'
 mv "$R/awaria" "$R/awaria.1"
+Z0=$(cd "$W" && ls -d prod-poprzednie-* | grep -v '\.sha256$' | head -1); S6=$(stan); sleep 1; wdroz wycofaj "$Z0"
+sprawdz "ręczne wycofanie do strony zastępczej: odmowa, strona bez zmian" '[ $K -ne 0 ] && grep -q "strona zastępcza" "$R/log.txt" && [ "$(stan)" = "$S6" ]'
+echo 3 > "$R/opoznienie"; sleep 1; wyd "$WY"
+sprawdz "serwer przez chwilę stosuje stare reguły: kontrola ponawia i publikacja się udaje" '[ $K -eq 0 ] && grep -q "kod 404" "$R/log.txt" && ! grep -q AWARIA "$R/log.txt"'
+echo 3 > "$R/opoznienie"; sleep 1; KD_PROD_ADRES=http://www.kasiadent.pl:18411 wdroz strona "$WY" "$(suma "$WY")" "$(odcisk)" przed-dns
+sprawdz "to samo w trybie „przed-dns”" '[ $K -eq 0 ] && grep -q "kod 404" "$R/log.txt" && ! grep -q AWARIA "$R/log.txt"'
 sleep 1; wyd "$WY"
 sprawdz "poprawne wdrożenie zatwierdzonego wydania" '[ $K -eq 0 ] && grep -q blad-404 "$LIVE/o-mnie.html" && (cd "$LIVE" && tr -d "\r" < "$WY/manifest.sha256" | sha256sum -c --quiet -)'
 sprawdz ".well-known zachowany w nowej wersji" '[ -f "$LIVE/.well-known/atrapa" ]'

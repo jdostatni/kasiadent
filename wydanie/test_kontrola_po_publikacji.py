@@ -39,6 +39,11 @@ class KontrolaPoPublikacji(unittest.TestCase):
         r = bledy({"/dane/limity.sqlite": (200, {}, ""), "POST /kontakt-wyslij.php": (200, {}, "")})
         self.assertEqual(len(r), 2)
 
+    def test_przekierowanie_prywatnej_sciezki_liczy_cel(self):
+        skok = (301, {"location": B + "/wydania"}, "")
+        self.assertEqual(bledy({"/wydania/": skok}), [])
+        self.assertEqual(len(bledy({"/wydania/": skok, "/wydania": (200, {}, "")})), 1)
+
     def test_strona_zastepcza(self):
         self.assertTrue(bledy({"/sitemap.xml": (404, {}, "")}))
 

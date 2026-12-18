@@ -21,6 +21,7 @@
 #   cron-wlacz | cron-wylacz                 wpis „# kasiadent-prod” (inne wpisy bez zmian)
 #   smtp-sprawdz                             połączenie TLS i logowanie SMTP z konfiguracji – niczego nie wysyła
 #   sekrety                                  pliki na koncie z wpisem hasła: ścieżka i ocena, nigdy wartość
+#   kopie                                    kompletność kopii public_html i prawa bieżącej strony
 #   dkim                                     publiczny klucz DKIM, którym serwer podpisuje pocztę
 #   formularz-odrzucenia                     zabezpieczenia formularza na serwerze (5 złych żądań, transport zablokowany)
 #   formularz-proba [pl|en]                  JEDNA fikcyjna wiadomość tą samą drogą co formularz; uruchamia właściciel, słowo WYSLIJ
@@ -50,7 +51,7 @@ zgody() {   # $1 autoryzacja.txt, $2 DECISIONS.md; wypisuje przyznane zakresy (k
 uzycie() { sed -n '2,/^set -euo/p' "$0" | sed '$d'; }
 POL=${1:-}
 case "$POL" in
-  rozpoznanie|porownaj|porownaj-aplikacja|tls-sprawdz|php-web|status|lista|sekrety|dkim) ZAKRES=odczyt ;;
+  rozpoznanie|porownaj|porownaj-aplikacja|tls-sprawdz|php-web|status|lista|sekrety|dkim|kopie|dziennik-www) ZAKRES=odczyt ;;
   aplikacja|aplikacja-przywroc|kopia) ZAKRES=serwer ;;
   sonda-php) ZAKRES=sonda ;;
   konfiguracja|konfiguracja-wycofaj|konfiguracja-przywroc|smtp-sprawdz|inicjuj|cron-wlacz|cron-wylacz|formularz-odrzucenia|formularz-proba) ZAKRES=wiadomosci ;;
@@ -103,13 +104,29 @@ wydanie() {   # $1 katalog wydania: poprawny manifest, zgodne sumy i identyczna 
   [ "$(cd "$1/public_html" && find . -type f | sed 's#^\./##' | LC_ALL=C sort)" = "$(sumy < "$1/manifest.sha256" | cut -c67- | LC_ALL=C sort)" ] \
     || { echo "STOP: lista plików różni się od manifestu (plik spoza manifestu, brakujący albo powtórzony wiersz)"; exit 2; }
 }
-kontrola_po() {   # strona główna i obie strony O mnie odpowiadają; w trybie wykluczenia strony O mnie mają noindex
-  local u t
-  [ "$(kod "$ADRES/")" = 200 ] || { echo "strona główna nie odpowiada 200"; return 1; }
+strona_200() {   # $1 ścieżka; treść w TRESC, a przy błędzie rzeczywisty kod w komunikacie
+  local o k
+  o=$(pobierz -w '\n%{http_code}' "$ADRES$1" 2>/dev/null) || true
+  k=${o##*$'\n'}; TRESC=${o%$'\n'*}
+  [ "$k" = 200 ] || { echo "$1: kod ${k:-brak} (oczekiwany 200)"; return 1; }
+}
+kontrola_raz() {   # strona główna i obie strony O mnie odpowiadają; w trybie wykluczenia strony O mnie mają noindex
+  local u
+  strona_200 / || return 1
   for u in o-mnie en/about; do
-    t=$(pobierz --fail "$ADRES/$u" 2>/dev/null) || { echo "/$u nie odpowiada 200"; return 1; }
-    if [ "$TRYB" != pelny ]; then case "$t" in *'content="noindex, follow"'*) ;; *) echo "/$u bez noindex"; return 1 ;; esac; fi
+    strona_200 "/$u" || return 1
+    if [ "$TRYB" != pelny ]; then case "$TRESC" in *'content="noindex, follow"'*) ;; *) echo "/$u bez noindex"; return 1 ;; esac; fi
   done
+}
+kontrola_po() {   # tuż po zamianie serwer może jeszcze stosować stare reguły – do 6 prób co 10 s; wymagania bez zmian
+  local i b przerwa=10
+  [ -z "${KD_PROD_LOKALNIE:-}" ] || przerwa=${KD_PROD_PRZERWA:-0}
+  for i in 1 2 3 4 5 6; do
+    if b=$(kontrola_raz); then return 0; fi
+    echo "kontrola po podmianie, próba $i z 6: $b"
+    [ "$i" = 6 ] || sleep "$przerwa"
+  done
+  return 1
 }
 terminal_wlasciciela() {   # na prawdziwym serwerze publikację, wycofanie i hasło uruchamia człowiek w swoim terminalu
   [ -n "${KD_PROD_LOKALNIE:-}" ] || [ -t 0 ] || { echo "STOP: to polecenie uruchamia właściciel we własnym terminalu (wymaga terminala z klawiaturą)"; exit 3; }
@@ -120,6 +137,8 @@ case "$POL" in
   status) serwer status "$PHP" ;;
   lista) serwer lista ;;
   sekrety) serwer sekrety ;;
+  kopie) serwer kopie ;;
+  dziennik-www) serwer dziennik-www ;;
   dkim) serwer dkim ;;
   php-web) serwer php-web ;;
   tls-sprawdz) [ $# -ge 3 ] || { echo "tls-sprawdz ADRES NAZWA:PORT…"; exit 2; }; shift; serwer tls-sprawdz "$PHP" "$@" ;;
@@ -228,7 +247,7 @@ case "$POL" in
     if ! kontrola_po; then
       echo "AWARIA: kontrola po podmianie – wycofanie do: $P"
       if serwer przywroc "$P"; then exit 1; fi
-      echo "ALARM: nie przywrócono poprzedniej wersji ($P; powód wyżej) – zostaje nowe wydanie (zgodne z trybem); wymagana decyzja właściciela"
+      echo "ALARM: nie przywrócono poprzedniej wersji ($P; powód wyżej) – zostaje nowe wydanie (zgodne z trybem). Nie ponawiaj publikacji; sprawdź stan: porownaj, kontrola-po-publikacji.py"
       exit 4
     fi
     echo "wdrożone; poprzednia: $P" ;;
