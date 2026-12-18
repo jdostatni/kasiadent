@@ -10,13 +10,13 @@ Hasła zostają u Ciebie – nie wklejaj ich do czatu. Nazwy w menu mogą się n
 
 Szablon „KASIADENT – poczta Hostido” (SPF `v=spf1 include:spf.hostido.pl -all`) zastosowany, TTL 300 s. Kontrola 18.12 ok. 17:10: MX, SPF, DMARC, `mail` i strona informacyjna poprawne. Stare odpowiedzi rekordów A (TTL 6 h) żyją w pamięciach, także na serwerach AfterMarket po UDP, do ok. 23:00.
 
-**Do wyjaśnienia – DKIM.** Klucz w AfterMarket (końcówka `…5+cq1wIDAQAB`) różni się od klucza, który publikują serwery Hostido (końcówka `…6bQMOQIDAQAB`). Sprawdź: DirectAdmin → `kasiadent.pl` → Zarządzanie DNS → wpis TXT `x._domainkey` (nic nie zmieniaj). Jeśli kończy się na `cq1wIDAQAB` – zostaw AfterMarket bez zmian, rozstrzygnie próba poczty. Jeśli na `MOQIDAQAB` – w AfterMarket zmień wpis `x._domainkey` na tę wartość.
+**DKIM – sprawdzone:** AfterMarket ma pełną wartość identyczną z DirectAdmin (18.12) – zostaje. Serwery `ns*.hostido.net.pl` publikują inny, nieaktualny klucz; nie są publicznym DNS domeny, więc nic w nich ani w podpisywaniu nie zmieniamy. Gdyby kiedyś przenosić DNS do Hostido, najpierw trzeba to uzgodnić z Hostido. Czy serwer podpisuje tym kluczem, pokaże próba poczty.
 
 **Cofnięcie:** Przekieruj → Zastosuj szablon DNS → „Wyczyść wszystkie wpisy DNS”.
 
 ## 3. Próba poczty (po osobnej zgodzie; skrypt uruchamiasz Ty)
 
-Po wyjaśnieniu DKIM. Pamięć podręczna rekordów A nie przeszkadza w tej próbie (wiadomość nie idzie przez publiczny MX). Próba liczy się do limitu 8 wiadomości na dobę.
+Pamięć podręczna rekordów A nie przeszkadza w tej próbie (wiadomość nie idzie przez publiczny MX). Próba liczy się do limitu 8 wiadomości na dobę.
 
 1. DirectAdmin: zapisz licznik wiadomości wysłanych dzisiaj.
 2. PowerShell:
@@ -27,7 +27,7 @@ Po wyjaśnieniu DKIM. Pamięć podręczna rekordów A nie przeszkadza w tej pró
 
 Wynik w terminalu: pięć wierszy `ok`, po `WYSLIJ` komunikat `HTTP 200 wiadomość przyjęta przez serwer SMTP` (to jeszcze nie doręczenie). `HTTP 503` lub `429` – nie powtarzaj, napisz.
 
-3. Gmail (także spam) → „Pokaż oryginał”: **DKIM** i **DMARC** = PASS, **SPF** = PASS (adres z zakresu `185.110.48.x`). Dodaj filtr „nigdy nie oznaczaj jako spam” dla `formularz@kasiadent.pl`.
+3. Gmail (także spam) → „Pokaż oryginał”: **DKIM** (`s=x`, `d=kasiadent.pl`) i **DMARC** = PASS, **SPF** = PASS (adres z zakresu `185.110.48.x`). Przy DKIM = FAIL nie wysyłaj ponownie – przekaż nagłówki `Authentication-Results` i `DKIM-Signature` (bez treści i adresów prywatnych). Dodaj filtr „nigdy nie oznaczaj jako spam” dla `formularz@kasiadent.pl`.
 4. DirectAdmin: licznik ponownie. +1 = przekierowanie nie zużywa limitu; +2 = zużywa (limit 8 to wtedy do 16 z 20 – zostaje).
 5. Opcjonalnie: z innej skrzynki niż `drkasiadent@gmail.com` wyślij krótką wiadomość na `kontakt@kasiadent.pl` – sprawdza przyjmowanie poczty z internetu (MX).
 
@@ -61,7 +61,7 @@ Let's Encrypt wymaga, by nazwa wskazywała serwer, więc certyfikat wydajemy po 
 
 1. Zapiszę decyzję, wpiszę datę artykułów, zbuduję wydanie i podam polecenie `sesja-publikacja.sh KATALOG SUMA przed-dns`. Wpisujesz `PUBLIKUJ`.
 2. Sprawdzam przekierowania jeszcze przed zmianą DNS: `kontrola-witryny.py --ip 185.110.48.173` (cztery nazwy, jeden skok 301 na `https://www.kasiadent.pl/`). Bez tego nie przełączamy.
-3. Nie wcześniej niż 18.12 ok. 23:00 (wygaśnięcie starych pamięci). AfterMarket, obie domeny: rekordy A `@` i `www` na `185.110.48.173`. Wpis `*` usuń (inne nazwy nie powinny prowadzić na parking).
+3. Dopiero gdy serwery AfterMarket przestaną oddawać z pamięci stare rekordy A (pomiar 18.12: 22:52; sprawdzam przed przełączeniem) – inaczej certyfikat nie wyda się od razu. AfterMarket, obie domeny: rekordy A `@` i `www` na `185.110.48.173`. Wpis `*` usuń (inne nazwy nie powinny prowadzić na parking).
 4. Od razu DirectAdmin → Let's Encrypt, wszystkie cztery nazwy. Do wydania certyfikatu przeglądarka może przez kilka minut ostrzegać.
 5. Sprawdzam certyfikaty (z serwera), przekierowania, 404, cron i `kontrola-rekordow.py --faza po`. Ty: formularz na telefonie (PL i EN, fikcyjna treść), cennik i mapa.
 

@@ -4,8 +4,8 @@
     python wydanie/prod/kontrola-rekordow.py [--domena kasiadent.pl|drkasiadent.pl] [--faza przed|po]
 
 Faza „przed” (domyślna): rekordy A witryny wskazują jeszcze AfterMarket. Faza „po”: wskazują serwer Hostido.
-Pyta oba serwery AfterMarket i trzy publiczne resolvery; każdy rekord porównuje w całości (DKIM z kluczem, który
-publikuje Hostido), sprawdza, że SPF, DKIM i DMARC są pojedyncze, i że nie ma CAA ani AAAA.
+Pyta oba serwery AfterMarket i trzy publiczne resolvery; każdy rekord porównuje w całości (DKIM z kluczem
+z DirectAdmin), sprawdza, że SPF, DKIM i DMARC są pojedyncze, i że nie ma CAA ani AAAA.
 Kod wyjścia: 0 – wszystko zgodne, 1 – są różnice lub brak odpowiedzi.
 """
 import argparse
@@ -91,16 +91,12 @@ def main():
     a.add_argument('--domena', choices=list(SPF), default='kasiadent.pl')
     a.add_argument('--faza', choices=['przed', 'po'], default='przed')
     o = a.parse_args()
-    dkim = pytacz(dns.ip_serwera(dns.HOSTIDO[0]), False)('x._domainkey.kasiadent.pl', 'TXT')
-    if not dkim or len(dkim) != 1:
-        print('nie udało się odczytać klucza DKIM z Hostido')
-        return 1
     # AfterMarket po UDP potrafi oddawać kopię z pamięci do końca starego TTL; po TCP widać bieżący stan strefy
     serwery = [(h + t, dns.ip_serwera(h), False, bool(t)) for h in dns.AFTERMARKET for t in ('', ' (TCP)')]
     serwery += [(r, r, True, False) for r in dns.RESOLVERY]
     zle = 0
     for nazwa, ip, rekurencja, tcp in serwery:
-        r = porownaj(o.domena, o.faza, dkim[0], pytacz(ip, rekurencja, tcp)) if ip else ['brak adresu serwera']
+        r = porownaj(o.domena, o.faza, dns.DKIM, pytacz(ip, rekurencja, tcp)) if ip else ['brak adresu serwera']
         zle += len(r)
         print('%-26s %s' % (nazwa, 'zgodne' if not r else 'RÓŻNICE: %d' % len(r)))
         for x in r:

@@ -15,6 +15,6 @@ Jedno miejsce na otwarte sprawy właściciela. Propozycje nie są zatwierdzonymi
 
 | Nr | Sprawa | Propozycja |
 |---|---|---|
-| 1 | **Rekordy pocztowe w AfterMarket** (DNS wg D-332). | Najpierw zrzut obecnych wpisów, potem etap 1 z `docs/INSTRUKCJA_WLASCICIELA.md`. |
+| 1 | **Rekordy `kasiadent.pl` w AfterMarket** – wykonane 18.12 (szablon, TTL 300). Zostaje `drkasiadent.pl`. | Szablon z `docs/INSTRUKCJA_WLASCICIELA.md` pkt 4. |
 | 2 | **Próba poczty** (wysyłka fikcyjnej wiadomości). | Po etapie 1 instrukcji; uruchomienie skryptu przez właściciela jest zgodą. |
 | 3 | **Publikacja PL + EN** (D-296), potem przełączenie rekordów A. | Po udanej próbie poczty. |
