@@ -390,13 +390,16 @@ dziennik_www() {   # tylko odczyt: żądania kontroli (curl) z dzienników stron
   done
 }
 
-http_z_serwera() {   # tylko odczyt: co serwer oddaje samemu sobie (bez zapory dla adresów z zewnątrz) – kody HTTP
-  local h ip=185.110.48.173
+http_z_serwera() {   # tylko odczyt: odpowiedzi widziane z serwera (bez zapory dla adresów z zewnątrz); certyfikat SPRAWDZANY
+  local h s ip=185.110.48.173
   for h in kasiadent.pl www.kasiadent.pl drkasiadent.pl www.drkasiadent.pl; do
-    echo "$h http ACME: $(curl -sS -o /dev/null --max-time 15 --resolve "$h:80:$ip" -w '%{http_code} %{redirect_url}' "http://$h/.well-known/acme-challenge/kontrola-brak" 2>&1 | head -1) | DNS z serwera: $(getent ahostsv4 "$h" | awk 'NR == 1 { print $1 }')"
+    echo "$h DNS z serwera: $(getent ahostsv4 "$h" | awk 'NR == 1 { print $1 }')"
+    for s in http https; do
+      echo "  $s /cennik?k=1: $(curl -sS -o /dev/null --max-time 15 --resolve "$h:80:$ip" --resolve "$h:443:$ip" --resolve "www.kasiadent.pl:443:$ip" -w '%{http_code} %{redirect_url}' "$s://$h/cennik?k=1" 2>&1 | head -1 | cut -c1-150)"
+    done
   done
-  for h in / /o-mnie /en/about /cennik /kontakt; do
-    echo "https $h: $(curl -sSk -o /dev/null --max-time 15 --resolve "www.kasiadent.pl:443:$ip" -w '%{http_code}' "https://www.kasiadent.pl$h" 2>&1 | head -1)"
+  for h in / /o-mnie /en/about /kontakt; do
+    echo "https://www.kasiadent.pl$h: $(curl -sS -o /dev/null --max-time 15 --resolve "www.kasiadent.pl:443:$ip" -w '%{http_code}' "https://www.kasiadent.pl$h" 2>&1 | head -1 | cut -c1-150)"
   done
 }
 
