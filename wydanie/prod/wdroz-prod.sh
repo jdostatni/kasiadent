@@ -51,7 +51,7 @@ zgody() {   # $1 autoryzacja.txt, $2 DECISIONS.md; wypisuje przyznane zakresy (k
 uzycie() { sed -n '2,/^set -euo/p' "$0" | sed '$d'; }
 POL=${1:-}
 case "$POL" in
-  rozpoznanie|porownaj|porownaj-aplikacja|tls-sprawdz|php-web|status|lista|sekrety|dkim|kopie|dziennik-www) ZAKRES=odczyt ;;
+  rozpoznanie|porownaj|porownaj-aplikacja|tls-sprawdz|php-web|status|lista|sekrety|dkim|kopie|dziennik-www|http-z-serwera) ZAKRES=odczyt ;;
   aplikacja|aplikacja-przywroc|kopia) ZAKRES=serwer ;;
   sonda-php) ZAKRES=sonda ;;
   konfiguracja|konfiguracja-wycofaj|konfiguracja-przywroc|smtp-sprawdz|inicjuj|cron-wlacz|cron-wylacz|formularz-odrzucenia|formularz-proba) ZAKRES=wiadomosci ;;
@@ -138,6 +138,7 @@ case "$POL" in
   lista) serwer lista ;;
   sekrety) serwer sekrety ;;
   kopie) serwer kopie ;;
+  http-z-serwera) serwer http-z-serwera ;;
   dziennik-www) serwer dziennik-www ;;
   dkim) serwer dkim ;;
   php-web) serwer php-web ;;

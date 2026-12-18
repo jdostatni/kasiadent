@@ -390,6 +390,16 @@ dziennik_www() {   # tylko odczyt: żądania kontroli (curl) z dzienników stron
   done
 }
 
+http_z_serwera() {   # tylko odczyt: co serwer oddaje samemu sobie (bez zapory dla adresów z zewnątrz) – kody HTTP
+  local h ip=185.110.48.173
+  for h in kasiadent.pl www.kasiadent.pl drkasiadent.pl www.drkasiadent.pl; do
+    echo "$h http ACME: $(curl -sS -o /dev/null --max-time 15 --resolve "$h:80:$ip" -w '%{http_code} %{redirect_url}' "http://$h/.well-known/acme-challenge/kontrola-brak" 2>&1 | head -1) | DNS z serwera: $(getent ahostsv4 "$h" | awk 'NR == 1 { print $1 }')"
+  done
+  for h in / /o-mnie /en/about /cennik /kontakt; do
+    echo "https $h: $(curl -sSk -o /dev/null --max-time 15 --resolve "www.kasiadent.pl:443:$ip" -w '%{http_code}' "https://www.kasiadent.pl$h" 2>&1 | head -1)"
+  done
+}
+
 sumy_aplikacji() {   # odczyt: sumy i liczba elementów o uprawnieniach innych niż 700/600
   local k
   sciezki; wymaga_aplikacji
@@ -618,6 +628,7 @@ case "${1:-}" in
   stan) sciezki; stan_live ;;
   lista) ls -l "$W" ;;
   kopie) kopie_publikacji ;;
+  http-z-serwera) http_z_serwera ;;
   dziennik-www) dziennik_www ;;
   rozpoznanie) rozpoznanie "${2:-php}" ;;
   status) status "${2:-php}" ;;

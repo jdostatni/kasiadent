@@ -45,7 +45,7 @@ S_WWW=$(odcisk_katalogu "$D/public_html")
 bez_ssh() { [ ! -e "$R/ssh.log" ]; }
 
 echo "== blokada połączenia (tryb prawdziwy, atrapa ssh)"
-for p in rozpoznanie porownaj-aplikacja smtp-sprawdz sekrety dkim kopie dziennik-www formularz-odrzucenia formularz-proba sonda-php status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
+for p in rozpoznanie porownaj-aplikacja smtp-sprawdz sekrety dkim kopie dziennik-www http-z-serwera formularz-odrzucenia formularz-proba sonda-php status aplikacja "konfiguracja smtp.atrapa.test 465 ssl a@b.pl a@b.pl" cron-wlacz "strona $WY" "wycofaj prod-poprzednie-x"; do
   prawdziwy $p
   sprawdz "bez zgód zablokowane: ${p%% *}" '[ $K -eq 3 ] && grep -q ZABLOKOWANE "$R/log.txt" && bez_ssh'
 done
