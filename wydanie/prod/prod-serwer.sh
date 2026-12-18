@@ -347,6 +347,18 @@ szukaj_sekretow() {   # pliki z wpisem 'haslo' na koncie: tylko ścieżka, prawa
   } || true
 }
 
+klucz_dkim() {   # wyłącznie klucz PUBLICZNY DKIM, którym serwer poczty podpisuje domenę; prywatnego nie otwieramy
+  local d f
+  for d in kasiadent.pl drkasiadent.pl; do
+    f="/etc/virtual/$d/dkim.public.key"
+    if [ -r "$f" ]; then
+      echo "$d p=$(grep -v -- '-----' "$f" | tr -d ' \r\n') zmieniony=$(stat -c '%y' "$f" | cut -c1-19)"
+    else
+      echo "$d brak dostępu do $f"
+    fi
+  done
+}
+
 sumy_aplikacji() {   # odczyt: sumy i liczba elementów o uprawnieniach innych niż 700/600
   local k
   sciezki; wymaga_aplikacji
@@ -584,6 +596,7 @@ case "${1:-}" in
   aplikacja-przywroc) przywroc_aplikacje "${2:-}" "${3:-php}" ;;
   kopia) kopia_konfiguracji ;;
   sekrety) szukaj_sekretow ;;
+  dkim) klucz_dkim ;;
   konfiguracja-sprawdz) przygotuj_konfiguracje "${2:-php}" ;;
   konfiguracja-wycofaj)
     sciezki_aplikacji; [ -f "$KONF" ] || stop "brak konfiguracji"

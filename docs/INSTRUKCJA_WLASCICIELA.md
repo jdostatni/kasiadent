@@ -6,35 +6,17 @@ Hasła zostają u Ciebie – nie wklejaj ich do czatu. Nazwy w menu mogą się n
 
 **Zrobione:** skrzynka `formularz`, przekierowanie `kontakt@` → Gmail, DKIM w Hostido, SMTP z nowym hasłem, baza i cron (sprawdzony po dobie), aplikacja formularza z limitem 8 wiadomości na dobę, DNSSEC wyłączony (rekord DS wygasł), szablon „KASIADENT – poczta Hostido” utworzony w AfterMarket (jeszcze niezastosowany).
 
-## 1. Poprawka szablonu przed zastosowaniem (SPF)
+## 1–2. DNS `kasiadent.pl` – wykonane 18.12
 
-AfterMarket → Domeny → **Szablony wpisów DNS** → przy szablonie „KASIADENT – poczta Hostido” **Zarządzaj wpisami** → usuń wpis TXT `@` i dodaj nowy:
+Szablon „KASIADENT – poczta Hostido” (SPF `v=spf1 include:spf.hostido.pl -all`) zastosowany, TTL 300 s. Kontrola 18.12 ok. 17:10: MX, SPF, DMARC, `mail` i strona informacyjna poprawne. Stare odpowiedzi rekordów A (TTL 6 h) żyją w pamięciach, także na serwerach AfterMarket po UDP, do ok. 23:00.
 
-```
-v=spf1 include:spf.hostido.pl -all
-```
+**Do wyjaśnienia – DKIM.** Klucz w AfterMarket (końcówka `…5+cq1wIDAQAB`) różni się od klucza, który publikują serwery Hostido (końcówka `…6bQMOQIDAQAB`). Sprawdź: DirectAdmin → `kasiadent.pl` → Zarządzanie DNS → wpis TXT `x._domainkey` (nic nie zmieniaj). Jeśli kończy się na `cq1wIDAQAB` – zostaw AfterMarket bez zmian, rozstrzygnie próba poczty. Jeśli na `MOQIDAQAB` – w AfterMarket zmień wpis `x._domainkey` na tę wartość.
 
-Dlaczego bez `a` i `mx`: `a` autoryzowałoby dziś adres parkingu AfterMarket (`185.253.212.22`) do wysyłania poczty z domeny. `mx` i `a` nic nie dodają, bo serwer `185.110.48.173` mieści się w zakresie z `spf.hostido.pl` (`185.110.48.0/24`), a tylko przez niego wychodzi poczta domeny.
-
-Pozostałe siedem wpisów bez zmian. Klucz DKIM (porównaj, jeśli panel pokazuje całą wartość; po zastosowaniu i tak sprawdzam ją w całości):
-
-```
-v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzOoa1gmE0gFtQkEjsbPQpQH1KxtAYxBY8yfoGJqM49YYa5/l7wgkZPq5/vZ1O3ymq8qBwPWWAf6ylvzgCdrf2lVydbLozFzgre28SUxXYrLq7SFMrY1Qd/W41folMpbvN4UtOgxq5mpmeXYjQJo7UhFDkLNbFjH6FeLhIJlCipPo35ZyMw8Zh26MY3QgGWCk8nwL72StILT8hWmIJD/F1g+dDakMz/3H1GaxKMAMXyI6WUofARJGFlD19qdSIH/CD29Gc9vfHWfEuRtXUI7H2iL8Y5lpbxEhEBeyFY0Gb1FZqqdiOHSQvHP7IhiyJ51Ks3MuDLX04+KHljCa6bQMOQIDAQAB
-```
-
-## 2. Zastosowanie szablonu w `kasiadent.pl`
-
-1. Domeny → Lista Twoich domen → `kasiadent.pl` → **Przekieruj** → **Zastosuj szablon DNS** → „KASIADENT – poczta Hostido” → Zastosuj szablon DNS. Tylko dla tej jednej domeny (nie zaznaczaj obu).
-2. **Przekieruj → Ustaw czas TTL wpisów DNS**: wybierz najniższą dostępną wartość, nie niższą niż 300 s. Dzięki temu w dniu publikacji i przy ewentualnym cofaniu zmiany rozejdą się szybko. TTL dotyczy wszystkich wpisów domeny.
-3. Napisz „gotowe”. Sprawdzam: `python wydanie/prod/kontrola-rekordow.py` (oba serwery AfterMarket, trzy resolvery, cały klucz DKIM, strona informacyjna).
-
-**Cofnięcie:** Przekieruj → Zastosuj szablon DNS → pierwsza pozycja **„Wyczyść wszystkie wpisy DNS”**. Domena wraca do stanu bez własnych wpisów.
-
-**Strona informacyjna:** adresy `@`, `www` i `*` zostają te same. AfterMarket nie opisuje, czy przy własnych wpisach nadal pokazuje swoją stronę informacyjną – sprawdzę to po zapisie (dziś: kod 200, „Aftermarket.pl :: domena kasiadent.pl”).
+**Cofnięcie:** Przekieruj → Zastosuj szablon DNS → „Wyczyść wszystkie wpisy DNS”.
 
 ## 3. Próba poczty (po osobnej zgodzie; skrypt uruchamiasz Ty)
 
-Dopiero gdy kontrola rekordów jest zgodna (świeży rekord `mail` może być do 6 godzin w pamięciach podręcznych).
+Po wyjaśnieniu DKIM. Pamięć podręczna rekordów A nie przeszkadza w tej próbie (wiadomość nie idzie przez publiczny MX). Próba liczy się do limitu 8 wiadomości na dobę.
 
 1. DirectAdmin: zapisz licznik wiadomości wysłanych dzisiaj.
 2. PowerShell:
@@ -51,7 +33,7 @@ Wynik w terminalu: pięć wierszy `ok`, po `WYSLIJ` komunikat `HTTP 200 wiadomo�
 
 ## 4. Druga domena – `drkasiadent.pl` (osobna zgoda na zastosowanie)
 
-Utworzenie szablonu nic nie zmienia publicznie. Domeny → Szablony wpisów DNS → **Dodaj nowy szablon** „DRKASIADENT – bez poczty”, sześć wpisów:
+Utworzenie szablonu nic nie zmienia publicznie. Domeny → Szablony wpisów DNS → **Dodaj nowy szablon** „DRKASIADENT – alias Hostido”, sześć wpisów:
 
 | Nazwa | Typ | Wartość |
 |---|---|---|
@@ -64,21 +46,22 @@ Utworzenie szablonu nic nie zmienia publicznie. Domeny → Szablony wpisów DNS 
 
 Jeśli panel nie przyjmie MX `.`, wpisz `10 blackhole.aftermarket.pl.` (dotychczasowy: poczta jest odrzucana po stronie AfterMarket). Nie zostawiaj domeny bez MX – po przełączeniu adresu poczta trafiałaby na Hostido. Ustawienie „Poczta: Lokalne” przy aliasie nie koliduje z tymi rekordami.
 
-Po zastosowaniu: `python wydanie/prod/kontrola-rekordow.py --domena drkasiadent.pl`.
+Po zastosowaniu ustaw TTL 300 s (Przekieruj → Ustaw czas TTL wpisów DNS). Kontrola: `python wydanie/prod/kontrola-rekordow.py --domena drkasiadent.pl`.
 
 ## 5. Certyfikaty SSL
 
-- Certyfikat Let's Encrypt wymaga, by nazwa wskazywała serwer. Przy DNS w AfterMarket DirectAdmin nie potwierdzi domeny rekordem DNS, więc przed zmianą rekordów A certyfikatu nie wydamy.
-- Alias nie ma osobnego certyfikatu: nazwy `drkasiadent.pl` są dopisywane do certyfikatu `kasiadent.pl`.
-- DirectAdmin może mieć włączone automatyczne wydawanie (raz na dobę); po przełączeniu i tak uruchamiasz je ręcznie.
-- **Teraz (nic nie zapisuj):** DirectAdmin → `kasiadent.pl` → Certyfikaty SSL → Let's Encrypt. Zrób zrzut listy nazw: czy są wszystkie cztery?
-- **Opcjonalna próba (osobna zgoda):** przełączyć tylko `drkasiadent.pl` i `www.drkasiadent.pl` na `185.110.48.173` i wydać certyfikat dla tych dwóch nazw. Nie wiadomo, czy DirectAdmin pozwoli pominąć domenę główną – próba to rozstrzygnie. Do publikacji ta domena pokazywałaby domyślną stronę Hostido.
+Let's Encrypt wymaga, by nazwa wskazywała serwer, więc certyfikat wydajemy po przełączeniu rekordów A (punkt 6). Alias nie ma osobnego certyfikatu. Osobnej próby na `drkasiadent.pl` nie robimy: wydłuża drogę, a nieudane wydanie można powtórzyć.
+
+1. DirectAdmin → `kasiadent.pl` → Certyfikaty SSL → Let's Encrypt (bezpłatny, automatyczny).
+2. Zaznacz dokładnie: `kasiadent.pl`, `www.kasiadent.pl`, `drkasiadent.pl`, `www.drkasiadent.pl` (bez wildcard i bez nazw pocztowych). Zapisz / Pobierz certyfikat.
+3. Błąd? Nie ponawiaj więcej niż raz (limit Let's Encrypt), prześlij komunikat.
+4. Sprawdzam certyfikat z serwera (`tls-sprawdz`).
 
 ## 6. Publikacja (po osobnej zgodzie)
 
 1. Zapiszę decyzję, wpiszę datę artykułów, zbuduję wydanie i podam polecenie `sesja-publikacja.sh KATALOG SUMA przed-dns`. Wpisujesz `PUBLIKUJ`.
 2. Sprawdzam przekierowania jeszcze przed zmianą DNS: `kontrola-witryny.py --ip 185.110.48.173` (cztery nazwy, jeden skok 301 na `https://www.kasiadent.pl/`). Bez tego nie przełączamy.
-3. AfterMarket, obie domeny: rekordy A `@` i `www` na `185.110.48.173`. Wpis `*` usuń (inne nazwy nie powinny prowadzić na parking).
+3. Nie wcześniej niż 18.12 ok. 23:00 (wygaśnięcie starych pamięci). AfterMarket, obie domeny: rekordy A `@` i `www` na `185.110.48.173`. Wpis `*` usuń (inne nazwy nie powinny prowadzić na parking).
 4. Od razu DirectAdmin → Let's Encrypt, wszystkie cztery nazwy. Do wydania certyfikatu przeglądarka może przez kilka minut ostrzegać.
 5. Sprawdzam certyfikaty (z serwera), przekierowania, 404, cron i `kontrola-rekordow.py --faza po`. Ty: formularz na telefonie (PL i EN, fikcyjna treść), cennik i mapa.
 

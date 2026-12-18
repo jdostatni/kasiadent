@@ -62,9 +62,9 @@ def skrot(w):
     return ' | '.join(t if len(t) < 70 else '%s…%s (%d zn.)' % (t[:30], t[-12:], len(t)) for t in w) or '(brak)'
 
 
-def pytacz(ip, rekurencja):
+def pytacz(ip, rekurencja, tcp=False):
     def pytaj(nazwa, typ):
-        r = dns.pytaj(ip, nazwa, typ, rekurencja)
+        r = dns.pytaj(ip, nazwa, typ, rekurencja, tcp)
         if r is None or r[0] not in (0, 3):
             return None
         return [w for _, t, _, w in r[1] if t == typ]
@@ -95,12 +95,14 @@ def main():
     if not dkim or len(dkim) != 1:
         print('nie udało się odczytać klucza DKIM z Hostido')
         return 1
-    serwery = [(h, dns.ip_serwera(h), False) for h in dns.AFTERMARKET] + [(r, r, True) for r in dns.RESOLVERY]
+    # AfterMarket po UDP potrafi oddawać kopię z pamięci do końca starego TTL; po TCP widać bieżący stan strefy
+    serwery = [(h + t, dns.ip_serwera(h), False, bool(t)) for h in dns.AFTERMARKET for t in ('', ' (TCP)')]
+    serwery += [(r, r, True, False) for r in dns.RESOLVERY]
     zle = 0
-    for nazwa, ip, rekurencja in serwery:
-        r = porownaj(o.domena, o.faza, dkim[0], pytacz(ip, rekurencja)) if ip else ['brak adresu serwera']
+    for nazwa, ip, rekurencja, tcp in serwery:
+        r = porownaj(o.domena, o.faza, dkim[0], pytacz(ip, rekurencja, tcp)) if ip else ['brak adresu serwera']
         zle += len(r)
-        print('%-20s %s' % (nazwa, 'zgodne' if not r else 'RÓŻNICE: %d' % len(r)))
+        print('%-26s %s' % (nazwa, 'zgodne' if not r else 'RÓŻNICE: %d' % len(r)))
         for x in r:
             print('     ' + x)
     for host in (o.domena, 'www.' + o.domena):

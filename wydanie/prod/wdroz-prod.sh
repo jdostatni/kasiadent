@@ -21,6 +21,7 @@
 #   cron-wlacz | cron-wylacz                 wpis „# kasiadent-prod” (inne wpisy bez zmian)
 #   smtp-sprawdz                             połączenie TLS i logowanie SMTP z konfiguracji – niczego nie wysyła
 #   sekrety                                  pliki na koncie z wpisem hasła: ścieżka i ocena, nigdy wartość
+#   dkim                                     publiczny klucz DKIM, którym serwer podpisuje pocztę
 #   formularz-odrzucenia                     zabezpieczenia formularza na serwerze (5 złych żądań, transport zablokowany)
 #   formularz-proba [pl|en]                  JEDNA fikcyjna wiadomość tą samą drogą co formularz; uruchamia właściciel, słowo WYSLIJ
 # Publikacja:
@@ -49,7 +50,7 @@ zgody() {   # $1 autoryzacja.txt, $2 DECISIONS.md; wypisuje przyznane zakresy (k
 uzycie() { sed -n '2,/^set -euo/p' "$0" | sed '$d'; }
 POL=${1:-}
 case "$POL" in
-  rozpoznanie|porownaj|porownaj-aplikacja|tls-sprawdz|php-web|status|lista|sekrety) ZAKRES=odczyt ;;
+  rozpoznanie|porownaj|porownaj-aplikacja|tls-sprawdz|php-web|status|lista|sekrety|dkim) ZAKRES=odczyt ;;
   aplikacja|aplikacja-przywroc|kopia) ZAKRES=serwer ;;
   sonda-php) ZAKRES=sonda ;;
   konfiguracja|konfiguracja-wycofaj|konfiguracja-przywroc|smtp-sprawdz|inicjuj|cron-wlacz|cron-wylacz|formularz-odrzucenia|formularz-proba) ZAKRES=wiadomosci ;;
@@ -119,6 +120,7 @@ case "$POL" in
   status) serwer status "$PHP" ;;
   lista) serwer lista ;;
   sekrety) serwer sekrety ;;
+  dkim) serwer dkim ;;
   php-web) serwer php-web ;;
   tls-sprawdz) [ $# -ge 3 ] || { echo "tls-sprawdz ADRES NAZWA:PORT…"; exit 2; }; shift; serwer tls-sprawdz "$PHP" "$@" ;;
   porownaj)
