@@ -31,6 +31,8 @@ Wynik w terminalu: pięć wierszy `ok`, po `WYSLIJ` komunikat `HTTP 200 wiadomo�
 4. DirectAdmin: licznik ponownie. +1 = przekierowanie nie zużywa limitu; +2 = zużywa (limit 8 to wtedy do 16 z 20 – zostaje).
 5. Opcjonalnie: z innej skrzynki niż `drkasiadent@gmail.com` wyślij krótką wiadomość na `kontakt@kasiadent.pl` – sprawdza przyjmowanie poczty z internetu (MX).
 
+**Wynik 18.12:** doręczona; SPF PASS, **DKIM FAIL**, DMARC PASS; licznik 0 → 2 (limit formularza 8 zostaje, D-333). Kolejnej próby nie uruchamiaj przed zakończeniem diagnostyki DKIM.
+
 ## 4. Druga domena – `drkasiadent.pl` (osobna zgoda na zastosowanie)
 
 Utworzenie szablonu nic nie zmienia publicznie. Domeny → Szablony wpisów DNS → **Dodaj nowy szablon** „DRKASIADENT – alias Hostido”, sześć wpisów:

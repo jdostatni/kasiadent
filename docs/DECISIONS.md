@@ -2843,3 +2843,17 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Szybsza i łatwiej odwracalna droga do publikacji.
 - **Źródło:** rozmowa właściciela z 2026-12-16 (zatwierdzenie wariantu A)
 - **Status:** Zatwierdzona
+
+### D-333 – Wynik próby poczty; limit formularza 8 zostaje
+- **Data:** 2026-12-18
+- **Obszar:** poczta / formularz
+- **Opis:**
+  - (1) Jedna fikcyjna wiadomość z formularza (PL): HTTP 200, doręczona na Gmail gabinetu; pięć testów zabezpieczeń poprawnych; autoryzacja usunięta.
+  - (2) Licznik Hostido 0/20 → 2/20: jedna wiadomość formularza z przekierowaniem zużywa dwie jednostki limitu.
+  - (3) Limit formularza 8 wiadomości na dobę zostaje (D-329): do 16/20 jednostek, 4 w rezerwie przy braku innych wysyłek.
+  - (4) Gmail: SPF PASS (185.110.48.173), DKIM FAIL (`d=kasiadent.pl`, `s=x`), DMARC PASS (p=reject). SPF i DMARC nie są osłabiane; celem jest PASS wszystkich trzech.
+  - (5) Diagnostyka DKIM trwa; klucza nie zmieniamy ani nie generujemy, kolejnej wysyłki nie ma bez zgody.
+  - (6) Zgoda na scalenie PR #82 po kontroli scalalności, aktualności i testów.
+- **Uzasadnienie:** Zapis wyników przed dalszymi krokami.
+- **Źródło:** rozmowa właściciela z 2026-12-18 (wyniki próby poczty)
+- **Status:** Zatwierdzona
