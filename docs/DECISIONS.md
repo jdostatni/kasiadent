@@ -2868,3 +2868,27 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Zapis wykonanej konfiguracji i dowodu przed naprawą.
 - **Źródło:** rozmowa właściciela z 2026-12-18 (aktualizacja DNS drugiej domeny i diagnostyka DKIM)
 - **Status:** Zatwierdzona
+
+### D-335 – Hostido produkcja: publikacja
+- **Data:** 2026-12-18
+- **Obszar:** publikacja
+- **Opis:**
+  - (1) Zgoda na publikację wydania PL + EN w `public_html` domeny `kasiadent.pl` na Hostido, w trybie „Wykluczenie nazwiska” (D-303), z kopią poprzedniej zawartości i możliwością wycofania.
+  - (2) Rekordy A obu domen przełącza ręcznie właściciel po potwierdzeniu gotowości serwera.
+  - (3) `datePublished` sześciu artykułów = dzień uruchomienia (18.12.2026); przy przesunięciu dostosowanie daty bez kolejnej zgody.
+  - (4) Bez zmian treści, wyglądu, cen i funkcji. Końcowa próbna wysyłka wymaga osobnej zgody.
+- **Uzasadnienie:** Publikacja możliwie szybko (D-331).
+- **Źródło:** rozmowa właściciela z 2026-12-18 (zakończenie przygotowań i publikacja produkcyjna)
+- **Status:** Zatwierdzona
+
+### D-336 – DKIM naprawiony w DNS; plik z hasłem usunięty; scalenie PR #83
+- **Data:** 2026-12-18
+- **Obszar:** poczta / bezpieczeństwo
+- **Opis:**
+  - (1) Właściciel zmienił w AfterMarket i w szablonie rekord `x._domainkey` na klucz, którym serwer podpisuje (`…MOQIDAQAB`). Kontrola: oba serwery AfterMarket i trzy resolvery zgodne (TTL 300).
+  - (2) Weryfikacja lokalna zapisanej wiadomości próbnej: podpis pasuje do publikowanego klucza, treść i nagłówki zgodne. Wynik DKIM = PASS w Gmailu potwierdzi dopiero końcowa próba.
+  - (3) Właściciel usunął wycofaną konfigurację SMTP; hasło zostało tylko w działającej konfiguracji (odczyt 18.12).
+  - (4) PR #83 scalony za zgodą właściciela. Zgłoszenie do Hostido o rozbieżności kluczy przygotowane, wysyła właściciel; nie blokuje publikacji.
+- **Uzasadnienie:** Zapis wykonanych poprawek.
+- **Źródło:** rozmowa właściciela z 2026-12-18 (zakończenie przygotowań i publikacja produkcyjna)
+- **Status:** Zatwierdzona

@@ -165,4 +165,8 @@ S4=$(stan); sleep 1; sesja "$R/rejestr-bez-zgody.md"
 sprawdz "sesja publikacji bez zatwierdzonej decyzji: odmowa" '[ $K -eq 3 ] && [ "$(stan)" = "$S4" ]'
 sleep 1; sesja "$R/rejestr-ze-zgoda.md"
 sprawdz "sesja publikacji: odcisk z serwera, publikacja, porównanie, autoryzacja usunięta" '[ $K -eq 0 ] && grep -q OPUBLIKOWANO "$R/log.txt" && grep -q ZGODNE "$R/log.txt" && cmp -s "$R/sesja/prod/autoryzacja.txt" "$R/sesja-autoryzacja-przed"'
+sleep 1; sesja "$R/rejestr-ze-zgoda.md"   # druga publikacja: poprzednią wersją jest wydanie zgodne z trybem
+P=$(sed -n 's/.*poprzednia: \(prod-poprzednie-[0-9-]*\).*/\1/p' "$R/log.txt" | head -1); S5=$(stan); sleep 1
+KD_PROD_LOKALNIE="$H" KD_PROD_REJESTR="$R/rejestr-ze-zgoda.md" KD_PROD_TRYB="$R/brak.txt" KD_DZIENNIK_SESJI="$R/sesja-dzienniki" bash "$R/sesja/prod/sesja-publikacja.sh" wycofaj "$P" > "$R/log.txt" 2>&1 < /dev/null; K=$?
+sprawdz "sesja publikacji: wycofanie przywraca poprzednie wydanie i usuwa autoryzację" '[ $K -eq 0 ] && [ -n "$P" ] && [ "$(stan)" = "$S5" ] && cmp -s "$R/sesja/prod/autoryzacja.txt" "$R/sesja-autoryzacja-przed"'
 echo; echo "Zaliczone: $OK, niezaliczone: $BL"; [ "$BL" -eq 0 ]

@@ -64,16 +64,48 @@ Let's Encrypt wymaga, by nazwa wskazywała serwer, więc certyfikat wydajemy po 
 3. Błąd? Nie ponawiaj więcej niż raz (limit Let's Encrypt), prześlij komunikat.
 4. Sprawdzam certyfikat z serwera (`tls-sprawdz`).
 
-## 6. Publikacja (po osobnej zgodzie)
+## 6. Publikacja (zatwierdzona, D-335)
 
-1. Zapiszę decyzję, wpiszę datę artykułów, zbuduję wydanie i podam polecenie `sesja-publikacja.sh KATALOG SUMA przed-dns`. Wpisujesz `PUBLIKUJ`.
-2. Sprawdzam przekierowania jeszcze przed zmianą DNS: `kontrola-witryny.py --ip 185.110.48.173` (cztery nazwy, jeden skok 301 na `https://www.kasiadent.pl/`). Bez tego nie przełączamy.
-3. Dopiero gdy serwery AfterMarket przestaną oddawać z pamięci stare rekordy A (pomiar 18.12: 22:52; sprawdzam przed przełączeniem) – inaczej certyfikat nie wyda się od razu. AfterMarket, obie domeny: rekordy A `@` i `www` na `185.110.48.173`. Wpis `*` usuń (inne nazwy nie powinny prowadzić na parking).
-4. Od razu DirectAdmin → Let's Encrypt, wszystkie cztery nazwy. Do wydania certyfikatu przeglądarka może przez kilka minut ostrzegać.
-5. Sprawdzam certyfikaty (z serwera), przekierowania, 404, cron i `kontrola-rekordow.py --faza po`. Ty: formularz na telefonie (PL i EN, fikcyjna treść), cennik i mapa.
+### 6a. Wgranie na serwer – uruchamiasz Ty (PowerShell), 18.12
 
-**Powrót:** rekordy A z powrotem na `185.253.212.22`; poprzednią zawartość serwera przywraca `wdroz-prod.sh wycofaj`.
+```powershell
+& 'C:\Program Files\Git\bin\bash.exe' C:\Kuguar\Strona\kasiadent\wydanie\prod\sesja-publikacja.sh C:/Kuguar/Strona/kasiadent-witryna/kandydat-publikacja-2026-12-18-181032/wydanie c6439ca1effc902700068f2c9fbfb744ed38ad586c3260052b043f3e4d646cea przed-dns
+```
 
-## Plik z hasłem po nieudanej próbie (nadal na serwerze 18.12)
+Na pytanie wpisz `PUBLIKUJ`. Koniec powinien brzmieć `ZGODNE: pliki na serwerze = wydanie` i `OPUBLIKOWANO`. Skrypt sam robi kopię poprzedniej zawartości (`~/wydania/prod-poprzednie-…`). Przy `AWARIA` lub `STOP` nie ponawiaj – przekaż komunikat.
 
-DirectAdmin → Menedżer plików → katalog główny konta → `wydania` → zaznacz **tylko** `konfiguracja-wycofana-20261216-193337-760551.php` → Usuń (i opróżnij kosz, jeśli jest). Nie otwieraj pliku. Sprawdzę (`wdroz-prod.sh sekrety`, bez wyświetlania haseł), że hasło zostało tylko w działającej konfiguracji `domains/kasiadent.pl/config/konfiguracja.php`. Kopie zapasowe Hostido mogą trzymać ten plik jeszcze do 14 dni.
+Po publikacji sprawdzam: `kontrola-witryny.py --ip 185.110.48.173`, `kontrola-po-publikacji.py --ip 185.110.48.173`, sumy, uprawnienia, cron i SMTP. **Inny dzień niż 18.12 = nowe wydanie i nowe polecenie.**
+
+### 6b. Rekordy A – dopiero po moim potwierdzeniu
+
+AfterMarket, **obie domeny**: Przekieruj → Ustaw wpisy DNS. Tylko sześć zmian:
+
+| Domena | Wpis A | Nowa wartość |
+|---|---|---|
+| `kasiadent.pl` | `@` | `185.110.48.173` |
+| `kasiadent.pl` | `www` | `185.110.48.173` |
+| `kasiadent.pl` | `*` | `185.110.48.173` |
+| `drkasiadent.pl` | `@` | `185.110.48.173` |
+| `drkasiadent.pl` | `www` | `185.110.48.173` |
+| `drkasiadent.pl` | `*` | `185.110.48.173` |
+
+Nie zmieniaj `mail`, MX, TXT, `_dmarc`, `x._domainkey`, TTL, DNSSEC ani serwerów nazw. Nie stosuj ponownie szablonów (zawierają stare adresy).
+
+Termin: najlepiej po wygaśnięciu pamięci serwerów AfterMarket (pomiar 18.12: 22:52; sprawdzam przed przełączeniem).
+
+### 6c. Certyfikat – zaraz po zmianie
+
+DirectAdmin → `kasiadent.pl` → Certyfikaty SSL → Let's Encrypt → dokładnie: `kasiadent.pl`, `www.kasiadent.pl`, `drkasiadent.pl`, `www.drkasiadent.pl` → Pobierz. Błąd – nie ponawiaj więcej niż raz, prześlij komunikat.
+
+### 6d. Kontrola po przełączeniu
+
+Ja: `kontrola-rekordow.py --faza po` (obie domeny), certyfikaty z serwera (`tls-sprawdz`), `kontrola-witryny.py`, `kontrola-po-publikacji.py`, strony w szerokości telefonu i komputera, cron. Ty na telefonie: strona PL i EN, cennik, mapa i dane kontaktowe, menu. Próba formularza z Gmailem (SPF, DKIM, DMARC = PASS) – po osobnej zgodzie.
+
+### Wycofanie
+
+- **Pierwsza publikacja:** rekordy A z powrotem na `185.253.212.22` (strona informacyjna AfterMarket). Strony zastępczej hostingu narzędzie nie przywraca – nie spełnia wymagań wydania; jej kopia zostaje w `~/wydania`.
+- **Kolejne wydania:** `sesja-publikacja.sh wycofaj prod-poprzednie-…` (wymaga zatwierdzonej decyzji publikacji; nazwę kopii pokazuje dziennik publikacji).
+
+## Plik z hasłem po nieudanej próbie – usunięty 18.12
+
+Odczyt 18.12: hasło tylko w działającej konfiguracji `domains/kasiadent.pl/config/konfiguracja.php`. Kopie zapasowe Hostido mogą trzymać usunięty plik jeszcze do 14 dni.
