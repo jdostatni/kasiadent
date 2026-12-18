@@ -181,8 +181,8 @@ def braki_aftermarket(d, am, hostido):
             poczta.append('MX „10 mail.kasiadent.pl”')
         if am.get('mail A') != [ADRES]:
             poczta.append('A dla mail')
-        if len(spf) != 1 or 'include:spf.hostido.pl' not in spf[0] or not spf[0].endswith(('-all', '~all')):
-            poczta.append('SPF z include:spf.hostido.pl')
+        if spf != ['v=spf1 include:spf.hostido.pl -all']:     # bez „a”: rekord A bywa adresem parkingu AfterMarket
+            poczta.append('SPF „v=spf1 include:spf.hostido.pl -all”')
         if not am.get('DKIM x') or am.get('DKIM x') != hostido.get('DKIM x'):
             poczta.append('DKIM x._domainkey (inny niż w Hostido albo brak)')
     else:
