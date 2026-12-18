@@ -15,6 +15,6 @@ Jedno miejsce na otwarte sprawy właściciela. Propozycje nie są zatwierdzonymi
 
 | Nr | Sprawa | Propozycja |
 |---|---|---|
-| 1 | **Rekordy `kasiadent.pl` w AfterMarket** – wykonane 18.12 (szablon, TTL 300). Zostaje `drkasiadent.pl`. | Szablon z `docs/INSTRUKCJA_WLASCICIELA.md` pkt 4. |
+| 1 | **DKIM** – zgoda na zmianę rekordu `x._domainkey` w AfterMarket (D-334). Rekordy obu domen ustawione 18.12. | `docs/INSTRUKCJA_WLASCICIELA.md`, „DKIM – naprawa”. |
 | 2 | **Próba poczty** (wysyłka fikcyjnej wiadomości). | Po etapie 1 instrukcji; uruchomienie skryptu przez właściciela jest zgodą. |
 | 3 | **Publikacja PL + EN** (D-296), potem przełączenie rekordów A. | Po udanej próbie poczty. |

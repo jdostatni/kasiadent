@@ -2857,3 +2857,14 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Zapis wyników przed dalszymi krokami.
 - **Źródło:** rozmowa właściciela z 2026-12-18 (wyniki próby poczty)
 - **Status:** Zatwierdzona
+
+### D-334 – DNS `drkasiadent.pl` ustawiony; przyczyna DKIM FAIL ustalona
+- **Data:** 2026-12-18
+- **Obszar:** DNS / poczta
+- **Opis:**
+  - (1) Właściciel zastosował w AfterMarket szablon „DRKASIADENT – alias Hostido” (sześć rekordów, TTL 300): A `*`, `@`, `www` = 185.253.212.22, MX `10 blackhole.aftermarket.pl`, SPF `v=spf1 -all`, DMARC `p=reject`. Kontrola publiczna 18.12: zgodne.
+  - (2) DKIM: podpis wiadomości próbnej pasuje do klucza z serwerów NS Hostido (`…MOQIDAQAB`), nie do klucza z DirectAdmin (`…cq1wIDAQAB`); treść i nagłówki są nienaruszone.
+  - (3) Naprawa (zmiana rekordu `x._domainkey` w AfterMarket na klucz `…MOQIDAQAB`) wymaga osobnej zgody. Kluczy na serwerze nie zmieniamy.
+- **Uzasadnienie:** Zapis wykonanej konfiguracji i dowodu przed naprawą.
+- **Źródło:** rozmowa właściciela z 2026-12-18 (aktualizacja DNS drugiej domeny i diagnostyka DKIM)
+- **Status:** Zatwierdzona

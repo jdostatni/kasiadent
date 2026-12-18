@@ -10,7 +10,7 @@ Hasła zostają u Ciebie – nie wklejaj ich do czatu. Nazwy w menu mogą się n
 
 Szablon „KASIADENT – poczta Hostido” (SPF `v=spf1 include:spf.hostido.pl -all`) zastosowany, TTL 300 s. Kontrola 18.12 ok. 17:10: MX, SPF, DMARC, `mail` i strona informacyjna poprawne. Stare odpowiedzi rekordów A (TTL 6 h) żyją w pamięciach, także na serwerach AfterMarket po UDP, do ok. 23:00.
 
-**DKIM – sprawdzone:** AfterMarket ma pełną wartość identyczną z DirectAdmin (18.12) – zostaje. Serwery `ns*.hostido.net.pl` publikują inny, nieaktualny klucz; nie są publicznym DNS domeny, więc nic w nich ani w podpisywaniu nie zmieniamy. Gdyby kiedyś przenosić DNS do Hostido, najpierw trzeba to uzgodnić z Hostido. Czy serwer podpisuje tym kluczem, pokaże próba poczty.
+**DKIM:** klucz z DirectAdmin nie pasuje do podpisu serwera – patrz „DKIM – naprawa” w punkcie 3.
 
 **Cofnięcie:** Przekieruj → Zastosuj szablon DNS → „Wyczyść wszystkie wpisy DNS”.
 
@@ -33,22 +33,27 @@ Wynik w terminalu: pięć wierszy `ok`, po `WYSLIJ` komunikat `HTTP 200 wiadomo�
 
 **Wynik 18.12:** doręczona; SPF PASS, **DKIM FAIL**, DMARC PASS; licznik 0 → 2 (limit formularza 8 zostaje, D-333). Kolejnej próby nie uruchamiaj przed zakończeniem diagnostyki DKIM.
 
-## 4. Druga domena – `drkasiadent.pl` (osobna zgoda na zastosowanie)
+### DKIM – naprawa (wymaga Twojej zgody)
 
-Utworzenie szablonu nic nie zmienia publicznie. Domeny → Szablony wpisów DNS → **Dodaj nowy szablon** „DRKASIADENT – alias Hostido”, sześć wpisów:
+Ustalone 18.12 na podpisie wiadomości próbnej: serwer podpisuje kluczem, który publikują NS Hostido (`…MOQIDAQAB`), nie tym z DirectAdmin (`…cq1wIDAQAB`). Treść i nagłówki nienaruszone, temat bez `[SPAM]`.
 
-| Nazwa | Typ | Wartość |
-|---|---|---|
-| `*` | A | `185.253.212.22` |
-| `@` | A | `185.253.212.22` |
-| `www` | A | `185.253.212.22` |
-| `@` | MX | priorytet `0`, wartość `.` |
-| `@` | TXT | `v=spf1 -all` |
-| `_dmarc` | TXT | `v=DMARC1; p=reject; adkim=s; aspf=s` |
+AfterMarket → `kasiadent.pl` → Przekieruj → **Ustaw wpisy DNS** → tylko wpis TXT `x._domainkey`: podmień wartość na poniższą i zapisz. Tę samą wartość popraw w szablonie „KASIADENT – poczta Hostido” (bez ponownego stosowania), żeby nie wrócił stary klucz.
 
-Jeśli panel nie przyjmie MX `.`, wpisz `10 blackhole.aftermarket.pl.` (dotychczasowy: poczta jest odrzucana po stronie AfterMarket). Nie zostawiaj domeny bez MX – po przełączeniu adresu poczta trafiałaby na Hostido. Ustawienie „Poczta: Lokalne” przy aliasie nie koliduje z tymi rekordami.
+```
+v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzOoa1gmE0gFtQkEjsbPQpQH1KxtAYxBY8yfoGJqM49YYa5/l7wgkZPq5/vZ1O3ymq8qBwPWWAf6ylvzgCdrf2lVydbLozFzgre28SUxXYrLq7SFMrY1Qd/W41folMpbvN4UtOgxq5mpmeXYjQJo7UhFDkLNbFjH6FeLhIJlCipPo35ZyMw8Zh26MY3QgGWCk8nwL72StILT8hWmIJD/F1g+dDakMz/3H1GaxKMAMXyI6WUofARJGFlD19qdSIH/CD29Gc9vfHWfEuRtXUI7H2iL8Y5lpbxEhEBeyFY0Gb1FZqqdiOHSQvHP7IhiyJ51Ks3MuDLX04+KHljCa6bQMOQIDAQAB
+```
 
-Po zastosowaniu ustaw TTL 300 s (Przekieruj → Ustaw czas TTL wpisów DNS). Kontrola: `python wydanie/prod/kontrola-rekordow.py --domena drkasiadent.pl`.
+Po zapisie (TTL 300 s) sprawdzam `dkim-weryfikacja.py` na tym samym pliku `proba.eml` – bez nowej wysyłki. Cofnięcie: wpisać poprzednią wartość z DirectAdmin.
+
+**Wiadomość do Hostido** (wysyłasz Ty; nie blokuje naprawy):
+
+> Temat: niezgodne klucze DKIM dla kasiadent.pl (konto host126812)
+>
+> Dzień dobry, Exim na rheab.hostido.net.pl (185.110.48.173) podpisuje pocztę domeny kasiadent.pl (selektor x) kluczem, którego część publiczna jest w ns1–ns3.hostido.net.pl (końcówka MOQIDAQAB). DirectAdmin pokazuje dla tej domeny inny klucz (końcówka cq1wIDAQAB). Sprawdziłem to kryptograficznie na wiadomości z 18.12.2026. DNS domeny obsługuje AfterMarket i opublikuję tam klucz używany przez Exim. Proszę o wyrównanie tego, co pokazuje DirectAdmin, oraz o potwierdzenie, że klucz używany do podpisywania nie zostanie zmieniony bez mojej wiedzy. Proszę nie przesyłać klucza prywatnego. Dziękuję.
+
+## 4. Druga domena – `drkasiadent.pl` (wykonane 18.12)
+
+Szablon „DRKASIADENT – alias Hostido” zastosowany, TTL 300; kontrola publiczna zgodna (D-334). Kontrola: `python wydanie/prod/kontrola-rekordow.py --domena drkasiadent.pl`.
 
 ## 5. Certyfikaty SSL
 
