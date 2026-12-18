@@ -148,7 +148,7 @@ def main():
     with open(sys.argv[1], 'rb') as f:
         surowe = f.read()
     klucze = {}
-    for opis, host in (('z DirectAdmin (AfterMarket)', dns.AFTERMARKET[0]), ('z serwerów NS Hostido', dns.HOSTIDO[0])):
+    for opis, host in (('z publicznego DNS (AfterMarket)', dns.AFTERMARKET[0]), ('z serwerów NS Hostido', dns.HOSTIDO[0])):
         r = dns.pytaj(dns.ip_serwera(host), 'x._domainkey.kasiadent.pl', 'TXT', False, True)
         w = [x[3] for x in r[1] if x[1] == 'TXT'] if r else []
         if len(w) == 1:

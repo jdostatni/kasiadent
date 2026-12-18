@@ -4,8 +4,8 @@
     python wydanie/prod/kontrola-rekordow.py [--domena kasiadent.pl|drkasiadent.pl] [--faza przed|po]
 
 Faza „przed” (domyślna): rekordy A witryny wskazują jeszcze AfterMarket. Faza „po”: wskazują serwer Hostido.
-Pyta oba serwery AfterMarket i trzy publiczne resolvery; każdy rekord porównuje w całości (DKIM z kluczem
-z DirectAdmin), sprawdza, że SPF, DKIM i DMARC są pojedyncze, i że nie ma CAA ani AAAA.
+Pyta oba serwery AfterMarket i trzy publiczne resolvery; każdy rekord porównuje w całości (DKIM z kluczem,
+którym serwer podpisuje), sprawdza, że SPF, DKIM i DMARC są pojedyncze, i że nie ma CAA ani AAAA.
 Kod wyjścia: 0 – wszystko zgodne, 1 – są różnice lub brak odpowiedzi.
 """
 import argparse

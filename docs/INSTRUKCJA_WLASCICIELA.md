@@ -10,7 +10,7 @@ Hasła zostają u Ciebie – nie wklejaj ich do czatu. Nazwy w menu mogą się n
 
 Szablon „KASIADENT – poczta Hostido” (SPF `v=spf1 include:spf.hostido.pl -all`) zastosowany, TTL 300 s. Kontrola 18.12 ok. 17:10: MX, SPF, DMARC, `mail` i strona informacyjna poprawne. Stare odpowiedzi rekordów A (TTL 6 h) żyją w pamięciach, także na serwerach AfterMarket po UDP, do ok. 23:00.
 
-**DKIM – sprawdzone:** AfterMarket ma pełną wartość identyczną z DirectAdmin (18.12) – zostaje. Serwery `ns*.hostido.net.pl` publikują inny, nieaktualny klucz; nie są publicznym DNS domeny, więc nic w nich ani w podpisywaniu nie zmieniamy. Gdyby kiedyś przenosić DNS do Hostido, najpierw trzeba to uzgodnić z Hostido. Czy serwer podpisuje tym kluczem, pokaże próba poczty.
+**DKIM:** klucz z DirectAdmin nie pasuje do podpisu serwera – patrz „DKIM – naprawa” w punkcie 3.
 
 **Cofnięcie:** Przekieruj → Zastosuj szablon DNS → „Wyczyść wszystkie wpisy DNS”.
 
@@ -33,41 +33,27 @@ Wynik w terminalu: pięć wierszy `ok`, po `WYSLIJ` komunikat `HTTP 200 wiadomo�
 
 **Wynik 18.12:** doręczona; SPF PASS, **DKIM FAIL**, DMARC PASS; licznik 0 → 2 (limit formularza 8 zostaje, D-333). Kolejnej próby nie uruchamiaj przed zakończeniem diagnostyki DKIM.
 
-### Diagnostyka DKIM (stan 18.12)
+### DKIM – naprawa (wymaga Twojej zgody)
 
-Ustalone: rekord publiczny = DirectAdmin (także widziany z serwera); SPF i DMARC PASS; treść najpewniej nienaruszona (`bh` zgodny z ARC); konto na serwerze nie widzi plików kluczy ani konfiguracji Exima; serwery NS Hostido publikują inny klucz (ten sam dla obu domen). Filtr antyspamowy konta może dopisywać `[SPAM]` do tematu.
+Ustalone 18.12 na podpisie wiadomości próbnej: serwer podpisuje kluczem, który publikują NS Hostido (`…MOQIDAQAB`), nie tym z DirectAdmin (`…cq1wIDAQAB`). Treść i nagłówki nienaruszone, temat bez `[SPAM]`.
 
-Następny krok (bez nowej wysyłki): Gmail → wiadomość próbna → „Pokaż oryginał” → **Pobierz oryginał** → zapisz jako `C:\Kuguar\Strona\kasiadent-raport-dkim\proba.eml` (poza repozytorium). Potem `python wydanie/prod/dkim-weryfikacja.py` z tym plikiem.
+AfterMarket → `kasiadent.pl` → Przekieruj → **Ustaw wpisy DNS** → tylko wpis TXT `x._domainkey`: podmień wartość na poniższą i zapisz. Tę samą wartość popraw w szablonie „KASIADENT – poczta Hostido” (bez ponownego stosowania), żeby nie wrócił stary klucz.
 
-| Wynik | Naprawa |
-|---|---|
-| Podpisano kluczem z NS Hostido | W AfterMarket wpis `x._domainkey` na ten klucz (za zgodą) i zgłoszenie do Hostido. |
-| Podpisano kluczem z DirectAdmin, temat z `[SPAM]` | Ustawienia filtra antyspamowego: bez zmiany tematu; sprawdzić, dlaczego formularz dostał punkty. |
-| Podpisano kluczem z DirectAdmin, inne nagłówki zmienione | Zgłoszenie do Hostido z wynikiem narzędzia. |
-| Żaden klucz nie pasuje | Zgłoszenie do Hostido (poniżej). |
+```
+v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzOoa1gmE0gFtQkEjsbPQpQH1KxtAYxBY8yfoGJqM49YYa5/l7wgkZPq5/vZ1O3ymq8qBwPWWAf6ylvzgCdrf2lVydbLozFzgre28SUxXYrLq7SFMrY1Qd/W41folMpbvN4UtOgxq5mpmeXYjQJo7UhFDkLNbFjH6FeLhIJlCipPo35ZyMw8Zh26MY3QgGWCk8nwL72StILT8hWmIJD/F1g+dDakMz/3H1GaxKMAMXyI6WUofARJGFlD19qdSIH/CD29Gc9vfHWfEuRtXUI7H2iL8Y5lpbxEhEBeyFY0Gb1FZqqdiOHSQvHP7IhiyJ51Ks3MuDLX04+KHljCa6bQMOQIDAQAB
+```
 
-**Wiadomość do Hostido** (wysyłasz Ty, jeśli będzie potrzebna):
+Po zapisie (TTL 300 s) sprawdzam `dkim-weryfikacja.py` na tym samym pliku `proba.eml` – bez nowej wysyłki. Cofnięcie: wpisać poprzednią wartość z DirectAdmin.
 
-> Temat: DKIM FAIL dla kasiadent.pl (konto host126812)
+**Wiadomość do Hostido** (wysyłasz Ty; nie blokuje naprawy):
+
+> Temat: niezgodne klucze DKIM dla kasiadent.pl (konto host126812)
 >
-> Dzień dobry, wiadomości z domeny kasiadent.pl (selektor x), wysyłane 18.12.2026 przez rheab.hostido.net.pl (185.110.48.173), otrzymują w Gmailu DKIM = FAIL przy SPF i DMARC = PASS. DNS domeny obsługuje AfterMarket; rekord x._domainkey jest tam identyczny z pokazywanym w DirectAdmin (końcówka cq1wIDAQAB). Serwery ns1–ns3.hostido.net.pl publikują natomiast inny klucz (końcówka MOQIDAQAB). Proszę o sprawdzenie, którym kluczem prywatnym Exim podpisuje pocztę tej domeny, i o zapewnienie zgodności z kluczem publicznym widocznym w DirectAdmin – bez generowania nowego klucza bez uzgodnienia ze mną. Proszę nie przesyłać klucza prywatnego. Dziękuję.
+> Dzień dobry, Exim na rheab.hostido.net.pl (185.110.48.173) podpisuje pocztę domeny kasiadent.pl (selektor x) kluczem, którego część publiczna jest w ns1–ns3.hostido.net.pl (końcówka MOQIDAQAB). DirectAdmin pokazuje dla tej domeny inny klucz (końcówka cq1wIDAQAB). Sprawdziłem to kryptograficznie na wiadomości z 18.12.2026. DNS domeny obsługuje AfterMarket i opublikuję tam klucz używany przez Exim. Proszę o wyrównanie tego, co pokazuje DirectAdmin, oraz o potwierdzenie, że klucz używany do podpisywania nie zostanie zmieniony bez mojej wiedzy. Proszę nie przesyłać klucza prywatnego. Dziękuję.
 
-## 4. Druga domena – `drkasiadent.pl` (osobna zgoda na zastosowanie)
+## 4. Druga domena – `drkasiadent.pl` (wykonane 18.12)
 
-Utworzenie szablonu nic nie zmienia publicznie. Domeny → Szablony wpisów DNS → **Dodaj nowy szablon** „DRKASIADENT – alias Hostido”, sześć wpisów:
-
-| Nazwa | Typ | Wartość |
-|---|---|---|
-| `*` | A | `185.253.212.22` |
-| `@` | A | `185.253.212.22` |
-| `www` | A | `185.253.212.22` |
-| `@` | MX | priorytet `0`, wartość `.` |
-| `@` | TXT | `v=spf1 -all` |
-| `_dmarc` | TXT | `v=DMARC1; p=reject; adkim=s; aspf=s` |
-
-Jeśli panel nie przyjmie MX `.`, wpisz `10 blackhole.aftermarket.pl.` (dotychczasowy: poczta jest odrzucana po stronie AfterMarket). Nie zostawiaj domeny bez MX – po przełączeniu adresu poczta trafiałaby na Hostido. Ustawienie „Poczta: Lokalne” przy aliasie nie koliduje z tymi rekordami.
-
-Po zastosowaniu ustaw TTL 300 s (Przekieruj → Ustaw czas TTL wpisów DNS). Kontrola: `python wydanie/prod/kontrola-rekordow.py --domena drkasiadent.pl`.
+Szablon „DRKASIADENT – alias Hostido” zastosowany, TTL 300; kontrola publiczna zgodna (D-334). Kontrola: `python wydanie/prod/kontrola-rekordow.py --domena drkasiadent.pl`.
 
 ## 5. Certyfikaty SSL
 
