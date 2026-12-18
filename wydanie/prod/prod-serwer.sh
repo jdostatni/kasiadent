@@ -347,16 +347,25 @@ szukaj_sekretow() {   # pliki z wpisem 'haslo' na koncie: tylko ścieżka, prawa
   } || true
 }
 
-klucz_dkim() {   # wyłącznie klucz PUBLICZNY DKIM, którym serwer poczty podpisuje domenę; prywatnego nie otwieramy
+klucz_dkim() {   # diagnostyka podpisu DKIM, wyłącznie odczyt; plików kluczy prywatnych nie otwieramy
   local d f
   for d in kasiadent.pl drkasiadent.pl; do
+    echo "== /etc/virtual/$d"
+    ls -ld /etc/virtual "/etc/virtual/$d" 2>&1 | cut -c1-200 || true
+    ls -l "/etc/virtual/$d" 2>/dev/null | grep -i dkim || echo "(listy plików DKIM nie widać)"
     f="/etc/virtual/$d/dkim.public.key"
-    if [ -r "$f" ]; then
-      echo "$d p=$(grep -v -- '-----' "$f" | tr -d ' \r\n') zmieniony=$(stat -c '%y' "$f" | cut -c1-19)"
-    else
-      echo "$d brak dostępu do $f"
-    fi
+    [ ! -r "$f" ] || echo "publiczny p=$(grep -v -- '-----' "$f" | tr -d ' \r\n')"
   done
+  echo "== ustawienia DKIM w Exim (bez komentarzy)"
+  for f in /etc/exim.conf /etc/exim.dkim.conf /etc/exim.strings.conf /etc/exim.variables.conf /etc/exim.variables.conf.custom; do
+    [ -r "$f" ] || continue
+    grep -HniE '^[^#]*dkim' "$f" | grep -viE 'password|secret' | cut -c1-220 || true
+  done
+  echo "== filtr antyspamowy (zmiana tematu psułaby podpis)"
+  grep -HE '^[[:space:]]*(rewrite_header|report_safe)' "$HOME/.spamassassin/user_prefs" /etc/mail/spamassassin/local.cf 2>/dev/null || echo "(brak przepisywania nagłówków w czytelnych plikach)"
+  echo "== klucz widziany z serwera"
+  command -v dig >/dev/null && dig +short TXT x._domainkey.kasiadent.pl 2>&1 | cut -c1-90 || true
+  command -v dig >/dev/null || echo "(brak dig)"
 }
 
 sumy_aplikacji() {   # odczyt: sumy i liczba elementów o uprawnieniach innych niż 700/600

@@ -33,6 +33,25 @@ Wynik w terminalu: pięć wierszy `ok`, po `WYSLIJ` komunikat `HTTP 200 wiadomo�
 
 **Wynik 18.12:** doręczona; SPF PASS, **DKIM FAIL**, DMARC PASS; licznik 0 → 2 (limit formularza 8 zostaje, D-333). Kolejnej próby nie uruchamiaj przed zakończeniem diagnostyki DKIM.
 
+### Diagnostyka DKIM (stan 18.12)
+
+Ustalone: rekord publiczny = DirectAdmin (także widziany z serwera); SPF i DMARC PASS; treść najpewniej nienaruszona (`bh` zgodny z ARC); konto na serwerze nie widzi plików kluczy ani konfiguracji Exima; serwery NS Hostido publikują inny klucz (ten sam dla obu domen). Filtr antyspamowy konta może dopisywać `[SPAM]` do tematu.
+
+Następny krok (bez nowej wysyłki): Gmail → wiadomość próbna → „Pokaż oryginał” → **Pobierz oryginał** → zapisz jako `C:\Kuguar\Strona\kasiadent-raport-dkim\proba.eml` (poza repozytorium). Potem `python wydanie/prod/dkim-weryfikacja.py` z tym plikiem.
+
+| Wynik | Naprawa |
+|---|---|
+| Podpisano kluczem z NS Hostido | W AfterMarket wpis `x._domainkey` na ten klucz (za zgodą) i zgłoszenie do Hostido. |
+| Podpisano kluczem z DirectAdmin, temat z `[SPAM]` | Ustawienia filtra antyspamowego: bez zmiany tematu; sprawdzić, dlaczego formularz dostał punkty. |
+| Podpisano kluczem z DirectAdmin, inne nagłówki zmienione | Zgłoszenie do Hostido z wynikiem narzędzia. |
+| Żaden klucz nie pasuje | Zgłoszenie do Hostido (poniżej). |
+
+**Wiadomość do Hostido** (wysyłasz Ty, jeśli będzie potrzebna):
+
+> Temat: DKIM FAIL dla kasiadent.pl (konto host126812)
+>
+> Dzień dobry, wiadomości z domeny kasiadent.pl (selektor x), wysyłane 18.12.2026 przez rheab.hostido.net.pl (185.110.48.173), otrzymują w Gmailu DKIM = FAIL przy SPF i DMARC = PASS. DNS domeny obsługuje AfterMarket; rekord x._domainkey jest tam identyczny z pokazywanym w DirectAdmin (końcówka cq1wIDAQAB). Serwery ns1–ns3.hostido.net.pl publikują natomiast inny klucz (końcówka MOQIDAQAB). Proszę o sprawdzenie, którym kluczem prywatnym Exim podpisuje pocztę tej domeny, i o zapewnienie zgodności z kluczem publicznym widocznym w DirectAdmin – bez generowania nowego klucza bez uzgodnienia ze mną. Proszę nie przesyłać klucza prywatnego. Dziękuję.
+
 ## 4. Druga domena – `drkasiadent.pl` (osobna zgoda na zastosowanie)
 
 Utworzenie szablonu nic nie zmienia publicznie. Domeny → Szablony wpisów DNS → **Dodaj nowy szablon** „DRKASIADENT – alias Hostido”, sześć wpisów:
