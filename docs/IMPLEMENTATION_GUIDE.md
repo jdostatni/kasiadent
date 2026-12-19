@@ -1,5 +1,7 @@
 # Wdrożenie dr KASIA DENT — aktualny punkt startowy
 
+> **Po publikacji (18.12.2026):** zacznij od `docs/UTRZYMANIE.md`.
+
 **Stan dokumentacji: 2026-11-15.** Dokument operacyjny dla Claude Code. Nie stanowi zgody na wdrożenie, merge, deployment, zakup hostingu ani modyfikację zatwierdzonych treści.
 
 ## Obowiązujące od 2026-12-12

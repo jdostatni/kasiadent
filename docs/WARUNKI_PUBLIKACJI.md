@@ -1,5 +1,7 @@
 # Warunki uruchomienia produkcyjnego (stan: 2026-12-16)
 
+> **Strona opublikowana 18.12.2026 (D-338).** Lista historyczna; otwarte sprawy: `docs/UTRZYMANIE.md`, punkt 12.
+
 Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed publikacją. Nie zmienia zasad zgód z `CLAUDE.md`. Wdrożenie, poczta i DNS wymagają osobnej zgody właściciela. Publikacja nastąpi jednocześnie w wersji PL i EN (D-296).
 
 ## 1. RODO i prawo
