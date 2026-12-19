@@ -8,9 +8,9 @@
 C:\Kuguar\Strona\
   kasiadent\                   repozytorium (GitHub)
   kasiadent-podstrony-raport\  generator strony (poza Git)
-  kasiadent-prototypy\         źródła układu, stylów i zdjęć strony (poza Git, NIE usuwać)
+  kasiadent-zrodla-witryny\    źródła układu, stylów, zdjęć i obraz udostępniania (poza Git, NIE usuwać)
   kasiadent-narzedzia\         Python (venv, venv-pillow), Node, PHP, Composer
-  kasiadent-witryna\           wdrożone wydanie, obraz udostępniania, dzienniki, odczyty serwera
+  kasiadent-witryna\           wdrożone wydanie, dzienniki, odczyty serwera
   logo\  zdjecia-o-mnie-nowe\  kasiadent-ulotka\  kasiadent-korekta-zdjec\  szyld_wewn\   materiały źródłowe
 ```
 
@@ -86,7 +86,7 @@ Let's Encrypt z DirectAdmin (ACME, ECDSA P-384, bez wildcard, automatyczne odnaw
 | Kopie hostingu | standardowe Hostido (D-308), do 14 dni wstecz |
 | Kod i treści | GitHub `jdostatni/kasiadent` (repozytorium publiczne) |
 
-**Ryzyko:** generator (`kasiadent-podstrony-raport`), prototypy (`kasiadent-prototypy`), narzędzia (`kasiadent-narzedzia`), wydania i oryginały zdjęć **nie są w Git** i istnieją tylko na jednym komputerze. Bez dwóch pierwszych nie da się zbudować nowej wersji. Procedura kopii i odtworzenia: `docs/KOPIA_ZAPASOWA.md`.
+**Ryzyko:** generator (`kasiadent-podstrony-raport`), prototypy (`kasiadent-zrodla-witryny`), narzędzia (`kasiadent-narzedzia`), wydania i oryginały zdjęć **nie są w Git** – poza komputerem istnieją tylko w kopii na dysku zewnętrznym. Bez dwóch pierwszych nie da się zbudować nowej wersji. Procedura kopii i odtworzenia: `docs/KOPIA_ZAPASOWA.md`.
 
 ## 8. Aktualizacja strony
 1. Gałąź i PR; zmiany treści i wyglądu tylko za zgodą. Cennik: `content/` i `docs/WZORZEC_CENNIKA.md`.
@@ -129,5 +129,5 @@ Szczegóły: `docs/MONITORING_PLAN.md` (limit formularza to dziś 8, nie 100).
 4. Sprawdzenie na prawdziwych urządzeniach: iPhone/Safari, Firefox, czytnik ekranu (D-156, D-182, D-193, D-195).
 5. Wpisanie `datePublished` 2026-12-18 do `content/` (za zgodą).
 6. Zgłoszenie do Hostido o kluczach DKIM.
-7. Porządki: środowisko `/pre/` na serwerze; folder `C:\Kuguar\Strona\_do-usuniecia-2026-12-19` (i `-b`, `-c`) czeka na decyzję o skasowaniu.
+7. Porządki: środowisko `/pre/` na serwerze; folder `C:\Kuguar\Strona\_do-usuniecia-2026-12-19` (i `-b`, `-c`, `-d`) czeka na decyzję o skasowaniu – usuwać dopiero po kopii zrobionej po 19.12 (przywrócony `podstrony-test`).
 8. FAQ (D-086, D-195) i niezamknięte pozycje w `docs/archiwum/WARUNKI_PUBLIKACJI.md` do przejrzenia.

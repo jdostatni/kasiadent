@@ -4,7 +4,7 @@
 // Uruchomienie:  node backend/tests/e2e/integracja-js-en.cjs   (zmienne: KD_NARZEDZIA, KD_PROTOTYP, KD_PHP, KD_WYNIK)
 const fs = require("fs"), path = require("path"), net = require("net"), cp = require("child_process"), crypto = require("crypto");
 const NARZ = process.env.KD_NARZEDZIA || "C:/Kuguar/Strona/kasiadent-narzedzia";
-const PROTO = process.env.KD_PROTOTYP || "C:/Kuguar/Strona/kasiadent-prototypy";
+const PROTO = process.env.KD_PROTOTYP || "C:/Kuguar/Strona/kasiadent-zrodla-witryny";
 const PHP = process.env.KD_PHP || NARZ + "/php-8.3.37-nts-x64/php.exe";
 const BACKEND = path.resolve(__dirname, "../..");
 const EN = "/podstrony/en/contact.html", PL = "/podstrony/kontakt.html";

@@ -5,7 +5,7 @@ Obowiązujący wzorzec dla etapu P2 i implementacji podstron usług. Zatwierdzon
 Rozszerzenia z etapu P2.1 (2026-11-27): D-152 (Stomatologia zachowawcza i Protetyka PL, ustawienia fotografii, tytuły jednowierszowe), D-153 (elementy treści: podsekcja H3 i listy), D-154 (ustalenia techniczne: metadane, semantyka list, okruszki przy 320 px, kontrolowana aktualizacja), D-155 (harmonogram przenoszenia podstron), D-156 (zamknięcie P2.1; warunkowe odstępstwo od progu kontrastu tytułu Endodoncji w WebKit).
 
 Szablon referencyjny (lokalny prototyp poza repozytorium, nieprzenoszony do repozytorium bez osobnej zgody):
-`kasiadent-prototypy/podstrony/szkice/endodoncja-a2-4.html` + `szkic-a2-4.css`, korzystające z `kasiadent-prototypy/d/style.css`, `podstrony/assets/css/podstrony.css` i `shared/proto.js`.
+`kasiadent-zrodla-witryny/podstrony/szkice/endodoncja-a2-4.html` + `szkic-a2-4.css`, korzystające z `kasiadent-zrodla-witryny/d/style.css`, `podstrony/assets/css/podstrony.css` i `shared/proto.js`.
 
 ## 1. Zasada ogólna
 

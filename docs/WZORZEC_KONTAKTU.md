@@ -67,7 +67,7 @@ Kontakt budowany osobnym skryptem z funkcjami generatora Usług (bez zmiany jego
 |---|---|
 | Repozytorium Git | `content/kontakt_pl.md`, `docs/DECISIONS.md`, `docs/SEO.md`, ten dokument |
 | Lokalne narzędzia (poza repozytorium) | `kasiadent-podstrony-raport/narzedzia/`: `buduj-kontakt.py`, `szablony/kontakt-main.html`, `zrodla-lokalne/content/kontakt_pl.md` (do scalenia PR z czterema korektami), `uslugi.json` (blokada), `przenies-k5.py` |
-| Lokalny prototyp (poza repozytorium) | `kasiadent-prototypy/podstrony/kontakt.html`, `assets/css/kontakt.css`, `assets/js/kontakt-formularz.js`, `assets/js/kontakt-demo.js` (wersje robocze – `podstrony-test/`) |
+| Lokalny prototyp (poza repozytorium) | `kasiadent-zrodla-witryny/podstrony/kontakt.html`, `assets/css/kontakt.css`, `assets/js/kontakt-formularz.js`, `assets/js/kontakt-demo.js` (wersje robocze – `podstrony-test/`) |
 
 Skrypt budujący: kontrola treści względem Markdown (w obu kierunkach), tekstów formularza, metadanych, struktury i zasobów; zapis wyłącznie do katalogu roboczego; blokada przed nadpisaniem.
 

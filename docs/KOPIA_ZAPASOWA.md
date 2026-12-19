@@ -9,9 +9,9 @@ Po porządkach z 19.12.2026: ok. **1,1 GB, ok. 20 tys. plików** (przed: 11,0 GB
 |---|---|---|---|
 | `kasiadent-narzedzia` | 490 MB | Python, Node, PHP, Composer, Ghostscript | nie |
 | `kasiadent-ulotka` | 128 MB | ulotka A5 | nie |
-| `kasiadent-prototypy` | 118 MB | **źródła układu, stylów i zdjęć** | **nie** |
+| `kasiadent-zrodla-witryny` | 118 MB | **źródła układu, stylów, zdjęć i obraz udostępniania** | **nie** (propozycja: prywatne repozytorium) |
 | `logo` | 104 MB | logo i próby | częściowo |
-| `kasiadent-witryna` | ok. 75 MB | wdrożone wydanie, dzienniki, obraz udostępniania | nie |
+| `kasiadent-witryna` | ok. 75 MB | wdrożone wydanie, dzienniki | nie |
 | `kasiadent` | 76 MB | repozytorium | tak |
 | `zdjecia-o-mnie-nowe`, `korekta-zdjec` | 111 MB | zdjęcia | nie |
 | `kasiadent-podstrony-raport` | 20 MB | **generator strony** | **nie** |
@@ -52,12 +52,12 @@ Przeszukane po nazwach i wzorcach, bez wypisywania wartości (stan przed porząd
 
 Hasło produkcyjne SMTP było wpisywane wyłącznie na serwerze.
 
-**Szyfrowanie:** kopia powinna być zaszyfrowana. Windows 11 Home nie tworzy dysków BitLocker. Propozycja: kontener VeraCrypt na dysku zewnętrznym (instalacja wymaga zgody). Hasło do kontenera trzymaj w menedżerze haseł, nie na tym dysku.
+**Szyfrowanie:** właściciel zrezygnował z szyfrowania kopii (D-339). Nośnik z kopią przechowuj jak dokumenty wewnętrzne.
 
 ## 4. Jeden wariant: pełna kopia
 Po porządkach pełna i minimalna różnią się niewiele, więc kopiujemy całość bez folderów `_do-usuniecia-*`.
 
-## 5. Wykonanie (PowerShell; `E:` = dysk zewnętrzny albo otwarty kontener)
+## 5. Wykonanie (PowerShell; `E:` = dysk zewnętrzny)
 Kolejność jest ważna: **najpierw spis źródła, potem kopia, na końcu porównanie kopii ze spisem**. Spis zrobiony z kopii pokazuje tylko, czy kopia nie zmieniła się później, a nie czy jest pełna.
 
 Od spisu do końca kopiowania nie zmieniaj niczego w projekcie (bez pracy w Claude Code, `git` i budowania). Każda kopia trafia do **nowego** katalogu. Jeżeli taki już istnieje, wybierz inną nazwę. Nie dogrywaj plików do starej kopii i nie wybieraj w Eksploratorze „Pomiń” – powstaje mieszanka starych i nowych plików.
@@ -110,3 +110,8 @@ C:\Kuguar\Strona\kasiadent-narzedzia\venv-pillow\Scripts\python.exe -m pip insta
 | Testy w odtworzonej kopii | Python: 87 uruchomionych, 0 błędów, 1 pominięty; PHP: nieukończone (zob. punkt 7) |
 
 Porównanie zrobiono ze spisem źródła wykonanym **po** kopiowaniu, bo spisu sprzed kopiowania nie odnaleziono. Następną kopię zrób już według punktu 5.
+
+## 9. Druga kopia (19.12.2026) – obowiązująca
+`D:\Praca_Jacek\Kuguar-kopia-2026-12-19-2\Strona` (spis źródła i dziennik obok). Wykonana według punktu 5: 21 766 plików zgodnych, 0 brakujących, dodatkowych, zmienionych i nieczytelnych. Zapis na dysk USB trwał ok. 8 min.
+
+Kopia powstała **przed** zmianą nazwy na `kasiadent-zrodla-witryny` i przed przywróceniem `podstrony-test`. Zrób następną po scaleniu tych zmian, a foldery `_do-usuniecia-*` usuwaj dopiero po niej.

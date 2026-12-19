@@ -9,7 +9,7 @@ Dokument uzupełnia decyzje D-190–D-195 w `docs/DECISIONS.md` (przy rozbieżno
 | `content/blog-<slug>_pl.md` | front matter artykułu + treść (H1 = `title`) |
 | `content/pierwsza-wizyta_pl.md` | metaTitle, metaDescription; treść |
 
-Front matter artykułu (wartości w cudzysłowie): `title`, `slug` (`/blog/<slug>`, zgodny z nazwą pliku i mapą URL), `metaTitle` (zakończony „| dr KASIA DENT”), `metaDescription` (50–160 znaków; także opis karty), `author: "dr KASIA DENT"`, `datePublished` (`""` do faktycznej publikacji, potem RRRR-MM-DD), `dateModified` (tylko przy rzeczywistej aktualizacji), `kolejnosc` (wymagana bez daty publikacji), `zdjecie` (trasa usługi `/uslugi/…` lub plik w `kasiadent-prototypy/zdjecia-blog/`), `focus_keyword`, `status`. Inne pola – błąd. Daty nie są wyświetlane.
+Front matter artykułu (wartości w cudzysłowie): `title`, `slug` (`/blog/<slug>`, zgodny z nazwą pliku i mapą URL), `metaTitle` (zakończony „| dr KASIA DENT”), `metaDescription` (50–160 znaków; także opis karty), `author: "dr KASIA DENT"`, `datePublished` (`""` do faktycznej publikacji, potem RRRR-MM-DD), `dateModified` (tylko przy rzeczywistej aktualizacji), `kolejnosc` (wymagana bez daty publikacji), `zdjecie` (trasa usługi `/uslugi/…` lub plik w `kasiadent-zrodla-witryny/zdjecia-blog/`), `focus_keyword`, `status`. Inne pola – błąd. Daty nie są wyświetlane.
 
 Kolejność kart: artykuły bez daty – według `kolejnosc`; artykuły z datą – od najnowszej. Obecnie: Licówki 1, Leczenie kanałowe 2, Mycie zębów 3.
 
@@ -27,7 +27,7 @@ Obsługiwany Markdown: H2, H3, akapity, listy punktowane i numerowane, tabela, z
 ## 4. Dodanie artykułu (D-193)
 1. `content/blog-<slug>_pl.md` z kompletnym front matter (`datePublished: ""` do publikacji, `kolejnosc`).
 2. Trasy PL i EN w `content/docs/URL_MAP_PL_EN.md`.
-3. Opcjonalnie zdjęcia w `kasiadent-prototypy/zdjecia-blog/` (WebP, PNG lub JPEG; małe litery i myślniki).
+3. Opcjonalnie zdjęcia w `kasiadent-zrodla-witryny/zdjecia-blog/` (WebP, PNG lub JPEG; małe litery i myślniki).
 4. `python -I buduj-blog-pw.py --bez-zapisu` – kontrola.
 5. Pull request i akceptacja (D-023, D-090); weryfikacja medyczna przed publikacją.
 6. Kontrolowana aktualizacja zablokowanych stron (D-154): nowa strona i nowa wersja strony zbiorczej, nowe sumy blokad, kopie archiwalne, wycofanie.
@@ -39,7 +39,7 @@ Paginacja – do rozważenia przy ok. 12–15 artykułach.
 - Tabela: wiersz nagłówków, `|---|`, wiersze o tej samej liczbie kolumn → struktura ARIA; na komputerze tabela, na telefonie (< 640 px) nazwa cechy nad wartościami. **Akceptacja warunkowa** – kontrola czytnikiem ekranu przed publikacją.
 
 ## 6. Integracja i ochrona (D-194)
-Strony w `kasiadent-prototypy/podstrony/` (`blog.html`, `blog/<slug>.html`, `pierwsza-wizyta.html`, `assets/css/blog.css`); 67 aktywnych odnośników z 11 wcześniejszych stron; 16 zintegrowanych stron PL; 15 blokad w `uslugi.json`; wycofanie całości – `przenies-bp2.py --przywroc`.
+Strony w `kasiadent-zrodla-witryny/podstrony/` (`blog.html`, `blog/<slug>.html`, `pierwsza-wizyta.html`, `assets/css/blog.css`); 67 aktywnych odnośników z 11 wcześniejszych stron; 16 zintegrowanych stron PL; 15 blokad w `uslugi.json`; wycofanie całości – `przenies-bp2.py --przywroc`.
 
 ## 7. Przed publikacją PL (D-195)
 Weryfikacja medyczna artykułów; rzeczywiste daty publikacji; BlogPosting; rozstrzygnięcie FAQ; klawiatura w Safari (Option+Tab); tabela ARIA – czytnik ekranu (przy problemach – poprawka); testy poziomu C; pozostałe zadania przedpublikacyjne bez zmian. Wersja EN – po publikacji PL.
