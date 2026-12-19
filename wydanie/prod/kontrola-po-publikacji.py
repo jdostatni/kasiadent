@@ -6,6 +6,7 @@
 
 Sprawdza: każdy adres z sitemap.xml (200, canonical, hreflang, brak noindex), robots.txt, stronę 404,
 niedostępność plików prywatnych i odrzucanie błędnych zapytań do formularza.
+Z zewnątrz zapora hostingu blokuje (429) serie zapytań, zwłaszcza o pliki prywatne: używaj --przerwa i --bez-prywatnych.
 Przekierowania 301: kontrola-witryny.py. Kod wyjścia: 0 – zgodne, 1 – różnice.
 """
 import argparse
@@ -14,6 +15,7 @@ import re
 import socket
 import ssl
 import sys
+import time
 
 HOST = 'www.kasiadent.pl'
 BAZA = 'https://' + HOST
@@ -22,8 +24,9 @@ PRYWATNE = ['/config/konfiguracja.php', '/konfiguracja.php', '/dane/limity.sqlit
             '/wydania/', '/manifest.sha256', '/raport.json']
 
 
-def pobieracz(ip=None):
+def pobieracz(ip=None, przerwa=0.0):
     def pobierz(sciezka, metoda='GET', naglowki=None, dane=None):
+        time.sleep(przerwa)
         s = socket.create_connection((ip or HOST, 443), 20)
         ctx = ssl.create_default_context()
         if ip:
@@ -53,7 +56,7 @@ def sprawdz_strone(adres, naglowki, tresc, adresy):
     return bledy
 
 
-def sprawdz(pobierz):
+def sprawdz(pobierz, prywatne=PRYWATNE):
     """Zwraca listę (zgodne, opis)."""
     w = []
 
@@ -79,7 +82,7 @@ def sprawdz(pobierz):
     for sciezka in ['/nie-ma-takiej-strony', '/en/no-such-page']:
         kod = zapytaj(sciezka)[0]
         dodaj(kod == 404, '404 %s: %d' % (sciezka, kod))
-    for sciezka in PRYWATNE:
+    for sciezka in prywatne:
         kod, naglowki, _ = zapytaj(sciezka)
         if kod == 301 and naglowki.get('location', '').startswith(BAZA + '/'):   # np. ukośnik na końcu: liczy się cel
             kod = zapytaj(naglowki['location'][len(BAZA):])[0]
@@ -94,7 +97,10 @@ def sprawdz(pobierz):
 def main():
     a = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     a.add_argument('--ip', help='adres serwera (przed zmianą DNS)')
-    wyniki = sprawdz(pobieracz(a.parse_args().ip))
+    a.add_argument('--przerwa', type=float, default=0.0, help='sekundy między zapytaniami')
+    a.add_argument('--bez-prywatnych', action='store_true', help='pomiń zapytania o pliki prywatne')
+    o = a.parse_args()
+    wyniki = sprawdz(pobieracz(o.ip, o.przerwa), [] if o.bez_prywatnych else PRYWATNE)
     for ok, opis in wyniki:
         if not ok:
             print('BŁĄD ' + opis)

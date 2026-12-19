@@ -91,7 +91,9 @@ Termin: najlepiej po wygaśnięciu pamięci serwerów AfterMarket (pomiar 18.12:
 
 DirectAdmin → `kasiadent.pl` → Certyfikaty SSL → Let's Encrypt → dokładnie: `kasiadent.pl`, `www.kasiadent.pl`, `drkasiadent.pl`, `www.drkasiadent.pl` → Pobierz. Błąd – nie ponawiaj więcej niż raz, prześlij komunikat.
 
-**Stan 18.12 ok. 19:30:** rekordy A przełączone. Certyfikaty obejmują `www` i `mail` obu domen (ważne do 2027-03-18); brakuje `kasiadent.pl` i `drkasiadent.pl` bez `www`. Po ok. 22:55 (po sprawdzeniu DNS widzianego z serwera) zamów certyfikat ponownie z tymi nazwami – dokumentacja DirectAdmin nie opisuje, czy automat sam dodaje nazwy pominięte.
+**Strona uruchomiona (stan 19.12, 15:06):** certyfikaty obejmują wszystkie nazwy obu domen (ważne do 2027-03-18, odnawiane automatycznie); DNS spropagowany; rekordy zgodne; przekierowania 16/16; strony 38/38. DirectAdmin sam dodał nazwy bez `www`. Zostaje próba formularza ze strony (SPF, DKIM, DMARC w Gmailu).
+
+Przy kontrolach z zewnątrz: zapora hostingu blokuje serie zapytań (429) – `kontrola-po-publikacji.py --przerwa 2 --bez-prywatnych`.
 
 ### 6d. Kontrola po przełączeniu
 
