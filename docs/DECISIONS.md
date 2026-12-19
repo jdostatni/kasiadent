@@ -2932,3 +2932,16 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** rozmowa właściciela z 2026-12-19 (P4.1)
 - **Status:** Zatwierdzona
 
+### D-340 – Zakres dostępu, prywatne repozytorium źródeł i zamknięcie porządkowania (P4.1)
+- **Data:** 2026-12-19
+- **Obszar:** bezpieczeństwo / utrzymanie
+- **Opis:**
+  - (1) Uprawnienia Claude dotyczą wyłącznie projektu strony; na dysku zewnętrznym tylko zatwierdzone katalogi kopii projektu. Ograniczenie zapisane w `CLAUDE.md` (punkt 12).
+  - (2) Zgoda na scalenie PR #88.
+  - (3) Zatwierdzone utworzenie prywatnego repozytorium `jdostatni/kasiadent-zrodla` ze ścisłą listą dozwolonych plików; pierwsze wysłanie dopiero po akceptacji listy i kontroli.
+  - (4) Po akceptacji: nowa kopia projektu do nowego katalogu, z kryterium zero różnic.
+  - (5) Trwałe usuwanie plików wymaga osobnej zgody.
+- **Uzasadnienie:** Uporządkowany i odtwarzalny projekt.
+- **Źródło:** rozmowa właściciela z 2026-12-19 (P4.1 – zakończenie porządkowania)
+- **Status:** Zatwierdzona
+

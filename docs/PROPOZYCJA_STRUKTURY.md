@@ -1,83 +1,55 @@
 # Struktura projektu (19.12.2026)
 
-Kroki A i B wykonane (D-339). Krok C przygotowany – **czeka na akceptację**, nic nie zostało utworzone ani wysłane na GitHub.
+Układ docelowy (D-339, D-340). Nazwa pliku została po etapie propozycji.
 
-## Od czego zależy budowa poza repozytorium
-| Zależność | Do czego |
+## Katalogi
+```
+C:\Kuguar\Strona\
+  kasiadent\                   repozytorium publiczne: treści, wydanie, backend, dokumenty
+  kasiadent-podstrony-raport\  generator
+  kasiadent-zrodla-witryny\    układ, style, czcionki, zdjęcia, obraz udostępniania, podstrony-test
+  kasiadent-zrodla.git\        katalog Gita prywatnego repozytorium źródeł
+  .gitignore, .gitattributes   reguły repozytorium źródeł
+  kasiadent-narzedzia\         Python, Node, PHP (poza Git)
+  kasiadent-witryna\           wydania, dzienniki, odczyty (poza Git)
+```
+
+## Dwa repozytoria
+| | `jdostatni/kasiadent` | `jdostatni/kasiadent-zrodla` |
+|---|---|---|
+| Widoczność | publiczne | **prywatne** (zawiera nazwisko ukryte trybem D-303 i oryginały zdjęć) |
+| Zawartość | treści `content/`, skrypty wydania, formularz, dokumenty | źródła układu i zdjęć, skrypty generatora, zatwierdzone wersje i blokady |
+| Katalog roboczy | `kasiadent\` | `C:\Kuguar\Strona` z osobnym katalogiem Gita |
+
+Budowa (`kasiadent\wydanie\prod\buduj-kandydata.sh`) łączy oba: generator i źródła bierze z katalogów obok, treści z `kasiadent\content`.
+
+Osobny katalog Gita zamiast `git init`: w `C:\Kuguar\Strona` nie ma `.git`, więc `git` uruchomiony w innym podfolderze nie trafia przypadkiem w repozytorium źródeł. Ścieżki generatora bez zmian.
+
+## Praca z repozytorium źródeł
+```powershell
+git --git-dir=C:\Kuguar\Strona\kasiadent-zrodla.git status
+```
+Zapis: `add -A`, `commit`, `push origin main` z tym samym `--git-dir`. **Nigdy `git clean`, `reset --hard` ani `checkout -f`** na zapełnionym katalogu.
+
+`.gitignore` to ścisła lista dozwolonych: wszystko spoza niej jest pomijane, a w dozwolonych folderach przechodzą tylko znane typy plików. Nowy skrypt, folder lub typ pliku trzeba do niej dopisać. `.gitattributes` (`* -text`) pilnuje, by końce wierszy się nie zmieniały – od tego zależy suma wydania.
+
+## Zmiana cennika
+1. Nowe ceny (po akceptacji) w `kasiadent\content\cennik_pl.md` i `cennik_en.md`, gałąź i PR.
+2. W `kasiadent-podstrony-raport\narzedzia`: `python -I aktualizuj-cennik.py` (próba), potem `--wykonaj --opis "D-xxx"` (`WZORZEC_CENNIKA.md`).
+3. Budowa i publikacja: `UTRZYMANIE.md`, punkt 8.
+4. Zapis zmian w obu repozytoriach.
+
+Kopie i odtworzenie: `KOPIA_ZAPASOWA.md`.
+
+## Stan repozytorium źródeł
+Utworzone jako prywatne; zawartość przygotowana i zapisana lokalnie (375 plików, 114,6 MiB). **Pierwsze wysłanie czeka na akceptację właściciela.**
+
+| Kontrola | Wynik |
 |---|---|
-| `kasiadent-podstrony-raport\narzedzia` (+ `index.html`, `assets`) | generator |
-| `kasiadent-zrodla-witryny\{assets,d,hero,o-mnie-zdjecia,podstrony,shared}` | układ, style, czcionki, zdjęcia, obraz udostępniania (`assets\img\og-kasiadent.jpg`) |
-| `kasiadent-zrodla-witryny\podstrony-test` | zmiana cennika (`aktualizuj-cennik.py`) i blokady D-154 |
-| `kasiadent-narzedzia`: `venv-pillow`, `venv` (fontTools), `node`, `npm` (oxc-parser), `php-8.3.37…` | obrazy, czcionki, skrypty |
+| Klucze, tokeny, hasła, ścieżki profilu (wzorce) | brak |
+| Ciągi 11-cyfrowe | tylko numer telefonu gabinetu |
+| GPS i autor w EXIF/XMP zdjęć | brak |
+| Prawa do zdjęć i grafik | potwierdzone przez właściciela (D-255, D-322) |
+| Czcionki | OFL, teksty licencji w zestawie; obcego kodu brak |
 
-Budowa nie korzysta już z żadnego dawnego wydania w `kasiadent-witryna`.
-
-## Wykonane
-- **A.** Obraz udostępniania skopiowany do `kasiadent-zrodla-witryny\assets\img\` (ta sama suma SHA-256); `buduj-kandydata.sh` bierze go stamtąd.
-- **B.** `kasiadent-prototypy` → `kasiadent-zrodla-witryny`: kod generatora, `buduj-kandydata.sh`, testy formularza i aktualne dokumenty. Historyczne dokumenty, rejestr decyzji i komentarze w CSS zachowują starą nazwę.
-- Przy okazji naprawione: `webp-hero.cjs` miał ścieżki z innego komputera; `podstrony-test` (odłożony w porządkach P4.1, a potrzebny do zmiany cennika) przywrócony jako kopia.
-- Sprawdzone: suma wydania `c6439ca1…cea` bez zmian; testy Pythona 88 (1 pominięty), formularz PL 26/0 i EN 11/0, zmiana cennika 8/8.
-
-## C. Prywatne repozytorium źródeł – do akceptacji
-**Zawartość** (ok. 370 plików, ok. 115 MiB, największy 16 MiB):
-- `kasiadent-zrodla-witryny\` – całość z oryginałami zdjęć i `podstrony-test`;
-- `kasiadent-podstrony-raport\` – `index.html`, `assets\`, a z `narzedzia\` tylko skrypty budowy, zmiany cennika i wariantów zdjęć, `szablony\`, `uslugi.json`, `zaakceptowane-wersje\`, `zrodla-lokalne\`.
-
-**Poza repozytorium** (zostają na dysku i w kopii): historyczne testy, plansze, plany i raporty z etapu prototypów, wycofany `generuj-p1.py`, narzędzia (`kasiadent-narzedzia`), wydania (`kasiadent-witryna`).
-
-**Sprawdzenie zestawu:** złożony w osobnym katalogu buduje wydanie z tą samą sumą, a narzędzie zmiany cennika przechodzi 8/8.
-
-**Kontrola przed wysłaniem**
-| Obszar | Wynik |
-|---|---|
-| Klucze, tokeny, hasła (wzorce) | brak |
-| Ścieżki profilu użytkownika, stare `D:\Temp` | brak |
-| Adresy e-mail | jeden adres Gmail (kontaktowy z treści strony) i adresy przykładowe |
-| GPS i dane autora w EXIF (133 obrazy) | brak |
-| Dane osobowe | zdjęcia właścicielki gabinetu i nazwisko w źródłach „O mnie” (D-303) – dlatego **tylko prywatne** |
-| Czcionki | licencja OFL, teksty licencji w zestawie |
-| Kod obcy | brak (biblioteki są w `kasiadent-narzedzia`, poza zestawem) |
-| Zdjęcia | prawa autora zdjęć z gabinetu „do potwierdzenia” (`WZORZEC_O_MNIE.md`); pochodzenie grafik Hero nie jest opisane w dokumentach |
-
-Kontrola wzorcami nie zastępuje przejrzenia listy plików przed pierwszym wysłaniem.
-
-**Układ:** repozytorium Git wprost w `C:\Kuguar\Strona` (bez przenoszenia i kopii), z listą dozwolonych plików. Repozytorium strony `kasiadent` jest przez nią pomijane. Skutek uboczny: `git` uruchomiony np. w `logo\` zobaczy to repozytorium.
-
-**Po akceptacji:** `git init` w `C:\Kuguar\Strona`, poniższe pliki, przegląd `git status`, pierwszy zapis, utworzenie **prywatnego** repozytorium `jdostatni/kasiadent-zrodla` i wysłanie.
-
-`.gitattributes` (bez zamiany końców wierszy – inaczej zmieniłaby się suma wydania):
-```
-* -text
-```
-`.gitignore`:
-```
-/*
-!/.gitignore
-!/.gitattributes
-!/kasiadent-zrodla-witryny/
-!/kasiadent-podstrony-raport/
-/kasiadent-zrodla-witryny/podstrony-test-*/
-/kasiadent-podstrony-raport/*
-!/kasiadent-podstrony-raport/index.html
-!/kasiadent-podstrony-raport/assets/
-!/kasiadent-podstrony-raport/narzedzia/
-/kasiadent-podstrony-raport/narzedzia/*
-!/kasiadent-podstrony-raport/narzedzia/aktualizuj-cennik.py
-!/kasiadent-podstrony-raport/narzedzia/buduj-blog-pw.py
-!/kasiadent-podstrony-raport/narzedzia/buduj-cennik.py
-!/kasiadent-podstrony-raport/narzedzia/buduj-en.py
-!/kasiadent-podstrony-raport/narzedzia/buduj-o-mnie.py
-!/kasiadent-podstrony-raport/narzedzia/buduj-polityka.py
-!/kasiadent-podstrony-raport/narzedzia/buduj-witryne-produkcja.py
-!/kasiadent-podstrony-raport/narzedzia/buduj-witryne.py
-!/kasiadent-podstrony-raport/narzedzia/generuj.py
-!/kasiadent-podstrony-raport/narzedzia/kontrola-en.py
-!/kasiadent-podstrony-raport/narzedzia/test_aktualizuj_cennik.py
-!/kasiadent-podstrony-raport/narzedzia/twarde-spacje.py
-!/kasiadent-podstrony-raport/narzedzia/uslugi.json
-!/kasiadent-podstrony-raport/narzedzia/webp-hero.cjs
-!/kasiadent-podstrony-raport/narzedzia/szablony/
-!/kasiadent-podstrony-raport/narzedzia/zaakceptowane-wersje/
-!/kasiadent-podstrony-raport/narzedzia/zrodla-lokalne/
-__pycache__/
-```
+Poza repozytorium: historyczne testy, plansze i plany z etapu prototypów, wycofany `generuj-p1.py`, narzędzia i wydania.

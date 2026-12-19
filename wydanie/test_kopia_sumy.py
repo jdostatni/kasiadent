@@ -50,6 +50,20 @@ class SumyKopii(unittest.TestCase):
         self.assertIn("pod/_do-usuniecia-2/y.txt", tekst)
         self.assertEqual(self.uruchom("sprawdz", self.zrodlo, self.spis, "--pomin", "_do-usuniecia-*")[0], 0)
 
+    def test_kilka_wykluczen_takze_w_glebi(self):
+        for n in ("_do-a/x.txt", "pod/kandydat-1/y.txt", "pod/wydanie/z.txt"):
+            os.makedirs(os.path.join(self.zrodlo, os.path.dirname(n)), exist_ok=True)
+            with open(os.path.join(self.zrodlo, n), "w") as f:
+                f.write("x")
+        pomin = ("--pomin", "_do-*", "--pomin", "pod/kandydat-*")
+        self.uruchom("spisz", self.zrodlo, self.spis, *pomin)
+        with open(self.spis, encoding="utf-8") as f:
+            tekst = f.read()
+        self.assertNotIn("_do-a/", tekst)
+        self.assertNotIn("kandydat-1", tekst)
+        self.assertIn("pod/wydanie/z.txt", tekst)
+        self.assertEqual(self.uruchom("sprawdz", self.zrodlo, self.spis, *pomin)[0], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
