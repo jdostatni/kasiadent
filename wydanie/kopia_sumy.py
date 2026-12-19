@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Spis sum SHA-256 katalogu i sprawdzenie kopii ze spisem. Plików źródłowych tylko dotyczy odczyt.
 
-    python wydanie/kopia_sumy.py spisz   KATALOG  SPIS.sha256  [--pomin WZORZEC]   # nowy plik spisu (istniejącego nie nadpisze)
-    python wydanie/kopia_sumy.py sprawdz KATALOG  SPIS.sha256  [--pomin WZORZEC]   # porównanie katalogu ze spisem
+    python wydanie/kopia_sumy.py spisz   KATALOG  SPIS.sha256  [--pomin WZORZEC]...   # nowy plik spisu (istniejącego nie nadpisze)
+    python wydanie/kopia_sumy.py sprawdz KATALOG  SPIS.sha256  [--pomin WZORZEC]...   # porównanie katalogu ze spisem
 
---pomin dotyczy tylko folderów bezpośrednio w KATALOGU, np. --pomin "_do-usuniecia-*".
+--pomin (można powtarzać) pomija folder o pasującej ścieżce względem KATALOGU, np. "_do-usuniecia-*"
+albo "kasiadent-witryna/kandydat-*".
 Spis do kontroli kopii rób ze ŹRÓDŁA przed kopiowaniem, a potem sprawdzaj nim kopię.
 
 Spis zapisuj poza spisywanym katalogiem. Kod wyjścia: 0 – zgodne, 1 – różnice albo pliki nieczytelne, 2 – błąd użycia.
@@ -21,12 +22,14 @@ def _dluga(p):
     return '\\\\?\\' + p if os.name == 'nt' and not p.startswith('\\\\') else p
 
 
-def sumy(katalog, pomin=None):
+def sumy(katalog, pomin=()):
     """(słownik ścieżka względna -> SHA-256, lista nieczytelnych)."""
     baza, w, zle = _dluga(katalog), {}, []
     for d, podkatalogi, pliki in os.walk(baza, onerror=lambda e: zle.append(str(e.filename))):
-        if pomin and d == baza:
-            podkatalogi[:] = [x for x in podkatalogi if not fnmatch.fnmatch(x, pomin)]
+        if pomin:
+            tu = os.path.relpath(d, baza).replace(os.sep, '/')
+            podkatalogi[:] = [x for x in podkatalogi
+                              if not any(fnmatch.fnmatch(x if tu == '.' else tu + '/' + x, w) for w in pomin)]
         podkatalogi.sort()
         for f in sorted(pliki):
             p = os.path.join(d, f)
@@ -48,9 +51,10 @@ def porownaj(spis, teraz):
 
 
 def main(arg):
-    pomin = None
-    if len(arg) == 5 and arg[3] == '--pomin':
-        arg, pomin = arg[:3], arg[4]
+    pomin = []
+    while len(arg) >= 5 and arg[-2] == '--pomin':
+        pomin.append(arg[-1])
+        arg = arg[:-2]
     if len(arg) != 3 or arg[0] not in ('spisz', 'sprawdz') or not os.path.isdir(arg[1]):
         print(__doc__)
         return 2

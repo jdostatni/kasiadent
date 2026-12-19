@@ -134,3 +134,10 @@ Przed nowym zadaniem dotyczącym strony zapoznaj się z `docs/IMPLEMENTATION_GUI
 ## Bramka Claude Design przed implementacją (decyzje 187–191)
 
 Przed rozpoczęciem właściwej implementacji strony Claude Design przygotowuje trzy wyraźnie różne **rzeczywiste projekty wizualne strony głównej**, każdy w wersji desktop i mobile, zgodne z zatwierdzonymi treściami i identyfikacją. Nie projektować na tym etapie podstron usług. Wykorzystać dostępny skill UI/UX Pro Max jako wsparcie rekomendacji; nie instalować nowych narzędzi bez osobnej zgody. Właściciel wybiera lub łączy elementy koncepcji i musi zatwierdzić ostateczny kierunek **przed** implementacją. Następnie HTML/CSS/JS etapami, osobnymi PR. Szczegóły: `docs/IMPLEMENTATION_GUIDE.md`, zatwierdzone decyzje D-065–D-137 w `docs/DECISIONS.md`.
+
+## 12. Zakres dostępu do plików i repozytoria (bezwzględne, D-340)
+- Uprawnienia dotyczą **wyłącznie projektu strony dr KASIA DENT**: `C:\Kuguar\Strona` oraz plików tymczasowych i pamięci samej sesji.
+- Na dysku D: wolno korzystać **tylko z zatwierdzonych katalogów kopii projektu** (lista: `docs/KOPIA_ZAPASOWA.md`) i z nowych katalogów kopii zaakceptowanych przez właściciela.
+- Zabronione: przeglądanie i listowanie innych katalogów (także nadrzędnych), wyszukiwanie i analizowanie innych plików właściciela, otwieranie, kopiowanie, zmienianie i usuwanie danych spoza projektu, audyty innych danych i dysków, szyfrowanie dysków, instalowanie VeraCrypt. Nie poruszaj też tematu innych folderów na D:.
+- `jdostatni/kasiadent-zrodla` musi pozostać **prywatne**, a widoczność `jdostatni/kasiadent` bez zmian. Do źródeł trafia tylko to, co przepuszcza lista dozwolonych (`docs/PROPOZYCJA_STRUKTURY.md`); w `C:\Kuguar\Strona` nigdy `git clean`, `reset --hard` ani `checkout -f` dla repozytorium źródeł.
+
