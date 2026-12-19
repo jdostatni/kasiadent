@@ -65,7 +65,7 @@ Let's Encrypt z DirectAdmin (ACME, ECDSA P-384, bez wildcard, automatyczne odnaw
 | Kopie hostingu | standardowe Hostido (D-308), do 14 dni wstecz |
 | Kod i treści | GitHub `jdostatni/kasiadent` (repozytorium publiczne) |
 
-**Ryzyko:** generator (`kasiadent-podstrony-raport`), prototypy (`kasiadent-prototypy`), narzędzia (`kasiadent-narzedzia`), wydania i oryginały zdjęć **nie są w Git** i istnieją tylko na jednym komputerze. Bez dwóch pierwszych nie da się zbudować nowej wersji. Zrób kopię `C:\Kuguar\Strona` na dysk zewnętrzny.
+**Ryzyko:** generator (`kasiadent-podstrony-raport`), prototypy (`kasiadent-prototypy`), narzędzia (`kasiadent-narzedzia`), wydania i oryginały zdjęć **nie są w Git** i istnieją tylko na jednym komputerze. Bez dwóch pierwszych nie da się zbudować nowej wersji. Procedura kopii i odtworzenia: `docs/KOPIA_ZAPASOWA.md`.
 
 ## 8. Aktualizacja strony
 1. Gałąź i PR; zmiany treści i wyglądu tylko za zgodą. Cennik: `content/` i `docs/WZORZEC_CENNIKA.md`.
