@@ -1,6 +1,6 @@
 # Uruchomienie produkcyjne – przebieg, domena i poczta, telefony, decyzje właściciela
 
-**Stan:** 2026-12-14. Wykonane: odczyt (D-311) i zaplecze serwera (D-316) – kopia i kod formularza poza `public_html` (107 plików zgodnych z repozytorium, uprawnienia 700/600); `public_html`, `/pre/`, `/test/` i cudze wpisy crona bez zmian. Skrzynki, konfiguracji SMTP, bazy i crona produkcji jeszcze nie ma; DNS i publiczna strona bez zmian. **Czynności właściciela: `docs/INSTRUKCJA_WLASCICIELA.md`.** Dokument nie zastępuje decyzji ani zgód z `CLAUDE.md`. Szczegóły techniczne: `docs/WDROZENIE_PRODUKCYJNE.md`.
+**Stan:** 2026-12-14. Wykonane: odczyt (D-311) i zaplecze serwera (D-316) – kopia i kod formularza poza `public_html` (107 plików zgodnych z repozytorium, uprawnienia 700/600); `public_html`, `/pre/`, `/test/` i cudze wpisy crona bez zmian. Skrzynki, konfiguracji SMTP, bazy i crona produkcji jeszcze nie ma; DNS i publiczna strona bez zmian. **Czynności właściciela: `docs/archiwum/INSTRUKCJA_WLASCICIELA.md`.** Dokument nie zastępuje decyzji ani zgód z `CLAUDE.md`. Szczegóły techniczne: `docs/archiwum/WDROZENIE_PRODUKCYJNE.md`.
 
 ## 1. Etapy i zgody
 
@@ -41,7 +41,7 @@ Polecenia w PowerShell z katalogu repozytorium; `$b = 'C:\Program Files\Git\bin\
 
 ## 3. Domena, DNS i poczta
 
-**Od 2026-12-16 obowiązuje D-332: DNS zostaje w AfterMarket.** To wariant oznaczony w tabeli poniżej literą **B** (w rozmowie nazywany „wariantem A”). Aktualne kroki: `docs/INSTRUKCJA_WLASCICIELA.md`. Opis migracji serwerów nazw poniżej jest historyczny i nie jest wykonywany.
+**Od 2026-12-16 obowiązuje D-332: DNS zostaje w AfterMarket.** To wariant oznaczony w tabeli poniżej literą **B** (w rozmowie nazywany „wariantem A”). Aktualne kroki: `docs/archiwum/INSTRUKCJA_WLASCICIELA.md`. Opis migracji serwerów nazw poniżej jest historyczny i nie jest wykonywany.
 
 ### 3.1 Dwie drogi
 
@@ -73,7 +73,7 @@ TTL w AfterMarket: NS 86400 s, A 21600 s, MX i SPF 300 s, DNSKEY 3600 s. Docelow
 
 **Kolejność (osobna zgoda na DNS):**
 
-1. Poprawki stref w panelu Hostido (`docs/INSTRUKCJA_WLASCICIELA.md`, część A) → werdykt „strefa Hostido: kompletna”.
+1. Poprawki stref w panelu Hostido (`docs/archiwum/INSTRUKCJA_WLASCICIELA.md`, część A) → werdykt „strefa Hostido: kompletna”.
 2. Wyłączenie DNSSEC w AfterMarket dla obu domen. AfterMarket nie opisuje publicznie, czy po wyłączeniu nadal podpisuje strefę; jeśli przestanie od razu, domeny mogą do 24 h nie rozwiązywać się u części dostawców. Przed publikacją nic naszego pod nimi nie działa.
 3. Czekać na werdykt „DS wygasł”: żaden serwer rejestru i resolver nie podaje DS **oraz** od pierwszego takiego pomiaru minął TTL rekordu. Samo „minęła doba od kliknięcia” nie wystarcza. Pierwszy pomiar zrobić od razu po wyłączeniu.
 4. Zmiana serwerów nazw obu domen; starej strefy w AfterMarket nie usuwać (stare odpowiedzi żyją w pamięciach do 24 h, propagacja do 48 h).
@@ -112,7 +112,7 @@ Zapisz model telefonu, wersję systemu i zrzut każdego problemu.
 
 ## 6. Otwarte decyzje właściciela
 
-Zebrane w jednym miejscu: `docs/DECYZJE_PRZED_PUBLIKACJA.md` (otwarte decyzje i wniosek o zgodę na odczyt).
+Zebrane w jednym miejscu: `docs/archiwum/DECYZJE_PRZED_PUBLIKACJA.md` (otwarte decyzje i wniosek o zgodę na odczyt).
 
 ## 7. Odczyt Hostido – instrukcja dla właściciela
 

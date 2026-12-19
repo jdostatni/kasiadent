@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Router LOKALNEGO serwera deweloperskiego (php -S 127.0.0.1:PORT -t <katalog> backend/dev/router.php) – wyłącznie do testów integracji
  * formularza z backendem. NIE jest częścią wdrożenia. Środowisko:
  *   KD_KORZEN    – katalog roboczy aplikacji z config/konfiguracja.php (testowa, fikcyjna) i vendor/autoload.php,
- *   KD_WSTRZYKNIJ – ścieżka strony, do której dodawany jest <script> modułu wysyłki (bez zmiany plików na dysku), np. /podstrony-test-p3-kontakt/kontakt.html.
+ *   KD_WSTRZYKNIJ – ścieżka strony, do której dodawany jest <script> modułu wysyłki (bez zmiany plików na dysku), np. /podstrony/kontakt.html.
  * Serwuje: /kontakt-wyslij.php i /kontakt-znacznik.php (backend/public), /kontakt-wysylka.js (backend/klient); resztę (pliki statyczne) robi serwer wbudowany.
  */
 

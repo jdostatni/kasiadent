@@ -8,7 +8,7 @@
 
 ## Kolejność
 
-Jak w `docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md` (pkt 3–5), z `$war = …/pre-mapa-20261213-a`:
+Jak w `docs/archiwum/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md` (pkt 3–5), z `$war = …/pre-mapa-20261213-a`:
 
 1. `main` = `origin/main`, suma manifestu, `wykluczenie_nazwiska.py blokada "$war/pre"`, klucz SSH w agencie.
 2. `rozpoznanie`, `diagnoza`, `lista`; odcisk `/test/`; `/pre/` bez hasła 401.
@@ -25,7 +25,7 @@ Jak w `docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md` (pkt 3–5), z `$war = …/pre-ma
 
 ## Uwaga o prywatności
 
-`/pre/` jest za hasłem, więc z Google połączą się tylko osoby testujące. Publikacja publiczna czeka na ocenę prawną (`docs/WARUNKI_PUBLIKACJI.md`).
+`/pre/` jest za hasłem, więc z Google połączą się tylko osoby testujące. Publikacja publiczna czeka na ocenę prawną (`docs/archiwum/WARUNKI_PUBLIKACJI.md`).
 
 ## Wykonanie (2026-12-13, `main` = `ed05b81`)
 

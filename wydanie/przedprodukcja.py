@@ -3,7 +3,7 @@
 Użycie:  <narzedzia>/venv-pillow/Scripts/python.exe wydanie/przedprodukcja.py <wynik-optymalizacji>/public_html <nowy-katalog>
          [--prefiks /pre/] [--htpasswd /home/…/.htpasswd-kasiadent-pre] [--korzen /home/…/kasiadent-pre]
 
-Różnice względem produkcji (docs/PLAN_PREPRODUKCJA_HOSTIDO.md, pkt 4): podkatalog /pre/, Basic Auth, X-Robots-Tag noindex,
+Różnice względem produkcji (docs/archiwum/PLAN_PREPRODUKCJA_HOSTIDO.md, pkt 4): podkatalog /pre/, Basic Auth, X-Robots-Tag noindex,
 przekierowanie tylko na HTTPS (bez hosta www), ścieżki od katalogu głównego z prefiksem, SetEnv KD_KORZEN dla PHP.
 Strony, zasoby, nagłówki bezpieczeństwa, kompresja i cache bez zmian. Bez HSTS.
 Wejście niezgodne z obowiązującym trybem (tryb-wydania.txt, D-303) przerywa – wariant z pełnymi stronami O mnie nie powstaje.

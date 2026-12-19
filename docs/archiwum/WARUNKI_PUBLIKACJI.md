@@ -40,7 +40,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [x] `src/`, `bin/`, `vendor/` poza `public_html` (0700/0600, D-316); PHP strony ma do nich dostęp mimo izolacji (D-318); `KD_KORZEN` zbędny. Baza i konfiguracja – sesja właściciela (D-317).
 - [x] `vendor/` wgrany z aplikacją; baza zainicjowana (2026-12-16).
 - [ ] `mod_rewrite` i `AllowOverride` dla `.htaccess`; `.htaccess` i pliki `.ht*` niedostępne z WWW; `ErrorDocument 404`.
-- [ ] Wymuszony HTTPS (sprawdzany na `/pre/`); kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/AUDYT_P5.md`, pkt 2–3). Przygotowane w `.htaccess` przez `wydanie/optymalizuj.py`; na Hostido sprawdzić CSP, kompresję, cache i odpowiedzi 304.
+- [ ] Wymuszony HTTPS (sprawdzany na `/pre/`); kompresja gzip/brotli i cache dla zasobów; nagłówki bezpieczeństwa (`docs/archiwum/AUDYT_P5.md`, pkt 2–3). Przygotowane w `.htaccess` przez `wydanie/optymalizuj.py`; na Hostido sprawdzić CSP, kompresję, cache i odpowiedzi 304.
 - [ ] Retencja i dostęp do logów hostingu (logi dostępu).
 - [ ] Odstępstwo LiteSpeed dla `/404.html` (D-299) i `/en/404.html` (rozszerzenie D-301, tylko ten adres): przez kilkanaście sekund po obsłużeniu 404 adres może zwracać 200 ze stroną błędu zamiast 301 → `/404` / `/en/404`. Przed publiczną publikacją sprawdzić na docelowej domenie:
   - kody odpowiedzi `/404.html`, `/404`, `/en/404.html`, `/en/404` i nieistniejących adresów PL i EN;
@@ -57,7 +57,7 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Dokument błędu EN na docelowej domenie: powtórzyć kontrolę 404 PL i EN po wdrożeniu produkcyjnym (razem z D-299/D-301).
 
 ## 5. Kopie zapasowe
-- [x] Zapytania do Hostido nie wysyłamy i nie czekamy na odpowiedź (D-308). Zapis historyczny: `docs/HOSTIDO_ZAPYTANIE_KOPIE.md`.
+- [x] Zapytania do Hostido nie wysyłamy i nie czekamy na odpowiedź (D-308). Zapis historyczny: `docs/archiwum/HOSTIDO_ZAPYTANIE_KOPIE.md`.
 - [x] Standardowe kopie pakietu NVME 2 (do 14 dni wstecz), bez wyłączania katalogów i dodatkowej rotacji klucza (D-308); opis w polityce do oceny prawnej. Ocena przekazana (D-315).
 - [x] ModSecurity włączone, bez zmian konfiguracji logów (D-309).
 
@@ -76,13 +76,13 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Plan wycofania wdrożenia i kopia poprzedniego stanu hostingu.
 
 ## 8. Proces
-- [x] Akceptacja PR z dokumentacją (rejestr D-288–D-291, `docs/AUDYT_P5.md`, ten plik) – scalony (#44).
+- [x] Akceptacja PR z dokumentacją (rejestr D-288–D-291, `docs/archiwum/AUDYT_P5.md`, ten plik) – scalony (#44).
 - [x] Akceptacja PR z optymalizacjami – scalony (#45).
 - [x] Akceptacja PR z decyzjami D-292–D-295 – scalony (#46); etap P5 zamknięty.
 - [x] Plan środowiska przedprodukcyjnego zatwierdzony (D-297).
-- [x] Środowisko `/pre/`: etapy Z1–Z5 wykonane (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`, D-299); kontrola crona po dobie wykonana 2026-12-08 – wszystkie kryteria OK. Z6 – osobna zgoda.
+- [x] Środowisko `/pre/`: etapy Z1–Z5 wykonane (`docs/archiwum/PODSUMOWANIE_PRE_HOSTIDO.md`, D-299); kontrola crona po dobie wykonana 2026-12-08 – wszystkie kryteria OK. Z6 – osobna zgoda.
 - [ ] Wydanie do publikacji zbudowane generatorem, przetworzone przez `wydanie/optymalizuj.py`, a w trybie „Wykluczenie nazwiska” dodatkowo przez `wydanie/wykluczenie_nazwiska.py buduj` (pełny wynik optymalizacji nie jest wtedy publikowany; kandydat PL: `produkcja-opt-20261207-e`; pełny kandydat PL + EN: `produkcja-opt-20261208-en-e`, wariant /pre/ `pre-20261208-en-e` – wdrożony na `/pre/` 2026-12-08; bajtowo równy en-d, a od en-c różni się tylko `.htaccess` i `en/.htaccess` – 120 plików PL identycznych).
-- [ ] Tryb „Wykluczenie nazwiska” (D-303, `docs/WYKLUCZENIE_NAZWISKA.md`) – do odwołania publikuje się tylko wydanie z `wykluczenie_nazwiska.py buduj`, a nie bezpośredni wynik optymalizacji. Na `/pre/` od 2026-12-13, 20:10: `cennik-main-a0f008b` (tryb „wykluczenie”, z mapą i cennikiem D-306; `docs/PLAN_WDROZENIA_PRE_CENNIK.md`). Na produkcji nic nie wdrożono. Kontrola: `wydanie/kontrola_wydania.py`.
+- [ ] Tryb „Wykluczenie nazwiska” (D-303, `docs/WYKLUCZENIE_NAZWISKA.md`) – do odwołania publikuje się tylko wydanie z `wykluczenie_nazwiska.py buduj`, a nie bezpośredni wynik optymalizacji. Na `/pre/` od 2026-12-13, 20:10: `cennik-main-a0f008b` (tryb „wykluczenie”, z mapą i cennikiem D-306; `docs/archiwum/PLAN_WDROZENIA_PRE_CENNIK.md`). Na produkcji nic nie wdrożono. Kontrola: `wydanie/kontrola_wydania.py`.
 - [ ] Wdrożenie produkcyjne: narzędzia w `wydanie/prod/` gotowe i sprawdzone na atrapie; połączenie domyślnie zablokowane (zgody w `autoryzacja.txt` i wpisy w rejestrze). Ręczne wgrywanie plików omija blokadę trybu.
 - [ ] Osobna zgoda właściciela na wdrożenie, konfigurację poczty i DNS.
 - [ ] Osobna zgoda na jednoczesną publiczną publikację PL + EN (D-296).
@@ -95,5 +95,5 @@ Zbiorcza lista rzeczy, które muszą być rozstrzygnięte lub wykonane przed pub
 - [ ] Weryfikacja medyczna artykułów bloga i daty publikacji (D-192, D-195) – w rejestrze brak potwierdzenia zamknięcia; pola `datePublished` są puste.
 - [ ] Dane strukturalne `BlogPosting` (D-074, D-195) – generator je tworzy od 2026-12-14 (bez daty, autor i wydawca „dr KASIA DENT” jako organizacja). W dniu publikacji wpisać `datePublished` w `content/blog-*.md` (6 plików) i zbudować wydanie.
 - [ ] Rozstrzygnięcie FAQ (decyzja 23, D-086, D-195).
-- Otwarte decyzje właściciela: `docs/DECYZJE_PRZED_PUBLIKACJA.md`. Przebieg uruchomienia, DNS i telefony: `docs/URUCHOMIENIE_PRODUKCJI.md`; procedura techniczna: `docs/WDROZENIE_PRODUKCYJNE.md`; kolejność i odpowiedzialność: `docs/HARMONOGRAM_PUBLIKACJI.md`; prawnik: `docs/PYTANIA_DO_PRAWNIKA.md`; Hostido: `docs/HOSTIDO_ODPOWIEDZI.md`; utrzymanie: `docs/MONITORING_PLAN.md`.
+- Otwarte decyzje właściciela: `docs/archiwum/DECYZJE_PRZED_PUBLIKACJA.md`. Przebieg uruchomienia, DNS i telefony: `docs/archiwum/URUCHOMIENIE_PRODUKCJI.md`; procedura techniczna: `docs/archiwum/WDROZENIE_PRODUKCYJNE.md`; kolejność i odpowiedzialność: `docs/archiwum/HARMONOGRAM_PUBLIKACJI.md`; prawnik: `docs/archiwum/PYTANIA_DO_PRAWNIKA.md`; Hostido: `docs/archiwum/HOSTIDO_ODPOWIEDZI.md`; utrzymanie: `docs/MONITORING_PLAN.md`.
 

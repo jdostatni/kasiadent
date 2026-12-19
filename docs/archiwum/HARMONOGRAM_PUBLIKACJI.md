@@ -1,16 +1,16 @@
 # Harmonogram do publikacji (stan: 2026-12-14)
 
-Plan roboczy. Nie zmienia zasad zgód ani decyzji. Otwarte decyzje: `docs/DECYZJE_PRZED_PUBLIKACJA.md`.
+Plan roboczy. Nie zmienia zasad zgód ani decyzji. Otwarte decyzje: `docs/archiwum/DECYZJE_PRZED_PUBLIKACJA.md`.
 
 ## 1. Co jest zrobione (nie powtarzamy)
 
 | Obszar | Stan i dowód |
 |---|---|
-| Strona PL i EN, cennik od 01.12.2026, mapa, tryb „Wykluczenie nazwiska” | na chronionym `/pre/` (`docs/PLAN_WDROZENIA_PRE_CENNIK.md`) |
+| Strona PL i EN, cennik od 01.12.2026, mapa, tryb „Wykluczenie nazwiska” | na chronionym `/pre/` (`docs/archiwum/PLAN_WDROZENIA_PRE_CENNIK.md`) |
 | Formularz i backend | testy lokalne i na `/pre/` (wysyłka zablokowana) |
-| Cron i środowisko testowe | Z1–Z5 (`docs/PODSUMOWANIE_PRE_HOSTIDO.md`) |
+| Cron i środowisko testowe | Z1–Z5 (`docs/archiwum/PODSUMOWANIE_PRE_HOSTIDO.md`) |
 | SEO techniczne, wydajność, obraz OG | zamknięte (D-286, D-289, D-295) |
-| Narzędzia wdrożenia z blokadą połączenia (atrapa) | scalone (`docs/WDROZENIE_PRODUKCYJNE.md`) |
+| Narzędzia wdrożenia z blokadą połączenia (atrapa) | scalone (`docs/archiwum/WDROZENIE_PRODUKCYJNE.md`) |
 | WebKit i Firefox 157, wydanie PL i EN | 1160 kontroli każdy, formularz 11/11 |
 | Umowa powierzenia, kopie, logi, zdjęcie RTG | D-307–D-310 |
 | Ocena prawna: Gmail, mapa, dane identyfikacyjne, formularz i polityka | D-312–D-315 (przekazane przez właściciela) |
@@ -49,7 +49,7 @@ Zdjęcie RTG bez zmian (D-310). Testy w zakresie zmian, z wykorzystaniem wcześn
 
 ### D. Jedna kontrolowana publikacja z testami
 
-Sesja wg `docs/URUCHOMIENIE_PRODUKCJI.md` pkt 2. Narzędzie nie ma trybu ukrytego, więc zgoda na publikację (D-296) poprzedza wgranie strony.
+Sesja wg `docs/archiwum/URUCHOMIENIE_PRODUKCJI.md` pkt 2. Narzędzie nie ma trybu ukrytego, więc zgoda na publikację (D-296) poprzedza wgranie strony.
 
 Na prawdziwych urządzeniach – przed publikacją na `/pre/` (wymóg D-156, D-182, D-195), po publikacji krótko na domenie:
 

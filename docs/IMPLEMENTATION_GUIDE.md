@@ -7,7 +7,7 @@
 ## Obowiązujące od 2026-12-12
 
 - **Tryb „Wykluczenie nazwiska” (D-303):** do odwołania publikuje się tylko wydanie z tymczasowymi stronami O mnie; automatyczna blokada w skryptach wydania. Opis: `docs/WYKLUCZENIE_NAZWISKA.md`.
-- **Polityka prywatności (D-302):** w `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` są wyłącznie wersje robocze; treści w `content/` bez zmian.
+- **Polityka prywatności (D-302):** w `docs/archiwum/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` są wyłącznie wersje robocze; treści w `content/` bez zmian.
 
 ## Hierarchia źródeł prawdy
 
@@ -53,7 +53,7 @@
 - **Do przedstawienia przed implementacją backendu (propozycje oczekujące na akceptację):** mechanizm automatycznego usuwania danych limitów przy braku ruchu, max. 24 h (D-270 pkt 10); architektura, progi i retencja dodatkowej ochrony endpointu (D-271); plan domeny i poczty (MX, SPF, DKIM, DMARC, przekierowanie – bez zgody na wykonanie); procedura miesięcznego przeglądu (D-262); wybór wersji PHPMailer (D-272 pkt 7). Zamknięte: semantyka liczników (D-270), teksty brak-JS i informacji testowej (D-268), temat i treść wiadomości (D-269), oznaczenie TEST (D-277).
 - **Warunki przed uruchomieniem formularza dla rzeczywistych pacjentów (blokady publikacji, niepotwierdzone):** podstawa prawna przetwarzania i usunięcie checkboxa; postępowanie z danymi dotyczącymi zdrowia otrzymanymi w wiadomościach; warunki korzystania z bezpłatnego Gmaila w gabinecie stomatologicznym (nie uznawać za zgodny z RODO automatycznie); role dostawców i wymagane umowy powierzenia; umowa powierzenia z Hostido; ewentualne transfery poza EOG; lokalizacja serwerów i kopii zapasowych; przetwarzanie pseudonimizowanych identyfikatorów IP i retencja danych antyspamowych oraz logów; realizacja retencji korespondencji; zgodność polityki prywatności z faktyczną konfiguracją poczty.
 - **Warunki techniczne przed publikacją:** domena `kasiadent.pl` poza Hostido (MX wskazuje poza hosting) – skrzynka i przekierowanie wymagają konfiguracji domeny i poczty po osobnej zgodze; test doręczenia do Gmaila (D-077) z komputera i telefonu; kontrola braku elementów demonstracyjnych (D-179); weryfikacja WebKit/Safari (D-182). **Otwarte warunki hostingowe i prawne (D-278, D-279):** wersja PHP WWW na Hostido; `pdo_sqlite` w PHP WWW; lokalny (nie sieciowy) system plików katalogu domowego; katalog poza `public_html`; możliwość uruchamiania crona co minutę (niepotwierdzona); uprawnienia plików; logi dostępu i kopie zapasowe Hostido; weryfikacja prawna retencji; pozostałe warunki RODO z listy powyżej.
-- **2026-12-14:** warunki prawne dotyczące Gmaila, mapy, danych identyfikacyjnych oraz formularza i polityki – pozytywna odpowiedź przekazana przez właściciela (D-312–D-315). Aktualna lista warunków: `docs/WARUNKI_PUBLIKACJI.md`; starsze zapisy poniżej są historyczne.
+- **2026-12-14:** warunki prawne dotyczące Gmaila, mapy, danych identyfikacyjnych oraz formularza i polityki – pozytywna odpowiedź przekazana przez właściciela (D-312–D-315). Aktualna lista warunków: `docs/archiwum/WARUNKI_PUBLIKACJI.md`; starsze zapisy poniżej są historyczne.
 
 ### Ochrona endpointu – tabela v4 (stan backendu z PR #39; D-263, D-270, D-271, D-274, D-278, D-279, D-280)
 

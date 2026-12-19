@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Środowisko przedprodukcyjne /pre/ na Hostido (docs/PLAN_PREPRODUKCJA_HOSTIDO.md). Git Bash; klucz SSH w agencie (ładuje właściciel).
+# Środowisko przedprodukcyjne /pre/ na Hostido (docs/archiwum/PLAN_PREPRODUKCJA_HOSTIDO.md). Git Bash; klucz SSH w agencie (ładuje właściciel).
 #   bash wdroz-pre.sh rozpoznanie                 odczyt konfiguracji serwera (bez zapisu)
 #   bash wdroz-pre.sh strona KATALOG [--bez-php]  wariant z przedprodukcja.py: pakiet obok, kontrola, podmiana, kontrola 401 (błąd = wycofanie)
 #   bash wdroz-pre.sh aplikacja                   kod backendu do ~/domains/host126812.xce.pl/kasiadent-pre (config/ i dane/ zostają; błąd = przywrócenie)

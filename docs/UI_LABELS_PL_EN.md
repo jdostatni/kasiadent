@@ -60,7 +60,7 @@ Przycisk w sekcji pierwszej wizyty pozostaje zgodny z treścią strony głównej
 
 ## Do akceptacji – etykiety robocze wersji EN (D-300, pkt 2 D1)
 
-**Status:** robocze, przygotowane samodzielnie zgodnie z D-300 (D1). Wymagają akceptacji właściciela w zbiorczym pakiecie `docs/EN_PAKIET_AKCEPTACJI.md`. Zatwierdzone pary powyżej pozostają bez zmian. Źródło EN: generator `buduj-en.py` (tablice tłumaczeń) i pliki `content/*_en.md`.
+**Status:** robocze, przygotowane samodzielnie zgodnie z D-300 (D1). Wymagają akceptacji właściciela w zbiorczym pakiecie `docs/archiwum/EN_PAKIET_AKCEPTACJI.md`. Zatwierdzone pary powyżej pozostają bez zmian. Źródło EN: generator `buduj-en.py` (tablice tłumaczeń) i pliki `content/*_en.md`.
 
 ### Okruszki, karty i odnośniki
 

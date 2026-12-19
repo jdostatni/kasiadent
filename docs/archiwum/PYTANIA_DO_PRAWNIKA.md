@@ -18,13 +18,13 @@
 
    **Odpowiedź:** pozytywna – informacja właściciela, D-315 (oraz D-314: dane identyfikacyjne praktyki).
 
-**Do przekazania:** projekt polityk `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` (załączniki A i B oraz pkt 9), zrzuty formularza i mapy, umowa powierzenia (egzemplarz właściciela, poza repozytorium).
+**Do przekazania:** projekt polityk `docs/archiwum/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` (załączniki A i B oraz pkt 9), zrzuty formularza i mapy, umowa powierzenia (egzemplarz właściciela, poza repozytorium).
 
 ---
 
 ## Załącznik referencyjny: wcześniejszy pakiet A–F
 
-Poniższe zagadnienia zostają jako materiał pomocniczy. Nie są automatycznie osobnymi warunkami publikacji; warunki wynikające z zatwierdzonych decyzji zestawia `docs/DECYZJE_PRZED_PUBLIKACJA.md`.
+Poniższe zagadnienia zostają jako materiał pomocniczy. Nie są automatycznie osobnymi warunkami publikacji; warunki wynikające z zatwierdzonych decyzji zestawia `docs/archiwum/DECYZJE_PRZED_PUBLIKACJA.md`.
 
 **Stan:** 2026-12-14. Dokument nie zawiera porad ani rozstrzygnięć prawnych. Zbiera tylko kwestie otwarte; miejsca „Odpowiedź” wypełnia prawnik. Teksty zatwierdzone na stronie pozostają bez zmian do czasu osobnej decyzji właściciela.
 
@@ -32,8 +32,8 @@ Poniższe zagadnienia zostają jako materiał pomocniczy. Nie są automatycznie 
 
 | Nr | Załącznik | Skąd |
 |---|---|---|
-| 1 | Proponowane zmiany polityki prywatności PL i EN (Z1–Z9) z pełnymi tekstami | `polityka-prywatnosci-do-weryfikacji-prawnej.html` (materiały z 2026-12-12, poza repozytorium) albo `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` |
-| 2 | Propozycja tekstu o mapie | `docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` pkt 9 |
+| 1 | Proponowane zmiany polityki prywatności PL i EN (Z1–Z9) z pełnymi tekstami | `polityka-prywatnosci-do-weryfikacji-prawnej.html` (materiały z 2026-12-12, poza repozytorium) albo `docs/archiwum/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` |
+| 2 | Propozycja tekstu o mapie | `docs/archiwum/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` pkt 9 |
 | 3 | Zrzuty: formularz, strona Kontakt z mapą, cennik PL i EN | ze środowiska chronionego hasłem (przygotuje Claude na prośbę) |
 | 4 | Wzorzec i treść cennika | `docs/WZORZEC_CENNIKA.md`, `docs/CENNIK_2026-12.md` |
 | 5 | Fotografie użyte na stronie i posiadane zgody oraz licencje | właściciel (poza repozytorium; dokumentów zgód nie dodajemy do Git) |

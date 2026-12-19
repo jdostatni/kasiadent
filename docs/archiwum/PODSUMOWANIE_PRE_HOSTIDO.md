@@ -1,6 +1,6 @@
 # Etap Hostido /pre/ – stan Z1–Z5 i podsumowanie (2026-12-07)
 
-Środowisko przedprodukcyjne `https://host126812.xce.pl/pre/` (D-297): hasło Basic Auth, `noindex`, wymuszone HTTPS, tryb testowy z zablokowaną wysyłką poczty. Szczegóły testów: `docs/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 8–11. Plan: `docs/PLAN_PREPRODUKCJA_HOSTIDO.md`.
+Środowisko przedprodukcyjne `https://host126812.xce.pl/pre/` (D-297): hasło Basic Auth, `noindex`, wymuszone HTTPS, tryb testowy z zablokowaną wysyłką poczty. Szczegóły testów: `docs/archiwum/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 8–11. Plan: `docs/archiwum/PLAN_PREPRODUKCJA_HOSTIDO.md`.
 
 ## Stan etapów
 
@@ -29,8 +29,8 @@
 - Cron z bezwzględną ścieżką `/opt/alt/php83/usr/bin/php`.
 - Plik haseł (jeśli potrzebny) tylko 644 – LiteSpeed nie odczyta 600/640.
 - `.htaccess` z `wydanie/optymalizuj.py` (reguły 404 dla LiteSpeed). LiteSpeed buforuje `.htaccess` ok. 60–80 s – kontrole po zmianie dopiero po tym czasie.
-- Odstępstwo `/404.html` → sprawdzić na docelowej domenie (D-299, `docs/WARUNKI_PUBLIKACJI.md`).
+- Odstępstwo `/404.html` → sprawdzić na docelowej domenie (D-299, `docs/archiwum/WARUNKI_PUBLIKACJI.md`).
 
 ## Otwarte
 - Kontrola crona po 24 h (2026-12-08): `status`, `diagnoza`, liczba wpisów crona, odcisk `/test/`; bez testów wymagających hasła.
-- Warunki publikacji: `docs/WARUNKI_PUBLIKACJI.md` (RODO, poczta, DNS, kopie, wersja EN).
+- Warunki publikacji: `docs/archiwum/WARUNKI_PUBLIKACJI.md` (RODO, poczta, DNS, kopie, wersja EN).

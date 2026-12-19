@@ -3,19 +3,20 @@
 Stan na 19.12.2026. **Procedura nie została jeszcze wykonana** – kopiowanie i próba odtworzenia wymagają zgody właściciela.
 
 ## 1. Co jest w `C:\Kuguar\Strona`
-11,0 GB, 185 103 pliki; brak dowiązań i ścieżek ≥ 260 znaków.
+Po porządkach z 19.12.2026: ok. **1,1 GB, ok. 20 tys. plików** (przed: 11,0 GB, 185 tys.). Odłożone pliki (`_do-usuniecia-*`, ok. 9,8 GB) **nie wchodzą do kopii**.
 
 | Katalog | Rozmiar | Co to jest | Git |
 |---|---|---|---|
-| `kasiadent-witryna` | 7,0 GB (157 tys. plików) | wydania, kandydaci, wyniki prób | nie |
-| `logo` | 1,5 GB, z czego 1,36 GB to instalator `.exe` w `logo\proby` | logo i próby | nie (logo także w repo) |
-| `kasiadent-narzedzia` | 1,4 GB | PHP, Node, przeglądarki testowe, instalatory | nie |
-| `kasiadent-podstrony-raport` | 476 MB (327 MB zrzutów) | **generator strony** | **nie** |
-| `kasiadent-prototypy` | 163 MB | **źródła układu, stylów i zdjęć** | **nie** |
-| `kasiadent-ulotka` | 128 MB | ulotka A5 (osobny, zakończony projekt) | nie |
-| `kasiadent` | 125 MB | repozytorium | tak (GitHub) |
-| `zdjecia-o-mnie-nowe` | 76 MB | oryginały zdjęć | nie |
-| pozostałe (`analiza-*`, `korekta-zdjec`, `prototyp-d-raport` i in.) | ok. 120 MB | historia prac | nie |
+| `kasiadent-narzedzia` | 490 MB | Python, Node, PHP, Composer, Ghostscript | nie |
+| `kasiadent-ulotka` | 128 MB | ulotka A5 | nie |
+| `kasiadent-prototypy` | 118 MB | **źródła układu, stylów i zdjęć** | **nie** |
+| `logo` | 104 MB | logo i próby | częściowo |
+| `kasiadent-witryna` | ok. 75 MB | wdrożone wydanie, dzienniki, obraz udostępniania | nie |
+| `kasiadent` | 76 MB | repozytorium | tak |
+| `zdjecia-o-mnie-nowe`, `korekta-zdjec` | 111 MB | zdjęcia | nie |
+| `kasiadent-podstrony-raport` | 20 MB | **generator strony** | **nie** |
+
+Każda budowa dodaje ok. 190 MB w `kasiadent-witryna`.
 
 ## 2. Zależności
 
@@ -31,14 +32,14 @@ Stan na 19.12.2026. **Procedura nie została jeszcze wykonana** – kopiowanie i
 | Hasła: GitHub, Hostido/DirectAdmin, AfterMarket, Gmail gabinetu | | w menedżerze haseł właściciela, nie w plikach |
 | Pamięć Claude Code (`~\.claude\projects\C--Kuguar-Strona-kasiadent\memory`, 60 KB) | | opcjonalnie; wiedzę projektową zawiera `docs/` |
 
-### W katalogu
-PHP 8.3.37 (próby), Composer 2.11.3, PHPMailer 7.4.1 (`backend/vendor`, poza Git). Node 22.23.5, Playwright, Lighthouse, axe, Apache, vnu, Ghostscript – tylko do testów i ulotki, nie do budowy strony. Wersje i źródła: `kasiadent-narzedzia\WERSJE.md`.
+### W katalogu (potrzebne do budowy)
+`venv-pillow` (Pillow 13.0.0), `venv\Lib\site-packages` (fonttools 4.65.0), Node 22.23.5 z `npm\node_modules` (oxc-parser 0.152.0), PHP 8.3.37, PHPMailer 7.4.1 (`backend\vendor`, poza Git). Narzędzia testowe: `docs/NARZEDZIA_TESTOWE.md`.
 
 ### Zależność ścieżek
-Generator i `buduj-kandydata.sh` wyznaczają katalogi względem siebie. Stare skrypty testów wizualnych mają wpisane na sztywno ścieżki z poprzedniego komputera – do budowy i publikacji nie są potrzebne. Instrukcje właściciela używają `C:\Kuguar\Strona`, więc odtwarzaj w to samo miejsce.
+Generator i `buduj-kandydata.sh` wyznaczają katalogi względem siebie. Instrukcje właściciela używają `C:\Kuguar\Strona`, więc odtwarzaj w to samo miejsce.
 
 ## 3. Dane poufne w katalogu
-Przeszukane po nazwach i wzorcach, bez wypisywania wartości.
+Przeszukane po nazwach i wzorcach, bez wypisywania wartości (stan przed porządkami; część wskazanych katalogów jest teraz w `_do-usuniecia-*`).
 
 | Rodzaj | Gdzie | Ocena |
 |---|---|---|
@@ -53,39 +54,21 @@ Hasło produkcyjne SMTP było wpisywane wyłącznie na serwerze.
 
 **Szyfrowanie:** kopia powinna być zaszyfrowana. Windows 11 Home nie tworzy dysków BitLocker. Propozycja: kontener VeraCrypt na dysku zewnętrznym (instalacja wymaga zgody). Hasło do kontenera trzymaj w menedżerze haseł, nie na tym dysku.
 
-## 4. Warianty
-
-| | A. Pełna | B. Minimalna |
-|---|---|---|
-| Zawartość | cały `C:\Kuguar\Strona` | lista poniżej |
-| Rozmiar | 11 GB | ok. 0,7 GB |
-| Plików | 185 tys. | ok. 10–15 tys. (szacunek) |
-| Ryzyko pominięcia czegoś | brak (w obrębie katalogu) | jest, dopóki nie przejdzie próba odtworzenia |
-
-**Zalecenie:** pierwsza kopia **pełna** (nic nie zginie), potem **minimalna** po każdej zmianie strony – dopiero gdy próba odtworzenia z minimalnej da tę samą sumę wydania.
-
-### Zawartość wariantu B
-- `kasiadent` (z `.git` i `backend\vendor`, bez `backend\tests\tmp`)
-- `kasiadent-prototypy`
-- `kasiadent-podstrony-raport`: `narzedzia`, `assets`, `index.html`, pliki `*.md`
-- `kasiadent-witryna`: `cennik-main-a0f008b` (obraz udostępniania), `wydanie-koncowe-20261216`, `kandydat-publikacja-2026-12-18-181032\wydanie` i `\opt`
-- `kasiadent-narzedzia`: `WERSJE.md`, `php-8.3.37-nts-x64`, `composer-2.11.3`
-- `logo` bez `proby`, `szyld_wewn`, `zdjecia-o-mnie-nowe`, `kasiadent-korekta-zdjec`, `kasiadent-ulotka`, PDF cennika z katalogu głównego
+## 4. Jeden wariant: pełna kopia
+Po porządkach pełna i minimalna różnią się niewiele, więc kopiujemy całość bez folderów `_do-usuniecia-*`.
 
 ## 5. Wykonanie (PowerShell; `E:` = otwarty kontener)
-Każda kopia do **nowego** katalogu z datą. Bez `/MIR` i `/PURGE` – nic nie jest kasowane. Przed kopią zamknij edytory i serwery testowe.
+Każda kopia do **nowego** katalogu z datą. Bez `/MIR` i `/PURGE` – nic nie jest kasowane.
 
 ```powershell
-robocopy C:\Kuguar\Strona E:\kopia-2026-12-19\Strona /E /XJ /R:1 /W:1 /NP /NFL /NDL /LOG:E:\kopia-2026-12-19-robocopy.txt
+robocopy C:\Kuguar\Strona E:\kopia-2026-12-19\Strona /E /XJ /XD "C:\Kuguar\Strona\_do-usuniecia-2026-12-19" "C:\Kuguar\Strona\_do-usuniecia-2026-12-19-b" "C:\Kuguar\Strona\_do-usuniecia-2026-12-19-c" /R:1 /W:1 /NP /NFL /NDL /LOG:E:\kopia-2026-12-19-robocopy.txt
 ```
 
-Kod wyjścia robocopy 0–7 oznacza powodzenie, 8 i więcej – błąd. Wariant B: osobne polecenia dla pozycji z listy; skrypt przygotuję po wyborze wariantu i sprawdzę na próbie odtworzenia.
-
-Ile kopii: trzymaj 3 ostatnie (ok. 35 GB dla pełnych). Potrzebne miejsce: **co najmniej 64 GB, zalecany dysk 128 GB lub większy**. Kiedy: po każdej publikacji i raz na kwartał. Dysk odłączaj po kopii i trzymaj poza biurkiem z komputerem.
+Kod wyjścia robocopy 0–7 oznacza powodzenie, 8 i więcej – błąd. Ile kopii: 3 ostatnie (ok. 4 GB) – wystarczy dysk lub pendrive **16 GB**. Kiedy: po każdej publikacji i raz na kwartał. Dopóki foldery `_do-usuniecia-*` istnieją, spis z punktu 6 rób ze skopiowanego katalogu, nie ze źródła.
 
 ## 6. Sprawdzenie integralności
 ```powershell
-python C:\Kuguar\Strona\kasiadent\wydanie\kopia_sumy.py spisz C:\Kuguar\Strona E:\kopia-2026-12-19.sha256
+python C:\Kuguar\Strona\kasiadent\wydanie\kopia_sumy.py spisz E:\kopia-2026-12-19\Strona E:\kopia-2026-12-19.sha256
 ```
 ```powershell
 python C:\Kuguar\Strona\kasiadent\wydanie\kopia_sumy.py sprawdz E:\kopia-2026-12-19\Strona E:\kopia-2026-12-19.sha256
@@ -95,7 +78,7 @@ Ma być: `brakuje: 0`, `dodatkowe: 0`, `zmienione: 0`, `nieczytelnych: 0`. To dr
 ## 7. Odtworzenie na nowym komputerze
 1. Zainstaluj Git for Windows, Python 3.13 i GitHub CLI.
 2. Otwórz kontener i skopiuj `Strona` do `C:\Kuguar\Strona`; sprawdź sumy (punkt 6).
-3. Środowisko obrazów. W wariancie B katalogu nie ma. W wariancie A skopiowany folder `venv-pillow` może nie działać – zmień mu najpierw nazwę (np. `venv-pillow-stary`), potem utwórz nowy:
+3. Środowisko obrazów: skopiowany `venv-pillow` może nie działać – zmień mu nazwę (np. `venv-pillow-stary`) i utwórz nowy. Katalog `venv` zostaw bez zmian (czytane są tylko jego biblioteki).
 ```powershell
 python -m venv C:\Kuguar\Strona\kasiadent-narzedzia\venv-pillow
 ```
