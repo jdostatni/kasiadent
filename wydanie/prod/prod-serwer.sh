@@ -368,6 +368,41 @@ klucz_dkim() {   # diagnostyka podpisu DKIM, wyłącznie odczyt; plików kluczy 
   command -v dig >/dev/null || echo "(brak dig)"
 }
 
+kopie_publikacji() {   # tylko odczyt: czy zapisane kopie public_html są kompletne oraz jakie prawa ma bieżąca strona
+  local s d n
+  for s in "$W"/prod-*.sha256; do
+    [ -f "$s" ] || continue
+    d=${s%.sha256}; n=${d##*/}
+    [ -d "$d" ] || continue
+    if zgodne_sumy "$d" "$s"; then echo "kopia $n: kompletna, plików $(grep -c . "$s"): $(cd "$d" && find . -type f | sed 's#^\./##' | sort | head -5 | tr '\n' ' ')"; else echo "kopia $n: NIEZGODNA z sumami"; fi
+  done
+  echo "public_html: plików $(find "$LIVE" -type f ! -path '*/.well-known/*' | wc -l), katalogów innych niż 755: $(find "$LIVE" -type d ! -perm 755 | wc -l), plików innych niż 644: $(find "$LIVE" -type f ! -perm 644 | wc -l), dowiązań: $(find "$LIVE" -type l | wc -l)"
+  echo "prawa public_html: $(stat -c %a "$LIVE")"
+}
+
+dziennik_www() {   # tylko odczyt: żądania kontroli (curl) z dzienników strony – czas, żądanie i kod; bez adresów IP
+  local f
+  ls -ld "$D/logs" /var/log/httpd/domains/kasiadent.pl.log 2>&1 | cut -c1-200 || true
+  for f in "$D"/logs/*.log /var/log/httpd/domains/kasiadent.pl.log /var/log/httpd/domains/kasiadent.pl.error.log; do
+    [ -r "$f" ] || continue
+    echo "== ${f/#$HOME/\~}"
+    grep -E '"curl/' "$f" | sed -E 's/^[^ ]+ [^ ]+ [^ ]+ //; s/ "[^"]*" "(curl\/[^"]*)".*$/ \1/' | tail -40 || true
+  done
+}
+
+http_z_serwera() {   # tylko odczyt: odpowiedzi widziane z serwera (bez zapory dla adresów z zewnątrz); certyfikat SPRAWDZANY
+  local h s ip=185.110.48.173
+  for h in kasiadent.pl www.kasiadent.pl drkasiadent.pl www.drkasiadent.pl; do
+    echo "$h DNS z serwera: $(getent ahostsv4 "$h" | awk 'NR == 1 { print $1 }')"
+    for s in http https; do
+      echo "  $s /cennik?k=1: $(curl -sS -o /dev/null --max-time 15 --resolve "$h:80:$ip" --resolve "$h:443:$ip" --resolve "www.kasiadent.pl:443:$ip" -w '%{http_code} %{redirect_url}' "$s://$h/cennik?k=1" 2>&1 | head -1 | cut -c1-150)"
+    done
+  done
+  for h in / /o-mnie /en/about /kontakt; do
+    echo "https://www.kasiadent.pl$h: $(curl -sS -o /dev/null --max-time 15 --resolve "www.kasiadent.pl:443:$ip" -w '%{http_code}' "https://www.kasiadent.pl$h" 2>&1 | head -1 | cut -c1-150)"
+  done
+}
+
 sumy_aplikacji() {   # odczyt: sumy i liczba elementów o uprawnieniach innych niż 700/600
   local k
   sciezki; wymaga_aplikacji
@@ -587,12 +622,17 @@ case "${1:-}" in
     nazwa "$2"; [ -d "$W/$2" ] && [ -f "$W/$2.sha256" ] || stop "brak $2 albo jej sum"
     sciezki
     zgodne_sumy "$W/$2" "$W/$2.sha256" || stop "sumy kontrolne kopii niezgodne – kopia zmieniona po zapisaniu"
+    [ -f "$W/$2/.htaccess" ] || [ "$(cd "$W/$2" && find . -type f ! -path './.well-known/*')" != ./index.html ] \
+      || stop "$2 to strona zastępcza hostingu (stan sprzed pierwszej publikacji) – nie przywracamy jej; powrót = rekordy A na poprzedni adres"
     sprawdz_wydanie "$W/$2"; podmien "$2" wycofane ;;
   sumy)
     sciezki; [ -d "$LIVE" ] || stop "brak public_html"
     sumy "$LIVE"; (cd "$LIVE" && find . -type l | while read -r p; do printf '%064d  %s\n' 0 "$p"; done) ;;
   stan) sciezki; stan_live ;;
   lista) ls -l "$W" ;;
+  kopie) kopie_publikacji ;;
+  http-z-serwera) http_z_serwera ;;
+  dziennik-www) dziennik_www ;;
   rozpoznanie) rozpoznanie "${2:-php}" ;;
   status) status "${2:-php}" ;;
   sumy-aplikacji) sumy_aplikacji ;;

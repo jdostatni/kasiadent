@@ -2868,3 +2868,40 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Zapis wykonanej konfiguracji i dowodu przed naprawą.
 - **Źródło:** rozmowa właściciela z 2026-12-18 (aktualizacja DNS drugiej domeny i diagnostyka DKIM)
 - **Status:** Zatwierdzona
+
+### D-335 – Hostido produkcja: publikacja
+- **Data:** 2026-12-18
+- **Obszar:** publikacja
+- **Opis:**
+  - (1) Zgoda na publikację wydania PL + EN w `public_html` domeny `kasiadent.pl` na Hostido, w trybie „Wykluczenie nazwiska” (D-303), z kopią poprzedniej zawartości i możliwością wycofania.
+  - (2) Rekordy A obu domen przełącza ręcznie właściciel po potwierdzeniu gotowości serwera.
+  - (3) `datePublished` sześciu artykułów = dzień uruchomienia (18.12.2026); przy przesunięciu dostosowanie daty bez kolejnej zgody.
+  - (4) Bez zmian treści, wyglądu, cen i funkcji. Końcowa próbna wysyłka wymaga osobnej zgody.
+- **Uzasadnienie:** Publikacja możliwie szybko (D-331).
+- **Źródło:** rozmowa właściciela z 2026-12-18 (zakończenie przygotowań i publikacja produkcyjna)
+- **Status:** Zatwierdzona
+
+### D-336 – DKIM naprawiony w DNS; plik z hasłem usunięty; scalenie PR #83
+- **Data:** 2026-12-18
+- **Obszar:** poczta / bezpieczeństwo
+- **Opis:**
+  - (1) Właściciel zmienił w AfterMarket i w szablonie rekord `x._domainkey` na klucz, którym serwer podpisuje (`…MOQIDAQAB`). Kontrola: oba serwery AfterMarket i trzy resolvery zgodne (TTL 300).
+  - (2) Weryfikacja lokalna zapisanej wiadomości próbnej: podpis pasuje do publikowanego klucza, treść i nagłówki zgodne. Wynik DKIM = PASS w Gmailu potwierdzi dopiero końcowa próba.
+  - (3) Właściciel usunął wycofaną konfigurację SMTP; hasło zostało tylko w działającej konfiguracji (odczyt 18.12).
+  - (4) PR #83 scalony za zgodą właściciela. Zgłoszenie do Hostido o rozbieżności kluczy przygotowane, wysyła właściciel; nie blokuje publikacji.
+- **Uzasadnienie:** Zapis wykonanych poprawek.
+- **Źródło:** rozmowa właściciela z 2026-12-18 (zakończenie przygotowań i publikacja produkcyjna)
+- **Status:** Zatwierdzona
+
+### D-337 – Incydent przy pierwszym wgraniu (18.12): fałszywy alarm kontroli, wydanie zostaje
+- **Data:** 2026-12-18
+- **Obszar:** publikacja / narzędzia
+- **Opis:**
+  - (1) Wgranie 18.12 ok. 18:46 zamieniło `public_html`, po czym kontrola zgłosiła „/o-mnie nie odpowiada 200” (kod 4). Odmowa wycofania: kopią była strona zastępcza hostingu bez `.htaccess`.
+  - (2) Odczyt po incydencie (ok. 18:48): 115 plików zgodnych z manifestem, prawa 755/644, `/o-mnie` i pozostałe adresy odpowiadają 200, przekierowania 16/16, strony i pliki prywatne 51/51, kopia `prod-poprzednie-20261218-184654-1487655` kompletna (1 plik), konfiguracja, baza, cron i SMTP bez zmian.
+  - (3) Przyczyna `/o-mnie`: błąd przejściowy tuż po zamianie katalogu. Najbardziej prawdopodobne: serwer przez chwilę nie stosował nowego `.htaccess` (strona główna działa bez reguł, `/o-mnie` ich wymaga). Nie udowodnione – bieżący dziennik serwera WWW jest niedostępny dla konta.
+  - (4) Poprawki: kontrola po podmianie ponawia do 6 razy co 10 s i podaje kod odpowiedzi (wymagania bez zmian); strony zastępczej nadal nie przywracamy, komunikat mówi dlaczego i jak wrócić (rekordy A).
+  - (5) Wgrane wydanie zostaje; ponownej publikacji nie wykonujemy. Zmiana rekordów A i certyfikat – po decyzji właściciela.
+- **Uzasadnienie:** Zapis incydentu i poprawek przed przełączeniem DNS.
+- **Źródło:** rozmowa właściciela z 2026-12-18 (awaria pierwszego wdrożenia – diagnostyka i naprawa)
+- **Status:** Zatwierdzona

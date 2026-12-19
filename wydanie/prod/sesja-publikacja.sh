@@ -2,6 +2,7 @@
 # PUBLIKACJA strony PL + EN – uruchamia właściciel we własnym terminalu (PowerShell), po zatwierdzeniu wpisu
 # „### D-NNN – Hostido produkcja: publikacja” w docs/DECISIONS.md:
 #   & 'C:\Program Files\Git\bin\bash.exe' C:\Kuguar\Strona\kasiadent\wydanie\prod\sesja-publikacja.sh KATALOG SUMA [przed-dns]
+# Wycofanie (przywraca zapisaną kopię z ~/wydania): sesja-publikacja.sh wycofaj prod-poprzednie-…
 # Skrypt sam odczytuje odcisk bieżącego public_html, publikuje (po wpisaniu PUBLIKUJ), porównuje pliki i usuwa autoryzację.
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -26,6 +27,12 @@ echo "publikacja $D" >> autoryzacja.txt
 DZIENNIK_DIR=${KD_DZIENNIK_SESJI:-../../../kasiadent-witryna}
 DZIENNIK="$DZIENNIK_DIR/sesja-publikacja-$(date +%Y%m%d-%H%M%S).txt"
 [ -d "$DZIENNIK_DIR" ] || DZIENNIK=/dev/null
+if [ "$W" = wycofaj ]; then
+  bash wdroz-prod.sh wycofaj "$S" | tee -a "$DZIENNIK"
+  K=${PIPESTATUS[0]}
+  [ "$K" = 0 ] || echo "Kod $K. Jeśli przywrócono stronę zastępczą, komunikat o braku /o-mnie jest oczekiwany – stan potwierdzi odczyt „rozpoznanie”."
+  exit "$K"
+fi
 echo "== stan serwera przed publikacją"
 ODCZYT=$(bash wdroz-prod.sh rozpoznanie) || { echo "$ODCZYT"; echo "STOP: nie udało się odczytać serwera – nic nie zmieniono"; exit 1; }
 ODCISK=$(sed -n 's/^stan_public_html=\([0-9a-f]\{64\}\).*/\1/p' <<< "$ODCZYT")
