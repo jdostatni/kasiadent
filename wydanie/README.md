@@ -51,10 +51,10 @@ Wariant: podkatalog `/pre/`, hasło (Basic Auth), `X-Robots-Tag: noindex`, przek
 - `pre/test-wdroz-pre.sh`: lokalna próba wszystkich poleceń z udawanym katalogiem domowym i crontabem, z wstrzykniętymi awariami (`KD_PYTHON=… KD_PHP_CLI=… bash wydanie/pre/test-wdroz-pre.sh <wydanie-w-obowiązującym-trybie>/public_html <nowy-katalog>`).
 - `pre/kontrola-pre.py <wariant> [--php] [--diagnostyka]`: kontrola przez HTTPS (hasło: `KD_PRE_HASLO` albo pytanie w terminalu); sprawdza też, czy PHP nie jest serwowany jako źródło.
 - `pre/kontrola-bez-hasla.py <wariant>`: bez hasła – żaden plik ani adres `/pre/` (także zapytania warunkowe, Range, błędne hasło) nie może zwrócić treści; uruchamiać także po kontroli z hasłem (zapełniony cache).
-- `pre/kontrola-wykluczenia.py <wariant> <pełne-wydanie>`: po wdrożeniu w trybie „Wykluczenie nazwiska” – strony tymczasowe, sitemap, wycofane adresy, nazwisko. Plan wdrożenia: `docs/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md`.
+- `pre/kontrola-wykluczenia.py <wariant> <pełne-wydanie>`: po wdrożeniu w trybie „Wykluczenie nazwiska” – strony tymczasowe, sitemap, wycofane adresy, nazwisko. Plan wdrożenia: `docs/archiwum/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md`.
 - `pre/kd-diagnostyka.php`: tymczasowa diagnostyka PHP/LiteSpeed (tylko wartości logiczne i wersje), włączana i wyłączana przez `wdroz-pre.sh`.
 - `pre/konfiguracja-pre.wzor.php`: konfiguracja środowiska testowego bez sekretów; `smtp.zablokowana => true` (żadne połączenie SMTP) i adresy `.invalid`, więc żadna wiadomość nie wychodzi.
 
-Przegląd bezpieczeństwa: `docs/AUDYT_PRE_BEZPIECZENSTWO.md`.
+Przegląd bezpieczeństwa: `docs/archiwum/AUDYT_PRE_BEZPIECZENSTWO.md`.
 
-Plan i stan: `docs/PLAN_PREPRODUKCJA_HOSTIDO.md`.
+Plan i stan: `docs/archiwum/PLAN_PREPRODUKCJA_HOSTIDO.md`.

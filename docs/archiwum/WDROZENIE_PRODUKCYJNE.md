@@ -1,6 +1,6 @@
 # Wdrożenie produkcyjne – procedura, wycofanie i konfiguracja
 
-**Status: narzędzia gotowe, połączenie ZABLOKOWANE, nic nie wykonane na serwerze (stan 2026-12-14).** Nic z tego dokumentu nie zostało zrobione na Hostido, w DNS ani w poczcie. Każdy krok na serwerze, w DNS i w poczcie wymaga osobnej zgody właściciela. Dokument nie zmienia `CLAUDE.md` ani decyzji. Przebieg sesji uruchomieniowej, DNS, telefony i decyzje: `docs/URUCHOMIENIE_PRODUKCJI.md`.
+**Status: narzędzia gotowe, połączenie ZABLOKOWANE, nic nie wykonane na serwerze (stan 2026-12-14).** Nic z tego dokumentu nie zostało zrobione na Hostido, w DNS ani w poczcie. Każdy krok na serwerze, w DNS i w poczcie wymaga osobnej zgody właściciela. Dokument nie zmienia `CLAUDE.md` ani decyzji. Przebieg sesji uruchomieniowej, DNS, telefony i decyzje: `docs/archiwum/URUCHOMIENIE_PRODUKCJI.md`.
 
 ## 1. Trzy różne gotowości
 
@@ -8,13 +8,13 @@
 |---|---|---|
 | **Narzędzia** | strona, aplikacja formularza, konfiguracja, baza i cron: sprawdzone na atrapie (połączenie SSH w kodzie, domyślnie zablokowane) | zgody właściciela dla zakresów (pkt 3); pierwsze rozpoznanie prawdziwego konta |
 | **Konfiguracja produkcyjna** | brak | domena niedodana do konta, DNS zaparkowany w AfterMarket, brak poczty, konfiguracji i crona |
-| **Publiczna publikacja** | zablokowana | warunki prawne i decyzje z `docs/WARUNKI_PUBLIKACJI.md` |
+| **Publiczna publikacja** | zablokowana | warunki prawne i decyzje z `docs/archiwum/WARUNKI_PUBLIKACJI.md` |
 
 ## 2. Warunki przed pierwszym wdrożeniem (wszystkie muszą być spełnione)
 
 | Nr | Warunek | Kto | Jak sprawdzić |
 |---|---|---|---|
-| W1 | Zamknięte warunki prawne i treściowe (RODO, polityki, mapa, cennik, fotografie, teksty EN, znieczulenie) | właściciel, prawnik | `docs/WARUNKI_PUBLIKACJI.md` §1 i §6 |
+| W1 | Zamknięte warunki prawne i treściowe (RODO, polityki, mapa, cennik, fotografie, teksty EN, znieczulenie) | właściciel, prawnik | `docs/archiwum/WARUNKI_PUBLIKACJI.md` §1 i §6 |
 | W2 | Zgoda na publikację PL + EN razem (D-296) | właściciel | wyraźna wiadomość |
 | W3 | Wydanie zbudowane łańcuchem generatorów, w trybie zgodnym z `wydanie/tryb-wydania.txt` | Claude | `kontrola_wydania.py` i `wykluczenie_nazwiska.py blokada` |
 | W4 | Zatwierdzona suma SHA-256 pliku `manifest.sha256` | właściciel | suma zapisana w zgodzie na wdrożenie |
@@ -118,7 +118,7 @@ Układ (sprawdzony na atrapie):
   dane/limity.sqlite, dane/dziennik/               <- 700/600
 ```
 
-- Punkty wejścia bez `KD_KORZEN` biorą katalog nadrzędny `public_html`, więc `SetEnv` nie jest potrzebny. (`docs/WARUNKI_PUBLIKACJI.md` mówi o ustawieniu `KD_KORZEN` – to był wymóg układu `/pre/`; dla tego układu jest zbędny.) Katalog aplikacji musi leżeć w katalogu domeny, bo `open_basedir` blokuje resztę.
+- Punkty wejścia bez `KD_KORZEN` biorą katalog nadrzędny `public_html`, więc `SetEnv` nie jest potrzebny. (`docs/archiwum/WARUNKI_PUBLIKACJI.md` mówi o ustawieniu `KD_KORZEN` – to był wymóg układu `/pre/`; dla tego układu jest zbędny.) Katalog aplikacji musi leżeć w katalogu domeny, bo `open_basedir` blokuje resztę.
 - Kod wgrywa `wdroz-prod.sh aplikacja` (z sumami, kontrolą składni i zgodności `vendor/` z `composer.lock`); katalogów o tych nazwach, których nie założył, nie rusza.
 - `vendor/`: `composer install --no-dev`. Przed wdrożeniem przegląd licencji PHPMailer 7.4.1 (LGPL-2.1).
 - `config/konfiguracja.php` tworzy `wdroz-prod.sh konfiguracja` ze wzoru `wydanie/prod/konfiguracja-prod.wzor.php`: klucz losowany na serwerze; ścieżki bezwzględne; `katalogi_publiczne` = `public_html` (i `private_html`, jeśli to osobny katalog); `dozwolone_hosty` = `www.kasiadent.pl`, `kasiadent.pl`; odbiorca `kontakt@kasiadent.pl`. **Hasło wpisuje właściciel** (D-265). Produkcja odrzuca `localhost`, `.invalid`, brak szyfrowania i brak uwierzytelnienia (sprawdzone).
@@ -137,7 +137,7 @@ Stan publiczny odczytany 2026-12-13 (obie domeny tak samo):
 | TXT (SPF) | `v=spf1 mx -all` |
 | `_dmarc` | `v=DMARC1; p=reject; adkim=s; aspf=s` |
 
-Skutki: dziś domena nie odbiera poczty, a każda wiadomość wysłana „z @kasiadent.pl” zostałaby odrzucona. Dwie drogi (decyzja właściciela; porównanie i instrukcja: `docs/URUCHOMIENIE_PRODUKCJI.md` pkt 3):
+Skutki: dziś domena nie odbiera poczty, a każda wiadomość wysłana „z @kasiadent.pl” zostałaby odrzucona. Dwie drogi (decyzja właściciela; porównanie i instrukcja: `docs/archiwum/URUCHOMIENIE_PRODUKCJI.md` pkt 3):
 
 - **A – przekazać DNS do Hostido** (zmiana NS w AfterMarket). Panel sam zakłada A, MX, SPF i DKIM; mniej ręcznego przepisywania. Rekomendacja.
 - **B – zostawić DNS w AfterMarket** i ręcznie wpisać A, MX, SPF, DKIM wartościami z panelu Hostido.

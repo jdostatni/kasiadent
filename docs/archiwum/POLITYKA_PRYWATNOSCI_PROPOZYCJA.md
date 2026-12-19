@@ -39,7 +39,7 @@ Znaczniki zostają w opisie poprawek (pkt 3) jako ślad. Załączniki A i B ich 
 |---|---|---|
 | PP-1 | Teksty Z1–Z9 w PL i EN mogą zostać przygotowane do weryfikacji prawnej jako wersje robocze. Nie jest to zgoda na publikację ani na zmianę plików w `content/`. | **Zaakceptowana** |
 | PP-2 | Preferowane są standardowe kopie zapasowe Hostido, bez wyłączania bazy limitów i bez dodatkowej rotacji klucza HMAC. | **Zaakceptowana warunkowo – warunek OTWARTY** |
-| PP-3 | Rozszerzenie zapytania do Hostido o pięć pytań. Wiadomość jest gotowa w `docs/HOSTIDO_ZAPYTANIE_KOPIE.md`, niewysłana. | **Zaakceptowana** |
+| PP-3 | Rozszerzenie zapytania do Hostido o pięć pytań. Wiadomość jest gotowa w `docs/archiwum/HOSTIDO_ZAPYTANIE_KOPIE.md`, niewysłana. | **Zaakceptowana** |
 
 > **2026-12-14:** D-308 zastępuje warunek PP-2 i zapytanie z PP-3: zostają standardowe kopie, do Hostido niczego nie wysyłamy. Ocenę prawną modelu przekazał właściciel (D-315).
 
@@ -367,7 +367,7 @@ Polityka rozróżnia: bazę limitów formularza i dziennik techniczny formularza
 
 ## 6. Pytania do Hostido (archiwalne)
 
-Nie wysyłamy ich (D-308). Treść zostaje w `docs/HOSTIDO_ZAPYTANIE_KOPIE.md` jako historia. To, że nie wiemy, czy zapora zapisuje pola formularza, obejmuje ostrożny opis z Z11 (D-309).
+Nie wysyłamy ich (D-308). Treść zostaje w `docs/archiwum/HOSTIDO_ZAPYTANIE_KOPIE.md` jako historia. To, że nie wiemy, czy zapora zapisuje pola formularza, obejmuje ostrożny opis z Z11 (D-309).
 
 ## 7. Kolejność do publikacji
 

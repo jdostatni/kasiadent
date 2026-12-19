@@ -77,7 +77,7 @@ AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javasc
 # Skutek reguł z generatora: zwykłe 404 bez strony witryny (domyślna strona serwera), /404.html -> 500 (pętla).
 # Przebieg wewnętrzny rozpoznajemy dodatkowo po różnicy ścieżki bieżącej i żądanej (THE_REQUEST) – działa też w Apache.
 # Wymuszone 404 tylko dla /404; /404.html przechodzi zwykłym 301 na /404 (D-228: kod 404, bez przekierowania na stronę główną).
-# Sprawdzone na Hostido w katalogu próbnym 2026-12-07 (docs/AUDYT_PRE_BEZPIECZENSTWO.md, pkt 9).
+# Sprawdzone na Hostido w katalogu próbnym 2026-12-07 (docs/archiwum/AUDYT_PRE_BEZPIECZENSTWO.md, pkt 9).
 REGULY_404 = [
     ("RewriteCond %{ENV:REDIRECT_STATUS} !^$\nRewriteRule ^ - [L]\n",
      "RewriteCond %{ENV:REDIRECT_STATUS} !^$ [OR]\nRewriteCond %{REQUEST_URI}::%{THE_REQUEST} !^([^:]*)::\\S+\\s\\1[\\s?]\nRewriteRule ^ - [L]\n"),

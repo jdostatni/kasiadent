@@ -1,6 +1,27 @@
 # Utrzymanie strony dr KASIA DENT
 
-**Stan na 19.12.2026.** Ten dokument wystarcza, żeby wrócić do prac po przerwie. Starsze plany i instrukcje w `docs/` opisują drogę do publikacji – przy rozbieżności obowiązuje ten dokument i najnowsze decyzje w `docs/DECISIONS.md`. Zasady pracy: `CLAUDE.md`.
+**Stan na 19.12.2026.** Ten dokument wystarcza, żeby wrócić do prac po przerwie. To główny punkt wejścia. Plany i instrukcje z drogi do publikacji są w `docs/archiwum/`. Przy rozbieżności obowiązuje ten dokument i najnowsze decyzje w `docs/DECISIONS.md`. Zasady pracy: `CLAUDE.md`.
+
+## Katalogi i dokumenty
+
+```
+C:\Kuguar\Strona\
+  kasiadent\                   repozytorium (GitHub)
+  kasiadent-podstrony-raport\  generator strony (poza Git)
+  kasiadent-prototypy\         źródła układu, stylów i zdjęć strony (poza Git, NIE usuwać)
+  kasiadent-narzedzia\         Python (venv, venv-pillow), Node, PHP, Composer
+  kasiadent-witryna\           wdrożone wydanie, obraz udostępniania, dzienniki, odczyty serwera
+  logo\  zdjecia-o-mnie-nowe\  kasiadent-ulotka\  kasiadent-korekta-zdjec\  szyld_wewn\   materiały źródłowe
+```
+
+| Potrzeba | Dokument w `docs/` |
+|---|---|
+| kopia i odtworzenie | `KOPIA_ZAPASOWA.md` |
+| ponowna instalacja narzędzi testowych | `NARZEDZIA_TESTOWE.md` |
+| wzorce stron i etykiety | `WZORZEC_*.md`, `UI_LABELS_PL_EN.md`, `LOGO_USAGE.md` |
+| SEO, mapa, cennik, tryb „Wykluczenie” | `SEO.md`, `MAPA_GOOGLE.md`, `CENNIK_2026-12.md`, `WYKLUCZENIE_NAZWISKA.md` |
+| monitoring (propozycja), struktura (propozycja) | `MONITORING_PLAN.md`, `PROPOZYCJA_STRUKTURY.md` |
+| decyzje i przegląd | `DECISIONS.md`, `REVIEW.md` |
 
 ## 1. Stan produkcyjny
 - Adres kanoniczny: `https://www.kasiadent.pl` (PL), `/en/` (EN). Uruchomienie: **18.12.2026** (D-338).
@@ -65,7 +86,7 @@ Let's Encrypt z DirectAdmin (ACME, ECDSA P-384, bez wildcard, automatyczne odnaw
 | Kopie hostingu | standardowe Hostido (D-308), do 14 dni wstecz |
 | Kod i treści | GitHub `jdostatni/kasiadent` (repozytorium publiczne) |
 
-**Ryzyko:** generator (`kasiadent-podstrony-raport`), prototypy (`kasiadent-prototypy`), narzędzia (`kasiadent-narzedzia`), wydania i oryginały zdjęć **nie są w Git** i istnieją tylko na jednym komputerze. Bez dwóch pierwszych nie da się zbudować nowej wersji. Zrób kopię `C:\Kuguar\Strona` na dysk zewnętrzny.
+**Ryzyko:** generator (`kasiadent-podstrony-raport`), prototypy (`kasiadent-prototypy`), narzędzia (`kasiadent-narzedzia`), wydania i oryginały zdjęć **nie są w Git** i istnieją tylko na jednym komputerze. Bez dwóch pierwszych nie da się zbudować nowej wersji. Procedura kopii i odtworzenia: `docs/KOPIA_ZAPASOWA.md`.
 
 ## 8. Aktualizacja strony
 1. Gałąź i PR; zmiany treści i wyglądu tylko za zgodą. Cennik: `content/` i `docs/WZORZEC_CENNIKA.md`.
@@ -108,5 +129,5 @@ Szczegóły: `docs/MONITORING_PLAN.md` (limit formularza to dziś 8, nie 100).
 4. Sprawdzenie na prawdziwych urządzeniach: iPhone/Safari, Firefox, czytnik ekranu (D-156, D-182, D-193, D-195).
 5. Wpisanie `datePublished` 2026-12-18 do `content/` (za zgodą).
 6. Zgłoszenie do Hostido o kluczach DKIM.
-7. Porządki: `docs/PORZADKOWANIE_PROPOZYCJA.md` (w tym środowisko `/pre/`).
-8. FAQ (D-086, D-195) i niezamknięte pozycje w `docs/WARUNKI_PUBLIKACJI.md` do przejrzenia.
+7. Porządki: środowisko `/pre/` na serwerze; folder `C:\Kuguar\Strona\_do-usuniecia-2026-12-19` (i `-b`, `-c`) czeka na decyzję o skasowaniu.
+8. FAQ (D-086, D-195) i niezamknięte pozycje w `docs/archiwum/WARUNKI_PUBLIKACJI.md` do przejrzenia.

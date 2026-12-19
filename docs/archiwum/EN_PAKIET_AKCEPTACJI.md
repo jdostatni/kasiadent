@@ -10,7 +10,7 @@
    - prototypy EN: `kasiadent-prototypy/podstrony/en/` (otwierane jak strony PL, np. `en/index.html`);
    - zrzuty pełnych stron EN przy 390 i 1440 px: `kasiadent-witryna/en-20261208/zrzuty-a/` (38 plików);
    - kandydat wydania PL + EN: `kasiadent-witryna/produkcja-opt-20261208-en-c/public_html` (wariant `/pre/`: `pre-20261208-en-c`). Lokalnie można go uruchomić na Apache (`en-20261208/skrypty/stanowisko-en.py`).
-4. **Poprawki** proszę przesłać w jednej wiadomości (rekomendacja D1 z `docs/PLAN_WERSJA_EN.md`). Wprowadzę je w gałęzi `content/en-teksty` i ponownie zbuduję strony.
+4. **Poprawki** proszę przesłać w jednej wiadomości (rekomendacja D1 z `docs/archiwum/PLAN_WERSJA_EN.md`). Wprowadzę je w gałęzi `content/en-teksty` i ponownie zbuduję strony.
 
 ## 2. Teksty
 
@@ -51,7 +51,7 @@ Język: angielski brytyjski (en-GB). Tłumaczenie zachowuje sens, zakres usług 
   - reguły `.htaccess` EN z prefiksem w wariancie `/pre/`;
   - kontrole EN w `kontrola-pre.py`;
 - `backend/` – opcjonalne pole `jezyk=en` i oznaczenie w treści wiadomości; testy jednostkowe, test endpointu i nowy test e2e `backend/tests/e2e/integracja-js-en.cjs`;
-- `docs/WARUNKI_PUBLIKACJI.md`.
+- `docs/archiwum/WARUNKI_PUBLIKACJI.md`.
 
 **Poza repozytorium (generatory, `kasiadent-podstrony-raport/narzedzia/`, kopie zapasowe w `kopie-przed-en-20261208/`):**
 - `buduj-en.py` (nowy) – strony EN z prototypów PL: ta sama struktura, przetłumaczone teksty i etykiety, linki do odpowiedników EN; strona 404 EN; plik `assets/js/kontakt-formularz-en.js` (generowany z PL, zmienione tylko teksty);

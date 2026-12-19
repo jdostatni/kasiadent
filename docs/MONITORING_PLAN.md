@@ -4,7 +4,7 @@
 
 | Co | Jak często | Jak | Nieprawidłowość | Działanie | Kto |
 |---|---|---|---|---|---|
-| Dostępność strony | raz w tygodniu i po każdym zgłoszeniu | otworzyć `https://www.kasiadent.pl/` i `/en/` | brak odpowiedzi, błąd 5xx, pusta strona | status Hostido; `porownaj`; wycofanie według `docs/WDROZENIE_PRODUKCYJNE.md` | właściciel; diagnoza Claude |
+| Dostępność strony | raz w tygodniu i po każdym zgłoszeniu | otworzyć `https://www.kasiadent.pl/` i `/en/` | brak odpowiedzi, błąd 5xx, pusta strona | status Hostido; `porownaj`; wycofanie według `docs/archiwum/WDROZENIE_PRODUKCYJNE.md` | właściciel; diagnoza Claude |
 | Certyfikat HTTPS | raz w miesiącu | `kontrola-prod.py` (dni do wygaśnięcia) | mniej niż 14 dni albo ostrzeżenie w przeglądarce | odnowienie w panelu | Claude / właściciel |
 | Domeny | 90, 60 i 30 dni przed terminem | przypomnienia w kalendarzu (SEO.md 3) | brak automatycznego odnowienia | przedłużyć w AfterMarket | właściciel |
 | Cron formularza | po wdrożeniu po 24 h, potem raz w miesiącu | `php bin/czyszczenie.php --status` | `cron_ostatni` starszy niż kilka minut | sprawdzić crontab i dziennik błędów; formularz sam blokuje wysyłkę (503) | Claude |

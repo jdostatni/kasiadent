@@ -7,7 +7,7 @@ const NARZ = process.env.KD_NARZEDZIA || "C:/Kuguar/Strona/kasiadent-narzedzia";
 const PROTO = process.env.KD_PROTOTYP || "C:/Kuguar/Strona/kasiadent-prototypy";
 const PHP = process.env.KD_PHP || NARZ + "/php-8.3.37-nts-x64/php.exe";
 const BACKEND = path.resolve(__dirname, "../..");
-const STRONA = "/podstrony-test-p3-kontakt/kontakt.html";
+const STRONA = "/podstrony/kontakt.html";
 const WYNIK = process.env.KD_WYNIK || path.join(BACKEND, "tests/tmp", "e2e-" + new Date().toISOString().replace(/[:.]/g, "-"));
 fs.mkdirSync(WYNIK, { recursive: true });
 const { chromium } = require(NARZ + "/npm/node_modules/playwright-core");

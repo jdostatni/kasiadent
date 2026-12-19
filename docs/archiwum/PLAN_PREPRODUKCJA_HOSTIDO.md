@@ -116,17 +116,17 @@ Każda zgoda osobno; ewentualna zmiana wersji PHP lub innych ustawień konta –
 
 ## 7. Czego ten etap nie sprawdzi
 
-Prawdziwej poczty i dostarczalności, trybu `produkcja` ze świadomą inicjalizacją bazy, domeny `kasiadent.pl` i jej certyfikatu, przekierowania na `www`, HSTS oraz wydajności pod prawdziwym ruchem. Kwestie prawne (RODO, umowa powierzenia, kopie zapasowe) pozostają otwarte w `docs/WARUNKI_PUBLIKACJI.md`; ten etap ich nie zamyka, a dopóki są otwarte, formularz nie przyjmuje prawdziwych zgłoszeń.
+Prawdziwej poczty i dostarczalności, trybu `produkcja` ze świadomą inicjalizacją bazy, domeny `kasiadent.pl` i jej certyfikatu, przekierowania na `www`, HSTS oraz wydajności pod prawdziwym ruchem. Kwestie prawne (RODO, umowa powierzenia, kopie zapasowe) pozostają otwarte w `docs/archiwum/WARUNKI_PUBLIKACJI.md`; ten etap ich nie zamyka, a dopóki są otwarte, formularz nie przyjmuje prawdziwych zgłoszeń.
 
 ## 8. Stan wykonania (2026-12-07)
 
 | Etap | Stan |
 |---|---|
-| Z1 – rozpoznanie | **wykonane** – `docs/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 8 |
+| Z1 – rozpoznanie | **wykonane** – `docs/archiwum/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 8 |
 | Z2 – narzędzia | **wykonane lokalnie**, w PR do akceptacji: `wydanie/przedprodukcja.py`, `wydanie/pre/wdroz-pre.sh` z `pre-serwer.sh`, `kontrola-pre.py`, `konfiguracja-pre.wzor.php`, `kd-diagnostyka.php`, `test-wdroz-pre.sh`; testy 23 (22 zaliczone, 1 pominięty na Windows), próba wdrożenia 25/25 |
-| Przegląd bezpieczeństwa | **wykonany** – `docs/AUDYT_PRE_BEZPIECZENSTWO.md` (cron, wycofanie, strażnicy ścieżek, ochrona `/test/`, blokada wysyłki `smtp.zablokowana`, diagnostyka PHP); backend 104/104 |
+| Przegląd bezpieczeństwa | **wykonany** – `docs/archiwum/AUDYT_PRE_BEZPIECZENSTWO.md` (cron, wycofanie, strażnicy ścieżek, ochrona `/test/`, blokada wysyłki `smtp.zablokowana`, diagnostyka PHP); backend 104/104 |
 | Próba lokalna (Apache, hasło, PHP przez proxy) | 40/40 kontroli HTTP (z `--diagnostyka`); przeglądarka 10/10: strona 404 i formularz z prefiksem `/pre/`, wysyłka kończy się zatwierdzonym komunikatem błędu, bez naruszeń CSP; dziennik bez danych z formularza |
-| Z3–Z5 | **wykonane** na wariancie `pre-20261207-d` (kod `main` 6ecfa67, aplikacja w `~/domains/host126812.xce.pl/kasiadent-pre/`) – `docs/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 10–11; otwarte: kontrola crona po dobie, decyzje z pkt 11 |
+| Z3–Z5 | **wykonane** na wariancie `pre-20261207-d` (kod `main` 6ecfa67, aplikacja w `~/domains/host126812.xce.pl/kasiadent-pre/`) – `docs/archiwum/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 10–11; otwarte: kontrola crona po dobie, decyzje z pkt 11 |
 | Z6 – raport i porządek | **niewykonane** – wymaga osobnej zgody |
 
 Kolejność po spełnieniu warunków (wszystkie polecenia w `wydanie/pre/wdroz-pre.sh`):
@@ -137,6 +137,6 @@ Kolejność po spełnieniu warunków (wszystkie polecenia w `wydanie/pre/wdroz-p
 4. `diagnostyka-wlacz`, `kontrola-pre.py <wariant> --php --diagnostyka`, `diagnostyka-wylacz` (wymagane: PHP wykonywany, `KD_KORZEN` w `getenv()`, publiczny `REMOTE_ADDR`; inaczej stop i decyzja); test w przeglądarce.
 5. `cron-wlacz`, po 15 min `status` i `diagnoza`; `cron-przelacz true`; próba zatrzymania crona (`cron-wylacz`, po ok. 180 s formularz 503 „awaria”) i wznowienia; po dobie ponownie `status`.
 
-Każde polecenie sprawdza odcisk `/test/` i kończy się błędem, gdy się zmienił. Wycofanie: `wycofaj` (przeniesienie do `~/wydania`); listę kopii daje `lista`. Testy wymagające Hostido: `docs/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 7.
+Każde polecenie sprawdza odcisk `/test/` i kończy się błędem, gdy się zmienił. Wycofanie: `wycofaj` (przeniesienie do `~/wydania`); listę kopii daje `lista`. Testy wymagające Hostido: `docs/archiwum/AUDYT_PRE_BEZPIECZENSTWO.md`, pkt 7.
 
 Wariant budowany jest z wyniku optymalizacji: `wydanie/przedprodukcja.py <produkcja-opt>/public_html <nowy-katalog>` (lokalnie sprawdzony: `kasiadent-witryna/pre-20261207-a`).

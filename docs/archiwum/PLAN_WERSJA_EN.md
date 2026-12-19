@@ -42,7 +42,7 @@ Każdy etap to osobna gałąź i osobny PR, bez merge. Pliki wygenerowane poza r
 - Nowe pliki: `uslugi_en.md`, `blog_en.md`, `polityka-prywatnosci_en.md`, `strona-404_en.md`.
 - Uzupełnienie `docs/UI_LABELS_PL_EN.md` o nowe etykiety w sekcji „do akceptacji” (zatwierdzone pary pozostają bez zmian).
 - Metadane EN wszystkich stron (`metaTitle`, `metaDescription`) z limitami długości jak w PL. Teksty alternatywne zdjęć EN. Tekst alternatywny obrazu OG po angielsku.
-- Jeden dokument przeglądowy `docs/EN_PAKIET_AKCEPTACJI.md`: dla każdej pozycji PL ↔ EN obok siebie, ze statusem (zatwierdzone / nowe / zmienione).
+- Jeden dokument przeglądowy `docs/archiwum/EN_PAKIET_AKCEPTACJI.md`: dla każdej pozycji PL ↔ EN obok siebie, ze statusem (zatwierdzone / nowe / zmienione).
 - **Właściciel zatwierdza cały pakiet raz** (pkt 6, D1). Do tego czasu teksty EN mają status roboczy i nie trafiają do wydania.
 
 **E2 – generatory dwujęzyczne** (gałąź `feat/en-generatory`)
@@ -91,7 +91,7 @@ Każdy etap to osobna gałąź i osobny PR, bez merge. Pliki wygenerowane poza r
 - Kontrola z hasłem wymaga hasła właściciela (ukryte pole, jak w Z3–Z5); pozostałe kontrole bez hasła.
 
 **E6 – raport końcowy EN**
-- Wyniki, pozostałe warunki publikacji i wpis do `docs/WARUNKI_PUBLIKACJI.md`. Wpisy w rejestrze decyzji dopiero na polecenie właściciela.
+- Wyniki, pozostałe warunki publikacji i wpis do `docs/archiwum/WARUNKI_PUBLIKACJI.md`. Wpisy w rejestrze decyzji dopiero na polecenie właściciela.
 
 ## 4. Testy (D-168)
 - E2 i E4 to poziom B: nowe strony i komponenty.

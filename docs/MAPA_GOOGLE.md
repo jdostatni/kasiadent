@@ -14,7 +14,7 @@ Mapa nie zginęła – interaktywna nigdy nie powstała.
 | D-286 pkt 2 (generator produkcyjny) | szkic jest **usuwany** w kandydacie produkcyjnym, „osadzenie mapy – po weryfikacji prawnej” (`buduj-witryne-produkcja.py`, warunek dla `kontakt.html` i `en/contact.html`) |
 | `/pre/` | wdrażane jest to wydanie, więc Kontakt nie ma ani mapy, ani szkicu |
 
-Weryfikacja prawna nie została dotąd wykonana (`docs/WARUNKI_PUBLIKACJI.md`, pkt 1).
+Weryfikacja prawna nie została dotąd wykonana (`docs/archiwum/WARUNKI_PUBLIKACJI.md`, pkt 1).
 
 **2026-12-14:** właściciel przekazał pozytywną odpowiedź prawną dla automatycznego ładowania mapy (D-313). Powyższe to stan z 2026-12-13.
 
@@ -124,7 +124,7 @@ Liczba plików 115, sitemap 32, tryb „wykluczenie” – bez zmian.
 
 ## 10. Wdrożenie na `/pre/` (2026-12-13, `main` `ed05b81`)
 
-Za zgodą właściciela wdrożono `pre-mapa-20261213-a` (godz. 18:03, `manifest.sha256`: `cdabace0b72ce061557b9d25fe9cd9a57ad2ded0c1ca1538dbb4ac1af2792dfc`). Szczegóły i wyniki: `docs/PLAN_WDROZENIA_PRE_MAPA.md`. To środowisko chronione hasłem, nie publiczna publikacja.
+Za zgodą właściciela wdrożono `pre-mapa-20261213-a` (godz. 18:03, `manifest.sha256`: `cdabace0b72ce061557b9d25fe9cd9a57ad2ded0c1ca1538dbb4ac1af2792dfc`). Szczegóły i wyniki: `docs/archiwum/PLAN_WDROZENIA_PRE_MAPA.md`. To środowisko chronione hasłem, nie publiczna publikacja.
 
 - LiteSpeed: wyjątek CSP działa dla adresów bez `.html` – Kontakt PL i EN ma `frame-src https://www.google.com`, pozostałe 36 stron `frame-src 'none'`; na każdej stronie jedna polityka.
 - Mapa i wizytówka z kodem plus ładują się; przycisk trasy strony prowadzi do 54.595130, 18.361061.

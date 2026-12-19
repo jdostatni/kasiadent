@@ -2,7 +2,7 @@
 
 > **D-308 (2026-12-14):** tego zapytania nie wysyłamy i nie jest ono warunkiem publikacji. Poniższy tekst zostaje wyłącznie jako historia.
 
-Wersja rozszerzona 2026-12-12 na podstawie decyzji PP-2 i PP-3 właściciela (`docs/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md`, pkt 2). Zastępuje wersję z 2026-12-06.
+Wersja rozszerzona 2026-12-12 na podstawie decyzji PP-2 i PP-3 właściciela (`docs/archiwum/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md`, pkt 2). Zastępuje wersję z 2026-12-06.
 
 **Przed wysłaniem:** dopisać podpis. Nazwy pakietu nie ma w dokumentacji, dlatego wiadomość prosi Hostido o jej podanie. Najlepiej wysłać ją przez Panel Klienta albo z adresu przypisanego do konta – wtedy Hostido od razu rozpozna usługę. Wysyła właściciel lub Claude po osobnym poleceniu.
 
