@@ -1,6 +1,6 @@
 # Kopia zapasowa i odtworzenie projektu (P4.1)
 
-Stan na 19.12.2026. **Procedura nie została jeszcze wykonana** – kopiowanie i próba odtworzenia wymagają zgody właściciela.
+Stan na 19.12.2026. Pierwsza kopia na dysku zewnętrznym została sprawdzona (punkt 8), a próba odtworzenia na tym samym komputerze dała sumę wydania `c6439ca1…cea`. Próby na drugim komputerze nie było.
 
 ## 1. Co jest w `C:\Kuguar\Strona`
 Po porządkach z 19.12.2026: ok. **1,1 GB, ok. 20 tys. plików** (przed: 11,0 GB, 185 tys.). Odłożone pliki (`_do-usuniecia-*`, ok. 9,8 GB) **nie wchodzą do kopii**.
@@ -57,27 +57,36 @@ Hasło produkcyjne SMTP było wpisywane wyłącznie na serwerze.
 ## 4. Jeden wariant: pełna kopia
 Po porządkach pełna i minimalna różnią się niewiele, więc kopiujemy całość bez folderów `_do-usuniecia-*`.
 
-## 5. Wykonanie (PowerShell; `E:` = otwarty kontener)
-Każda kopia do **nowego** katalogu z datą. Bez `/MIR` i `/PURGE` – nic nie jest kasowane.
+## 5. Wykonanie (PowerShell; `E:` = dysk zewnętrzny albo otwarty kontener)
+Kolejność jest ważna: **najpierw spis źródła, potem kopia, na końcu porównanie kopii ze spisem**. Spis zrobiony z kopii pokazuje tylko, czy kopia nie zmieniła się później, a nie czy jest pełna.
 
+Od spisu do końca kopiowania nie zmieniaj niczego w projekcie (bez pracy w Claude Code, `git` i budowania). Każda kopia trafia do **nowego** katalogu. Jeżeli taki już istnieje, wybierz inną nazwę. Nie dogrywaj plików do starej kopii i nie wybieraj w Eksploratorze „Pomiń” – powstaje mieszanka starych i nowych plików.
+
+1. Spis źródła (bez folderów `_do-usuniecia-*`):
 ```powershell
-robocopy C:\Kuguar\Strona E:\kopia-2026-12-19\Strona /E /XJ /XD "C:\Kuguar\Strona\_do-usuniecia-2026-12-19" "C:\Kuguar\Strona\_do-usuniecia-2026-12-19-b" "C:\Kuguar\Strona\_do-usuniecia-2026-12-19-c" /R:1 /W:1 /NP /NFL /NDL /LOG:E:\kopia-2026-12-19-robocopy.txt
+python C:\Kuguar\Strona\kasiadent\wydanie\kopia_sumy.py spisz C:\Kuguar\Strona E:\kopia-2026-12-19.sha256 --pomin "_do-usuniecia-*"
+```
+2. Sprawdzenie, że katalog kopii jest nowy (ma być `False`):
+```powershell
+Test-Path E:\kopia-2026-12-19
+```
+3. Kopia (bez `/MIR` i `/PURGE` – nic nie jest kasowane). Kod wyjścia 0–7 to powodzenie, 8 i więcej – błąd:
+```powershell
+robocopy C:\Kuguar\Strona E:\kopia-2026-12-19\Strona /E /XJ /XD "_do-usuniecia-*" /R:1 /W:1 /NP /NFL /NDL /LOG:E:\kopia-2026-12-19-robocopy.txt
 ```
 
-Kod wyjścia robocopy 0–7 oznacza powodzenie, 8 i więcej – błąd. Ile kopii: 3 ostatnie (ok. 4 GB) – wystarczy dysk lub pendrive **16 GB**. Kiedy: po każdej publikacji i raz na kwartał. Dopóki foldery `_do-usuniecia-*` istnieją, spis z punktu 6 rób ze skopiowanego katalogu, nie ze źródła.
+Ile kopii: 3 ostatnie (ok. 4 GB) – wystarczy dysk lub pendrive **16 GB**. Kiedy: po każdej publikacji i raz na kwartał.
 
 ## 6. Sprawdzenie integralności
-```powershell
-python C:\Kuguar\Strona\kasiadent\wydanie\kopia_sumy.py spisz E:\kopia-2026-12-19\Strona E:\kopia-2026-12-19.sha256
-```
+Porównanie kopii ze spisem źródła z punktu 5:
 ```powershell
 python C:\Kuguar\Strona\kasiadent\wydanie\kopia_sumy.py sprawdz E:\kopia-2026-12-19\Strona E:\kopia-2026-12-19.sha256
 ```
-Ma być: `brakuje: 0`, `dodatkowe: 0`, `zmienione: 0`, `nieczytelnych: 0`. To drugie polecenie powtórz co kwartał na starszej kopii (wykrywa uszkodzenia dysku).
+Ma być: `brakuje: 0`, `dodatkowe: 0`, `zmienione: 0`, `nieczytelnych: 0`. Inny wynik = kopia niezaliczona: zrób nowy spis i nową kopię w nowym katalogu. To samo polecenie powtórz co kwartał na starszej kopii (wykrywa uszkodzenia dysku).
 
 ## 7. Odtworzenie na nowym komputerze
 1. Zainstaluj Git for Windows, Python 3.13 i GitHub CLI.
-2. Otwórz kontener i skopiuj `Strona` do `C:\Kuguar\Strona`; sprawdź sumy (punkt 6).
+2. Skopiuj `Strona` z kopii do `C:\Kuguar\Strona` i sprawdź ją spisem (punkt 6). Jeżeli brakuje pliku albo nie da się go utworzyć, zajrzyj do historii antywirusa (19.12 w odtworzonym katalogu zniknął `backend/tests/run.php` w trakcie testów PHP, najpewniej przez Norton 360).
 3. Środowisko obrazów: skopiowany `venv-pillow` może nie działać – zmień mu nazwę (np. `venv-pillow-stary`) i utwórz nowy. Katalog `venv` zostaw bez zmian (czytane są tylko jego biblioteki).
 ```powershell
 python -m venv C:\Kuguar\Strona\kasiadent-narzedzia\venv-pillow
@@ -89,3 +98,15 @@ C:\Kuguar\Strona\kasiadent-narzedzia\venv-pillow\Scripts\python.exe -m pip insta
 5. **Próba rozstrzygająca** (Git Bash, nic nie wysyła): `bash wydanie/prod/buduj-kandydata.sh 2026-12-18`. Dla wydania z 18.12 suma musi być `c6439ca1effc902700068f2c9fbfb744ed38ad586c3260052b043f3e4d646cea`.
 6. Testy: `python -m unittest discover -s wydanie -p "test_*.py"`.
 7. Dopiero gdy potrzebna publikacja: nowy klucz SSH, wpis `hostido` w `~/.ssh/config`, klucz publiczny dodany w DirectAdmin.
+
+## 8. Weryfikacja pierwszej kopii (19.12.2026)
+| Sprawdzenie | Wynik |
+|---|---|
+| Pliki źródła (bez `_do-usuniecia-*`) w kopii | 21 754: brakuje 0, nieczytelnych 0 |
+| Poza repozytorium `kasiadent` | identyczne (SHA-256) |
+| Repozytorium `kasiadent` w kopii | **nieaktualne**: 23 pliki w starszej wersji i 2196 dodatkowych plików z prób (`backend/tests/tmp`); aktualna historia jest na GitHubie |
+| `git fsck` w kopii | bez błędów |
+| Budowa PL + EN z odtworzonej kopii | suma `c6439ca1…cea` zgodna |
+| Testy w odtworzonej kopii | Python: 87 uruchomionych, 0 błędów, 1 pominięty; PHP: nieukończone (zob. punkt 7) |
+
+Porównanie zrobiono ze spisem źródła wykonanym **po** kopiowaniu, bo spisu sprzed kopiowania nie odnaleziono. Następną kopię zrób już według punktu 5.

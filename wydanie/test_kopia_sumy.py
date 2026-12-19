@@ -38,6 +38,18 @@ class SumyKopii(unittest.TestCase):
         for wiersz in ("brakuje: 1", "dodatkowe: 1", "zmienione: 1"):
             self.assertIn(wiersz, tekst)
 
+    def test_pomin_tylko_foldery_na_pierwszym_poziomie(self):
+        for n in ("_do-usuniecia-1/x.txt", "pod/_do-usuniecia-2/y.txt"):
+            os.makedirs(os.path.join(self.zrodlo, os.path.dirname(n)))
+            with open(os.path.join(self.zrodlo, n), "w") as f:
+                f.write("x")
+        self.uruchom("spisz", self.zrodlo, self.spis, "--pomin", "_do-usuniecia-*")
+        with open(self.spis, encoding="utf-8") as f:
+            tekst = f.read()
+        self.assertNotIn("_do-usuniecia-1/", tekst)
+        self.assertIn("pod/_do-usuniecia-2/y.txt", tekst)
+        self.assertEqual(self.uruchom("sprawdz", self.zrodlo, self.spis, "--pomin", "_do-usuniecia-*")[0], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
