@@ -2918,3 +2918,17 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Formalne zamknięcie etapu.
 - **Źródło:** rozmowa właściciela z 2026-12-19 (zakończenie publikacji produkcyjnej)
 - **Status:** Zatwierdzona
+
+### D-339 – Kopie zapasowe bez szyfrowania i porządkowanie źródeł witryny
+- **Data:** 2026-12-19
+- **Obszar:** utrzymanie / architektura
+- **Opis:**
+  - (1) Druga kopia projektu na dysku zewnętrznym uznana za poprawną; pierwsza na razie zostaje.
+  - (2) Rezygnacja z szyfrowania kopii i instalacji VeraCrypt.
+  - (3) Zatwierdzone: obraz udostępniania w źródłach witryny; zmiana nazwy `kasiadent-prototypy` na `kasiadent-zrodla-witryny`; wcześniejsze wpisy zachowują starą nazwę.
+  - (4) Generator i źródła mają zostać przygotowane do osobnego **prywatnego** repozytorium, po kontroli poufności, sekretów, zbędnych plików i licencji; utworzenie i wysłanie dopiero po akceptacji.
+  - (5) Bez usuwania `_do-usuniecia-*`, bez zmian w Nortonie, produkcji, DNS, SSL i poczcie.
+- **Uzasadnienie:** Odtwarzalność i porządek w źródłach.
+- **Źródło:** rozmowa właściciela z 2026-12-19 (P4.1)
+- **Status:** Zatwierdzona
+

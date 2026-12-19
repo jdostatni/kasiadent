@@ -2,15 +2,15 @@
 # Budowa kandydata wydania produkcyjnego PL + EN w NOWYM katalogu. Nic nie wysyła i nie zmienia źródeł.
 #   bash wydanie/prod/buduj-kandydata.sh RRRR-MM-DD
 # Data trafia do datePublished tylko tam, gdzie w źródle jest "" (w kopii roboczej); wpisane daty zostają.
-# Potrzebne obok repozytorium: kasiadent-podstrony-raport (generator), kasiadent-prototypy, kasiadent-narzedzia
-# (venv-pillow) i obraz udostępniania w kasiadent-witryna/cennik-main-a0f008b.
+# Potrzebne obok repozytorium: kasiadent-podstrony-raport (generator), kasiadent-zrodla-witryny, kasiadent-narzedzia
+# (venv-pillow). Obraz udostępniania: kasiadent-zrodla-witryny/assets/img/og-kasiadent.jpg.
 set -euo pipefail
 DATA=${1:?podaj datę publikacji artykułów: RRRR-MM-DD}
 [[ "$DATA" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "STOP: data w formacie RRRR-MM-DD"; exit 2; }
 REPO=$(cd "$(dirname "$0")/../.." && pwd); B=$(dirname "$REPO")
-R="$B/kasiadent-podstrony-raport"; PROTO="$B/kasiadent-prototypy"
+R="$B/kasiadent-podstrony-raport"; PROTO="$B/kasiadent-zrodla-witryny"
 PYV="$B/kasiadent-narzedzia/venv-pillow/Scripts/python.exe"
-OG="$B/kasiadent-witryna/cennik-main-a0f008b/opt/public_html/assets/img/og-kasiadent.jpg"
+OG="$PROTO/assets/img/og-kasiadent.jpg"
 for x in "$R/narzedzia/buduj-witryne-produkcja.py" "$PROTO" "$PYV" "$OG"; do [ -e "$x" ] || { echo "STOP: brak $x"; exit 2; }; done
 K="$B/kasiadent-witryna/kandydat-publikacja-$DATA-$(date +%H%M%S)"; S="$K/zrodla"
 [ ! -e "$K" ] || { echo "STOP: katalog już istnieje: $K"; exit 2; }

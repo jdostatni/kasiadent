@@ -35,7 +35,7 @@ Od 2026-12-13 (D-306) kroki 2 i 4 dla obu języków wykonuje `aktualizuj-cennik.
 Narzędzie zatrzymuje się, gdy PL i EN różnią się kwotami albo gdy zmiana wychodzi poza wiersze cennika (np. nowa kategoria lub zmieniony tekst końcowy) – wtedy potrzebny jest osobny przegląd.
 
 ## 5. Integracja i ochrona (D-187)
-Cennik w `kasiadent-prototypy/podstrony/cennik.html` (+ `assets/css/cennik.css`); 31 aktywnych odnośników (strona główna 4, „Usługi” 3, siedem usług 21, Kontakt 3); blokada `cennik.html` w `uslugi.json`; wycofanie całości – `przenies-c3.py --przywroc`.
+Cennik w `kasiadent-zrodla-witryny/podstrony/cennik.html` (+ `assets/css/cennik.css`); 31 aktywnych odnośników (strona główna 4, „Usługi” 3, siedem usług 21, Kontakt 3); blokada `cennik.html` w `uslugi.json`; wycofanie całości – `przenies-c3.py --przywroc`.
 
 ## 6. Przed publikacją PL (D-188)
 Weryfikacja prawna Cennika (informacja bez cech reklamy, „gratis dla stałych pacjentów”, regulamin organizacyjny i wysokość opłat, uwidacznianie cen i obniżki, ceny brutto, charakter cennika; ewentualna data obowiązywania – tylko jeżeli wymagana); Cennik w końcowych testach poziomu C (D-168); pozostałe obowiązkowe zadania przedpublikacyjne bez zmian (m.in. D-156, D-161, D-167, D-182). Wersja EN – korekty treści i metadanych `content/cennik_en.md`, zgodność kwot z PL.
