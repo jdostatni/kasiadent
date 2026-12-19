@@ -2905,3 +2905,16 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Zapis incydentu i poprawek przed przełączeniem DNS.
 - **Źródło:** rozmowa właściciela z 2026-12-18 (awaria pierwszego wdrożenia – diagnostyka i naprawa)
 - **Status:** Zatwierdzona
+
+### D-338 – Zamknięcie publikacji: wynik próby końcowej i data uruchomienia
+- **Data:** 2026-12-19
+- **Obszar:** publikacja / utrzymanie
+- **Opis:**
+  - (1) Próba formularza ze strony (19.12, 08:43 według Gmaila): doręczona w 7 s z `formularz@kasiadent.pl` na `kontakt@kasiadent.pl`; SPF PASS (185.110.48.173), DKIM PASS (`kasiadent.pl`), DMARC PASS.
+  - (2) Data uruchomienia: **2026-12-18** (wgranie ok. 18:46, rekordy A ok. 19:15, certyfikat `www` ok. 19:30; nazwy bez `www` dodane automatycznie, potwierdzone 19.12).
+  - (3) `datePublished` sześciu artykułów na stronie = 2026-12-18, zgodnie z D-331 i D-335; źródła w `content/` bez zmian.
+  - (4) Zgoda na scalenie PR #84. Etap budowy i publikacji zamknięty; dalej utrzymanie i aktualizacje według `docs/UTRZYMANIE.md`.
+  - (5) Zmiany, wysyłki, usuwanie i kolejne publikacje nadal wymagają zgody właściciela.
+- **Uzasadnienie:** Formalne zamknięcie etapu.
+- **Źródło:** rozmowa właściciela z 2026-12-19 (zakończenie publikacji produkcyjnej)
+- **Status:** Zatwierdzona

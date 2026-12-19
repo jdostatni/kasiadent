@@ -1,0 +1,112 @@
+# Utrzymanie strony dr KASIA DENT
+
+**Stan na 19.12.2026.** Ten dokument wystarcza, żeby wrócić do prac po przerwie. Starsze plany i instrukcje w `docs/` opisują drogę do publikacji – przy rozbieżności obowiązuje ten dokument i najnowsze decyzje w `docs/DECISIONS.md`. Zasady pracy: `CLAUDE.md`.
+
+## 1. Stan produkcyjny
+- Adres kanoniczny: `https://www.kasiadent.pl` (PL), `/en/` (EN). Uruchomienie: **18.12.2026** (D-338).
+- Tryb „Wykluczenie nazwiska” (D-303): strony „O mnie” w wersji zastępczej, poza sitemap.
+- Formularz kontaktowy PL i EN działa; próba ze strony 19.12: SPF, DKIM, DMARC = PASS.
+- Mapa Google na Kontakcie, GA4 wyłączone, brak banera cookies (D-217).
+- `datePublished` sześciu artykułów na stronie: 2026-12-18.
+
+## 2. Wdrożone wydanie
+| Element | Wartość |
+|---|---|
+| Katalog wydania | `C:\Kuguar\Strona\kasiadent-witryna\kandydat-publikacja-2026-12-18-181032\wydanie` |
+| Plików | 115 |
+| SHA-256 `manifest.sha256` | `c6439ca1effc902700068f2c9fbfb744ed38ad586c3260052b043f3e4d646cea` |
+| Źródła treści i wyglądu | bez zmian od commita `eb266e8` (16.12); 19.12 odbudowane z `main` `f909b6c` – ta sama suma |
+| Aplikacja formularza | wersja z limitem 8/24 h (D-329, D-330) |
+
+**Uwaga o datach:** w `content/blog-*.md` pole `datePublished` jest puste. Skrypt budowy wypełnia puste pola podaną datą, więc **przy każdej aktualizacji podawaj `2026-12-18`**, dopóki data nie zostanie wpisana do źródeł (wymaga zgody właściciela).
+
+## 3. Domeny i DNS
+Rejestrator i DNS: **AfterMarket** (D-332). Hosting: **Hostido**, konto `host126812`, IP `185.110.48.173`. Serwerów nazw Hostido nie używamy; jego strefa jest nieaktualna i niepubliczna. DNSSEC wyłączony.
+
+| Domena | Ważna do (WHOIS 19.12) |
+|---|---|
+| `kasiadent.pl` | 2031-11-02 |
+| `drkasiadent.pl` | 2028-12-06 |
+
+Termin opłacenia hostingu: sprawdzić w panelu Hostido i wpisać do kalendarza (nieznany).
+
+| Wpis (TTL 300) | `kasiadent.pl` | `drkasiadent.pl` |
+|---|---|---|
+| A `@`, `www`, `*` | `185.110.48.173` | `185.110.48.173` |
+| A `mail` | `185.110.48.173` | (z `*`) |
+| MX | `10 mail.kasiadent.pl.` | `10 blackhole.aftermarket.pl.` |
+| TXT `@` | `v=spf1 include:spf.hostido.pl -all` | `v=spf1 -all` |
+| TXT `_dmarc` | `v=DMARC1; p=reject; adkim=s; aspf=s` | jak obok |
+| TXT `x._domainkey` | klucz z końcówką `…MOQIDAQAB` (pełny w `wydanie/prod/kontrola-dns.py`, stała `DKIM`) | brak |
+
+**Nie stosuj ponownie szablonów DNS z AfterMarket** – mają stare adresy A i zastępują całą strefę.
+
+## 4. Certyfikaty SSL
+Let's Encrypt z DirectAdmin (ACME, ECDSA P-384, bez wildcard, automatyczne odnawianie). Nazwy: obie domeny, `www` i `mail`. Ważne do **2027-03-18**. Odnawianie wymaga, by nazwy wskazywały serwer. Kontrola z serwera: `wdroz-prod.sh tls-sprawdz 185.110.48.173 kasiadent.pl:443 www.kasiadent.pl:443 drkasiadent.pl:443 www.drkasiadent.pl:443`.
+
+## 5. Poczta
+- Skrzynka wysyłkowa `formularz@kasiadent.pl` (SMTP `host126812.xce.pl:465`, SSL); `kontakt@kasiadent.pl` przekierowuje na skrzynkę gabinetu w Gmailu (D-261).
+- Gmail wysyła odpowiedzi ze swojego adresu, nie z domeny.
+- Limit Hostido: 20 jednostek na dobę; jedna wiadomość formularza = 2.
+- **DirectAdmin pokazuje inny klucz DKIM niż ten, którym serwer podpisuje** – nie przepisuj klucza z panelu do DNS. Po każdej zmianie DKIM po stronie Hostido: `python wydanie/prod/dkim-weryfikacja.py <wiadomość.eml>`. Zgłoszenie: `docs/HOSTIDO_ZGLOSZENIE_DKIM.md`.
+
+## 6. Formularz, baza, cron
+- `public_html/kontakt-wyslij.php` i `kontakt-znacznik.php`; aplikacja poza `public_html` w `~/domains/kasiadent.pl/{src,bin,vendor,config,dane}`.
+- Hasło SMTP tylko w `config/konfiguracja.php` (600).
+- Limity: 8 wiadomości z formularza na 24 h (D-329) i pozostałe z D-263, D-270, D-280. SQLite `dane/limity.sqlite` przechowuje wpisy najwyżej dobę.
+- Cron `cron-prod.sh` czyści bazę; gdy stoi, formularz sam odmawia (503). Telefon i e-mail na stronie działają niezależnie.
+
+## 7. Kopie
+| Co | Gdzie |
+|---|---|
+| Kopie `public_html` i aplikacji na serwerze | `~/wydania/` (odczyt: `wdroz-prod.sh lista`, `kopie`) |
+| Stan sprzed publikacji (strona zastępcza) | `~/wydania/prod-poprzednie-20261218-184654-1487655` |
+| Wdrożone wydanie | katalog z punktu 2 (lokalnie) |
+| Kopie hostingu | standardowe Hostido (D-308), do 14 dni wstecz |
+| Kod i treści | GitHub `jdostatni/kasiadent` (repozytorium publiczne) |
+
+**Ryzyko:** generator (`kasiadent-podstrony-raport`), prototypy (`kasiadent-prototypy`), narzędzia (`kasiadent-narzedzia`), wydania i oryginały zdjęć **nie są w Git** i istnieją tylko na jednym komputerze. Bez dwóch pierwszych nie da się zbudować nowej wersji. Zrób kopię `C:\Kuguar\Strona` na dysk zewnętrzny.
+
+## 8. Aktualizacja strony
+1. Gałąź i PR; zmiany treści i wyglądu tylko za zgodą. Cennik: `content/` i `docs/WZORZEC_CENNIKA.md`.
+2. Budowa (Git Bash, nic nie wysyła): `bash wydanie/prod/buduj-kandydata.sh 2026-12-18` – wypisuje `KATALOG` i `SUMA`. Przy zmienionym artykule ustaw mu `dateModified`.
+3. Próby na atrapie: `test-aplikacja-prod.sh`, `test-wdroz-prod.sh` (`wydanie/prod/`), `python -m unittest discover -s wydanie -p "test_*.py"`.
+4. Nowy wpis `### D-NNN – Hostido produkcja: publikacja` (Zatwierdzona). Skrypt przyjmie też stary wpis D-335 – o zgodzie na każdą aktualizację i tak decyduje właściciel.
+5. Właściciel w PowerShell: `& 'C:\Program Files\Git\bin\bash.exe' C:\Kuguar\Strona\kasiadent\wydanie\prod\sesja-publikacja.sh KATALOG SUMA` i `PUBLIKUJ`. Klucz SSH musi być w agencie Windows.
+6. Kontrole: `kontrola-witryny.py`, `kontrola-po-publikacji.py --przerwa 2 --bez-prywatnych`, `wdroz-prod.sh porownaj KATALOG`.
+
+Sama aplikacja formularza: `wdroz-prod.sh aplikacja` (osobna zgoda, `autoryzacja.txt`). Połączenie z serwerem jest domyślnie zablokowane; aktywny wiersz w `autoryzacja.txt` usuwa się po sesji.
+
+## 9. Wycofanie aktualizacji
+`sesja-publikacja.sh wycofaj prod-poprzednie-…` (nazwę podaje dziennik publikacji; uruchamia właściciel). Działa między pełnymi wydaniami. Strony zastępczej sprzed pierwszej publikacji nie przywraca. Gdy kopia zawiedzie: opublikuj ponownie katalog z punktu 2.
+
+## 10. Awaria
+1. Ustal, co nie działa: strona, formularz czy poczta. Sprawdź z innej sieci (telefon).
+2. Strona „One moment, please…” lub 429: zapora hostingu dla Twojego adresu – poczekaj, nie odświeżaj seryjnie.
+3. Domena nie działa: AfterMarket (opłata, rekordy z punktu 3).
+4. Ostrzeżenie o certyfikacie: punkt 4, DirectAdmin → Certyfikaty SSL.
+5. 5xx lub pusta strona: status Hostido; `porownaj`; potem punkt 9.
+6. Formularz odmawia: `wdroz-prod.sh status` (cron, błędy), `smtp-sprawdz`. Strona działa dalej – bez pośpiechu.
+7. Podejrzenie włamania lub wycieku: zmiana haseł (właściciel), zachowanie logów, ocena obowiązku zgłoszenia (RODO, 72 h) z prawnikiem.
+
+## 11. Harmonogram kontroli
+| Co | Kiedy |
+|---|---|
+| Strona PL i EN otwiera się | co tydzień |
+| Search Console (po uruchomieniu) | co tydzień przez miesiąc, potem co miesiąc |
+| Cron i błędy formularza (`status`), skrzynka i korespondencja starsza niż 180 dni (D-262) | co miesiąc |
+| Certyfikaty | co miesiąc; pilnie, gdy zostało < 14 dni (pierwszy raz sprawdź ok. 2027-02-20) |
+| Próbna wiadomość z formularza (SPF, DKIM, DMARC), PHPMailer i PHP, kopia `C:\Kuguar\Strona` | co kwartał |
+| Domeny i hosting | 90, 60 i 30 dni przed terminem |
+
+Szczegóły: `docs/MONITORING_PLAN.md` (limit formularza to dziś 8, nie 100).
+
+## 12. Pozostałe zadania (nie blokują działania)
+1. Automatyczny monitoring dostępności i certyfikatu z powiadomieniem e-mail (zatwierdzony w D-019, **nieuruchomiony**).
+2. Google Search Console i Bing Webmaster, zgłoszenie `sitemap.xml`.
+3. Potwierdzenie weryfikacji medycznej artykułów (D-192, D-195) – w rejestrze brak zamknięcia.
+4. Sprawdzenie na prawdziwych urządzeniach: iPhone/Safari, Firefox, czytnik ekranu (D-156, D-182, D-193, D-195).
+5. Wpisanie `datePublished` 2026-12-18 do `content/` (za zgodą).
+6. Zgłoszenie do Hostido o kluczach DKIM.
+7. Porządki: `docs/PORZADKOWANIE_PROPOZYCJA.md` (w tym środowisko `/pre/`).
+8. FAQ (D-086, D-195) i niezamknięte pozycje w `docs/WARUNKI_PUBLIKACJI.md` do przejrzenia.

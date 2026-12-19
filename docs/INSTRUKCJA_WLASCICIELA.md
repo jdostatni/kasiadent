@@ -1,5 +1,7 @@
 # Czynności właściciela do uruchomienia (stan: 2026-12-18)
 
+> **Publikacja zakończona 18.12.2026.** Stan bieżący i utrzymanie: `docs/UTRZYMANIE.md`. Poniżej zapis drogi do publikacji.
+
 Hasła zostają u Ciebie – nie wklejaj ich do czatu. Nazwy w menu mogą się nieznacznie różnić.
 
 **Obowiązuje D-332:** DNS obu domen zostaje w AfterMarket. Serwerów nazw nie zmieniamy, DNSSEC nie włączamy. Strefa w DirectAdmin nie jest publiczna i zmiany w niej nic nie dają.
@@ -45,11 +47,7 @@ v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzOoa1gmE0gFtQkEjsb
 
 Po zapisie (TTL 300 s) sprawdzam `dkim-weryfikacja.py` na tym samym pliku `proba.eml` – bez nowej wysyłki. Cofnięcie: wpisać poprzednią wartość z DirectAdmin.
 
-**Wiadomość do Hostido** (wysyłasz Ty; nie blokuje naprawy):
-
-> Temat: niezgodne klucze DKIM dla kasiadent.pl (konto host126812)
->
-> Dzień dobry, Exim na rheab.hostido.net.pl (185.110.48.173) podpisuje pocztę domeny kasiadent.pl (selektor x) kluczem, którego część publiczna jest w ns1–ns3.hostido.net.pl (końcówka MOQIDAQAB). DirectAdmin pokazuje dla tej domeny inny klucz (końcówka cq1wIDAQAB). Sprawdziłem to kryptograficznie na wiadomości z 18.12.2026. DNS domeny obsługuje AfterMarket i opublikuję tam klucz używany przez Exim. Proszę o wyrównanie tego, co pokazuje DirectAdmin, oraz o potwierdzenie, że klucz używany do podpisywania nie zostanie zmieniony bez mojej wiedzy. Proszę nie przesyłać klucza prywatnego. Dziękuję.
+**Wiadomość do Hostido** (aktualna treść): `docs/HOSTIDO_ZGLOSZENIE_DKIM.md`.
 
 ## 4. Druga domena – `drkasiadent.pl` (wykonane 18.12)
 
