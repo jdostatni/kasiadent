@@ -1,5 +1,5 @@
 ---
-metaTitle: "Prosthetic dentistry in Reda – crowns, bridges and dentures | dr KASIA DENT"
+metaTitle: "Crowns, bridges and dentures in Reda | dr KASIA DENT"
 metaDescription: "Prosthetic dentistry in Reda. Crowns, bridges, veneers and acrylic, cast-metal framework and flexible dentures at dr KASIA DENT."
 ---
 

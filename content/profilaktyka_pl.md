@@ -1,6 +1,6 @@
 ---
-metaTitle: "Skaling, piaskowanie i fluoryzacja Reda | dr KASIA DENT"
-metaDescription: "Profilaktyka stomatologiczna w Redzie. Skaling ultradźwiękowy, piaskowanie zębów i fluoryzacja w gabinecie dr KASIA DENT. Higienizacja dopasowana do potrzeb."
+metaTitle: "Higienizacja zębów Reda – skaling i piaskowanie | dr KASIA DENT"
+metaDescription: "Higienizacja zębów w Redzie: skaling ultradźwiękowy, piaskowanie i fluoryzacja w gabinecie dr KASIA DENT. Profilaktyka dopasowana do potrzeb pacjenta."
 ---
 
 # Profilaktyka
