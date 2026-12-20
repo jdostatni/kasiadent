@@ -123,6 +123,20 @@ Sama aplikacja formularza: `wdroz-prod.sh aplikacja` (osobna zgoda, `autoryzacja
 
 Szczegóły: `docs/MONITORING_PLAN.md` (limit formularza to dziś 8, nie 100).
 
+### Kwartalny ręczny test formularza
+Monitoring nie wysyła wiadomości, więc dostarczanie poczty sprawdza tylko ten ręczny test (ostatni: 19.12.2026, następny: do 19.03.2027).
+1. Wyślij z `https://www.kasiadent.pl/kontakt` wiadomość próbną z wyraźnie fikcyjnymi danymi (np. imię „Test”) i własnym adresem e-mail.
+2. Sprawdź, że dotarła do skrzynki gabinetu (także spam).
+3. W Gmailu: **⋮ → Pokaż oryginał** – SPF, DKIM i DMARC mają mieć `PASS`.
+4. Usuń wiadomość próbną. Gdy nie dotarła: punkty 5, 6 i 10.
+
+### Wyłączenie i ponowne uruchomienie monitoringu (bez AI)
+W przeglądarce; na stronie i Hostido nic się nie zmienia.
+
+**Wyłączenie:** GitHub → `jdostatni/kasiadent-monitoring` → **Actions** → **Monitoring** → **⋯** → **Disable workflow**; potem Healthchecks.io → zadanie `kasiadent-monitoring` → **Pause**.
+
+**Ponowne uruchomienie:** ten sam ekran → **Enable workflow** → **Run workflow** (tryb `pelny`); pauza w Healthchecks.io zdejmie się po pierwszym meldunku.
+
 ## 12. Pozostałe zadania (nie blokują działania)
 1. Monitoring (D-019, D-344) uruchomiony 20.12.2026; obserwacja do 3.01.2027.
 2. Google Search Console i Bing Webmaster, zgłoszenie `sitemap.xml`.
