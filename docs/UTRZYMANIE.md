@@ -7,8 +7,8 @@
 ```
 C:\Kuguar\Strona\
   kasiadent\                   repozytorium (GitHub)
-  kasiadent-podstrony-raport\  generator strony (poza Git)
-  kasiadent-zrodla-witryny\    źródła układu, stylów, zdjęć i obraz udostępniania (poza Git, NIE usuwać)
+  kasiadent-podstrony-raport\  generator strony (prywatne repozytorium źródeł)
+  kasiadent-zrodla-witryny\    układ, style, zdjęcia, obraz udostępniania (prywatne repozytorium; NIE usuwać)
   kasiadent-narzedzia\         Python (venv, venv-pillow), Node, PHP, Composer
   kasiadent-witryna\           wdrożone wydanie, dzienniki, odczyty serwera
   logo\  zdjecia-o-mnie-nowe\  kasiadent-ulotka\  kasiadent-korekta-zdjec\  szyld_wewn\   materiały źródłowe
@@ -20,7 +20,8 @@ C:\Kuguar\Strona\
 | ponowna instalacja narzędzi testowych | `NARZEDZIA_TESTOWE.md` |
 | wzorce stron i etykiety | `WZORZEC_*.md`, `UI_LABELS_PL_EN.md`, `LOGO_USAGE.md` |
 | SEO, mapa, cennik, tryb „Wykluczenie” | `SEO.md`, `MAPA_GOOGLE.md`, `CENNIK_2026-12.md`, `WYKLUCZENIE_NAZWISKA.md` |
-| monitoring (propozycja), struktura (propozycja) | `MONITORING_PLAN.md`, `PROPOZYCJA_STRUKTURY.md` |
+| struktura, dwa repozytoria, zmiana cennika | `PROPOZYCJA_STRUKTURY.md` |
+| monitoring (propozycja) | `MONITORING_PLAN.md` |
 | decyzje i przegląd | `DECISIONS.md`, `REVIEW.md` |
 
 ## 1. Stan produkcyjny
@@ -85,11 +86,12 @@ Let's Encrypt z DirectAdmin (ACME, ECDSA P-384, bez wildcard, automatyczne odnaw
 | Wdrożone wydanie | katalog z punktu 2 (lokalnie) |
 | Kopie hostingu | standardowe Hostido (D-308), do 14 dni wstecz |
 | Kod i treści | GitHub `jdostatni/kasiadent` (repozytorium publiczne) |
+| Generator i źródła | GitHub `jdostatni/kasiadent-zrodla` (prywatne) |
 
-**Ryzyko:** generator (`kasiadent-podstrony-raport`), prototypy (`kasiadent-zrodla-witryny`), narzędzia (`kasiadent-narzedzia`), wydania i oryginały zdjęć **nie są w Git** – poza komputerem istnieją tylko w kopii na dysku zewnętrznym. Bez dwóch pierwszych nie da się zbudować nowej wersji. Procedura kopii i odtworzenia: `docs/KOPIA_ZAPASOWA.md`.
+**Poza Gitem:** narzędzia (`kasiadent-narzedzia`), `kasiadent\backend\vendor`, wydania i materiały robocze – tylko na komputerze i w kopiach na dysku zewnętrznym. Procedura kopii i odtworzenia: `docs/KOPIA_ZAPASOWA.md`.
 
 ## 8. Aktualizacja strony
-1. Gałąź i PR; zmiany treści i wyglądu tylko za zgodą. Cennik: `content/` i `docs/WZORZEC_CENNIKA.md`.
+1. Gałąź i PR; zmiany treści i wyglądu tylko za zgodą. Cennik: `docs/PROPOZYCJA_STRUKTURY.md`, „Zmiana cennika”. Zmiany w generatorze i źródłach zapisz w repozytorium źródeł.
 2. Budowa (Git Bash, nic nie wysyła): `bash wydanie/prod/buduj-kandydata.sh 2026-12-18` – wypisuje `KATALOG` i `SUMA`. Przy zmienionym artykule ustaw mu `dateModified`.
 3. Próby na atrapie: `test-aplikacja-prod.sh`, `test-wdroz-prod.sh` (`wydanie/prod/`), `python -m unittest discover -s wydanie -p "test_*.py"`.
 4. Nowy wpis `### D-NNN – Hostido produkcja: publikacja` (Zatwierdzona). Skrypt przyjmie też stary wpis D-335 – o zgodzie na każdą aktualizację i tak decyduje właściciel.
@@ -129,5 +131,5 @@ Szczegóły: `docs/MONITORING_PLAN.md` (limit formularza to dziś 8, nie 100).
 4. Sprawdzenie na prawdziwych urządzeniach: iPhone/Safari, Firefox, czytnik ekranu (D-156, D-182, D-193, D-195).
 5. Wpisanie `datePublished` 2026-12-18 do `content/` (za zgodą).
 6. Zgłoszenie do Hostido o kluczach DKIM.
-7. Porządki: środowisko `/pre/` na serwerze; folder `C:\Kuguar\Strona\_do-usuniecia-2026-12-19` (i `-b`, `-c`, `-d`) czeka na decyzję o skasowaniu – usuwać dopiero po kopii zrobionej po 19.12 (przywrócony `podstrony-test`).
+7. Porządki: środowisko `/pre/` na serwerze; foldery `_do-usuniecia-2026-12-19` (i `-b` do `-e`), `C:\Kuguar\Odtworzenie-2026-12-19`, worktree `kasiadent-wt-struktura` i kandydaci z prób czekają na zgodę na usunięcie.
 8. FAQ (D-086, D-195) i niezamknięte pozycje w `docs/archiwum/WARUNKI_PUBLIKACJI.md` do przejrzenia.

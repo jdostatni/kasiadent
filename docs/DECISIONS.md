@@ -2932,3 +2932,39 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** rozmowa właściciela z 2026-12-19 (P4.1)
 - **Status:** Zatwierdzona
 
+### D-340 – Zakres dostępu, prywatne repozytorium źródeł i zamknięcie porządkowania (P4.1)
+- **Data:** 2026-12-19
+- **Obszar:** bezpieczeństwo / utrzymanie
+- **Opis:**
+  - (1) Uprawnienia Claude dotyczą wyłącznie projektu strony; na dysku zewnętrznym tylko zatwierdzone katalogi kopii projektu. Ograniczenie zapisane w `CLAUDE.md` (punkt 12).
+  - (2) Zgoda na scalenie PR #88.
+  - (3) Zatwierdzone utworzenie prywatnego repozytorium `jdostatni/kasiadent-zrodla` ze ścisłą listą dozwolonych plików; pierwsze wysłanie dopiero po akceptacji listy i kontroli.
+  - (4) Po akceptacji: nowa kopia projektu do nowego katalogu, z kryterium zero różnic.
+  - (5) Trwałe usuwanie plików wymaga osobnej zgody.
+- **Uzasadnienie:** Uporządkowany i odtwarzalny projekt.
+- **Źródło:** rozmowa właściciela z 2026-12-19 (P4.1 – zakończenie porządkowania)
+- **Status:** Zatwierdzona
+
+### D-341 – Pierwsze wysłanie źródeł i trzecia kopia projektu
+- **Data:** 2026-12-20
+- **Obszar:** utrzymanie
+- **Opis:**
+  - (1) Zatwierdzone pierwsze wysłanie 375 przygotowanych plików do prywatnego `jdostatni/kasiadent-zrodla`, po potwierdzeniu prywatności i kontroli listy.
+  - (2) Zatwierdzona trzecia kopia projektu w nowym katalogu, sprawdzana spisem źródła sprzed kopiowania; zero różnic.
+  - (3) Wyniki dopisać do PR #89; scalenie po końcowej kontroli właściciela. Bez usuwania `_do-usuniecia-*` i wcześniejszych kopii.
+- **Uzasadnienie:** Zamknięcie P4.1.
+- **Źródło:** rozmowa właściciela z 2026-12-20
+- **Status:** Zatwierdzona
+
+### D-342 – Uzupełnienie trzeciej kopii i rytm kolejnych kopii
+- **Data:** 2026-12-20
+- **Obszar:** utrzymanie
+- **Opis:**
+  - (1) Zatwierdzone dogranie dokładnie 8 brakujących plików metadanych Git do trzeciej kopii, bez nadpisywania, po porównaniu ze spisem, i ponowna kontrola całej kopii.
+  - (2) Poprawka wykluczania folderów roboczych (tylko najwyższy poziom) z testem regresyjnym.
+  - (3) Kolejnych plików nie kopiuje się na bieżąco; następna kopia za ok. tydzień (ok. 2026-12-27).
+  - (4) PR #89 bez scalenia do kontroli właściciela; bez usuwania plików.
+- **Uzasadnienie:** Kompletna kopia i ograniczenie częstotliwości zapisów na dysk zewnętrzny.
+- **Źródło:** rozmowa właściciela z 2026-12-20
+- **Status:** Zatwierdzona
+
