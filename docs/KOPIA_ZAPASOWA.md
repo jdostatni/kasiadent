@@ -13,26 +13,28 @@ Stan na 20.12.2026. Układ projektu i oba repozytoria: `PROPOZYCJA_STRUKTURY.md`
 Zestaw do budowy i cennika da się odtworzyć z obu repozytoriów i narzędzi. Reszta istnieje tylko na komputerze i w kopiach.
 
 ## 2. Czego nie kopiować
-Foldery `_do-usuniecia-*`, worktree `kasiadent-wt-*` i kandydaci z prób (`kasiadent-witryna\kandydat-*` inni niż wdrożony, punkt 2 w `UTRZYMANIE.md`).
+Foldery `_do-usuniecia-*` i worktree `kasiadent-wt-*` **bezpośrednio w `C:\Kuguar\Strona`** oraz kandydaci z prób (`kasiadent-witryna\kandydat-*` inni niż wdrożony, punkt 2 w `UTRZYMANIE.md`). Foldery o takich nazwach w głębi (np. `kasiadent\.git\worktrees\…`) zostają w kopii.
 
 ## 3. Wykonanie (PowerShell)
 Kolejność: **spis źródła → kopia do nowego katalogu → porównanie**. Od spisu do końca kopiowania nikt nie zmienia projektu (żadna sesja Claude Code, `git` ani budowa). Nie dogrywaj do starej kopii i nie wybieraj w Eksploratorze „Pomiń”. Na dysku zewnętrznym działaj tylko w katalogach kopii projektu (`CLAUDE.md`, punkt 12).
 
-W przykładzie nowy katalog to `D:\Praca_Jacek\Kuguar-kopia-2026-12-19-3`. Do każdej kolejnej kopii potrzebna jest nowa nazwa i akceptacja właściciela. Dopisz do `--pomin` i `/XD` aktualne katalogi z punktu 2.
+Każda kopia ma nową nazwę z datą i akceptację właściciela. **Następna: ok. 27.12.2026** (D-342), nie po każdej zmianie.
+
+Opcje `--pomin` muszą być takie same w obu poleceniach. Dopisz do nich aktualnych kandydatów z prób, np. `--pomin "kasiadent-witryna/kandydat-publikacja-2026-12-18-185618"`. Nie używaj ręcznego `robocopy /XD` z samą nazwą folderu.
 
 ```powershell
-$cel = 'D:\Praca_Jacek\Kuguar-kopia-2026-12-19-3'; if (Test-Path $cel) { throw 'katalog istnieje' }; New-Item -ItemType Directory $cel
+$cel = 'D:\Praca_Jacek\Kuguar-kopia-2026-12-27'; if (Test-Path $cel) { throw 'katalog istnieje' }; New-Item -ItemType Directory $cel
 ```
 ```powershell
 python C:\Kuguar\Strona\kasiadent\wydanie\kopia_sumy.py spisz C:\Kuguar\Strona "$cel\spis-zrodla.sha256" --pomin "_do-usuniecia-*" --pomin "kasiadent-wt-*"
 ```
 ```powershell
-robocopy C:\Kuguar\Strona "$cel\Strona" /E /XJ /XD "_do-usuniecia-*" "kasiadent-wt-*" /R:1 /W:1 /NP /NFL /NDL /LOG:"$cel\robocopy.txt"
+python C:\Kuguar\Strona\kasiadent\wydanie\kopia_sumy.py kopiuj C:\Kuguar\Strona "$cel\Strona" "$cel\robocopy.txt" --pomin "_do-usuniecia-*" --pomin "kasiadent-wt-*"
 ```
 ```powershell
 python C:\Kuguar\Strona\kasiadent\wydanie\kopia_sumy.py sprawdz "$cel\Strona" "$cel\spis-zrodla.sha256"
 ```
-Kod robocopy 0–7 to powodzenie. Kopia jest przyjęta tylko przy `brakuje: 0`, `dodatkowe: 0`, `zmienione: 0`, `nieczytelnych: 0`. Na dysk USB ok. 1,1 GB zapisuje się ok. 8 min. Kiedy: po każdej publikacji i raz na kwartał; starszą kopię co kwartał sprawdź tym samym spisem.
+Kopia jest przyjęta tylko przy `brakuje: 0`, `dodatkowe: 0`, `zmienione: 0`, `nieczytelnych: 0`. Na dysk USB ok. 1,1 GB zapisuje się ok. 8 min. Dalej: po każdej publikacji i raz na kwartał; starszą kopię co kwartał sprawdź tym samym spisem.
 
 Właściciel zrezygnował z szyfrowania (D-339).
 
@@ -60,11 +62,14 @@ Potem skopiuj z kopii `kasiadent-narzedzia` i `kasiadent\backend\vendor`. `check
 - Publikacja: nowy klucz SSH (nie kopiować starego), wpis `hostido` w `~/.ssh/config`, klucz publiczny w DirectAdmin. Hasła są w menedżerze haseł właściciela, nie w plikach.
 - Gdy brakuje pliku, zajrzyj do historii antywirusa (19.12 w katalogu próbnym zniknął `backend/tests/run.php` w trakcie testów PHP, najpewniej przez Norton 360). Nie zmieniaj ustawień antywirusa bez decyzji właściciela.
 
-## 5. Wykonane sprawdzenia (19.12.2026)
+## 5. Wykonane sprawdzenia (19–20.12.2026)
 | Co | Wynik |
 |---|---|
+| **Trzecia kopia – obowiązująca** `D:\Praca_Jacek\Kuguar-kopia-2026-12-19-3\Strona` (20.12) | 22 283 pliki zgodne; brakujące, dodatkowe, zmienione, nieczytelne: 0 (po uzupełnieniu 8 plików, niżej) |
 | Druga kopia `D:\Praca_Jacek\Kuguar-kopia-2026-12-19-2\Strona` | 21 766 plików zgodnych, 0 różnic; sprzed zmiany nazwy źródeł |
 | Pierwsza kopia `D:\Praca_Jacek\Kuguar\Strona` | zachowana; repozytorium w niej nieaktualne |
 | Odtworzenie z obu repozytoriów (źródła z lokalnego, strona z GitHuba) i narzędzi | suma wydania zgodna; Python 88 (1 pominięty); cennik 8/8 |
 
-Próby na drugim komputerze nie było.
+**Uzupełnienie trzeciej kopii:** pierwsze porównanie dało 8 braków – metadane worktree w `kasiadent\.git`, pominięte przez `robocopy /XD` z samą nazwą. Po potwierdzeniu, że te 8 plików w źródle zgadza się ze spisem, dograno je bez nadpisywania i sprawdzono całą kopię od nowa. Od tej pory kopiuje `kopia_sumy.py kopiuj` (test regresyjny w `test_kopia_sumy.py`).
+
+Trzecia kopia zawiera repozytorium źródeł (`00ccc7f`) i gałąź PR #89 z chwili kopiowania (`c81ce49`); późniejsze zapisy tej gałęzi są na GitHubie. Próby na drugim komputerze nie było.

@@ -2955,3 +2955,16 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Zamknięcie P4.1.
 - **Źródło:** rozmowa właściciela z 2026-12-20
 - **Status:** Zatwierdzona
+
+### D-342 – Uzupełnienie trzeciej kopii i rytm kolejnych kopii
+- **Data:** 2026-12-20
+- **Obszar:** utrzymanie
+- **Opis:**
+  - (1) Zatwierdzone dogranie dokładnie 8 brakujących plików metadanych Git do trzeciej kopii, bez nadpisywania, po porównaniu ze spisem, i ponowna kontrola całej kopii.
+  - (2) Poprawka wykluczania folderów roboczych (tylko najwyższy poziom) z testem regresyjnym.
+  - (3) Kolejnych plików nie kopiuje się na bieżąco; następna kopia za ok. tydzień (ok. 2026-12-27).
+  - (4) PR #89 bez scalenia do kontroli właściciela; bez usuwania plików.
+- **Uzasadnienie:** Kompletna kopia i ograniczenie częstotliwości zapisów na dysk zewnętrzny.
+- **Źródło:** rozmowa właściciela z 2026-12-20
+- **Status:** Zatwierdzona
+
