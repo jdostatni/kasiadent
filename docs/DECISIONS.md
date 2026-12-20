@@ -2968,3 +2968,15 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** rozmowa właściciela z 2026-12-20
 - **Status:** Zatwierdzona
 
+### D-344 – Niezależny monitoring strony (P4.2)
+- **Data:** 2026-12-20
+- **Obszar:** monitoring / utrzymanie
+- **Opis:**
+  - (1) Monitoring działa w GitHub Actions w osobnym **prywatnym** repozytorium `jdostatni/kasiadent-monitoring`; nadzór nad nim: Healthchecks.io (plan darmowy). Koszt 0 zł; bez płatnych usług.
+  - (2) Codziennie: strona główna PL, `sitemap.xml`, `robots.txt`. Co 7 dni: pozostałe publiczne strony PL i EN, certyfikaty, przekierowania, DNS, zgodność sitemapy. Co 14 dni: formularz w wariancie A, bez wysyłania wiadomości.
+  - (3) Błąd potwierdzają dwie dodatkowe próby co 5 minut. Powiadomienia i raport miesięczny: GitHub Issues e-mailem na Gmail, bez powtórek dla trwającej awarii. Bez SMTP Hostido i formularza.
+  - (4) Bez zmian na stronie, w DNS, SSL, poczcie, cronie i konfiguracji Hostido. Zapory hostingu nie obchodzimy.
+  - (5) Po wdrożeniu 14 dni obserwacji (21.12.2026 – 3.01.2027).
+- **Uzasadnienie:** realizacja D-019; monitoring niezależny od komputera właściciela i sesji AI.
+- **Źródło:** rozmowa właściciela z 2026-12-20 (akceptacja architektury P4.2 z warunkami).
+- **Status:** Zatwierdzona

@@ -1,6 +1,6 @@
 # Plan monitorowania i utrzymania po publikacji
 
-**Status: propozycja, nic nie jest uruchomione** (stan 2026-12-14). Bez nowych płatnych usług (D-221). Odpowiedzialny „Claude” oznacza kontrolę wykonywaną w sesji na polecenie właściciela albo jako zadanie zaplanowane, jeśli właściciel je zatwierdzi.
+**Aktualizacja 2026-12-20 (D-344):** dostępność, certyfikaty, przekierowania, DNS, sitemapę i formularz (bez wysyłki) sprawdza automatycznie prywatne repozytorium `jdostatni/kasiadent-monitoring` (instrukcja w jego `README.md`). Zastępuje to ręczne wiersze „Dostępność strony” i „Certyfikat HTTPS”. Pozostałe wiersze to nadal **propozycja** (stan 2026-12-14). Bez nowych płatnych usług (D-221). Odpowiedzialny „Claude” oznacza kontrolę wykonywaną w sesji na polecenie właściciela albo jako zadanie zaplanowane, jeśli właściciel je zatwierdzi.
 
 | Co | Jak często | Jak | Nieprawidłowość | Działanie | Kto |
 |---|---|---|---|---|---|

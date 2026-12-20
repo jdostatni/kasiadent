@@ -21,7 +21,7 @@ C:\Kuguar\Strona\
 | wzorce stron i etykiety | `WZORZEC_*.md`, `UI_LABELS_PL_EN.md`, `LOGO_USAGE.md` |
 | SEO, mapa, cennik, tryb „Wykluczenie” | `SEO.md`, `MAPA_GOOGLE.md`, `CENNIK_2026-12.md`, `WYKLUCZENIE_NAZWISKA.md` |
 | struktura, dwa repozytoria, zmiana cennika | `PROPOZYCJA_STRUKTURY.md` |
-| monitoring (propozycja) | `MONITORING_PLAN.md` |
+| monitoring automatyczny (alarmy, wyłączenie) | `README.md` w prywatnym `jdostatni/kasiadent-monitoring`; plan: `MONITORING_PLAN.md` |
 | decyzje i przegląd | `DECISIONS.md`, `REVIEW.md` |
 
 ## 1. Stan produkcyjny
@@ -115,17 +115,30 @@ Sama aplikacja formularza: `wdroz-prod.sh aplikacja` (osobna zgoda, `autoryzacja
 ## 11. Harmonogram kontroli
 | Co | Kiedy |
 |---|---|
-| Strona PL i EN otwiera się | co tydzień |
+| Strona, certyfikaty, przekierowania, DNS, formularz bez wysyłki | automatycznie (D-344); czytać raport miesięczny |
 | Search Console (po uruchomieniu) | co tydzień przez miesiąc, potem co miesiąc |
 | Cron i błędy formularza (`status`), skrzynka i korespondencja starsza niż 180 dni (D-262) | co miesiąc |
-| Certyfikaty | co miesiąc; pilnie, gdy zostało < 14 dni (pierwszy raz sprawdź ok. 2027-02-20) |
 | Próbna wiadomość z formularza (SPF, DKIM, DMARC), PHPMailer i PHP, kopia `C:\Kuguar\Strona` | co kwartał |
 | Domeny i hosting | 90, 60 i 30 dni przed terminem |
 
 Szczegóły: `docs/MONITORING_PLAN.md` (limit formularza to dziś 8, nie 100).
 
+### Kwartalny ręczny test formularza
+Monitoring nie wysyła wiadomości, więc dostarczanie poczty sprawdza tylko ten ręczny test (ostatni: 19.12.2026, następny: do 19.03.2027).
+1. Wyślij z `https://www.kasiadent.pl/kontakt` wiadomość próbną z wyraźnie fikcyjnymi danymi (np. imię „Test”) i własnym adresem e-mail.
+2. Sprawdź, że dotarła do skrzynki gabinetu (także spam).
+3. W Gmailu: **⋮ → Pokaż oryginał** – SPF, DKIM i DMARC mają mieć `PASS`.
+4. Usuń wiadomość próbną. Gdy nie dotarła: punkty 5, 6 i 10.
+
+### Wyłączenie i ponowne uruchomienie monitoringu (bez AI)
+W przeglądarce; na stronie i Hostido nic się nie zmienia.
+
+**Wyłączenie:** GitHub → `jdostatni/kasiadent-monitoring` → **Actions** → **Monitoring** → **⋯** → **Disable workflow**; potem Healthchecks.io → zadanie `kasiadent-monitoring` → **Pause**.
+
+**Ponowne uruchomienie:** ten sam ekran → **Enable workflow** → **Run workflow** (tryb `pelny`); pauza w Healthchecks.io zdejmie się po pierwszym meldunku.
+
 ## 12. Pozostałe zadania (nie blokują działania)
-1. Automatyczny monitoring dostępności i certyfikatu z powiadomieniem e-mail (zatwierdzony w D-019, **nieuruchomiony**).
+1. Monitoring (D-019, D-344) uruchomiony 20.12.2026; obserwacja do 3.01.2027.
 2. Google Search Console i Bing Webmaster, zgłoszenie `sitemap.xml`.
 3. Potwierdzenie weryfikacji medycznej artykułów (D-192, D-195) – w rejestrze brak zamknięcia.
 4. Sprawdzenie na prawdziwych urządzeniach: iPhone/Safari, Firefox, czytnik ekranu (D-156, D-182, D-193, D-195).
