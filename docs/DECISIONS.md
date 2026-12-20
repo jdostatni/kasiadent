@@ -2945,3 +2945,13 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** rozmowa właściciela z 2026-12-19 (P4.1 – zakończenie porządkowania)
 - **Status:** Zatwierdzona
 
+### D-341 – Pierwsze wysłanie źródeł i trzecia kopia projektu
+- **Data:** 2026-12-20
+- **Obszar:** utrzymanie
+- **Opis:**
+  - (1) Zatwierdzone pierwsze wysłanie 375 przygotowanych plików do prywatnego `jdostatni/kasiadent-zrodla`, po potwierdzeniu prywatności i kontroli listy.
+  - (2) Zatwierdzona trzecia kopia projektu w nowym katalogu, sprawdzana spisem źródła sprzed kopiowania; zero różnic.
+  - (3) Wyniki dopisać do PR #89; scalenie po końcowej kontroli właściciela. Bez usuwania `_do-usuniecia-*` i wcześniejszych kopii.
+- **Uzasadnienie:** Zamknięcie P4.1.
+- **Źródło:** rozmowa właściciela z 2026-12-20
+- **Status:** Zatwierdzona

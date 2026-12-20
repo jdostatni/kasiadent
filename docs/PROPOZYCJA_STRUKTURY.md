@@ -42,7 +42,7 @@ Zapis: `add -A`, `commit`, `push origin main` z tym samym `--git-dir`. **Nigdy `
 Kopie i odtworzenie: `KOPIA_ZAPASOWA.md`.
 
 ## Stan repozytorium źródeł
-Utworzone jako prywatne; zawartość przygotowana i zapisana lokalnie (375 plików, 114,6 MiB). **Pierwsze wysłanie czeka na akceptację właściciela.**
+Pierwsze wysłanie 20.12.2026 (D-341): commit `00ccc7f`, 375 plików, 114,6 MiB. Po wysłaniu sprawdzone: widoczność prywatna, drzewo i sumy wszystkich plików na GitHubie zgodne z lokalnymi, świeży klon pobiera 375 plików i przechodzi `git fsck`.
 
 | Kontrola | Wynik |
 |---|---|

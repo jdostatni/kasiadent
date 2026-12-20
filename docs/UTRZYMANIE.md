@@ -86,7 +86,7 @@ Let's Encrypt z DirectAdmin (ACME, ECDSA P-384, bez wildcard, automatyczne odnaw
 | Wdrożone wydanie | katalog z punktu 2 (lokalnie) |
 | Kopie hostingu | standardowe Hostido (D-308), do 14 dni wstecz |
 | Kod i treści | GitHub `jdostatni/kasiadent` (repozytorium publiczne) |
-| Generator i źródła | GitHub `jdostatni/kasiadent-zrodla` (prywatne; pierwsze wysłanie po akceptacji) |
+| Generator i źródła | GitHub `jdostatni/kasiadent-zrodla` (prywatne) |
 
 **Poza Gitem:** narzędzia (`kasiadent-narzedzia`), `kasiadent\backend\vendor`, wydania i materiały robocze – tylko na komputerze i w kopiach na dysku zewnętrznym. Procedura kopii i odtworzenia: `docs/KOPIA_ZAPASOWA.md`.
 

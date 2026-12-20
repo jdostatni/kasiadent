@@ -1,12 +1,12 @@
 # Kopia zapasowa i odtworzenie projektu
 
-Stan na 19.12.2026. Układ projektu i oba repozytoria: `PROPOZYCJA_STRUKTURY.md`.
+Stan na 20.12.2026. Układ projektu i oba repozytoria: `PROPOZYCJA_STRUKTURY.md`.
 
 ## 1. Co chronić
 | Zasób w `C:\Kuguar\Strona` | Jest na GitHubie | Uwagi |
 |---|---|---|
 | `kasiadent` | tak (`jdostatni/kasiadent`, publiczne) | poza Gitem: `backend\vendor` (PHPMailer 7.4.1) |
-| `kasiadent-zrodla-witryny`, część `kasiadent-podstrony-raport`, `kasiadent-zrodla.git` | prywatne `jdostatni/kasiadent-zrodla` (po pierwszym wysłaniu) | źródła i generator |
+| `kasiadent-zrodla-witryny`, część `kasiadent-podstrony-raport`, `kasiadent-zrodla.git` | prywatne `jdostatni/kasiadent-zrodla` | źródła i generator |
 | `kasiadent-narzedzia` | nie | do budowy: `venv-pillow`, `venv`, `node`, `npm`, `php-8.3.37-nts-x64` |
 | `kasiadent-witryna`, `logo`, zdjęcia, `kasiadent-ulotka`, pozostałe | nie | wydanie, dzienniki, materiały źródłowe |
 
