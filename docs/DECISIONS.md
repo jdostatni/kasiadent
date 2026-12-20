@@ -2968,6 +2968,20 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** rozmowa właściciela z 2026-12-20
 - **Status:** Zatwierdzona
 
+### D-343 – Metadane SEO (P4.3, pakiet A) i uzupełnienia strony Kontakt (pakiet B)
+- **Data:** 2026-12-20
+- **Obszar:** treści / SEO
+- **Opis:**
+  - (1) Zatwierdzone nowe metadane (`metaTitle`/`metaDescription`) w `content/`: strona główna PL (opis) i EN (tytuł, opis), stomatologia dziecięca PL (opis), profilaktyka PL i EN (tytuł, opis), protetyka EN (tytuł), Kontakt PL i EN (opis). Zastępują dotychczasowe wartości zatwierdzone w trybie D-154 tylko dla tych pól.
+  - (2) Zatwierdzone określenie gabinetu jako prywatnego w metadanych.
+  - (3) Strona Kontakt PL i EN: blok „Rejestracja telefoniczna: Poniedziałek–piątek: 9:00–19:00” / „Phone bookings: Monday–Friday: 9:00 am–7:00 pm” oraz wiersz „Języki: polski, angielski” / „Languages: Polish, English”, istniejącymi stylami karty kontaktowej. Godziny przyjęć i dane strukturalne `Dentist` bez zmian; rejestracja telefoniczna jest informacją odrębną od godzin przyjęć.
+  - (4) Zatwierdzona kontrolowana aktualizacja zablokowanych źródeł strony głównej PL (D-259) i Kontaktu PL (D-154): kopie archiwalne, testy, nowe sumy kontrolne po pozytywnych testach.
+  - (5) Wstrzymane: informacja o dojeździe z Rumi i Wejherowa (K7). Bez zmian treści medycznych, cennika, formularza i zabezpieczeń; D-303 bez zmian.
+  - (6) Dwa PR: publiczne `jdostatni/kasiadent` i prywatne `jdostatni/kasiadent-zrodla`. Scalenie i publikacja wymagają osobnej zgody.
+- **Uzasadnienie:** Audyt P4.3 (lokalne SEO, pacjenci anglojęzyczni), plan wykonania `09-plan-wykonania-A-B.md`.
+- **Źródło:** rozmowa właściciela z 2026-12-20 (akceptacja planu wykonania pakietów A i B)
+- **Status:** Zatwierdzona
+
 ### D-344 – Niezależny monitoring strony (P4.2)
 - **Data:** 2026-12-20
 - **Obszar:** monitoring / utrzymanie
