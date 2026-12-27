@@ -2994,3 +2994,17 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** realizacja D-019; monitoring niezależny od komputera właściciela i sesji AI.
 - **Źródło:** rozmowa właściciela z 2026-12-20 (akceptacja architektury P4.2 z warunkami).
 - **Status:** Zatwierdzona
+
+### D-345 – Pełna etykieta rejestracji telefonicznej na stronie Kontakt PL (poprawka CSS)
+- **Data:** 2026-12-27
+- **Obszar:** wygląd / treści (Kontakt PL)
+- **Opis:**
+  - (1) Zachowujemy pełną etykietę „Poniedziałek–piątek:” w bloku rejestracji telefonicznej.
+  - (2) Dopuszczamy klasę `kd-godziny-rejestracja` i regułę CSS zwiększającą szerokość kolumny dnia wyłącznie w bloku rejestracji Kontakt PL z 9,5 rem do 10,5 rem.
+  - (3) Akceptujemy wynikające z tego przesunięcie godziny rejestracji o 16 px względem godzin przyjęć.
+  - (4) Wersja EN, pozostałe elementy strony, metadane i dane strukturalne pozostają bez zmian.
+  - (5) Zachowujemy archiwalne kopie plików i aktualne sumy kontrolne blokad (kontrolowana aktualizacja D-154 `podstrony/kontakt.html` i `podstrony/assets/css/kontakt.css`, kasiadent-zrodla#2).
+  - (6) D-343 pozostaje bez zmian jako decyzja historyczna.
+- **Uzasadnienie:** Etykieta łamała się w dwie linie przy kolumnie 9,5 rem; wybrany wariant 2 (poprawka CSS) zamiast skrócenia tekstu.
+- **Źródło:** rozmowa właściciela z 2026-12-27
+- **Status:** Zatwierdzona
