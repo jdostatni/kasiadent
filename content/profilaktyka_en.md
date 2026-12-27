@@ -1,6 +1,6 @@
 ---
-metaTitle: "Scaling, air polishing and fluoride treatment in Reda | dr KASIA DENT"
-metaDescription: "Preventive dental care in Reda. Ultrasonic scaling, air polishing and fluoride treatments at dr KASIA DENT, tailored to your needs."
+metaTitle: "Teeth cleaning in Reda – scale and polish | dr KASIA DENT"
+metaDescription: "Professional teeth cleaning in Reda: ultrasonic scaling, air polishing and fluoride treatment at dr KASIA DENT, tailored to your needs."
 ---
 
 # Preventive dentistry

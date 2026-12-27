@@ -1,6 +1,6 @@
 ---
 metaTitle: "Contact and directions – dentist in Reda | dr KASIA DENT"
-metaDescription: "dr KASIA DENT dental practice in Reda, ul. Osadnicza 3/B33. Phone: +48 505 518 718. Find opening hours, parking and directions."
+metaDescription: "dr KASIA DENT dental practice in Reda, ul. Osadnicza 3/B33. Phone: +48 505 518 718. Appointments in English. Opening and booking hours, parking and directions."
 ---
 
 # Contact
@@ -17,10 +17,16 @@ Phone: [+48 505 518 718](tel:+48505518718)
 
 Email: [drkasiadent@gmail.com](mailto:drkasiadent@gmail.com)
 
+Languages: Polish, English
+
 Appointment hours:
 
 - Monday: 9:00 am–6:00 pm
 - Thursday: 1:00 pm–7:00 pm
+
+Phone bookings:
+
+- Monday–Friday: 9:00 am–7:00 pm
 
 ## How to find us
 

@@ -1,6 +1,6 @@
 ---
 metaTitle: "Dentysta dla dzieci Reda | dr KASIA DENT"
-metaDescription: "Stomatologia dziecięca w Redzie. Wizyty adaptacyjne, przeglądy, kontrole i leczenie ubytków. Indywidualne podejście do małych pacjentów w dr KASIA DENT."
+metaDescription: "Stomatolog dziecięcy w Redzie: wizyty adaptacyjne, przeglądy, kontrole i leczenie ubytków. Indywidualne podejście do małych pacjentów w gabinecie dr KASIA DENT."
 ---
 
 # Stomatologia dziecięca

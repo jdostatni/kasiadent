@@ -1,7 +1,7 @@
 ---
 slug: "/"
 metaTitle: "Dentysta Reda – gabinet stomatologiczny | dr KASIA DENT"
-metaDescription: "Gabinet stomatologiczny w Redzie: stomatologia zachowawcza, endodoncja mikroskopowa, protetyka, stomatologia estetyczna, profilaktyka, stomatologia dziecięca i diagnostyka RTG."
+metaDescription: "Prywatny gabinet stomatologiczny w Redzie: leczenie zębów, leczenie kanałowe pod mikroskopem, protetyka, estetyka, profilaktyka, stomatologia dziecięca i RTG."
 ---
 
 # Gabinet stomatologiczny dr KASIA DENT w Redzie

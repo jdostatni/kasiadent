@@ -1,6 +1,6 @@
 ---
 metaTitle: "Kontakt i dojazd – dentysta Reda | dr KASIA DENT"
-metaDescription: "Gabinet stomatologiczny dr KASIA DENT w Redzie, ul. Osadnicza 3/B33. Telefon: 505 518 718. Sprawdź godziny otwarcia, parking i dojazd do gabinetu."
+metaDescription: "Gabinet stomatologiczny dr KASIA DENT w Redzie, ul. Osadnicza 3/B33. Telefon: 505 518 718. Sprawdź godziny przyjęć i rejestracji, parking i dojazd do gabinetu."
 ---
 
 # Kontakt
@@ -17,10 +17,16 @@ Telefon: [505 518 718](tel:+48505518718)
 
 E-mail: [drkasiadent@gmail.com](mailto:drkasiadent@gmail.com)
 
+Języki: polski, angielski
+
 Godziny przyjęć:
 
 - Poniedziałek: 9:00–18:00
 - Czwartek: 13:00–19:00
+
+Rejestracja telefoniczna:
+
+- Poniedziałek–piątek: 9:00–19:00
 
 ## Jak do nas dojechać?
 
