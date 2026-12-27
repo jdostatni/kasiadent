@@ -534,7 +534,7 @@ Wartości `[DO ZATWIERDZENIA …]`, `[DO POTWIERDZENIA …]` i `[zatwierdzona na
       "logo": "[DO ZATWIERDZENIA – adres zatwierdzonego pliku logo]",
       "image": "[DO ZATWIERDZENIA – zatwierdzone zdjęcie]",
       "areaServed": "[DO ZATWIERDZENIA]",
-      "sameAs": ["[DO ZATWIERDZENIA – zatwierdzone profile]"]
+      "sameAs": ["https://www.facebook.com/drkasiadent", "https://www.instagram.com/drkasiadent/"]
     },
     {
       "@type": "Person",

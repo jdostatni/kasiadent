@@ -21,6 +21,7 @@ C:\Kuguar\Strona\
 | wzorce stron i etykiety | `WZORZEC_*.md`, `UI_LABELS_PL_EN.md`, `LOGO_USAGE.md` |
 | SEO, mapa, cennik, tryb „Wykluczenie” | `SEO.md`, `MAPA_GOOGLE.md`, `CENNIK_2026-12.md`, `WYKLUCZENIE_NAZWISKA.md` |
 | struktura, dwa repozytoria, zmiana cennika | `PROPOZYCJA_STRUKTURY.md` |
+| profile Facebook i Instagram (ikony, `sameAs`) | `PROFILE_SPOLECZNOSCIOWE.md` |
 | monitoring automatyczny (alarmy, wyłączenie) | `README.md` w prywatnym `jdostatni/kasiadent-monitoring`; plan: `MONITORING_PLAN.md` |
 | decyzje i przegląd | `DECISIONS.md`, `REVIEW.md` |
 

@@ -3008,3 +3008,17 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Etykieta łamała się w dwie linie przy kolumnie 9,5 rem; wybrany wariant 2 (poprawka CSS) zamiast skrócenia tekstu.
 - **Źródło:** rozmowa właściciela z 2026-12-27
 - **Status:** Zatwierdzona
+
+### D-346 – Profile Facebook i Instagram na stronie
+- **Data:** 2026-12-27
+- **Obszar:** funkcjonalność / SEO / prywatność
+- **Opis:**
+  - (1) Zatwierdzone adresy profili: `https://www.facebook.com/drkasiadent` i `https://www.instagram.com/drkasiadent/`.
+  - (2) Ikony obu profili w stopce wszystkich stron PL i EN, w istniejącej stylistyce, dostępne i z czytelnymi etykietami. Ostateczny wygląd wymaga osobnej akceptacji po podglądzie desktop i mobile.
+  - (3) Właściwość `sameAs` z tymi adresami w danych strukturalnych `Dentist` (uzupełnia D-283).
+  - (4) Bez Meta Pixel, zewnętrznych skryptów Meta, osadzonych postów i dodatkowych mechanizmów śledzących.
+  - (5) Zmiany polityki prywatności PL i EN dopiero po akceptacji brzmienia przez właściciela.
+  - (6) Scalenie i publikacja wymagają osobnej zgody.
+- **Uzasadnienie:** Połączenie strony z profilami firmowymi gabinetu bez śledzenia użytkowników.
+- **Źródło:** zlecenie właściciela z 2026-12-27; opis: `docs/PROFILE_SPOLECZNOSCIOWE.md`
+- **Status:** Zatwierdzona
