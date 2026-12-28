@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Próba lokalna projektu wdrożenia produkcyjnego na atrapie serwera. Nic poza nowym katalogiem roboczym nie jest zmieniane.
-#   KD_PYTHON=… bash test-wdroz-prod.sh <wydanie-w-trybie> <pełne-wydanie> <NOWY-katalog-roboczy>
+#   KD_PYTHON=… bash test-wdroz-prod.sh <pełne-wydanie> <wydanie-bez-pełnych-O-mnie> <NOWY-katalog-roboczy>
 # Awarie wstrzykiwane są funkcjami powłoki (mv, tar) dziedziczonymi przez część serwerową. Sprawdzany jest stan plików, nie tylko komunikaty.
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -41,7 +41,7 @@ sleep 1
 export KD_PROD_ADRES=http://127.0.0.1:18411
 K=0
 wdroz() { KD_PROD_LOKALNIE="$H" bash wdroz-prod.sh "$@" > "$R/log.txt" 2>&1; K=$?; }
-odcisk() { local o; o=$(cat ../pre/tryb.sh prod-serwer.sh | tr -d '\r' | HOME="$H" bash -s -- stan 2>/dev/null); [[ "$o" =~ ^[0-9a-f]{64}$ ]] || o=$(printf '%064d' 0); echo "$o"; }
+odcisk() { local o; o=$(cat ../pre/komplet.sh prod-serwer.sh | tr -d '\r' | HOME="$H" bash -s -- stan 2>/dev/null); [[ "$o" =~ ^[0-9a-f]{64}$ ]] || o=$(printf '%064d' 0); echo "$o"; }
 wyd() { wdroz strona "$1" "$(suma "$1")" "$(odcisk)"; }
 S0=$(stan)
 
@@ -49,7 +49,7 @@ echo "== odmowy przed wysyłką"
 env -u KD_PROD_LOKALNIE bash wdroz-prod.sh strona "$WY" "$(suma "$WY")" "$(printf '%064d' 1)" < /dev/null > "$R/log.txt" 2>&1; K=$?
 sprawdz "bez atrapy: odmowa (kod 3), żadnego połączenia" '[ $K -eq 3 ]'
 wyd "$PE"
-sprawdz "pełne strony O mnie zablokowane przed wysyłką" '[ $K -eq 2 ] && grep -q BLOKADA "$R/log.txt" && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
+sprawdz "wydanie bez pełnych stron O mnie zablokowane przed wysyłką" '[ $K -eq 2 ] && grep -q BLOKADA "$R/log.txt" && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
 wdroz strona "$WY"
 sprawdz "bez sumy zatwierdzonego manifestu: odmowa" '[ $K -eq 2 ] && [ ! -e "$W" ] && [ "$(stan)" = "$S0" ]'
 wdroz strona "$WY" "$(suma "$PE")"
@@ -92,7 +92,7 @@ sprawdz "serwer przez chwilę stosuje stare reguły: kontrola ponawia i publikac
 echo 3 > "$R/opoznienie"; sleep 1; KD_PROD_ADRES=http://www.kasiadent.pl:18411 wdroz strona "$WY" "$(suma "$WY")" "$(odcisk)" przed-dns
 sprawdz "to samo w trybie „przed-dns”" '[ $K -eq 0 ] && grep -q "kod 404" "$R/log.txt" && ! grep -q AWARIA "$R/log.txt"'
 sleep 1; wyd "$WY"
-sprawdz "poprawne wdrożenie zatwierdzonego wydania" '[ $K -eq 0 ] && grep -q blad-404 "$LIVE/o-mnie.html" && (cd "$LIVE" && tr -d "\r" < "$WY/manifest.sha256" | sha256sum -c --quiet -)'
+sprawdz "poprawne wdrożenie zatwierdzonego wydania" '[ $K -eq 0 ] && grep -q o-mnie-zdjecia "$LIVE/o-mnie.html" && (cd "$LIVE" && tr -d "\r" < "$WY/manifest.sha256" | sha256sum -c --quiet -)'
 sprawdz ".well-known zachowany w nowej wersji" '[ -f "$LIVE/.well-known/atrapa" ]'
 S1STAN=$(stan)
 wdroz porownaj "$WY"
@@ -148,37 +148,34 @@ sprawdz "ponowienie wycofania po błędzie przywraca stronę" '[ $K -eq 0 ] && [
 echo zmiana >> "$LIVE/cennik.html"; echo obcy > "$LIVE/obcy.txt"; mv "$LIVE/404.html" "$R/zle/odlozone-404"; wdroz porownaj "$WY"
 sprawdz "porównanie wykrywa plik zmieniony, nadmiarowy i brakujący" '[ $K -ne 0 ] && grep -q cennik.html "$R/log.txt" && grep -q obcy.txt "$R/log.txt" && grep -q 404.html "$R/log.txt"'
 
-echo "== tryb „Wykluczenie nazwiska” na serwerze"
+echo "== strażnik stron O mnie (D-351) na serwerze"
 S1STAN=$(stan)
 N=prod-nowe-20000101-000000-1
 cp -r "$PE/public_html" "$W/$N"; tr -d '\r' < "$PE/manifest.sha256" | sed -E 's/^([0-9a-f]{64}) \*/\1  /' > "$W/$N.sha256"
-for pol in "zamien $N" "zamien $N pelny" "przywroc $N" "przywroc $N pelny"; do
-  cat ../pre/tryb.sh prod-serwer.sh | tr -d '\r' | HOME="$H" bash -s -- $pol > "$R/log.txt" 2>&1; K=$?
-  sprawdz "ręczne wywołanie serwera zablokowane: ${pol/$N/N}" '[ $K -eq 9 ] && grep -q BLOKADA "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
-done
-wdroz wycofaj "$N"
-sprawdz "rollback do pełnego wydania zablokowany" '[ $K -ne 0 ] && grep -q BLOKADA "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
-echo "pelny D-999" > "$R/tryb.txt"
-KD_PROD_TRYB="$R/tryb.txt" wyd "$PE"
-sprawdz "tryb „pelny” bez decyzji → blokada" '[ $K -eq 2 ] && [ "$(stan)" = "$S1STAN" ]'
-KD_PROD_TRYB="$R/brak.txt" wyd "$PE"
-sprawdz "brak pliku trybu → blokada" '[ $K -eq 2 ] && [ "$(stan)" = "$S1STAN" ]'
-printf '%s\n' "### D-999 – Zakończenie trybu „Wykluczenie nazwiska”" "- **Status:** Zatwierdzona" > "$R/rejestr.md"
-sleep 1; KD_PROD_TRYB="$R/tryb.txt" KD_PROD_REJESTR="$R/rejestr.md" wyd "$PE"
-sprawdz "po formalnej decyzji pełne wydanie przyjęte (odwracalność)" '[ $K -eq 0 ] && grep -q canonical "$LIVE/o-mnie.html"'
+cat ../pre/komplet.sh prod-serwer.sh | tr -d '\r' | HOME="$H" bash -s -- zamien $N > "$R/log.txt" 2>&1; K=$?
+sprawdz "ręczne włączenie niepełnego wydania zablokowane" '[ $K -eq 9 ] && grep -q BLOKADA "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
+N2=prod-nowe-20000101-000000-2
+cp -r "$WY/public_html" "$W/$N2"; mv "$W/$N2/en" "$R/en-odlozone-prod"
+(cd "$W/$N2" && find . -type f | sed 's#^\./##' | LC_ALL=C sort | while read -r f; do sha256sum "$f"; done | sed -E 's/^([0-9a-f]{64}) \*/\1  /') > "$W/$N2.sha256"
+cat ../pre/komplet.sh prod-serwer.sh | tr -d '\r' | HOME="$H" bash -s -- zamien $N2 > "$R/log.txt" 2>&1; K=$?
+sprawdz "wydanie bez całego katalogu en zablokowane na serwerze" '[ $K -eq 9 ] && grep -q "brak en/about.html" "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
+sleep 1; wdroz wycofaj "$N"
+sprawdz "wycofanie do wcześniejszej wersji ze stronami tymczasowymi dozwolone, z ostrzeżeniem" '[ $K -eq 0 ] && grep -q UWAGA "$R/log.txt" && grep -q blad-404 "$LIVE/o-mnie.html"'
+sleep 1; wyd "$WY"
+sprawdz "po wycofaniu pełne wydanie publikuje się ponownie" '[ $K -eq 0 ] && (cd "$LIVE" && tr -d "\r" < "$WY/manifest.sha256" | sha256sum -c --quiet -)'
 echo "== sesja publikacji właściciela"
 mkdir -p "$R/sesja/prod" "$R/sesja/pre" "$R/sesja-dzienniki"
-cp wdroz-prod.sh prod-serwer.sh sesja-publikacja.sh autoryzacja.txt "$R/sesja/prod/"; cp ../pre/tryb.sh "$R/sesja/pre/"
+cp wdroz-prod.sh prod-serwer.sh sesja-publikacja.sh autoryzacja.txt "$R/sesja/prod/"; cp ../pre/komplet.sh "$R/sesja/pre/"
 cp "$R/sesja/prod/autoryzacja.txt" "$R/sesja-autoryzacja-przed"
-sesja() { KD_PROD_LOKALNIE="$H" KD_PROD_REJESTR="$1" KD_PROD_TRYB="$R/brak.txt" KD_DZIENNIK_SESJI="$R/sesja-dzienniki" bash "$R/sesja/prod/sesja-publikacja.sh" "$WY" "$(suma "$WY")" > "$R/log.txt" 2>&1 < /dev/null; K=$?; }
+sesja() { KD_PROD_LOKALNIE="$H" KD_PROD_REJESTR="$1" KD_DZIENNIK_SESJI="$R/sesja-dzienniki" bash "$R/sesja/prod/sesja-publikacja.sh" "$WY" "$(suma "$WY")" > "$R/log.txt" 2>&1 < /dev/null; K=$?; }
 printf '%s\n' "### D-998 – Hostido produkcja: publikacja" "- **Status:** Propozycja" > "$R/rejestr-bez-zgody.md"
 printf '%s\n' "### D-998 – Hostido produkcja: publikacja" "- **Status:** Zatwierdzona" > "$R/rejestr-ze-zgoda.md"
 S4=$(stan); sleep 1; sesja "$R/rejestr-bez-zgody.md"
 sprawdz "sesja publikacji bez zatwierdzonej decyzji: odmowa" '[ $K -eq 3 ] && [ "$(stan)" = "$S4" ]'
 sleep 1; sesja "$R/rejestr-ze-zgoda.md"
 sprawdz "sesja publikacji: odcisk z serwera, publikacja, porównanie, autoryzacja usunięta" '[ $K -eq 0 ] && grep -q OPUBLIKOWANO "$R/log.txt" && grep -q ZGODNE "$R/log.txt" && cmp -s "$R/sesja/prod/autoryzacja.txt" "$R/sesja-autoryzacja-przed"'
-sleep 1; sesja "$R/rejestr-ze-zgoda.md"   # druga publikacja: poprzednią wersją jest wydanie zgodne z trybem
+sleep 1; sesja "$R/rejestr-ze-zgoda.md"   # druga publikacja: poprzednią wersją jest pełne wydanie
 P=$(sed -n 's/.*poprzednia: \(prod-poprzednie-[0-9-]*\).*/\1/p' "$R/log.txt" | head -1); S5=$(stan); sleep 1
-KD_PROD_LOKALNIE="$H" KD_PROD_REJESTR="$R/rejestr-ze-zgoda.md" KD_PROD_TRYB="$R/brak.txt" KD_DZIENNIK_SESJI="$R/sesja-dzienniki" bash "$R/sesja/prod/sesja-publikacja.sh" wycofaj "$P" > "$R/log.txt" 2>&1 < /dev/null; K=$?
+KD_PROD_LOKALNIE="$H" KD_PROD_REJESTR="$R/rejestr-ze-zgoda.md" KD_DZIENNIK_SESJI="$R/sesja-dzienniki" bash "$R/sesja/prod/sesja-publikacja.sh" wycofaj "$P" > "$R/log.txt" 2>&1 < /dev/null; K=$?
 sprawdz "sesja publikacji: wycofanie przywraca poprzednie wydanie i usuwa autoryzację" '[ $K -eq 0 ] && [ -n "$P" ] && [ "$(stan)" = "$S5" ] && cmp -s "$R/sesja/prod/autoryzacja.txt" "$R/sesja-autoryzacja-przed"'
 echo; echo "Zaliczone: $OK, niezaliczone: $BL"; [ "$BL" -eq 0 ]

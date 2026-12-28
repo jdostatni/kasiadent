@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 W=${1:?katalog wydania}; S=${2:?suma manifestu zatwierdzonego wydania}; TRYB_DNS=${3:-}
 [[ "$TRYB_DNS" =~ ^(przed-dns)?$ ]] || { echo "STOP: trzeci argument może być tylko „przed-dns”"; exit 2; }
 [ -n "${KD_PROD_LOKALNIE:-}" ] || [ -t 0 ] || { echo "STOP: ten skrypt uruchamia właściciel we własnym terminalu"; exit 3; }
-. ../pre/tryb.sh
+. ../pre/komplet.sh
 REJESTR=../../docs/DECISIONS.md
 [ -n "${KD_PROD_LOKALNIE:-}" ] && REJESTR=${KD_PROD_REJESTR:-$REJESTR}
 D=""

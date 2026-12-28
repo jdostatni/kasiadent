@@ -25,9 +25,10 @@ for f in "$S"/kasiadent/content/blog-*.md; do sed -i "s/^datePublished: \"\"/dat
 (cd "$S/kasiadent-podstrony-raport/narzedzia" && python -I buduj-witryne-produkcja.py --en --modul-formularza --obraz-og "$(w "$OG")" | tail -1)
 G=$(ls -d "$S"/kasiadent-witryna/produkcja-*)
 cd "$REPO"
-"$PYV" wydanie/optymalizuj.py "$(w "$G/public_html")" "$(w "$K/opt")" | tail -1
-python -I wydanie/wykluczenie_nazwiska.py buduj "$(w "$K/opt")" "$(w "$K/wydanie")" | tail -1
-python -I wydanie/wykluczenie_nazwiska.py blokada "$(w "$K/wydanie/public_html")" | tail -1
+"$PYV" wydanie/optymalizuj.py "$(w "$G/public_html")" "$(w "$K/wydanie")" | tail -1
+# D-351: wydanie bez pełnych stron O mnie nie powstaje; kontrola obejmuje też całe wydanie (mapa, sitemap, dane lekarza)
+python -I wydanie/komplet_o_mnie.py "$(w "$K/wydanie/public_html")"
+python -B wydanie/kontrola_wydania.py "$(w "$K/wydanie/public_html")" | tail -3
 (cd "$K/wydanie/public_html" && tr -d '\r' < ../manifest.sha256 | sha256sum -c --quiet --strict -)
 echo "KATALOG $(w "$K/wydanie")"
 echo "SUMA $(sha256sum "$K/wydanie/manifest.sha256" | cut -c1-64)"

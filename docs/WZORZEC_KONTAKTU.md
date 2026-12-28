@@ -1,5 +1,7 @@
 # Wzorzec zakładki Kontakt PL
 
+**D-353 (2026-12-28): zapisy D-350 są wstrzymane.** Strona i repozytorium używają mapy, trasy, odnośników i `hasMap` sprzed D-350 (D-304, D-305). Przywrócenie, po potwierdzeniu synchronizacji wizytówki i za zgodą właściciela: `git revert` commitów „revert: wstrzymanie pakietu 2 (D-353)” w `kasiadent` i `kasiadent-zrodla`, potem kontrolowana aktualizacja blokady Kontaktu (kopia wersji D-350: `kontakt-pl-z-mapa-d350.html`).
+
 Dokument uzupełnia decyzje D-173–D-182 w `docs/DECISIONS.md` (przy rozbieżności obowiązuje rejestr). Treść strony: `content/kontakt_pl.md`. Status (28.11.2026): **prototyp zaakceptowany i zintegrowany** (etapy K1–K5); strona **nie jest gotowa do publikacji** – obowiązkowe zadania w pkt 9. **Stan formularza od 2026-12-06 (P3.2): teksty i zachowanie wg D-213, D-260–D-267 – pkt 4, 9 i 10; dotychczasowe zapisy dotyczące obowiązkowego pola polityki, Turnstile i Formspree są historyczne.**
 
 ## 1. Treść i dane (D-173)

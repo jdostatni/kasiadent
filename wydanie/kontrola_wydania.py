@@ -1,7 +1,7 @@
 """Statyczna kontrola gotowego wydania PL + EN przed wdrożeniem: komplet stron, metadane, canonical, hreflang, przełącznik języka,
 dane strukturalne, profile społecznościowe, sitemap, noindex i brak plików roboczych oraz danych poufnych. Niczego nie zmienia.
 
-Użycie:  python wydanie/kontrola_wydania.py <public_html>      (tryb odczytuje z tryb-wydania.txt; kod 2 = błędy)
+Użycie:  python wydanie/kontrola_wydania.py <public_html>      (kod 2 = błędy)
 """
 import json
 import posixpath
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import mapa
 import profile_spolecznosciowe as profile
-import wykluczenie_nazwiska as wn
+import komplet_o_mnie as kom
 
 HOST = "https://www.kasiadent.pl"
 STRON_W_JEZYKU = 19
@@ -33,10 +33,38 @@ def jeden(wzor, t):
     return m[0] if len(m) == 1 else None
 
 
-def kontrola(katalog, tryb):
+def lista_plikow(k):
+    wynik = []
+    for p in sorted(k.rglob("*")):
+        if p.is_symlink():
+            raise ValueError(f"dowiązanie symboliczne: {p}")
+        if p.is_file():
+            wynik.append(p.relative_to(k).as_posix())
+    return wynik
+
+
+def odnosniki(k, pliki):
+    """Każdy lokalny odnośnik i zasób ma cel w wydaniu."""
+    bledy, istnieje = [], set(pliki)
+    for r in [x for x in pliki if x.endswith(".html")]:
+        for u in re.findall(r'(?:href|src)="([^"#?]+)', (k / r).read_text(encoding="utf-8")):
+            if re.match(r"[a-z]+:|//", u) or u.startswith("/"):
+                continue
+            c = (k / r).parent.joinpath(u).resolve()
+            try:
+                c = c.relative_to(k.resolve()).as_posix()
+            except ValueError:
+                bledy.append(f"{r}: odnośnik poza wydanie {u}")
+                continue
+            if not ({c, c + ".html", (c + "/index.html").replace("./", "")} & istnieje):
+                bledy.append(f"{r}: brak celu {u}")
+    return bledy
+
+
+def kontrola(katalog):
     k = Path(katalog)
-    pliki = wn.pliki(k)
-    bledy = list(wn.sprawdz(k, tryb))
+    pliki = lista_plikow(k)
+    bledy = kom.sprawdz(k) + odnosniki(k, pliki)
     for r in pliki:
         nazwa = Path(r).name
         if Path(r).suffix.lower() not in ROZSZERZENIA and nazwa != ".htaccess":
@@ -53,7 +81,6 @@ def kontrola(katalog, tryb):
     for jez, lista in (("pl", [r for r in strony if not r.startswith("en/")]), ("en", [r for r in strony if r.startswith("en/")])):
         if len(lista) != STRON_W_JEZYKU:
             bledy.append(f"{jez}: {len(lista)} stron zamiast {STRON_W_JEZYKU}")
-    tymczasowe = set(wn.STRONY) if tryb == "wykluczenie" else set()
     dane, opisy = {}, {}
     for r in strony:
         t = (k / r).read_text(encoding="utf-8")
@@ -87,7 +114,7 @@ def kontrola(katalog, tryb):
         if d["noindex"]:
             if d["canonical"] or d["hreflang"]:
                 bledy.append(f"{r}: noindex z canonical lub hreflang")
-            if not (r.endswith(("404.html", "polityka-prywatnosci.html", "privacy-policy.html")) or r in tymczasowe):
+            if not (r.endswith(("404.html", "polityka-prywatnosci.html", "privacy-policy.html"))):
                 bledy.append(f"{r}: nieoczekiwane noindex")
             continue
         jez = "en" if r.startswith("en/") else "pl"
@@ -119,14 +146,10 @@ def kontrola(katalog, tryb):
 
 
 def mapa_google(k, strony):
-    """D-304, D-350: ramka z wizytówką gabinetu i trasa wyłącznie na Kontakcie PL i EN; CSP z frame-src tylko dla tych stron."""
+    """D-304: ramka z punktem gabinetu i trasa wyłącznie na Kontakcie PL i EN; CSP z frame-src tylko dla tych stron."""
     bledy = []
     for r in strony:
         t = (k / r).read_text(encoding="utf-8")
-        if "B5bpqWvXZUWoikfg8" in t or "54.595130" in t:
-            bledy.append(f"{r}: dawny odnośnik lokalizacji (D-350)")
-        if '"hasMap":' in t and f'"hasMap":"{mapa.WIZYTOWKA}"' not in t:
-            bledy.append(f"{r}: hasMap inny niż wizytówka")
         ramki = re.findall(r'<iframe\b[^>]*\bsrc="([^"]*)"', t)
         if r not in mapa.STRONY:
             if ramki:
@@ -145,13 +168,11 @@ def mapa_google(k, strony):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    tryb = wn.tryb_aktywny()
-    bledy, liczby = kontrola(sys.argv[1], tryb)
+    bledy, liczby = kontrola(sys.argv[1])
     for b in bledy:
         print("BŁĄD:", b)
-    print(f"{'OK' if not bledy else 'NIEZALICZONE'}: tryb „{tryb}”, {liczby}")
+    print(f"{'OK' if not bledy else 'NIEZALICZONE'}: {liczby}")
     return 2 if bledy else 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

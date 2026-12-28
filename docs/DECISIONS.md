@@ -3072,4 +3072,63 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
   - (6) Bez scalania i publikacji produkcyjnej. Zakończenie D-303 (pakiet 3) jest osobnym zadaniem.
 - **Uzasadnienie:** Dotychczasowy cel trasy (same współrzędne) Google opisywał adresem „Osadnicza 5/L21”; wizytówka daje nazwę i właściwy adres.
 - **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona; wykonanie wstrzymane przez D-353 do potwierdzenia synchronizacji wizytówki Google
+
+### D-351 – Zakończenie trybu „Wykluczenie nazwiska”
+- **Data:** 2026-12-28
+- **Obszar:** treści / SEO / prywatność / utrzymanie
+- **Opis:**
+  - (1) Tryb z D-303 zostaje zakończony na stałe. Przywracane są pełne podstrony O mnie PL i EN (biogramy, fotografie, galeria, metadane), indeksowanie, canonical, hreflang, Open Graph i obie pozycje w sitemapie, z zachowaniem pakietów 1 i 2.
+  - (2) Właściciel potwierdził zgody wszystkich osób widocznych na zdjęciach na publiczne udostępnienie, również pacjentów na zdjęciach 29 i 35.
+  - (3) Kontakt PL i EN podaje imię i nazwisko lekarza oraz nazwę praktyki z dotychczas zatwierdzonych danych. NIP i REGON pozostają w polityce prywatności.
+  - (4) Bez numeru PWZ, izby lekarskiej, numeru księgi RPWDL i organu rejestrowego oraz bez rozbudowanego bloku danych rejestrowych. Ewentualny obowiązek ich publikacji podlega odrębnej weryfikacji prawnej.
+  - (5) Dane strukturalne lekarza: imię i nazwisko, zawód, języki, portret, powiązanie z gabinetem; NIP przy gabinecie (podmiot prowadzący praktykę).
+  - (6) Akapit polityki o opiniach Google wymaga odrębnej akceptacji brzmienia i nie jest częścią tego wpisu.
+  - (7) Budowa i publikacja odrzucają wydanie bez pełnych stron O mnie; wycofanie do wcześniej zapisanej wersji pozostaje możliwe.
+  - (8) Jedno wspólne wydanie produkcyjne pakietów 1–3; po testach i akceptacji bez czekania do 2027-01-03. Merge i publikacja wymagają osobnej zgody.
+  - (9) Zastępuje D-303 w całości; zamyka warunek zgód z D-201, D-236, D-252 i rozszerza D-255 na publiczną witrynę. Zmienia D-283 w zakresie `Person`, `taxID` i powiązania z lekarzem. Wzmianki o trybie w D-314, D-319, D-335 i D-343 są historyczne.
+- **Uzasadnienie:** Decyzje właściciela R3–R7 i zakres pakietu 3.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona; punkty 3, 5 i 9 (w części o `Person` i `taxID`) oraz punkt 6 zastąpione przez D-352
+
+### D-352 – Zawężenie zakresu zakończenia trybu „Wykluczenie nazwiska”
+- **Data:** 2026-12-28
+- **Obszar:** treści / SEO / prywatność / utrzymanie
+- **Opis:**
+  - (1) Pakiet 3 obejmuje wyłącznie zakończenie trybu D-303 i przywrócenie wcześniej zaakceptowanych treści ukrytych przez ten tryb. Imię i nazwisko lekarza wraca tylko tam, gdzie było wcześniej zatwierdzone.
+  - (2) Zastępuje D-351 pkt 3: Kontakt PL i EN bez dodatkowych wierszy z nazwą praktyki i lekarzem; treść i wygląd jak w pakiecie 2.
+  - (3) Zastępuje D-351 pkt 5 i pkt 9 w części o D-283: bez `Person`, `founder` i `taxID`; dane strukturalne jak w pakiecie 2.
+  - (4) Bez NIP, REGON, PWZ i innych danych rejestrowych w nowych miejscach. Polityka prywatności PL i EN bez zmian względem pakietu 1.
+  - (5) Zastępuje D-351 pkt 6: akapit o opiniach Google (R7) nie jest dodawany; pozostaje do odrębnej weryfikacji prawnej.
+  - (6) Zakończenie D-303 i strażnik kompletności stron O mnie pozostają; strażnik odrzuca także wydanie bez całego katalogu `en`. Wycofanie pozostaje możliwe.
+  - (7) Odpowiadając na opinie Google, nie ujawnia się danych medycznych i nie potwierdza publicznie, że dana osoba była leczona.
+  - (8) PR monitoringu pozostaje niescalony do udanej publikacji i potwierdzenia sitemapy z 34 adresami. Scalanie, publikacja i zmiany w `/test/` wymagają osobnej zgody.
+- **Uzasadnienie:** Końcowa korekta zakresu pakietu 3 przez właściciela.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona
+
+### D-353 – Publikacja pakietów 1 i 3, czasowe wstrzymanie pakietu 2
+- **Data:** 2026-12-28
+- **Obszar:** publikacja / mapa / zakres wydania
+- **Opis:**
+  - (1) Publikowane mają być pakiety 1 (D-346–D-349) i 3 (D-351, D-352), dzisiaj, po testach i końcowej akceptacji właściciela, bez czekania do 2027-01-03.
+  - (2) Pakiet 2 (D-350) jest czasowo wyłączony z wydania z powodu synchronizacji wizytówki Google. Osadzona mapa, cel „Wyznacz trasę”, odnośniki Google Maps w Kontakcie i Pierwszej wizycie PL i EN oraz `hasMap` pozostają dokładnie jak na obecnej produkcji. Przybliżenie mapy nie jest zwiększane.
+  - (3) Ikona Google w stopce i odnośnik wizytówki w `sameAs` z pakietu 1 pozostają.
+  - (4) Zmiany pakietu 2 są wycofane nowymi commitami, bez przepisywania historii; praca pozostaje w historii i gałęziach do przywrócenia.
+  - (5) Pakiet 2, w tym przybliżenie i ewentualny nowy link do wizytówki, wróci jako osobne zadanie po potwierdzeniu synchronizacji.
+  - (6) Scalenie i publikacja wymagają końcowej zgody właściciela. Bez zmian formularza, poczty, DNS i `/test/`.
+- **Uzasadnienie:** Synchronizacja po stronie Google nie ma wstrzymywać pozostałych zmian.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona
+
+### D-354 – Hostido produkcja: publikacja
+- **Data:** 2026-12-28
+- **Obszar:** publikacja
+- **Opis:**
+  - (1) Zgoda na publikację końcowego wydania pakietów 1 i 3 (D-352, D-353) w `public_html` domeny `kasiadent.pl` na Hostido, z kopią poprzedniej zawartości i możliwością wycofania. Manifest SHA-256 `e263403d798da4fbb7dfdf03e4935b0868e4e14b4fca3ca4c115854f80f9d454`.
+  - (2) Zgoda na scalenie `kasiadent-zrodla` PR #5, potem `kasiadent` PR #95.
+  - (3) PR monitoringu #3 pozostaje niescalony do potwierdzenia poprawnej publikacji. Pakiet 2 pozostaje wstrzymany.
+  - (4) Po publikacji: kontrola produkcyjna, raport i aktualizacja dokumentacji.
+- **Uzasadnienie:** Końcowa akceptacja wydania.
+- **Źródło:** rozmowa właściciela z 2026-12-28
 - **Status:** Zatwierdzona

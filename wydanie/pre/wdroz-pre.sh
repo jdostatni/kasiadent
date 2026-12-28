@@ -10,24 +10,18 @@
 #   bash wdroz-pre.sh lista | wycofaj NAZWA       wersje w ~/wydania / przywrócenie wersji /pre/
 #   bash wdroz-pre.sh wylacz                      awaryjne wyłączenie /pre/ (przeniesienie do ~/wydania; /test/ i aplikacja bez zmian)
 # Logika serwera: pre-serwer.sh (strażnicy ścieżek, ochrona /test/, podmiana z przywróceniem). Niczego nie usuwa.
-# Blokada (D-303): w trybie „Wykluczenie nazwiska” (../tryb-wydania.txt) pełne strony O mnie są odrzucane przed wysyłką (tryb.sh),
-# a na serwerze przed podmianą i przed wycofaniem. Gdy automatyczne wycofanie jest zablokowane, /pre/ zostaje wyłączone.
-# Zmienne: KD_PHP_CLI (PHP CLI na serwerze, domyślnie „php”), KD_PRE_ADRES (adres kontroli 401).
-# Próba lokalna (test-wdroz-pre.sh): KD_PRE_LOKALNIE=<katalog-domowy-atrapa> – polecenia bez SSH, w atrapie katalogu domowego;
-# tylko wtedy działają KD_PRE_TRYB i KD_PRE_REJESTR (inny plik trybu i rejestr decyzji).
+# Blokada (D-351): wydanie bez pełnych stron O mnie jest odrzucane przed wysyłką i na serwerze (komplet.sh). Wycofanie do
+# zapisanej wcześniej wersji pozostaje możliwe. Przy atrapie (KD_PRE_LOKALNIE) działa KD_PRE_REJESTR.
 set -euo pipefail
 cd "$(dirname "$0")"
-. ./tryb.sh
-PLIK_TRYBU=../tryb-wydania.txt; REJESTR=../../docs/DECISIONS.md
+. ./komplet.sh
 SSH=/c/Windows/System32/OpenSSH/ssh.exe
 [ -x "$SSH" ] || SSH=ssh
 if [ -n "${KD_PRE_LOKALNIE:-}" ]; then
-  PLIK_TRYBU=${KD_PRE_TRYB:-$PLIK_TRYBU}; REJESTR=${KD_PRE_REJESTR:-$REJESTR}
   zdalnie() { HOME="$KD_PRE_LOKALNIE" PATH="$KD_PRE_LOKALNIE/../bin:$PATH" bash -c "$*"; }
 else
   zdalnie() { "$SSH" -o BatchMode=yes -o ConnectTimeout=30 hostido "$@"; }
 fi
-TRYB=$(tryb_wydania "$PLIK_TRYBU" "$REJESTR")
 ADRES=${KD_PRE_ADRES:-https://host126812.xce.pl/pre/}
 PHP_CLI=${KD_PHP_CLI:-php}
 HOST=host126812.xce.pl
@@ -37,8 +31,7 @@ CZAS=$(date +%Y%m%d-%H%M%S)
 argument() { [[ "$1" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "niedozwolony argument: $1"; exit 2; }; }
 serwer() {   # końce wierszy CRLF (checkout z core.autocrlf) usuwane przed wysłaniem – inaczej bash na serwerze przerwie
   local a; for a in "$@"; do argument "$a"; done
-  # tryb trafia na serwer jako wiersz skryptu, nie jako argument – ręczne wywołanie pre-serwer.sh nie może go podać
-  { echo "KD_TRYB_ZWERYFIKOWANY=$TRYB"; cat tryb.sh pre-serwer.sh; } | tr -d '\r' | zdalnie "bash -s -- $*"
+  cat komplet.sh pre-serwer.sh | tr -d '\r' | zdalnie "bash -s -- $*"
 }
 wyslij_plik() {   # stdin -> ~/wydania/$1 (0600)
   [[ "$1" =~ ^[a-z0-9-]+\.(tgz|sha256|php)$ ]] || exit 2
@@ -74,10 +67,8 @@ case "${1:-}" in
     [ -f "$W/manifest.sha256" ] && [ -f "$W/pre/.htaccess" ] || { echo "to nie jest wariant /pre/: $W"; exit 2; }
     bez_dowiazan "$W/pre"
     (cd "$W/pre" && sha256sum -c --quiet ../manifest.sha256) || { echo "STOP: wariant niezgodny z manifestem"; exit 2; }
-    if [ "$TRYB" != pelny ]; then
-      B=$(bledy_wykluczenia "$W/pre")
-      [ -z "$B" ] || { echo "STOP: BLOKADA – obowiązuje tryb „Wykluczenie nazwiska” (D-303):"; echo "$B"; exit 2; }
-    fi
+    B=$(bledy_o_mnie "$W/pre")
+    [ -z "$B" ] || { echo "STOP: BLOKADA – niepełne strony O mnie (D-351):"; echo "$B"; exit 2; }
     WYKL=(); FILTR='^$'
     if [ "${3:-}" = --bez-php ]; then WYKL=(--exclude='*.php'); FILTR='  [^ ]*\.php$'; fi
     N="pre-nowe-$CZAS"

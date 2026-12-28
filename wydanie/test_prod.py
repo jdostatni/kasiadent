@@ -44,9 +44,9 @@ class ProjektProdukcji(unittest.TestCase):
         t = (PROD / "kontrola-prod.py").read_text(encoding="utf-8")
         self.assertEqual(re.findall(r'\.request\("(\w+)"', t), ["GET"])
 
-    def test_blokada_trybu_w_obu_czesciach(self):
+    def test_straznik_o_mnie_w_obu_czesciach(self):
         for n in ("wdroz-prod.sh", "prod-serwer.sh"):
-            self.assertIn("bledy_wykluczenia", kod(n), n)
+            self.assertIn("bledy_o_mnie", kod(n), n)
 
 
 if __name__ == "__main__":
