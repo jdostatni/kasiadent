@@ -49,6 +49,10 @@ class Straznik(unittest.TestCase):
         (self.k / "en/about.html").rename(self.k.parent / "about.html")
         self.odrzucone("brak en/about.html")
 
+    def test_brak_calego_katalogu_en(self):
+        (self.k / "en").rename(self.k.parent / "en")
+        self.odrzucone("brak en/about.html")
+
     def test_noindex(self):
         zmien(self.k, "o-mnie.html", "<title>", '<meta name="robots" content="noindex, follow"><title>')
         self.odrzucone("noindex")

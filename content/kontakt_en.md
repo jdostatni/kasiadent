@@ -9,10 +9,6 @@ metaDescription: "dr KASIA DENT dental practice in Reda, ul. Osadnicza 3/B33. Ph
 
 dr **KASIA DENT**
 
-Individual Dental Practice
-
-Katarzyna Dostatnia, dentist
-
 ul. Osadnicza 3/B33
 
 84-240 Reda, Poland

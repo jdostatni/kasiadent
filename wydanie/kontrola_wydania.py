@@ -61,20 +61,6 @@ def odnosniki(k, pliki):
     return bledy
 
 
-def lekarz(k):
-    """D-351: nazwisko lekarza i nazwa praktyki w Kontakcie; węzeł Person na stronach O mnie, głównych i Kontakcie."""
-    bledy = []
-    for r in ("kontakt.html", "en/contact.html"):
-        t = (k / r).read_text(encoding="utf-8")
-        for f in ("Katarzyna Dostatnia", "Individual Dental Practice" if r.startswith("en/") else "Indywidualna Praktyka Dentystyczna"):
-            if f not in re.sub(r"<script.*?</script>|&nbsp;", " ", t, flags=re.S):
-                bledy.append(f"{r}: brak „{f}”")
-    for r in ("index.html", "en/index.html", "kontakt.html", "en/contact.html", "o-mnie.html", "en/about.html"):
-        if '"@type":"Person","@id":"https://www.kasiadent.pl/#lekarz"' not in (k / r).read_text(encoding="utf-8"):
-            bledy.append(f"{r}: brak danych strukturalnych lekarza")
-    return bledy
-
-
 def kontrola(katalog):
     k = Path(katalog)
     pliki = lista_plikow(k)
@@ -153,7 +139,6 @@ def kontrola(katalog):
             if not znalezione or znalezione[0].startswith("en/") == r.startswith("en/"):
                 bledy.append(f"{r}: przełącznik języka prowadzi do {u}")
     bledy += mapa_google(k, strony)
-    bledy += lekarz(k)
     loc = re.findall(r"<loc>([^<]+)</loc>", (k / "sitemap.xml").read_text(encoding="utf-8"))
     if sorted(loc) != sorted(po_adresie):
         bledy.append(f"sitemap różni się od canonical: {sorted(set(loc) ^ set(po_adresie))}")

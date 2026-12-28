@@ -94,6 +94,10 @@ printf '<meta name="robots" content="noindex, follow">\n' > "$R/wariant-niepelny
 STAN=$(stan); N0=$(liczba_w)
 bash wdroz-pre.sh strona "$R/wariant-niepelny" > "$R/log-12.txt" 2>&1
 sprawdz "niepełna strona O mnie zablokowana przed wysyłką; nic nie trafia na serwer" '[ $? -ne 0 ] && grep -q "BLOKADA" "$R/log-12.txt" && [ $(liczba_w) = $N0 ] && [ "$(stan)" = "$STAN" ]'
+cp -r "$R/wariant" "$R/wariant-bez-en"; mv "$R/wariant-bez-en/pre/en" "$R/en-odlozone-pre"
+(cd "$R/wariant-bez-en/pre" && find . -type f | sed 's#^\./##' | LC_ALL=C sort | while read -r f; do sha256sum "$f"; done | sed -E 's/^([0-9a-f]{64}) \*/\1  /') > "$R/wariant-bez-en/manifest.sha256"
+bash wdroz-pre.sh strona "$R/wariant-bez-en" > "$R/log-12b.txt" 2>&1
+sprawdz "wydanie bez całego katalogu en zablokowane przed wysyłką" '[ $? -ne 0 ] && grep -q "brak en/about.html" "$R/log-12b.txt" && [ $(liczba_w) = $N0 ] && [ "$(stan)" = "$STAN" ]'
 cp -r "$R/wariant-niepelny/pre" "$H/wydania/pre-nowe-20000102-000000"
 cat komplet.sh pre-serwer.sh | HOME="$H" bash -s -- strona-zamien pre-nowe-20000102-000000 > "$R/log-13.txt" 2>&1
 sprawdz "serwer blokuje z pominięciem kontroli lokalnej" '[ $? -eq 9 ] && grep -q "BLOKADA" "$R/log-13.txt" && [ "$(stan)" = "$STAN" ]'

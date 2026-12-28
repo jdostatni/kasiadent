@@ -6,7 +6,7 @@
 
 ## Obowiązujące od 2026-12-12
 
-- **Strony O mnie (D-351):** tryb „Wykluczenie nazwiska” zakończony; publikuje się wyłącznie wydanie z pełnymi stronami O mnie PL i EN (`wydanie/komplet_o_mnie.py`, `wydanie/pre/komplet.sh`).
+- **Strony O mnie (D-351, D-352):** tryb „Wykluczenie nazwiska” zakończony; publikuje się wyłącznie wydanie z pełnymi stronami O mnie PL i EN (`wydanie/komplet_o_mnie.py`, `wydanie/pre/komplet.sh`). Produkcja (stan 2026-12-28): wydanie z 27.12 z zastępczymi stronami O mnie, poza sitemap (32 adresy). Pełne strony (34 adresy) są w kandydacie pakietów 1–3, jeszcze nieopublikowanym.
 - **Polityka prywatności (D-302):** w `docs/archiwum/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` są wyłącznie wersje robocze; treści w `content/` bez zmian.
 
 ## Hierarchia źródeł prawdy

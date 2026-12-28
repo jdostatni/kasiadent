@@ -154,6 +154,11 @@ N=prod-nowe-20000101-000000-1
 cp -r "$PE/public_html" "$W/$N"; tr -d '\r' < "$PE/manifest.sha256" | sed -E 's/^([0-9a-f]{64}) \*/\1  /' > "$W/$N.sha256"
 cat ../pre/komplet.sh prod-serwer.sh | tr -d '\r' | HOME="$H" bash -s -- zamien $N > "$R/log.txt" 2>&1; K=$?
 sprawdz "ręczne włączenie niepełnego wydania zablokowane" '[ $K -eq 9 ] && grep -q BLOKADA "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
+N2=prod-nowe-20000101-000000-2
+cp -r "$WY/public_html" "$W/$N2"; mv "$W/$N2/en" "$R/en-odlozone-prod"
+(cd "$W/$N2" && find . -type f | sed 's#^\./##' | LC_ALL=C sort | while read -r f; do sha256sum "$f"; done | sed -E 's/^([0-9a-f]{64}) \*/\1  /') > "$W/$N2.sha256"
+cat ../pre/komplet.sh prod-serwer.sh | tr -d '\r' | HOME="$H" bash -s -- zamien $N2 > "$R/log.txt" 2>&1; K=$?
+sprawdz "wydanie bez całego katalogu en zablokowane na serwerze" '[ $K -eq 9 ] && grep -q "brak en/about.html" "$R/log.txt" && [ "$(stan)" = "$S1STAN" ]'
 sleep 1; wdroz wycofaj "$N"
 sprawdz "wycofanie do wcześniejszej wersji ze stronami tymczasowymi dozwolone, z ostrzeżeniem" '[ $K -eq 0 ] && grep -q UWAGA "$R/log.txt" && grep -q blad-404 "$LIVE/o-mnie.html"'
 sleep 1; wyd "$WY"

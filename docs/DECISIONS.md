@@ -3089,4 +3089,20 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
   - (9) Zastępuje D-303 w całości; zamyka warunek zgód z D-201, D-236, D-252 i rozszerza D-255 na publiczną witrynę. Zmienia D-283 w zakresie `Person`, `taxID` i powiązania z lekarzem. Wzmianki o trybie w D-314, D-319, D-335 i D-343 są historyczne.
 - **Uzasadnienie:** Decyzje właściciela R3–R7 i zakres pakietu 3.
 - **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona; punkty 3, 5 i 9 (w części o `Person` i `taxID`) oraz punkt 6 zastąpione przez D-352
+
+### D-352 – Zawężenie zakresu zakończenia trybu „Wykluczenie nazwiska”
+- **Data:** 2026-12-28
+- **Obszar:** treści / SEO / prywatność / utrzymanie
+- **Opis:**
+  - (1) Pakiet 3 obejmuje wyłącznie zakończenie trybu D-303 i przywrócenie wcześniej zaakceptowanych treści ukrytych przez ten tryb. Imię i nazwisko lekarza wraca tylko tam, gdzie było wcześniej zatwierdzone.
+  - (2) Zastępuje D-351 pkt 3: Kontakt PL i EN bez dodatkowych wierszy z nazwą praktyki i lekarzem; treść i wygląd jak w pakiecie 2.
+  - (3) Zastępuje D-351 pkt 5 i pkt 9 w części o D-283: bez `Person`, `founder` i `taxID`; dane strukturalne jak w pakiecie 2.
+  - (4) Bez NIP, REGON, PWZ i innych danych rejestrowych w nowych miejscach. Polityka prywatności PL i EN bez zmian względem pakietu 1.
+  - (5) Zastępuje D-351 pkt 6: akapit o opiniach Google (R7) nie jest dodawany; pozostaje do odrębnej weryfikacji prawnej.
+  - (6) Zakończenie D-303 i strażnik kompletności stron O mnie pozostają; strażnik odrzuca także wydanie bez całego katalogu `en`. Wycofanie pozostaje możliwe.
+  - (7) Odpowiadając na opinie Google, nie ujawnia się danych medycznych i nie potwierdza publicznie, że dana osoba była leczona.
+  - (8) PR monitoringu pozostaje niescalony do udanej publikacji i potwierdzenia sitemapy z 34 adresami. Scalanie, publikacja i zmiany w `/test/` wymagają osobnej zgody.
+- **Uzasadnienie:** Końcowa korekta zakresu pakietu 3 przez właściciela.
+- **Źródło:** rozmowa właściciela z 2026-12-28
 - **Status:** Zatwierdzona

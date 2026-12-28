@@ -22,8 +22,6 @@ def sprawdz(katalog):
     k, bledy = Path(katalog), []
     mapa = (k / "sitemap.xml").read_text(encoding="utf-8") if (k / "sitemap.xml").is_file() else ""
     for r, adres in STRONY.items():
-        if r.startswith("en/") and not (k / "en").is_dir():
-            continue
         if not (k / r).is_file():
             bledy.append(f"brak {r}")
             continue

@@ -21,7 +21,7 @@ Znaki spoza podzbioru (np. cyrylica wpisana w formularzu) wyświetlą się czcio
 
 Po każdej zmianie arkusza `d/style.css` (układ hero) sprawdź wartość `HERO_SIZES`.
 
-## Strażnik stron O mnie (D-351)
+## Strażnik stron O mnie (D-351, D-352)
 
 Wydanie bez pełnych stron O mnie PL i EN nie może powstać ani zostać opublikowane. `prod/buduj-kandydata.sh` i `przedprodukcja.py` używają `komplet_o_mnie.py`, skrypty wdrożeniowe `pre/komplet.sh` (lokalnie przed wysyłką i na serwerze). Wycofanie do zapisanej wcześniej wersji jest dozwolone. Każdy nowy skrypt wdrożeniowy musi wywoływać tę kontrolę. Ręcznie: `python wydanie\komplet_o_mnie.py <public_html>`; pełna kontrola wydania: `python wydanie\kontrola_wydania.py <public_html>`. Dawny tryb D-303: `archiwum-d303/`.
 

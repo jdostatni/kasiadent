@@ -12,9 +12,8 @@ wpis_zatwierdzony() {   # $1 DECISIONS.md, $2 D-NNN, $3 tytuł: dokładnie jeden
 }
 
 bledy_o_mnie() {   # $1 katalog strony; wypisuje powody blokady (nic = obie strony O mnie pełne i indeksowane)
-  local d=$1 r u z strony=(o-mnie.html:o-mnie)
-  if [ -e "$d/en" ]; then strony+=(en/about.html:en/about); fi
-  for r in "${strony[@]}"; do
+  local d=$1 r u z
+  for r in o-mnie.html:o-mnie en/about.html:en/about; do
     u=${r#*:}; r=${r%%:*}
     if [ ! -f "$d/$r" ]; then echo "brak $r;"; continue; fi
     if grep -Fq '<meta name="robots" content="noindex' "$d/$r"; then echo "$r z noindex;"; fi
