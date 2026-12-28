@@ -9,6 +9,10 @@ metaDescription: "Gabinet stomatologiczny dr KASIA DENT w Redzie, ul. Osadnicza 
 
 dr **KASIA DENT**
 
+Indywidualna Praktyka Dentystyczna
+
+lek. dent. Katarzyna Dostatnia
+
 ul. Osadnicza 3/B33
 
 84-240 Reda

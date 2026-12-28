@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Część serwerowa wdrożenia produkcyjnego (wdroz-prod.sh dołącza przed nią ../pre/tryb.sh).
+# Część serwerowa wdrożenia produkcyjnego (wdroz-prod.sh dołącza przed nią ../pre/komplet.sh).
 # Katalog domeny kasiadent.pl nie istnieje jeszcze na koncie – ścieżkę potwierdza „rozpoznanie” po dodaniu domeny.
 # Aplikacja formularza leży w katalogu domeny obok public_html (open_basedir), bez KD_KORZEN.
 # Nic nie jest usuwane: zastępowane wersje i kopie trafiają do ~/wydania (0700). .well-known (certyfikat) przechodzi do nowej wersji.
@@ -21,17 +21,19 @@ nazwa() { [[ "$1" =~ ^prod-[a-z]+-[0-9]{8}-[0-9]{6}-[0-9]+$ ]] || stop "nieprawi
 
 # ---------- strona (public_html) ----------
 
-sprawdz_wydanie() {   # $1 katalog: wymagania produkcji i tryb
-  local d=$1 h="$1/.htaccess" b
+sprawdz_wydanie() {   # $1 katalog: wymagania produkcji
+  local d=$1 h="$1/.htaccess"
   [ -z "$(find "$d" -type l -print -quit)" ] || stop "dowiązania symboliczne"
   [ -f "$h" ] && grep -Fq 'www\.kasiadent\.pl' "$h" || stop ".htaccess bez przekierowania produkcyjnego"
   ! grep -Eq 'AuthType|X-Robots-Tag|Strict-Transport-Security' "$h" || stop ".htaccess środowiska testowego albo HSTS"
   [ -f "$d/sitemap.xml" ] && [ -f "$d/robots.txt" ] && [ -f "$d/index.html" ] || stop "niekompletne wydanie"
   ! grep -q 'name="robots" content="noindex' "$d/index.html" || stop "strona główna z noindex"
-  if [ "${KD_TRYB_ZWERYFIKOWANY:-}" != pelny ]; then
-    b=$(bledy_wykluczenia "$d")
-    [ -z "$b" ] || stop "BLOKADA – obowiązuje tryb „Wykluczenie nazwiska” (D-303): $b"
-  fi
+}
+
+sprawdz_o_mnie() {   # $1 katalog – tylko nowa wersja; przywracanie zapisanej kopii nie jest blokowane (D-351)
+  local b
+  b=$(bledy_o_mnie "$1")
+  [ -z "$b" ] || stop "BLOKADA – niepełne strony O mnie (D-351): $b"
 }
 
 sciezki() {   # katalog domeny musi istnieć (skrypt go nie tworzy), bez dowiązań, na tym samym dysku co ~/wydania (zamiana = mv)
@@ -616,6 +618,7 @@ case "${1:-}" in
     (cd "$W/$2" && sha256sum -c --quiet --strict "$W/$2.sha256") || stop "sumy kontrolne niezgodne"
     zgodne_sumy "$W/$2" "$W/$2.sha256" || stop "pliki spoza manifestu"
     sprawdz_wydanie "$W/$2"
+    sprawdz_o_mnie "$W/$2"
     [ "$(stan_live)" = "${3:-}" ] || stop "public_html zmienił się od rozpoznania (inny odcisk) – powtórz rozpoznanie i sprawdź, co jest na serwerze"
     podmien "$2" poprzednie ;;
   przywroc)
@@ -624,7 +627,9 @@ case "${1:-}" in
     zgodne_sumy "$W/$2" "$W/$2.sha256" || stop "sumy kontrolne kopii niezgodne – kopia zmieniona po zapisaniu"
     [ -f "$W/$2/.htaccess" ] || [ "$(cd "$W/$2" && find . -type f ! -path './.well-known/*')" != ./index.html ] \
       || stop "$2 to strona zastępcza hostingu (stan sprzed pierwszej publikacji) – nie przywracamy jej; powrót = rekordy A na poprzedni adres"
-    sprawdz_wydanie "$W/$2"; podmien "$2" wycofane ;;
+    sprawdz_wydanie "$W/$2"
+    [ -z "$(bledy_o_mnie "$W/$2")" ] || echo "UWAGA: przywracana wersja nie ma pełnych stron O mnie (D-351)"
+    podmien "$2" wycofane ;;
   sumy)
     sciezki; [ -d "$LIVE" ] || stop "brak public_html"
     sumy "$LIVE"; (cd "$LIVE" && find . -type l | while read -r p; do printf '%064d  %s\n' 0 "$p"; done) ;;

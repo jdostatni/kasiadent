@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Operacje na serwerze dla środowiska /pre/. Uruchamia je wdroz-pre.sh:  ssh hostido bash -s -- POLECENIE [ARG…] < tryb.sh + pre-serwer.sh
+# Operacje na serwerze dla środowiska /pre/. Uruchamia je wdroz-pre.sh:  ssh hostido bash -s -- POLECENIE [ARG…] < komplet.sh + pre-serwer.sh
 #
 # Zabezpieczenia:
 #  - ścieżki wyznaczane od rzeczywistego $HOME (pwd -P); katalog domeny bez dowiązań symbolicznych; /pre/, aplikacja, ~/wydania,
@@ -7,9 +7,8 @@
 #  - odcisk /test/ (lista, rozmiary, czasy, uprawnienia) przed i po każdej operacji zmieniającej – różnica = alarm i kod 8;
 #  - nowa wersja jest rozpakowywana i sprawdzana obok (sumy SHA-256, komplet plików, brak dowiązań i plików specjalnych, hasło,
 #    noindex, KD_KORZEN, brak HSTS), a dopiero potem podmieniana przez rename na tym samym systemie plików; błąd = przywrócenie;
-#  - tryb „Wykluczenie nazwiska” (D-303, tryb.sh): wersja z pełnymi stronami O mnie nie zostanie włączona ani przywrócona;
-#    pełne strony przyjmuje tylko skrypt poprzedzony przez wdroz-pre.sh wierszem KD_TRYB_ZWERYFIKOWANY=pelny (po sprawdzeniu
-#    rejestru decyzji); argument polecenia ani wywołanie ręczne blokady nie zdejmują;
+#  - strażnik kompletności (D-351, komplet.sh): wersja bez pełnych stron O mnie nie zostanie włączona; przywrócenie zapisanej
+#    wcześniej wersji jest dozwolone i ostrzega.
 #  - nic nie jest usuwane: zastępowane wersje i kopie trafiają do ~/wydania (0700);
 #  - wyjście bez danych osobowych, haseł i kluczy.
 set -euo pipefail
@@ -103,11 +102,10 @@ sprawdz_strone() {   # wymagania bezpieczeństwa wariantu /pre/
   [ -z "$(find "$HTP" -perm -o+w)" ] || stop "plik haseł zapisywalny dla innych"
 }
 
-sprawdz_tryb() {   # $1 katalog
-  [ "${KD_TRYB_ZWERYFIKOWANY:-}" != pelny ] || return 0
+sprawdz_o_mnie() {   # $1 katalog – nowa wersja
   local b
-  b=$(bledy_wykluczenia "$1")
-  [ -z "$b" ] || stop "BLOKADA – obowiązuje tryb „Wykluczenie nazwiska” (D-303): $b"
+  b=$(bledy_o_mnie "$1")
+  [ -z "$b" ] || stop "BLOKADA – niepełne strony O mnie (D-351): $b"
 }
 
 uprawnienia_strony() { find "$1" -type d -exec chmod 755 {} +; find "$1" -type f -exec chmod 644 {} +; }
@@ -142,14 +140,14 @@ case "$POL" in
     start; nazwa "$1"; plik_w "$1.tgz"; plik_w "$1.sha256"
     rozpakuj "$1" "$1.tgz" "$1.sha256"
     sprawdz_strone "$W/$1"
-    sprawdz_tryb "$W/$1"
+    sprawdz_o_mnie "$W/$1"
     uprawnienia_strony "$W/$1"
     echo "rozpakowano i sprawdzono: $(wc -l < "$W/$1.sha256") plików" ;;
 
   strona-zamien)   # N
     start; nazwa "$1"; [ -d "$W/$1" ] || stop "brak katalogu $1"
     sprawdz_strone "$W/$1"
-    sprawdz_tryb "$W/$1"
+    sprawdz_o_mnie "$W/$1"
     podmien_strone "$1" poprzednie ;;
 
   strona-przywroc)   # NAZWA z ~/wydania albo „brak” (wtedy /pre/ jest tylko wyłączane)
@@ -160,7 +158,7 @@ case "$POL" in
     else
       nazwa "$1"; [[ "$1" == pre-* ]] || stop "to nie jest wersja /pre/"; [ -d "$W/$1" ] || stop "brak $1"
       sprawdz_strone "$W/$1"
-      sprawdz_tryb "$W/$1"
+      [ -z "$(bledy_o_mnie "$W/$1")" ] || echo "UWAGA: przywracana wersja nie ma pełnych stron O mnie (D-351)"
       podmien_strone "$1" wycofane
     fi ;;
 

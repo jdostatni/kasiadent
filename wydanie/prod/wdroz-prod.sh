@@ -30,14 +30,14 @@
 #                                            Domyślnie adres musi już wskazywać serwer Hostido (z ważnym certyfikatem); „przed-dns” publikuje na serwer
 #                                            przed zmianą DNS i sprawdza go pod adresem serwera (certyfikat jeszcze niewymagany).
 #   wycofaj NAZWA                            przywrócenie ~/wydania/NAZWA
-# Blokada trybu (D-303) przed wysyłką oraz na serwerze (../pre/tryb.sh). Niczego nie usuwa.
+# Strażnik kompletności stron O mnie (D-351) przed wysyłką oraz na serwerze (../pre/komplet.sh). Niczego nie usuwa.
 # Próba lokalna (test-wdroz-prod.sh, test-aplikacja-prod.sh): KD_PROD_LOKALNIE=<katalog domowy atrapy> – bez SSH i bez zgód;
-# tylko wtedy działają KD_PROD_ADRES, KD_PROD_TRYB, KD_PROD_REJESTR. KD_PHP_CLI: PHP CLI na serwerze (domyślnie PHP 8.3 Hostido).
+# tylko wtedy działają KD_PROD_ADRES i KD_PROD_REJESTR. KD_PHP_CLI: PHP CLI na serwerze (domyślnie PHP 8.3 Hostido).
 # Kody: 1 błąd (przywrócono poprzednią), 2 błędne dane / blokada / złe wydanie, 3 brak zgody, 4 kontrola po podmianie nieudana,
 # a poprzedniej nie wolno przywrócić, 9 odmowa na serwerze.
 set -euo pipefail
 cd "$(dirname "$0")"
-. ../pre/tryb.sh
+. ../pre/komplet.sh
 
 zgody() {   # $1 autoryzacja.txt, $2 DECISIONS.md; wypisuje przyznane zakresy (każda wątpliwość = brak zgody)
   local w z d reszta
@@ -61,7 +61,6 @@ esac
 
 if [ -n "${KD_PROD_LOKALNIE:-}" ]; then
   [ -d "$KD_PROD_LOKALNIE" ] || { echo "brak katalogu atrapy"; exit 3; }
-  TRYB=$(tryb_wydania "${KD_PROD_TRYB:-../tryb-wydania.txt}" "${KD_PROD_REJESTR:-../../docs/DECISIONS.md}")
   ADRES=${KD_PROD_ADRES:-}
   SERWER_IP=${KD_PROD_IP:-127.0.0.1}
   PHP=${KD_PHP_CLI:-php}
@@ -72,7 +71,6 @@ else
     echo "STOP: połączenie z Hostido jest ZABLOKOWANE – brak zgody właściciela na zakres „$ZAKRES” (wydanie/prod/autoryzacja.txt)."
     exit 3
   fi
-  TRYB=$(tryb_wydania ../tryb-wydania.txt ../../docs/DECISIONS.md)
   ADRES=https://www.kasiadent.pl
   SERWER_IP=185.110.48.173
   PHP=${KD_PHP_CLI:-/opt/alt/php83/usr/bin/php}
@@ -86,7 +84,7 @@ BACKEND=../../backend
 
 serwer() {   # część serwerowa przez standardowe wejście; końce wierszy CRLF usuwane przed wysłaniem
   local a; for a in "$@"; do [[ "$a" =~ ^[A-Za-z0-9._/:-]+$ ]] || { echo "niedozwolony argument: $a"; exit 2; }; done
-  { echo "KD_TRYB_ZWERYFIKOWANY=$TRYB"; cat ../pre/tryb.sh prod-serwer.sh; } | tr -d '\r' | zdalnie "bash -s -- $*"
+  cat ../pre/komplet.sh prod-serwer.sh | tr -d '\r' | zdalnie "bash -s -- $*"
 }
 wyslij_plik() {   # stdin -> ~/wydania/$1 (0600), bez nadpisywania
   [[ "$1" =~ ^[a-z0-9-]+\.(tgz|sha256|php)$ ]] || exit 2
@@ -110,12 +108,12 @@ strona_200() {   # $1 ścieżka; treść w TRESC, a przy błędzie rzeczywisty k
   k=${o##*$'\n'}; TRESC=${o%$'\n'*}
   [ "$k" = 200 ] || { echo "$1: kod ${k:-brak} (oczekiwany 200)"; return 1; }
 }
-kontrola_raz() {   # strona główna i obie strony O mnie odpowiadają; w trybie wykluczenia strony O mnie mają noindex
+kontrola_raz() {   # strona główna i obie strony O mnie odpowiadają; po publikacji strony O mnie są indeksowane
   local u
   strona_200 / || return 1
   for u in o-mnie en/about; do
     strona_200 "/$u" || return 1
-    if [ "$TRYB" != pelny ]; then case "$TRESC" in *'content="noindex, follow"'*) ;; *) echo "/$u bez noindex"; return 1 ;; esac; fi
+    [ -z "${WYMAGAJ_PELNYCH:-}" ] || case "$TRESC" in *'content="noindex'*) echo "/$u z noindex"; return 1 ;; esac
   done
 }
 kontrola_po() {   # tuż po zamianie serwer może jeszcze stosować stare reguły – do 6 prób co 10 s; wymagania bez zmian
@@ -226,10 +224,8 @@ case "$POL" in
     [ "$S" = "$(sha256sum "$W/manifest.sha256" | cut -c1-64)" ] || { echo "STOP: brak albo niezgodna suma zatwierdzonego manifestu – to nie jest zatwierdzone wydanie"; exit 2; }
     ODCISK=${4:-}
     [[ "$ODCISK" =~ ^[0-9a-f]{64}$ ]] || { echo "STOP: podaj odcisk bieżącego public_html (stan_public_html z polecenia rozpoznanie)"; exit 2; }
-    if [ "$TRYB" != pelny ]; then
-      B=$(bledy_wykluczenia "$W/public_html")
-      [ -z "$B" ] || { echo "STOP: BLOKADA – obowiązuje tryb „Wykluczenie nazwiska” (D-303):"; echo "$B"; exit 2; }
-    fi
+    B=$(bledy_o_mnie "$W/public_html")
+    [ -z "$B" ] || { echo "STOP: BLOKADA – niepełne strony O mnie (D-351):"; echo "$B"; exit 2; }
     terminal_wlasciciela
     if [ -z "${KD_PROD_LOKALNIE:-}" ]; then
       read -rp "PUBLIKACJA strony pod $ADRES. Wpisz PUBLIKUJ, aby kontynuować: " P
@@ -245,10 +241,10 @@ case "$POL" in
     sumy < "$W/manifest.sha256" | zdalnie "cat > \"\$HOME/wydania/$N.sha256\""
     WYNIK=$(serwer zamien "$N" "$ODCISK"); echo "$WYNIK"
     P=${WYNIK##*zastapiona=}
-    if ! kontrola_po; then
+    if ! WYMAGAJ_PELNYCH=1 kontrola_po; then
       echo "AWARIA: kontrola po podmianie – wycofanie do: $P"
       if serwer przywroc "$P"; then exit 1; fi
-      echo "ALARM: nie przywrócono poprzedniej wersji ($P; powód wyżej) – zostaje nowe wydanie (zgodne z trybem). Nie ponawiaj publikacji; sprawdź stan: porownaj, kontrola-po-publikacji.py"
+      echo "ALARM: nie przywrócono poprzedniej wersji ($P; powód wyżej) – zostaje nowe wydanie (pełne). Nie ponawiaj publikacji; sprawdź stan: porownaj, kontrola-po-publikacji.py"
       exit 4
     fi
     echo "wdrożone; poprzednia: $P" ;;

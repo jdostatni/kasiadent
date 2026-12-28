@@ -1,5 +1,9 @@
 # Tryb wydania „Wykluczenie nazwiska” (2026-12-12)
 
+**ZAKOŃCZONY NA STAŁE (D-351, 2026-12-28).** Dokument jest historyczny: poniższych poleceń i blokad nie stosować. Skrypty trybu przeniesiono do `wydanie/archiwum-d303/`.
+
+Obowiązuje strażnik kompletności: wydanie bez pełnych stron O mnie PL i EN (biogram, fotografie, galeria, canonical, bez `noindex`, pozycje w sitemapie) nie zbuduje się (`wydanie/komplet_o_mnie.py` w `buduj-kandydata.sh` i `przedprodukcja.py`) ani nie zostanie opublikowane (`wydanie/pre/komplet.sh` przed wysyłką i na serwerze). Wycofanie do wcześniej zapisanej kopii jest dozwolone i wyświetla ostrzeżenie.
+
 **Status: zatwierdzony (D-303), scalony do `main` (PR #58), wdrożony na `/pre/` 2026-12-12; od 2026-12-13, 20:10 jest tam `cennik-main-a0f008b`, nadal w tym trybie; `/test/` i produkcja bez zmian.** Wyniki wdrożenia: `docs/archiwum/PLAN_WDROZENIA_PRE_WYKLUCZENIE.md`, pkt 7. Publikację pełnych stron O mnie blokują skrypty wdrożeniowe (pkt 4.2).
 
 ## 1. Zasady

@@ -3073,3 +3073,20 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Dotychczasowy cel trasy (same współrzędne) Google opisywał adresem „Osadnicza 5/L21”; wizytówka daje nazwę i właściwy adres.
 - **Źródło:** rozmowa właściciela z 2026-12-28
 - **Status:** Zatwierdzona
+
+### D-351 – Zakończenie trybu „Wykluczenie nazwiska”
+- **Data:** 2026-12-28
+- **Obszar:** treści / SEO / prywatność / utrzymanie
+- **Opis:**
+  - (1) Tryb z D-303 zostaje zakończony na stałe. Przywracane są pełne podstrony O mnie PL i EN (biogramy, fotografie, galeria, metadane), indeksowanie, canonical, hreflang, Open Graph i obie pozycje w sitemapie, z zachowaniem pakietów 1 i 2.
+  - (2) Właściciel potwierdził zgody wszystkich osób widocznych na zdjęciach na publiczne udostępnienie, również pacjentów na zdjęciach 29 i 35.
+  - (3) Kontakt PL i EN podaje imię i nazwisko lekarza oraz nazwę praktyki z dotychczas zatwierdzonych danych. NIP i REGON pozostają w polityce prywatności.
+  - (4) Bez numeru PWZ, izby lekarskiej, numeru księgi RPWDL i organu rejestrowego oraz bez rozbudowanego bloku danych rejestrowych. Ewentualny obowiązek ich publikacji podlega odrębnej weryfikacji prawnej.
+  - (5) Dane strukturalne lekarza: imię i nazwisko, zawód, języki, portret, powiązanie z gabinetem; NIP przy gabinecie (podmiot prowadzący praktykę).
+  - (6) Akapit polityki o opiniach Google wymaga odrębnej akceptacji brzmienia i nie jest częścią tego wpisu.
+  - (7) Budowa i publikacja odrzucają wydanie bez pełnych stron O mnie; wycofanie do wcześniej zapisanej wersji pozostaje możliwe.
+  - (8) Jedno wspólne wydanie produkcyjne pakietów 1–3; po testach i akceptacji bez czekania do 2027-01-03. Merge i publikacja wymagają osobnej zgody.
+  - (9) Zastępuje D-303 w całości; zamyka warunek zgód z D-201, D-236, D-252 i rozszerza D-255 na publiczną witrynę. Zmienia D-283 w zakresie `Person`, `taxID` i powiązania z lekarzem. Wzmianki o trybie w D-314, D-319, D-335 i D-343 są historyczne.
+- **Uzasadnienie:** Decyzje właściciela R3–R7 i zakres pakietu 3.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona

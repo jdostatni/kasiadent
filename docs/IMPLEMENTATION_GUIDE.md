@@ -6,7 +6,7 @@
 
 ## Obowiązujące od 2026-12-12
 
-- **Tryb „Wykluczenie nazwiska” (D-303):** do odwołania publikuje się tylko wydanie z tymczasowymi stronami O mnie; automatyczna blokada w skryptach wydania. Opis: `docs/WYKLUCZENIE_NAZWISKA.md`.
+- **Strony O mnie (D-351):** tryb „Wykluczenie nazwiska” zakończony; publikuje się wyłącznie wydanie z pełnymi stronami O mnie PL i EN (`wydanie/komplet_o_mnie.py`, `wydanie/pre/komplet.sh`).
 - **Polityka prywatności (D-302):** w `docs/archiwum/POLITYKA_PRYWATNOSCI_PROPOZYCJA.md` są wyłącznie wersje robocze; treści w `content/` bez zmian.
 
 ## Hierarchia źródeł prawdy

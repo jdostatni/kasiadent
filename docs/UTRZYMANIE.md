@@ -19,7 +19,7 @@ C:\Kuguar\Strona\
 | kopia i odtworzenie | `KOPIA_ZAPASOWA.md` |
 | ponowna instalacja narzędzi testowych | `NARZEDZIA_TESTOWE.md` |
 | wzorce stron i etykiety | `WZORZEC_*.md`, `UI_LABELS_PL_EN.md`, `LOGO_USAGE.md` |
-| SEO, mapa, cennik, tryb „Wykluczenie” | `SEO.md`, `MAPA_GOOGLE.md`, `CENNIK_2026-12.md`, `WYKLUCZENIE_NAZWISKA.md` |
+| SEO, mapa, cennik, dawny tryb „Wykluczenie” | `SEO.md`, `MAPA_GOOGLE.md`, `CENNIK_2026-12.md`, `WYKLUCZENIE_NAZWISKA.md` |
 | struktura, dwa repozytoria, zmiana cennika | `PROPOZYCJA_STRUKTURY.md` |
 | Facebook, Instagram, wizytówka Google (ikony, `sameAs`) | `PROFILE_SPOLECZNOSCIOWE.md` |
 | monitoring automatyczny (alarmy, wyłączenie) | `README.md` w prywatnym `jdostatni/kasiadent-monitoring`; plan: `MONITORING_PLAN.md` |
@@ -27,7 +27,7 @@ C:\Kuguar\Strona\
 
 ## 1. Stan produkcyjny
 - Adres kanoniczny: `https://www.kasiadent.pl` (PL), `/en/` (EN). Uruchomienie: **18.12.2026** (D-338).
-- Tryb „Wykluczenie nazwiska” (D-303): strony „O mnie” w wersji zastępczej, poza sitemap.
+- Strony „O mnie” są pełne i w sitemapie (D-351); budowa i publikacja odrzucają wydanie bez nich.
 - Formularz kontaktowy PL i EN działa; próba ze strony 19.12: SPF, DKIM, DMARC = PASS.
 - Mapa Google na Kontakcie, GA4 wyłączone, brak banera cookies (D-217).
 - `datePublished` sześciu artykułów na stronie: 2026-12-18.
@@ -102,7 +102,7 @@ Let's Encrypt z DirectAdmin (ACME, ECDSA P-384, bez wildcard, automatyczne odnaw
 Sama aplikacja formularza: `wdroz-prod.sh aplikacja` (osobna zgoda, `autoryzacja.txt`). Połączenie z serwerem jest domyślnie zablokowane; aktywny wiersz w `autoryzacja.txt` usuwa się po sesji.
 
 ## 9. Wycofanie aktualizacji
-`sesja-publikacja.sh wycofaj prod-poprzednie-…` (nazwę podaje dziennik publikacji; uruchamia właściciel). Działa między pełnymi wydaniami. Strony zastępczej sprzed pierwszej publikacji nie przywraca. Gdy kopia zawiedzie: opublikuj ponownie katalog z punktu 2.
+`sesja-publikacja.sh wycofaj prod-poprzednie-…` (nazwę podaje dziennik publikacji; uruchamia właściciel). Działa między pełnymi wydaniami; powrót do wydania sprzed D-351 przywraca strony zastępcze O mnie (skrypt ostrzega) i wymaga cofnięcia listy adresów w monitoringu. Strony zastępczej sprzed pierwszej publikacji nie przywraca. Gdy kopia zawiedzie: opublikuj ponownie katalog z punktu 2.
 
 ## 10. Awaria
 1. Ustal, co nie działa: strona, formularz czy poczta. Sprawdź z innej sieci (telefon).

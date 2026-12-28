@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Próba lokalna: blokada połączenia oraz polecenia aplikacji, konfiguracji i crona (atrapa serwera, dane fikcyjne).
-#   KD_PHP=/c/…/php.exe bash test-aplikacja-prod.sh <wydanie-w-trybie> <NOWY-katalog-roboczy>
+#   KD_PHP=/c/…/php.exe bash test-aplikacja-prod.sh <wydanie> <NOWY-katalog-roboczy>
 # Skrypty są kopiowane do katalogu roboczego (tam też własny rejestr zgód), więc repozytorium nie jest zmieniane.
 # Nie ma połączenia z żadnym serwerem: zamiast ssh działa atrapa, crontab to plik, wiadomości nie są wysyłane.
 set -uo pipefail
@@ -11,7 +11,7 @@ PHP=${KD_PHP:?ścieżka PHP (posix)}
 mkdir -p "$R/bin" "$R/home/domains/kasiadent.pl/public_html" "$R/repo/wydanie/prod" "$R/repo/wydanie/pre" "$R/repo/docs" "$R/repo/backend"
 R=$(cd "$R" && pwd -P); H="$R/home"; D="$H/domains/kasiadent.pl"; PR="$R/repo/wydanie/prod"; W="$H/wydania"
 cp wdroz-prod.sh sesja-wiadomosci.sh sesja-proba-poczty.sh prod-serwer.sh autoryzacja.txt konfiguracja-prod.wzor.php ustaw-konfiguracje.php "$PR/"
-cp ../pre/tryb.sh "$R/repo/wydanie/pre/"; cp ../tryb-wydania.txt "$R/repo/wydanie/"
+cp ../pre/komplet.sh "$R/repo/wydanie/pre/"
 cp -r ../../backend/{src,bin,vendor,composer.json,composer.lock} "$R/repo/backend/"
 echo "# rejestr próbny" > "$R/repo/docs/DECISIONS.md"
 echo "strona hostingu" > "$D/public_html/index.html"
