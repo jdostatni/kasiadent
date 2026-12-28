@@ -17,14 +17,16 @@ def ld(**pola):
 
 class Profile(unittest.TestCase):
     def test_zatwierdzone_adresy(self):
-        self.assertEqual(profile.SAME_AS, ["https://www.facebook.com/drkasiadent", "https://www.instagram.com/drkasiadent/"])
+        self.assertEqual(profile.SAME_AS, ["https://www.facebook.com/drkasiadent", "https://www.instagram.com/drkasiadent/",
+                                            "https://maps.app.goo.gl/Csd8QziQhVbjAZY76"])
 
     def test_wstaw_pl_i_en(self):
-        for rel, etykieta, dopisek in (("uslugi/protetyka.html", "Profile w mediach", "nowej karcie"), ("en/404.html", "Social media", "new tab")):
+        for rel, etykieta, dopisek in (("uslugi/protetyka.html", "Profile gabinetu", "Wizytówka Google (otwiera się w&nbsp;nowej karcie)"), ("en/404.html", "Our profiles", "Google Business Profile (opens in a new tab)")):
             t = profile.wstaw(rel, STRONA)
             self.assertEqual(profile.sprawdz(rel, t), [])
             self.assertIn(f'aria-label="{etykieta}', t)
-            self.assertEqual(t.count(dopisek), 2)
+            self.assertEqual(t.count(dopisek), 1)
+            self.assertEqual(t.count("<li>"), 3)
             self.assertLess(t.index("Opis."), t.index("f-profile"))
             self.assertLess(t.index("f-profile"), t.index("<p>Kontakt</p>"))
 

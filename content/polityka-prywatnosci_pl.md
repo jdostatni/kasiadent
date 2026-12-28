@@ -21,7 +21,7 @@ Telefon: 505 518 718
 
 E-mail: drkasiadent@gmail.com
 
-Niniejsza polityka prywatności dotyczy korzystania ze strony internetowej www.kasiadent.pl oraz kontaktu z gabinetem za jej pośrednictwem.
+Niniejsza polityka prywatności dotyczy korzystania ze strony internetowej www.kasiadent.pl, kontaktu z gabinetem za jej pośrednictwem oraz profili gabinetu w mediach społecznościowych (sekcja 11).
 
 ## 2. Zakres przetwarzanych danych
 
@@ -142,7 +142,27 @@ Na stronie „Kontakt” znajduje się mapa Google, która ładuje się automaty
 
 Strona internetowa może zawierać odnośniki do zewnętrznych serwisów. Po przejściu do takiego serwisu zastosowanie mają zasady ochrony prywatności określone przez jego dostawcę.
 
-## 11. Zmiany polityki prywatności
+## 11. Profile w mediach społecznościowych
+
+Gabinet prowadzi profile dr KASIA DENT na Facebooku i Instagramie. Na stronie internetowej znajdują się wyłącznie odnośniki do tych profili. Strona nie korzysta z narzędzi śledzących Meta ani nie wczytuje treści z tych serwisów. Połączenie z nimi następuje dopiero po kliknięciu odnośnika.
+
+W związku z prowadzeniem profili administrator może przetwarzać dane osób, które je odwiedzają, obserwują, komentują, reagują na treści lub wysyłają wiadomości. Są to w szczególności: nazwa i zdjęcie profilu, treść komentarzy i wiadomości, reakcje oraz inne informacje udostępnione przez użytkownika.
+
+Dane te przetwarzane są w celu prowadzenia profili, informowania o działalności gabinetu, odpowiadania na komentarze i wiadomości oraz analizy zbiorczych statystyk – na podstawie prawnie uzasadnionego interesu administratora, polegającego na komunikacji z użytkownikami i poznaniu zainteresowania publikowanymi treściami (art. 6 ust. 1 lit. f RODO).
+
+Prosimy nie podawać w komentarzach ani wiadomościach informacji dotyczących stanu zdrowia ani danych zawartych w dokumentacji medycznej. Komentarze są widoczne publicznie. Jeżeli mimo tego ostrzeżenia komentarz lub wiadomość zawiera dane dotyczące zdrowia, administrator ogranicza ich przetwarzanie do zakresu niezbędnego i prawnie dopuszczalnego, z zachowaniem obowiązku poufności. Po zauważeniu publicznego komentarza z takimi danymi administrator ukrywa go lub usuwa, a sprawy dotyczące zdrowia omawia poza mediami społecznościowymi.
+
+Dostawcą serwisów jest Meta Platforms Ireland Limited z siedzibą w Dublinie, która przetwarza dane użytkowników także we własnych celach, jako odrębny administrator. W zakresie danych wykorzystywanych do tworzenia statystyk strony na Facebooku administrator i Meta Platforms Ireland Limited są współadministratorami. Administrator otrzymuje wyłącznie statystyki zbiorcze. Zasadniczą treść uzgodnień oraz sposób realizacji praw opisują „Informacje o statystykach strony” udostępniane przez Meta na Facebooku.
+
+Do wiadomości prywatnych stosuje się okres przechowywania korespondencji organizacyjnej wskazany w sekcji 5, czyli 180 dni od zakończenia korespondencji, z comiesięcznym przeglądem. Po tym okresie administrator usuwa rozmowę ze skrzynki gabinetu. Rozmowa może nadal być widoczna w skrzynce drugiej osoby. Komentarze i reakcje pozostają widoczne do czasu ich usunięcia przez użytkownika, administratora lub serwis.
+
+Usunięcie rozmowy lub komentarza przez administratora nie oznacza natychmiastowego usunięcia danych z systemów Meta. Meta przechowuje dane przez okresy, które ustala samodzielnie. Według jej informacji usuwanie treści może trwać do 90 dni, a usuwanie z kopii zapasowych – do kolejnych 90 dni. W niektórych przypadkach, na przykład ze względu na obowiązki prawne, Meta może przechowywać dane dłużej.
+
+Według informacji Meta dane mogą być przekazywane poza Europejski Obszar Gospodarczy, w tym do Stanów Zjednoczonych. Meta informuje, że stosuje standardowe klauzule umowne zatwierdzone przez Komisję Europejską, a spółka Meta Platforms, Inc. uczestniczy w Ramach ochrony danych UE–USA (Data Privacy Framework). Szczegóły opisuje polityka prywatności Meta: www.facebook.com/privacy/policy
+
+Osobie, której dane dotyczą, przysługują prawa opisane w sekcji 8, w tym prawo do wniesienia sprzeciwu.
+
+## 12. Zmiany polityki prywatności
 
 Polityka prywatności może być aktualizowana w związku ze zmianami przepisów prawa, funkcjonalności strony internetowej lub sposobu przetwarzania danych osobowych.
 

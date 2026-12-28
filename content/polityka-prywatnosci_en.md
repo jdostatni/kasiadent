@@ -23,7 +23,7 @@ Phone: +48 505 518 718
 
 Email: drkasiadent@gmail.com
 
-This privacy policy applies to the use of the www.kasiadent.pl website and to contacting the practice through it.
+This privacy policy applies to the use of the www.kasiadent.pl website, to contacting the practice through it and to the practice's social media profiles (section 11).
 
 ## 2. Scope of data processed
 
@@ -144,7 +144,27 @@ The “Contact” page contains a Google map that loads automatically. The user'
 
 The website may contain links to external services. Once you go to such a service, the privacy rules set by its provider apply.
 
-## 11. Changes to the privacy policy
+## 11. Social media profiles
+
+The practice runs dr KASIA DENT profiles on Facebook and Instagram. The website contains only links to these profiles. It does not use Meta tracking tools or load content from these services. A connection to them is made only after you click a link.
+
+In connection with running the profiles, the controller may process data of people who visit or follow them, comment, react to content or send messages. These include in particular: profile name and picture, the content of comments and messages, reactions and other information made available by the user.
+
+These data are processed in order to run the profiles, provide information about the practice, reply to comments and messages and analyse aggregated statistics – on the basis of the controller's legitimate interest in communicating with users and understanding interest in the published content (Article 6(1)(f) GDPR).
+
+Please do not provide information about your health or data contained in medical records in comments or messages. Comments are publicly visible. If, despite this warning, a comment or message contains health data, the controller limits their processing to the extent necessary and legally permissible, while maintaining the duty of confidentiality. On noticing a public comment containing such data, the controller hides or deletes it and discusses health matters outside social media.
+
+The services are provided by Meta Platforms Ireland Limited, based in Dublin, which also processes users' data for its own purposes as a separate controller. With regard to data used to create statistics for the Facebook page, the controller and Meta Platforms Ireland Limited are joint controllers. The controller receives only aggregated statistics. The essence of the arrangement and the way to exercise your rights are described in the “Information about Page Insights” made available by Meta on Facebook.
+
+Private messages are subject to the retention period for organisational correspondence stated in section 5, that is 180 days from the end of the correspondence, with a monthly review. After this period, the controller deletes the conversation from the practice's inbox. The conversation may still be visible in the other person's inbox. Comments and reactions remain visible until they are deleted by the user, the controller or the service.
+
+Deletion of a conversation or comment by the controller does not mean that the data are immediately deleted from Meta's systems. Meta keeps data for periods that it sets itself. According to Meta, deleting content may take up to 90 days, and deleting it from backups up to a further 90 days. In some cases, for example because of legal obligations, Meta may keep data for longer.
+
+According to Meta, data may be transferred outside the European Economic Area, including to the United States. Meta states that it uses standard contractual clauses approved by the European Commission and that Meta Platforms, Inc. participates in the EU-U.S. Data Privacy Framework. Details are set out in the Meta privacy policy: www.facebook.com/privacy/policy
+
+Data subjects have the rights described in section 8, including the right to object.
+
+## 12. Changes to the privacy policy
 
 This privacy policy may be updated in connection with changes in the law, in the website's functionality or in the way personal data are processed.
 

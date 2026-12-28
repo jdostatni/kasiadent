@@ -3022,3 +3022,17 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Połączenie strony z profilami firmowymi gabinetu bez śledzenia użytkowników.
 - **Źródło:** zlecenie właściciela z 2026-12-27; opis: `docs/PROFILE_SPOLECZNOSCIOWE.md`
 - **Status:** Zatwierdzona
+
+### D-347 – Wariant stopki, wizytówka Google, kierunek polityki prywatności i poprawka przy 320 px
+- **Data:** 2026-12-28
+- **Obszar:** wygląd / SEO / prywatność / utrzymanie
+- **Opis:**
+  - (1) Zaakceptowany wariant A stopki (ikony pod opisem gabinetu), ikony Facebooka i Instagrama, `sameAs` oraz brak skryptów i mechanizmów śledzących Meta (D-346).
+  - (2) Zlecona trzecia ikona: wizytówka Google (`https://maps.app.goo.gl/Csd8QziQhVbjAZY76`). Kolejność: Facebook, Instagram, Google; identyczne rozmiary, odstępy, obramowanie i monochromatyczna kolorystyka; etykiety „Wizytówka Google” i „Google Business Profile”. Adres także w `sameAs`, jeżeli weryfikacja to potwierdzi; `hasMap` bez zmian. Bez skryptów i zasobów Google na potrzeby ikony. Podgląd wymaga akceptacji.
+  - (3) Zaakceptowany kierunek zmian polityki prywatności PL i EN oraz okres 180 dni z comiesięcznym przeglądem dla korespondencji organizacyjnej, także w mediach społecznościowych. Końcowe brzmienie wymaga osobnej akceptacji.
+  - (4) Zaakceptowana naprawa poziomego przewijania polityki PL i EN przy 320 px.
+  - (5) Comiesięczny przegląd Messengera i Instagrama w `docs/UTRZYMANIE.md`.
+  - (6) Bez scalania i publikacji do osobnej zgody.
+- **Uzasadnienie:** Odbiór propozycji z `docs/PROFILE_SPOLECZNOSCIOWE.md` z uzupełnieniami.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona
