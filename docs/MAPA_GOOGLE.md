@@ -1,5 +1,7 @@
 # Mapa Google na Kontakcie PL i EN – analiza i prototyp (2026-12-12)
 
+**D-353 (2026-12-28): zapisy D-350 są wstrzymane.** Strona i repozytorium używają mapy, trasy, odnośników i `hasMap` sprzed D-350 (D-304, D-305). Przywrócenie, po potwierdzeniu synchronizacji wizytówki i za zgodą właściciela: `git revert` commitów „revert: wstrzymanie pakietu 2 (D-353)” w `kasiadent` i `kasiadent-zrodla`, potem kontrolowana aktualizacja blokady Kontaktu (kopia wersji D-350: `kontakt-pl-z-mapa-d350.html`).
+
 **Status: wariant A (D-304) z kodem plus i natywną wizytówką (D-305) scalony do `main` (PR #62, #63); wdrożony na chronione `/pre/` 2026-12-13 (`pre-mapa-20261213-a`, pkt 10); obecne wydanie `/pre/` (`cennik-main-a0f008b`) zachowuje mapę. `/test/` i produkcja bez mapy; publicznej publikacji nie było.** Publiczne uruchomienie wymaga rozstrzygnięcia prawnego (D-177 pkt 2, D-217, D-220) i osobnej zgody właściciela. Punkty 2–5 opisują analizę i prototyp sprzed decyzji; stan po decyzjach – pkt 6–9.
 
 **Aktualny stan (D-350, 2026-12-28):** ramka, odnośniki „Google Maps”, „Wyznacz trasę” i `hasMap` prowadzą do oficjalnej wizytówki Google – opis w pkt 11. Punkty 1–10 są historyczne w zakresie punktu, kodu plus i adresów.

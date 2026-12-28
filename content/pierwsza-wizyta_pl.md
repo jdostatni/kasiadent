@@ -67,7 +67,7 @@ Najbliższe przystanki autobusowe znajdują się w bezpośrednim sąsiedztwie ga
 
 Bezpośrednio przed gabinetem dostępny jest duży, bezpłatny parking. Dodatkowo w najbliższej okolicy znajduje się jeszcze większy parking płatny.
 
-Dokładną lokalizację gabinetu można sprawdzić w [Google Maps](https://maps.app.goo.gl/Csd8QziQhVbjAZY76).
+Dokładną lokalizację gabinetu można sprawdzić w [Google Maps](https://maps.app.goo.gl/B5bpqWvXZUWoikfg8).
 
 ## Masz pytania przed pierwszą wizytą?
 

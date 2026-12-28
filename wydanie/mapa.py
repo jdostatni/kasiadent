@@ -1,4 +1,4 @@
-"""Mapa Google na Kontakcie PL i EN (D-304, D-350, D-177): jedno źródło wizytówki, współrzędnych, ramki, trasy i wyjątku CSP.
+"""Mapa Google na Kontakcie PL i EN – wariant A (D-304, D-305, D-177): jedno źródło współrzędnych, ramki, trasy i wyjątku CSP.
 
 Używają: generator produkcyjny (wstaw), optymalizuj.py (htaccess) i kontrola_wydania.py. Ramka ładuje się bez kliknięcia
 (loading="lazy"); publiczne uruchomienie wymaga rozstrzygnięcia prawnego (docs/MAPA_GOOGLE.md).
@@ -6,15 +6,13 @@ Używają: generator produkcyjny (wstaw), optymalizuj.py (htaccess) i kontrola_w
 import html
 import re
 
-# D-350: cel mapy, trasy, odnośników i hasMap to oficjalna wizytówka Google „dr KASIA DENT”.
-WIZYTOWKA = "https://maps.app.goo.gl/Csd8QziQhVbjAZY76"   # odnośniki w content/kontakt_*.md i pierwsza-wizyta_*.md
-PUNKT = "54.595177,18.360979"   # pinezka wizytówki przy wejściu do B33 (potwierdzona przez właściciela 28.12.2026)
-TRASA = ("https://www.google.com/maps/dir/?api=1&destination=dr%20KASIA%20DENT%2C%20Osadnicza%203%2FB33%2C%2084-240%20Reda"
-         "&destination_place_id=ChIJ18oj5Jq7_UYRNTClejzzyik")
-# Ramka wskazuje wizytówkę identyfikatorem (nie wyszukiwaną nazwą); współrzędne ustalają tylko widok i skalę.
-MIEJSCE = "0x46fdbb9ae423cad7%3A0x29caf33c7aa53035"
-RAMKA = ("https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2323!2d18.3609789!3d54.5951767!3m2!1i1024!2i768!4f13.1"
-         "!3m3!1m2!1s" + MIEJSCE + "!2sdr%20KASIA%20DENT!5e0!3m2!1s{j}!2spl")
+PUNKT = "54.595130,18.361061"   # D-304: dokładny punkt gabinetu i cel przycisku „Wyznacz trasę”
+TRASA = "https://www.google.com/maps/dir/?api=1&destination=54.595130%2C18.361061"
+# D-305: ramka pyta o kod plus, bo tylko miejsce (nie same współrzędne) ma natywną wizytówkę Google z przyciskami.
+# Pinezka stoi w środku komórki kodu (54.5951375, 18.3610469), ok. 1,2 m od PUNKT – odstępstwo dotyczy wyłącznie ramki.
+# Docelowo można tu wstawić zweryfikowany Profil Firmy Google z pinezką w PUNKT.
+MIEJSCE = "H9W6%2B3C3+Reda"
+RAMKA = "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s" + MIEJSCE + "!6i16!3m1!1s{j}!5m1!1s{j}"
 STRONY = {   # tytuł PL i nagłówki: WZORZEC_KONTAKTU pkt 4 i generator EN
     "kontakt.html": ("pl", "Mapa dojazdu", "Mapa dojazdu do gabinetu dr KASIA DENT"),
     "en/contact.html": ("en", "Location map", "Map showing the dr KASIA DENT dental practice"),

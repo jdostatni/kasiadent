@@ -3072,7 +3072,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
   - (6) Bez scalania i publikacji produkcyjnej. Zakończenie D-303 (pakiet 3) jest osobnym zadaniem.
 - **Uzasadnienie:** Dotychczasowy cel trasy (same współrzędne) Google opisywał adresem „Osadnicza 5/L21”; wizytówka daje nazwę i właściwy adres.
 - **Źródło:** rozmowa właściciela z 2026-12-28
-- **Status:** Zatwierdzona
+- **Status:** Zatwierdzona; wykonanie wstrzymane przez D-353 do potwierdzenia synchronizacji wizytówki Google
 
 ### D-351 – Zakończenie trybu „Wykluczenie nazwiska”
 - **Data:** 2026-12-28
@@ -3104,5 +3104,19 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
   - (7) Odpowiadając na opinie Google, nie ujawnia się danych medycznych i nie potwierdza publicznie, że dana osoba była leczona.
   - (8) PR monitoringu pozostaje niescalony do udanej publikacji i potwierdzenia sitemapy z 34 adresami. Scalanie, publikacja i zmiany w `/test/` wymagają osobnej zgody.
 - **Uzasadnienie:** Końcowa korekta zakresu pakietu 3 przez właściciela.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona
+
+### D-353 – Publikacja pakietów 1 i 3, czasowe wstrzymanie pakietu 2
+- **Data:** 2026-12-28
+- **Obszar:** publikacja / mapa / zakres wydania
+- **Opis:**
+  - (1) Publikowane mają być pakiety 1 (D-346–D-349) i 3 (D-351, D-352), dzisiaj, po testach i końcowej akceptacji właściciela, bez czekania do 2027-01-03.
+  - (2) Pakiet 2 (D-350) jest czasowo wyłączony z wydania z powodu synchronizacji wizytówki Google. Osadzona mapa, cel „Wyznacz trasę”, odnośniki Google Maps w Kontakcie i Pierwszej wizycie PL i EN oraz `hasMap` pozostają dokładnie jak na obecnej produkcji. Przybliżenie mapy nie jest zwiększane.
+  - (3) Ikona Google w stopce i odnośnik wizytówki w `sameAs` z pakietu 1 pozostają.
+  - (4) Zmiany pakietu 2 są wycofane nowymi commitami, bez przepisywania historii; praca pozostaje w historii i gałęziach do przywrócenia.
+  - (5) Pakiet 2, w tym przybliżenie i ewentualny nowy link do wizytówki, wróci jako osobne zadanie po potwierdzeniu synchronizacji.
+  - (6) Scalenie i publikacja wymagają końcowej zgody właściciela. Bez zmian formularza, poczty, DNS i `/test/`.
+- **Uzasadnienie:** Synchronizacja po stronie Google nie ma wstrzymywać pozostałych zmian.
 - **Źródło:** rozmowa właściciela z 2026-12-28
 - **Status:** Zatwierdzona
