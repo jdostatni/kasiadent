@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Zatrzymuje commit, który DODAJE plik roboczy lub wrażliwy (zasady: CLAUDE.md, punkt 5).
+# Zmiany plików już śledzonych nie są sprawdzane. Włączenie: git config core.hooksPath .githooks
+# Świadome przepuszczenie (tylko za zgodą właściciela), ścieżki po spacji:
+#   DOPUSC="docs/references/nowy.png" git commit ...
+# Test: bash .githooks/test-pre-commit.sh
+
+powod() {
+  local p="${1,,}" n
+  n="${p##*/}"
+  case "/$p" in */robocze/*) echo "katalog materiałów roboczych"; return ;; esac
+  case "$n" in
+    .env|.env.*) [[ $n == *.example || $n == *.przyklad ]] || echo "plik z sekretami" ;;
+    *.pem|*.key|*.pfx|*.p12|id_rsa*|id_ed25519*) echo "klucz" ;;
+    *.sqlite|*.sqlite3|*.db|*.log|sesja-*.txt) echo "baza danych lub dziennik" ;;
+    plan_*|plan-*|*_plan.md|*-plan.md|raport-*|raport_*|notatki*|atrapa-*) echo "materiał roboczy (nazwa)" ;;
+    *.png|*.jpg|*.jpeg|*.webp|*.gif|*.heic|*.pdf|*.zip|*.7z|*.docx|*.xlsx)
+      echo "nowy obraz, dokument lub archiwum" ;;
+  esac
+}
+
+zle=0
+while IFS= read -r -d '' plik; do
+  case " $DOPUSC " in *" $plik "*) continue ;; esac
+  p=$(powod "$plik")
+  [ -n "$p" ] || continue
+  echo "ZABLOKOWANE: $plik – $p" >&2
+  zle=1
+done < <(git -c core.quotepath=off diff --cached --name-only --no-renames --diff-filter=A -z)
+
+if [ "$zle" = 1 ]; then
+  echo "Commit zatrzymany. Usuń plik z commita: git restore --staged -- <plik> (plik zostaje na dysku)." >&2
+  exit 1
+fi

@@ -5,3 +5,6 @@ __pycache__/
 .env.*
 .DS_Store
 Thumbs.db
+
+# Materiały robocze (plany, makiety, zrzuty, notatki) – nigdy w publicznym repozytorium
+robocze/
