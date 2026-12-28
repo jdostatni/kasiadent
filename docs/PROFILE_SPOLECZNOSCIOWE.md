@@ -19,7 +19,7 @@
 ### Wizytówka Google – weryfikacja (28.12.2026)
 Odnośnik otwiera miejsce „dr KASIA DENT”, Stomatolog, Osadnicza 3/B33, 84-240 Reda, 505 518 718, kasiadent.pl. Nie jest to dawna wizytówka „Idea Dent”. Dane są zgodne ze stroną.
 
-`sameAs` zawiera ten adres, bo jednoznacznie wskazuje ten sam gabinet. `hasMap` pozostaje bez zmian i prowadzi do punktu na mapie. Adres jest krótkim odnośnikiem udostępniania Google; gdyby przestał działać, wystarczy zmienić go w jednym miejscu.
+`sameAs` zawiera ten adres, bo jednoznacznie wskazuje ten sam gabinet. Od D-350 `hasMap` prowadzi do tej samej wizytówki. Adres jest krótkim odnośnikiem udostępniania Google; gdyby przestał działać, wystarczy zmienić go w jednym miejscu.
 
 ## 2. Wygląd
 Wariant A z trzema ikonami zaakceptowany (D-347, D-348). Podgląd: [desktop](references/profile-stopka-desktop.png), [mobile](references/profile-stopka-mobile.png). Pole 44 × 44 px, ikona 22 px, odstęp 12 px, ta sama ramka i kolor dla wszystkich.

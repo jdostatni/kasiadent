@@ -58,6 +58,8 @@ Działanie: pola obowiązkowe – imię, e-mail, telefon i wiadomość (D-050; p
 ## 5. Mapa Google (D-177)
 Uzupełnienie (D-304, D-305): wariant A zatwierdzony; punkt 54.595130, 18.361061; „Wyznacz trasę” – trasa do tego punktu; osadzona mapa z kodem plus i natywną wizytówką (pinezka ok. 1,2 m od punktu). Implementacja: `wydanie/mapa.py`, `docs/MAPA_GOOGLE.md` pkt 6.
 
+**Obowiązuje od D-350 (2026-12-28):** ramka, „Wyznacz trasę”, odnośniki i `hasMap` prowadzą do oficjalnej wizytówki Google (`docs/MAPA_GOOGLE.md` pkt 11); punkt i kod plus z D-304/D-305 są historyczne.
+
 Docelowo rzeczywista interaktywna mapa Google (wariant A, inspiracja OWS Stomatologia): pełna szerokość strony, bezpośrednio nad stopką, wysokość 500/420/360 px, `loading="lazy"`, bez dodatkowego kliknięcia – pod warunkiem pozytywnej weryfikacji prawnej (D-105 obowiązuje). Element docelowy zastępuje reprezentację demonstracyjną w tym samym kontenerze. „Wyznacz trasę” – Google Maps w nowej karcie, gabinet jako cel (D-037, D-119). Przed publikacją: pinezka, dane Profilu Firmy, adres osadzenia, działanie „Wyznacz trasę”, zgodność sposobu ładowania z wymaganiami prawnymi i prywatności. Lazy loading nie rozstrzyga kwestii RODO; ewentualna zgoda przed załadowaniem mapy – rozwiązanie do odrębnej akceptacji.
 
 ## 6. Architektura B+ i pliki (D-178)

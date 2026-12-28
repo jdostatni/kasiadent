@@ -119,10 +119,14 @@ def kontrola(katalog, tryb):
 
 
 def mapa_google(k, strony):
-    """D-304: ramka z punktem gabinetu i trasa wyłącznie na Kontakcie PL i EN; CSP z frame-src tylko dla tych stron."""
+    """D-304, D-350: ramka z wizytówką gabinetu i trasa wyłącznie na Kontakcie PL i EN; CSP z frame-src tylko dla tych stron."""
     bledy = []
     for r in strony:
         t = (k / r).read_text(encoding="utf-8")
+        if "B5bpqWvXZUWoikfg8" in t or "54.595130" in t:
+            bledy.append(f"{r}: dawny odnośnik lokalizacji (D-350)")
+        if '"hasMap":' in t and f'"hasMap":"{mapa.WIZYTOWKA}"' not in t:
+            bledy.append(f"{r}: hasMap inny niż wizytówka")
         ramki = re.findall(r'<iframe\b[^>]*\bsrc="([^"]*)"', t)
         if r not in mapa.STRONY:
             if ramki:

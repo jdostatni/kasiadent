@@ -3059,3 +3059,17 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Zamknięcie zastrzeżenia do końcowej treści polityki.
 - **Źródło:** rozmowa właściciela z 2026-12-28
 - **Status:** Zatwierdzona
+
+### D-350 – Oficjalna wizytówka Google jako cel lokalizacji gabinetu
+- **Data:** 2026-12-28
+- **Obszar:** funkcjonalność / mapa / dane strukturalne
+- **Opis:**
+  - (1) Oficjalna wizytówka Google „dr KASIA DENT” (`https://maps.app.goo.gl/Csd8QziQhVbjAZY76`) jest celem osadzonej mapy, odnośników „Google Maps” (Kontakt i Pierwsza wizyta), przycisków „Wyznacz trasę” / „Get directions” i `hasMap`, w wersjach PL i EN.
+  - (2) Właściciel poprawił pinezkę wizytówki na wejście do gabinetu (Osadnicza 3/B33) i uznał położenie 54.595177, 18.360979 za prawidłowe.
+  - (3) Karta wizytówki na mapie może pokazywać nazwę, adres, a w przyszłości oceny i opinie; o jej treści decyduje Google.
+  - (4) Wygląd, wymiary (500 / 420 / 360 px) i sposób ładowania mapy bez zmian; zmiany pakietu 1 zachowane.
+  - (5) Zastępuje D-305 w całości oraz D-304 pkt 3 w zakresie punktu, celu trasy i odnośnika. Zmienia D-283 w zakresie adresu `hasMap` i D-347 pkt 2 w zakresie „`hasMap` bez zmian”.
+  - (6) Bez scalania i publikacji produkcyjnej. Zakończenie D-303 (pakiet 3) jest osobnym zadaniem.
+- **Uzasadnienie:** Dotychczasowy cel trasy (same współrzędne) Google opisywał adresem „Osadnicza 5/L21”; wizytówka daje nazwę i właściwy adres.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona

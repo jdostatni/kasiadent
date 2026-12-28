@@ -38,4 +38,4 @@ Najbliższe przystanki autobusowe znajdują się w bezpośrednim sąsiedztwie. S
 
 ### Samochodem
 
-Przed gabinetem stomatologicznym dostępny jest duży bezpłatny parking. Dodatkowo w najbliższej okolicy dostępny jest jeszcze większy płatny parking. Lokalizację gabinetu sprawdzisz na [Google Maps](https://maps.app.goo.gl/B5bpqWvXZUWoikfg8).
+Przed gabinetem stomatologicznym dostępny jest duży bezpłatny parking. Dodatkowo w najbliższej okolicy dostępny jest jeszcze większy płatny parking. Lokalizację gabinetu sprawdzisz na [Google Maps](https://maps.app.goo.gl/Csd8QziQhVbjAZY76).

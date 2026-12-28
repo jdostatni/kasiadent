@@ -2,6 +2,8 @@
 
 **Status: wariant A (D-304) z kodem plus i natywną wizytówką (D-305) scalony do `main` (PR #62, #63); wdrożony na chronione `/pre/` 2026-12-13 (`pre-mapa-20261213-a`, pkt 10); obecne wydanie `/pre/` (`cennik-main-a0f008b`) zachowuje mapę. `/test/` i produkcja bez mapy; publicznej publikacji nie było.** Publiczne uruchomienie wymaga rozstrzygnięcia prawnego (D-177 pkt 2, D-217, D-220) i osobnej zgody właściciela. Punkty 2–5 opisują analizę i prototyp sprzed decyzji; stan po decyzjach – pkt 6–9.
 
+**Aktualny stan (D-350, 2026-12-28):** ramka, odnośniki „Google Maps”, „Wyznacz trasę” i `hasMap` prowadzą do oficjalnej wizytówki Google – opis w pkt 11. Punkty 1–10 są historyczne w zakresie punktu, kodu plus i adresów.
+
 ## 1. Dlaczego na `/pre/` nie było mapy (stan sprzed 2026-12-13)
 
 Mapa nie zginęła – interaktywna nigdy nie powstała.
@@ -129,3 +131,19 @@ Za zgodą właściciela wdrożono `pre-mapa-20261213-a` (godz. 18:03, `manifest.
 - LiteSpeed: wyjątek CSP działa dla adresów bez `.html` – Kontakt PL i EN ma `frame-src https://www.google.com`, pozostałe 36 stron `frame-src 'none'`; na każdej stronie jedna polityka.
 - Mapa i wizytówka z kodem plus ładują się; przycisk trasy strony prowadzi do 54.595130, 18.361061.
 - Nadal nie sprawdzono: prawdziwego telefonu, Safari, Firefoksa, stron Google po ekranie zgody.
+
+## 11. Oficjalna wizytówka jako cel (D-350, 2026-12-28)
+
+Jedno źródło: `wydanie/mapa.py` (`WIZYTOWKA`, `PUNKT`, `TRASA`, `RAMKA`).
+
+| Element | Wartość |
+|---|---|
+| Odnośniki „Google Maps” (`content/kontakt_*`, `pierwsza-wizyta_*`, 4 strony źródłowe) i `hasMap` | `https://maps.app.goo.gl/Csd8QziQhVbjAZY76` |
+| Przycisk trasy | `maps/dir/?api=1` z nazwą, adresem i `destination_place_id=ChIJ18oj5Jq7_UYRNTClejzzyik` |
+| Ramka | `maps/embed?pb=…` z identyfikatorem miejsca `0x46fdbb9ae423cad7:0x29caf33c7aa53035`; skala jak dotąd |
+| Pinezka | 54.595177, 18.360979 (ok. 3,6 m od wejścia do B33) |
+
+- **Zmiana pinezki w Profilu Firmy:** trasa i odnośniki pójdą za nią same; w ramce współrzędne ustalają widok, więc po większym przesunięciu trzeba je zaktualizować.
+- **Kontrola wydania** odrzuca dawny odnośnik i punkt na stronach oraz `hasMap` inny niż wizytówka.
+- **Nie zmieniono:** `/test/` (szkic i dawny odnośnik w `podstrony-test/`), prototyp mapy, wymiary, `loading="lazy"`, CSP, brak klucza API, brak współrzędnych w JSON-LD.
+- **Format adresu ramki** nie jest opisany w dokumentacji Google (tak jak poprzedni) – po publikacji sprawdzić wygląd mapy.
