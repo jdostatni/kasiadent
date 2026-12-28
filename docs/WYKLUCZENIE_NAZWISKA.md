@@ -1,6 +1,6 @@
 # Tryb wydania „Wykluczenie nazwiska” (2026-12-12)
 
-**ZAKOŃCZONY NA STAŁE (D-351 i D-352, 2026-12-28).** Produkcja (stan 2026-12-28): wydanie z 27.12 z zastępczymi stronami O mnie, poza sitemap (32 adresy). Pełne strony (34 adresy) są w kandydacie pakietów 1 i 3 (D-353), jeszcze nieopublikowanym. Dokument jest historyczny: poniższych poleceń i blokad nie stosować. Skrypty trybu przeniesiono do `wydanie/archiwum-d303/`.
+**ZAKOŃCZONY NA STAŁE (D-351 i D-352, 2026-12-28).** Produkcja (stan 2026-12-28, po publikacji D-354): pełne strony O mnie, sitemapa 34 adresy, mapa sprzed D-350 (pakiet 2 wstrzymany, D-353). Dokument jest historyczny: poniższych poleceń i blokad nie stosować. Skrypty trybu przeniesiono do `wydanie/archiwum-d303/`.
 
 Obowiązuje strażnik kompletności: wydanie bez pełnych stron O mnie PL i EN (biogram, fotografie, galeria, canonical, bez `noindex`, pozycje w sitemapie) nie zbuduje się (`wydanie/komplet_o_mnie.py` w `buduj-kandydata.sh` i `przedprodukcja.py`) ani nie zostanie opublikowane (`wydanie/pre/komplet.sh` przed wysyłką i na serwerze). Wycofanie do wcześniej zapisanej kopii jest dozwolone i wyświetla ostrzeżenie.
 
