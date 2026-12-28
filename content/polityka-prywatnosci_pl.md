@@ -156,7 +156,7 @@ Dostawcą serwisów jest Meta Platforms Ireland Limited z siedzibą w Dublinie, 
 
 Do wiadomości prywatnych stosuje się okres przechowywania korespondencji organizacyjnej wskazany w sekcji 5, czyli 180 dni od zakończenia korespondencji, z comiesięcznym przeglądem. Po tym okresie administrator usuwa rozmowę ze skrzynki gabinetu. Rozmowa może nadal być widoczna w skrzynce drugiej osoby. Komentarze i reakcje pozostają widoczne do czasu ich usunięcia przez użytkownika, administratora lub serwis.
 
-Usunięcie rozmowy lub komentarza przez administratora nie oznacza natychmiastowego usunięcia danych z systemów Meta. Meta przechowuje dane przez okresy, które ustala samodzielnie. Według jej informacji usuwanie treści może trwać do 90 dni, a usuwanie z kopii zapasowych – do kolejnych 90 dni. W niektórych przypadkach, na przykład ze względu na obowiązki prawne, Meta może przechowywać dane dłużej.
+Usunięcie rozmowy ze skrzynki gabinetu lub komentarza przez administratora nie oznacza trwałego usunięcia danych z systemów Meta. Okresy dalszego przechowywania danych określa Meta zgodnie ze swoją polityką prywatności.
 
 Według informacji Meta dane mogą być przekazywane poza Europejski Obszar Gospodarczy, w tym do Stanów Zjednoczonych. Meta informuje, że stosuje standardowe klauzule umowne zatwierdzone przez Komisję Europejską, a spółka Meta Platforms, Inc. uczestniczy w Ramach ochrony danych UE–USA (Data Privacy Framework). Szczegóły opisuje polityka prywatności Meta: www.facebook.com/privacy/policy
 

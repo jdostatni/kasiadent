@@ -3036,3 +3036,15 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Odbiór propozycji z `docs/PROFILE_SPOLECZNOSCIOWE.md` z uzupełnieniami.
 - **Źródło:** rozmowa właściciela z 2026-12-28
 - **Status:** Zatwierdzona
+
+### D-348 – Akceptacja stopki z trzema ikonami i końcowej treści polityki prywatności
+- **Data:** 2026-12-28
+- **Obszar:** wygląd / SEO / prywatność
+- **Opis:**
+  - (1) Zaakceptowany końcowy wygląd wariantu A z ikonami Facebook, Instagram i Google, zmiany `sameAs` (także adres wizytówki Google) oraz poprawka przewijania polityki prywatności przy 320 px.
+  - (2) Z polityki PL i EN usunięto terminy 90 + 90 dni dotyczące usuwania treści przez Meta. Pozostaje informacja, że usunięcie rozmowy ze skrzynki gabinetu nie oznacza trwałego usunięcia danych z systemów Meta, a okresy dalszego przechowywania określa Meta zgodnie ze swoją polityką prywatności.
+  - (3) Pozostałe brzmienie zaakceptowane, z zastrzeżeniem potwierdzenia praktycznej możliwości usuwania rozmów z Messengera i Instagrama.
+  - (4) Bez automatycznego scalenia i publikacji.
+- **Uzasadnienie:** Zamknięcie odbioru zakresu D-346 i D-347.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona

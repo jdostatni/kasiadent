@@ -1,6 +1,6 @@
 # Facebook, Instagram i wizytówka Google (D-346, D-347)
 
-**Stan na 28.12.2026: gotowe na gałęzi `feat/profile-fb-ig` w obu repozytoriach, niescalone i nieopublikowane. Do odbioru: podgląd z ikoną Google i końcowa treść polityki prywatności.**
+**Stan na 28.12.2026: wygląd, `sameAs`, poprawka przy 320 px i treść polityki zaakceptowane (D-348). Gotowe na gałęzi `feat/profile-fb-ig` w obu repozytoriach, niescalone i nieopublikowane. Warunek akceptacji polityki: potwierdzenie na koncie gabinetu, że rozmowy z Messengera i Instagrama da się usunąć (`UTRZYMANIE.md`, punkt 11).**
 
 ## 1. Rozwiązanie
 | Ikona | Adres | Etykieta PL / EN |
@@ -22,9 +22,27 @@ Odnośnik otwiera miejsce „dr KASIA DENT”, Stomatolog, Osadnicza 3/B33, 84-2
 `sameAs` zawiera ten adres, bo jednoznacznie wskazuje ten sam gabinet. `hasMap` pozostaje bez zmian i prowadzi do punktu na mapie. Adres jest krótkim odnośnikiem udostępniania Google; gdyby przestał działać, wystarczy zmienić go w jednym miejscu.
 
 ## 2. Wygląd
-Wariant A zaakceptowany (D-347). Podgląd z trzecią ikoną: [desktop](references/profile-stopka-desktop.png), [mobile](references/profile-stopka-mobile.png). Pole 44 × 44 px, ikona 22 px, odstęp 12 px, ta sama ramka i kolor dla wszystkich.
+Wariant A z trzema ikonami zaakceptowany (D-347, D-348). Podgląd: [desktop](references/profile-stopka-desktop.png), [mobile](references/profile-stopka-mobile.png). Pole 44 × 44 px, ikona 22 px, odstęp 12 px, ta sama ramka i kolor dla wszystkich.
 
 ## 3. Testy
+### Końcowy kandydat
+Katalog `kasiadent-witryna\kandydat-publikacja-2026-12-18-104027\wydanie`, 115 plików. SHA-256 `manifest.sha256`:
+`2233c51055342e528b42249c15bf080eefd7c309bc16cce6e94ebc6411ca002f`
+
+| Plik | SHA-256 |
+|---|---|
+| `polityka-prywatnosci.html` | `0c983bf883d4e67e7252433e968ed276691c980cc1e4993a622e6bd41534d195` |
+| `en/privacy-policy.html` | `49638d81cd4e38fead7e5aa8745952437d4f6545252b25566acb7033999ac984` |
+| `index.html` | `0d54a62145423895a4bd2f40698bdd93eebdccc56e086a7f576b71d741c39239` |
+| `en/index.html` | `b07b5fbc03db28f45f04f48611491644430c35ca4104f456214c027e01b62920` |
+| `kontakt.html` | `27a1fa73af263b6c50110ac0db82a878b264355e82ae227105ed3505532cfcd0` |
+| `en/contact.html` | `aa1e85001d82116af7b7052c2553ce5d73e3c6c89b7c8c37454d34dcec7d550e` |
+| `d/style.css` | `53edcf6999a52e6f322046887d8b300104bc4709a109b9a92f22c5a82a90fd08` |
+| `assets/css/polityka.css` | `492b6257061935146f814290c01db39a4fcdeb3f08a2c0ab625edbdaf324c315` |
+
+Od wydania z pełną regresją (`c13dbf05…4798`) różni się wyłącznie jednym akapitem punktu 11 na stronach polityki PL i EN. Dla tych stron powtórzono kontrolę układu w trzech przeglądarkach, axe-core i kontrolę odnośników (Chromium) – bez błędów. Pozostałe pliki są identyczne, więc obowiązują wyniki poniżej.
+
+### Pełna regresja
 Kandydat o sumie manifestu `c13dbf05…4798` względem wydania produkcyjnego `2e5c2cb4…fe4951`; 38 stron przy 320, 390 i 1440 px.
 
 | Kontrola | Chromium | Firefox | WebKit |
@@ -57,7 +75,7 @@ Końcowe brzmienie: `content/polityka-prywatnosci_pl.md` i `content/polityka-pry
 | Transfer poza EOG, w tym do USA | [polityka prywatności Meta](https://www.facebook.com/privacy/policy) z 23.07.2026, część o przekazywaniu informacji |
 | Standardowe klauzule umowne | [Centrum pomocy Meta](https://www.facebook.com/help/566994660333381) |
 | Ramy ochrony danych UE–USA | [oświadczenie Meta Platforms, Inc.](https://www.facebook.com/privacy/policies/data_privacy_framework/) z 20.11.2026 |
-| Usuwanie treści do 90 dni i kopie zapasowe do kolejnych 90 dni, wyjątki | [regulamin Meta](https://www.facebook.com/terms/) |
+| Dalsze przechowywanie po usunięciu przez gabinet określa Meta (bez podawania terminów, D-348) | [polityka prywatności Meta](https://www.facebook.com/privacy/policy), „Jak długo przechowujemy Twoje dane?” |
 | Usunięta rozmowa pozostaje u drugiej osoby | Centrum pomocy: [Messenger](https://www.facebook.com/help/messenger-app/194400311449172), [Instagram](https://help.instagram.com/1467256816910908/) |
 
 Listy uczestników DPF na stronie Departamentu Handlu USA nie sprawdzano bezpośrednio; podstawą jest oświadczenie Meta, dlatego polityka mówi „Meta informuje”.

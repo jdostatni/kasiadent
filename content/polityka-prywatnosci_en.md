@@ -158,7 +158,7 @@ The services are provided by Meta Platforms Ireland Limited, based in Dublin, wh
 
 Private messages are subject to the retention period for organisational correspondence stated in section 5, that is 180 days from the end of the correspondence, with a monthly review. After this period, the controller deletes the conversation from the practice's inbox. The conversation may still be visible in the other person's inbox. Comments and reactions remain visible until they are deleted by the user, the controller or the service.
 
-Deletion of a conversation or comment by the controller does not mean that the data are immediately deleted from Meta's systems. Meta keeps data for periods that it sets itself. According to Meta, deleting content may take up to 90 days, and deleting it from backups up to a further 90 days. In some cases, for example because of legal obligations, Meta may keep data for longer.
+Deletion of a conversation from the practice's inbox or of a comment by the controller does not mean that the data are permanently deleted from Meta's systems. The periods for which the data are kept further are set by Meta in accordance with its privacy policy.
 
 According to Meta, data may be transferred outside the European Economic Area, including to the United States. Meta states that it uses standard contractual clauses approved by the European Commission and that Meta Platforms, Inc. participates in the EU-U.S. Data Privacy Framework. Details are set out in the Meta privacy policy: www.facebook.com/privacy/policy
 
