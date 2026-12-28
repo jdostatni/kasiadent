@@ -135,7 +135,7 @@ Razem z przeglądem Gmaila. Obowiązuje od publikacji punktu 11 polityki prywatn
 
 Usunięcie działa tylko w skrzynce gabinetu: druga osoba nadal widzi rozmowę, a Meta usuwa dane według własnych terminów.
 
-**Do jednorazowego sprawdzenia przed publikacją polityki:** wyślij do strony wiadomość próbną z prywatnego konta (Messenger i Instagram), usuń ją według kroków 3–4 i potwierdź, że zniknęła. Meta nie opisuje oficjalnie usuwania rozmów strony w Business Suite, więc nazwa polecenia może być inna. Jeżeli usunięcie okaże się niemożliwe, wyłącz wiadomości w ustawieniach strony i zgłoś zmianę polityki.
+Właściciel potwierdził 28.12.2026, że wiadomości z Facebooka i Instagrama da się trwale usunąć ze skrzynki gabinetu (D-349). Meta może zmienić nazwy poleceń. Gdyby usuwanie przestało być możliwe, wyłącz wiadomości w ustawieniach strony i zgłoś zmianę polityki.
 
 ### Kwartalny ręczny test formularza
 Monitoring nie wysyła wiadomości, więc dostarczanie poczty sprawdza tylko ten ręczny test (ostatni: 19.12.2026, następny: do 19.03.2027).

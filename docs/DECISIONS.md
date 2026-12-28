@@ -3048,3 +3048,14 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Zamknięcie odbioru zakresu D-346 i D-347.
 - **Źródło:** rozmowa właściciela z 2026-12-28
 - **Status:** Zatwierdzona
+
+### D-349 – Potwierdzenie usuwania wiadomości i spełnienie warunku akceptacji polityki prywatności
+- **Data:** 2026-12-28
+- **Obszar:** prywatność / utrzymanie
+- **Opis:**
+  - (1) Właściciel potwierdził praktyczną możliwość trwałego usuwania wiadomości ze skrzynki gabinetu na Facebooku i Instagramie. Warunek z D-348 pkt 3 dotyczący retencji 180 dni jest spełniony.
+  - (2) Comiesięczny przegląd korespondencji pozostaje.
+  - (3) PR kasiadent #93 i kasiadent-zrodla #3 przygotowane do końcowego odbioru i scalenia. Publikacja produkcyjna wymaga osobnej zgody.
+- **Uzasadnienie:** Zamknięcie zastrzeżenia do końcowej treści polityki.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona

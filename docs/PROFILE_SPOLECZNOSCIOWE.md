@@ -1,6 +1,6 @@
 # Facebook, Instagram i wizytówka Google (D-346, D-347)
 
-**Stan na 28.12.2026: wygląd, `sameAs`, poprawka przy 320 px i treść polityki zaakceptowane (D-348). Gotowe na gałęzi `feat/profile-fb-ig` w obu repozytoriach, niescalone i nieopublikowane. Warunek akceptacji polityki: potwierdzenie na koncie gabinetu, że rozmowy z Messengera i Instagrama da się usunąć (`UTRZYMANIE.md`, punkt 11).**
+**Stan na 28.12.2026: wygląd, `sameAs`, poprawka przy 320 px i treść polityki zaakceptowane (D-348). Gotowe na gałęzi `feat/profile-fb-ig` w obu repozytoriach, niescalone i nieopublikowane. Warunek akceptacji polityki spełniony: właściciel potwierdził, że wiadomości z Facebooka i Instagrama da się trwale usunąć ze skrzynki gabinetu (D-349). Publikacja wymaga osobnej zgody.**
 
 ## 1. Rozwiązanie
 | Ikona | Adres | Etykieta PL / EN |
@@ -80,4 +80,4 @@ Końcowe brzmienie: `content/polityka-prywatnosci_pl.md` i `content/polityka-pry
 
 Listy uczestników DPF na stronie Departamentu Handlu USA nie sprawdzano bezpośrednio; podstawą jest oświadczenie Meta, dlatego polityka mówi „Meta informuje”.
 
-**Usuwanie w praktyce:** Meta opisuje usuwanie rozmów na Instagramie i w Messengerze. [Opis skrzynki Meta Business Suite](https://www.facebook.com/business/help/294426838452244) wymienia tylko foldery „Gotowe” i „Spam”, a to nie jest usunięcie. Usuwanie rozmów strony w Business Suite opisują jedynie poradniki zewnętrzne, więc trzeba je raz sprawdzić na koncie gabinetu. Instrukcja: `UTRZYMANIE.md`, punkt 11.
+**Usuwanie w praktyce:** Meta opisuje usuwanie rozmów na Instagramie i w Messengerze. [Opis skrzynki Meta Business Suite](https://www.facebook.com/business/help/294426838452244) wymienia tylko foldery „Gotowe” i „Spam”, a to nie jest usunięcie. Usuwanie rozmów strony w Business Suite opisują jedynie poradniki zewnętrzne, ale właściciel potwierdził tę możliwość na koncie gabinetu (D-349). Instrukcja: `UTRZYMANIE.md`, punkt 11.
