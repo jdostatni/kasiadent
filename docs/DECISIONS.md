@@ -3120,3 +3120,15 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Synchronizacja po stronie Google nie ma wstrzymywać pozostałych zmian.
 - **Źródło:** rozmowa właściciela z 2026-12-28
 - **Status:** Zatwierdzona
+
+### D-354 – Hostido produkcja: publikacja
+- **Data:** 2026-12-28
+- **Obszar:** publikacja
+- **Opis:**
+  - (1) Zgoda na publikację końcowego wydania pakietów 1 i 3 (D-352, D-353) w `public_html` domeny `kasiadent.pl` na Hostido, z kopią poprzedniej zawartości i możliwością wycofania. Manifest SHA-256 `e263403d798da4fbb7dfdf03e4935b0868e4e14b4fca3ca4c115854f80f9d454`.
+  - (2) Zgoda na scalenie `kasiadent-zrodla` PR #5, potem `kasiadent` PR #95.
+  - (3) PR monitoringu #3 pozostaje niescalony do potwierdzenia poprawnej publikacji. Pakiet 2 pozostaje wstrzymany.
+  - (4) Po publikacji: kontrola produkcyjna, raport i aktualizacja dokumentacji.
+- **Uzasadnienie:** Końcowa akceptacja wydania.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona
