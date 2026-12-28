@@ -1,5 +1,5 @@
 """Statyczna kontrola gotowego wydania PL + EN przed wdrożeniem: komplet stron, metadane, canonical, hreflang, przełącznik języka,
-dane strukturalne, sitemap, noindex i brak plików roboczych oraz danych poufnych. Niczego nie zmienia.
+dane strukturalne, profile społecznościowe, sitemap, noindex i brak plików roboczych oraz danych poufnych. Niczego nie zmienia.
 
 Użycie:  python wydanie/kontrola_wydania.py <public_html>      (tryb odczytuje z tryb-wydania.txt; kod 2 = błędy)
 """
@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import mapa
+import profile_spolecznosciowe as profile
 import wykluczenie_nazwiska as wn
 
 HOST = "https://www.kasiadent.pl"
@@ -79,6 +80,7 @@ def kontrola(katalog, tryb):
                 json.loads(blok)
             except ValueError:
                 bledy.append(f"{r}: niepoprawne dane strukturalne")
+        bledy += profile.sprawdz(r, t)
     bledy += [f"zduplikowany title i opis: {', '.join(v)}" for v in opisy.values() if len(v) > 1]
     po_adresie = {d["canonical"]: r for r, d in dane.items() if d["canonical"]}
     for r, d in dane.items():

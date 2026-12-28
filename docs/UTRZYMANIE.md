@@ -21,6 +21,7 @@ C:\Kuguar\Strona\
 | wzorce stron i etykiety | `WZORZEC_*.md`, `UI_LABELS_PL_EN.md`, `LOGO_USAGE.md` |
 | SEO, mapa, cennik, tryb „Wykluczenie” | `SEO.md`, `MAPA_GOOGLE.md`, `CENNIK_2026-12.md`, `WYKLUCZENIE_NAZWISKA.md` |
 | struktura, dwa repozytoria, zmiana cennika | `PROPOZYCJA_STRUKTURY.md` |
+| Facebook, Instagram, wizytówka Google (ikony, `sameAs`) | `PROFILE_SPOLECZNOSCIOWE.md` |
 | monitoring automatyczny (alarmy, wyłączenie) | `README.md` w prywatnym `jdostatni/kasiadent-monitoring`; plan: `MONITORING_PLAN.md` |
 | decyzje i przegląd | `DECISIONS.md`, `REVIEW.md` |
 
@@ -117,11 +118,24 @@ Sama aplikacja formularza: `wdroz-prod.sh aplikacja` (osobna zgoda, `autoryzacja
 |---|---|
 | Strona, certyfikaty, przekierowania, DNS, formularz bez wysyłki | automatycznie (D-344); czytać raport miesięczny |
 | Search Console (po uruchomieniu) | co tydzień przez miesiąc, potem co miesiąc |
-| Cron i błędy formularza (`status`), skrzynka i korespondencja starsza niż 180 dni (D-262) | co miesiąc |
+| Cron i błędy formularza (`status`), skrzynka i korespondencja starsza niż 180 dni (D-262), wiadomości i komentarze na Facebooku i Instagramie (D-347) | co miesiąc |
 | Próbna wiadomość z formularza (SPF, DKIM, DMARC), PHPMailer i PHP, kopia `C:\Kuguar\Strona` | co kwartał |
 | Domeny i hosting | 90, 60 i 30 dni przed terminem |
 
 Szczegóły: `docs/MONITORING_PLAN.md` (limit formularza to dziś 8, nie 100).
+
+### Comiesięczny przegląd Facebooka i Instagrama (D-347)
+Razem z przeglądem Gmaila. Obowiązuje od publikacji punktu 11 polityki prywatności.
+1. W [Meta Business Suite](https://business.facebook.com) otwórz **Skrzynka odbiorcza** i sprawdź osobno Messenger i Instagram, także foldery **Gotowe** i **Spam** oraz prośby o wiadomość na Instagramie.
+2. Usuń rozmowy zakończone ponad 180 dni temu. Zostaw tylko te, które trzeba zachować z powodu przepisów lub roszczeń. **„Gotowe”, „Spam” i archiwizacja nie usuwają rozmowy** – wybierz **Usuń**.
+3. Instagram (instagram.com lub aplikacja): **Wiadomości** → rozmowa → ikona informacji → **Usuń czat** → **Usuń**.
+4. Messenger: otwórz rozmowę strony i wybierz jej usunięcie z menu. Po odświeżeniu sprawdź, że nie ma jej w żadnym folderze ani w wyszukiwarce skrzynki.
+5. Wiadomość z danymi o zdrowiu: nie odpowiadaj na jej treść, zaproponuj telefon lub wizytę i nie kopiuj jej dalej. Gdy nie jest już potrzebna, usuń ją bez czekania 180 dni. Jeżeli informacja należy do dokumentacji medycznej, najpierw zapisz ją w dokumentacji.
+6. Komentarze z danymi o zdrowiu lub danymi innych osób: ukryj lub usuń od razu po zauważeniu.
+
+Usunięcie działa tylko w skrzynce gabinetu: druga osoba nadal widzi rozmowę, a Meta usuwa dane według własnych terminów.
+
+Właściciel potwierdził 28.12.2026, że wiadomości z Facebooka i Instagrama da się trwale usunąć ze skrzynki gabinetu (D-349). Meta może zmienić nazwy poleceń. Gdyby usuwanie przestało być możliwe, wyłącz wiadomości w ustawieniach strony i zgłoś zmianę polityki.
 
 ### Kwartalny ręczny test formularza
 Monitoring nie wysyła wiadomości, więc dostarczanie poczty sprawdza tylko ten ręczny test (ostatni: 19.12.2026, następny: do 19.03.2027).

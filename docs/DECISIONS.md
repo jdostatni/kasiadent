@@ -3008,3 +3008,54 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Etykieta łamała się w dwie linie przy kolumnie 9,5 rem; wybrany wariant 2 (poprawka CSS) zamiast skrócenia tekstu.
 - **Źródło:** rozmowa właściciela z 2026-12-27
 - **Status:** Zatwierdzona
+
+### D-346 – Profile Facebook i Instagram na stronie
+- **Data:** 2026-12-27
+- **Obszar:** funkcjonalność / SEO / prywatność
+- **Opis:**
+  - (1) Zatwierdzone adresy profili: `https://www.facebook.com/drkasiadent` i `https://www.instagram.com/drkasiadent/`.
+  - (2) Ikony obu profili w stopce wszystkich stron PL i EN, w istniejącej stylistyce, dostępne i z czytelnymi etykietami. Ostateczny wygląd wymaga osobnej akceptacji po podglądzie desktop i mobile.
+  - (3) Właściwość `sameAs` z tymi adresami w danych strukturalnych `Dentist` (uzupełnia D-283).
+  - (4) Bez Meta Pixel, zewnętrznych skryptów Meta, osadzonych postów i dodatkowych mechanizmów śledzących.
+  - (5) Zmiany polityki prywatności PL i EN dopiero po akceptacji brzmienia przez właściciela.
+  - (6) Scalenie i publikacja wymagają osobnej zgody.
+- **Uzasadnienie:** Połączenie strony z profilami firmowymi gabinetu bez śledzenia użytkowników.
+- **Źródło:** zlecenie właściciela z 2026-12-27; opis: `docs/PROFILE_SPOLECZNOSCIOWE.md`
+- **Status:** Zatwierdzona
+
+### D-347 – Wariant stopki, wizytówka Google, kierunek polityki prywatności i poprawka przy 320 px
+- **Data:** 2026-12-28
+- **Obszar:** wygląd / SEO / prywatność / utrzymanie
+- **Opis:**
+  - (1) Zaakceptowany wariant A stopki (ikony pod opisem gabinetu), ikony Facebooka i Instagrama, `sameAs` oraz brak skryptów i mechanizmów śledzących Meta (D-346).
+  - (2) Zlecona trzecia ikona: wizytówka Google (`https://maps.app.goo.gl/Csd8QziQhVbjAZY76`). Kolejność: Facebook, Instagram, Google; identyczne rozmiary, odstępy, obramowanie i monochromatyczna kolorystyka; etykiety „Wizytówka Google” i „Google Business Profile”. Adres także w `sameAs`, jeżeli weryfikacja to potwierdzi; `hasMap` bez zmian. Bez skryptów i zasobów Google na potrzeby ikony. Podgląd wymaga akceptacji.
+  - (3) Zaakceptowany kierunek zmian polityki prywatności PL i EN oraz okres 180 dni z comiesięcznym przeglądem dla korespondencji organizacyjnej, także w mediach społecznościowych. Końcowe brzmienie wymaga osobnej akceptacji.
+  - (4) Zaakceptowana naprawa poziomego przewijania polityki PL i EN przy 320 px.
+  - (5) Comiesięczny przegląd Messengera i Instagrama w `docs/UTRZYMANIE.md`.
+  - (6) Bez scalania i publikacji do osobnej zgody.
+- **Uzasadnienie:** Odbiór propozycji z `docs/PROFILE_SPOLECZNOSCIOWE.md` z uzupełnieniami.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona
+
+### D-348 – Akceptacja stopki z trzema ikonami i końcowej treści polityki prywatności
+- **Data:** 2026-12-28
+- **Obszar:** wygląd / SEO / prywatność
+- **Opis:**
+  - (1) Zaakceptowany końcowy wygląd wariantu A z ikonami Facebook, Instagram i Google, zmiany `sameAs` (także adres wizytówki Google) oraz poprawka przewijania polityki prywatności przy 320 px.
+  - (2) Z polityki PL i EN usunięto terminy 90 + 90 dni dotyczące usuwania treści przez Meta. Pozostaje informacja, że usunięcie rozmowy ze skrzynki gabinetu nie oznacza trwałego usunięcia danych z systemów Meta, a okresy dalszego przechowywania określa Meta zgodnie ze swoją polityką prywatności.
+  - (3) Pozostałe brzmienie zaakceptowane, z zastrzeżeniem potwierdzenia praktycznej możliwości usuwania rozmów z Messengera i Instagrama.
+  - (4) Bez automatycznego scalenia i publikacji.
+- **Uzasadnienie:** Zamknięcie odbioru zakresu D-346 i D-347.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona
+
+### D-349 – Potwierdzenie usuwania wiadomości i spełnienie warunku akceptacji polityki prywatności
+- **Data:** 2026-12-28
+- **Obszar:** prywatność / utrzymanie
+- **Opis:**
+  - (1) Właściciel potwierdził praktyczną możliwość trwałego usuwania wiadomości ze skrzynki gabinetu na Facebooku i Instagramie. Warunek z D-348 pkt 3 dotyczący retencji 180 dni jest spełniony.
+  - (2) Comiesięczny przegląd korespondencji pozostaje.
+  - (3) PR kasiadent #93 i kasiadent-zrodla #3 przygotowane do końcowego odbioru i scalenia. Publikacja produkcyjna wymaga osobnej zgody.
+- **Uzasadnienie:** Zamknięcie zastrzeżenia do końcowej treści polityki.
+- **Źródło:** rozmowa właściciela z 2026-12-28
+- **Status:** Zatwierdzona
