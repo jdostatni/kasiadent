@@ -3133,14 +3133,16 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** rozmowa właściciela z 2026-12-28
 - **Status:** Zatwierdzona
 
-### D-355 – Publikacja pakietów 1 i 3: wynik kontroli
+### D-355 – Publikacja pakietów 1 i 3: odbiór i zamknięcie
 - **Data:** 2026-12-28
 - **Obszar:** publikacja / utrzymanie
 - **Opis:**
   - (1) Właściciel opublikował wydanie z D-354 2026-12-28 ok. 19:42 (manifest `e263403d798da4fbb7dfdf03e4935b0868e4e14b4fca3ca4c115854f80f9d454`; `kasiadent` 37602ec, `kasiadent-zrodla` 5c01bb7).
   - (2) Kopia poprzedniego wydania: `prod-poprzednie-20261228-194227-1221339` w `~/wydania`. Autoryzacja publikacji usunięta.
   - (3) Kontrole: pliki na serwerze zgodne z wydaniem; 135 plików zgodnych przez HTTPS; 40 kontroli adresów i 16 przekierowań bez różnic; 7 stron w przeglądarce przy 1440 i 390 px bez uwag; sitemapa 34 adresy.
-  - (4) Otwarte: scalenie PR monitoringu #3 (za zgodą właściciela), pakiet 2 po synchronizacji wizytówki Google, odbiór właściciela.
-- **Uzasadnienie:** Udokumentowanie publikacji.
+  - (4) Właściciel zaakceptował publikację i wynik kontroli. Monitoring (`kasiadent-monitoring` PR #3, ffb2b8a) scalony; pełne uruchomienie 28.12 zakończone powodzeniem, sitemapa zgodna (34 adresy).
+  - (5) Lokalny plan pakietów 2 i 3 i sześć obrazów trafiły przez pomyłkę na gałąź `docs/publikacja-20261228` (PR #96, niescalony). Gałąź usunięta; przegląd nie wykazał haseł, kluczy, danych pacjentów ani metadanych w obrazach. Historii nie przepisywano: commit 7d34cea pozostaje dostępny przez PR #96. Pliki zachowane lokalnie.
+  - (6) Pakiety 1 i 3 zamknięte. Otwarte: pakiet 2 wstrzymany do potwierdzenia synchronizacji wizytówki Google (D-353).
+- **Uzasadnienie:** Zamknięcie pakietów 1 i 3.
 - **Źródło:** rozmowa właściciela z 2026-12-28; dziennik sesja-publikacja-20261228-194213.txt
-- **Status:** Zapis wyniku – do akceptacji właściciela
+- **Status:** Zatwierdzona
