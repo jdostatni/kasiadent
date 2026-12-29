@@ -3170,3 +3170,14 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Publikacja pakietu 2.
 - **Źródło:** rozmowa właściciela z 2026-12-29
 - **Status:** Zatwierdzona
+
+### D-358 – Publikacja pakietu 2: wynik kontroli
+- **Data:** 2026-12-29
+- **Obszar:** publikacja / utrzymanie
+- **Opis:**
+  - (1) Właściciel opublikował wydanie z D-357 (manifest `8d8fe44e8d69889ee805148f5156d1d20b54ffabe91cb8b062809efe890664fb`; `kasiadent` 1083ca8, `kasiadent-zrodla` a394692).
+  - (2) Kopia poprzedniego wydania: `prod-poprzednie-20261229-205704-2076941` w `~/wydania`. Autoryzacja publikacji usunięta.
+  - (3) Kontrole zmienionych elementów: pliki na serwerze zgodne z wydaniem; 135 plików zgodnych przez HTTPS; Kontakt, Pierwsza wizyta (PL, EN) i strona główna przy 1440 i 390 px bez uwag; przybliżenie 17 i 16; sitemapa 34 adresy.
+- **Uzasadnienie:** Udokumentowanie publikacji.
+- **Źródło:** dziennik sesja-publikacja-20261229-205651.txt
+- **Status:** Zapis wyniku – do akceptacji właściciela
