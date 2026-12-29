@@ -3183,13 +3183,26 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Źródło:** dziennik sesja-publikacja-20261229-205651.txt
 - **Status:** Zatwierdzona
 
-### D-359 – Hostido produkcja: publikacja biogramu O mnie PL i EN
+### D-359 – Hostido produkcja: publikacja
 - **Data:** 2026-12-29
 - **Obszar:** treści / publikacja
 - **Opis:**
+  - (0) Publikacja biogramu O mnie PL i EN.
   - (1) Właściciel zaakceptował treść polską, tłumaczenie angielskie, pozostawienie meta description bez zmian oraz wyniki testów. Zmienia się wyłącznie pierwsza część biogramu (trzy akapity) na stronach O mnie PL i EN.
   - (2) Zgoda na publikację wydania z manifestem SHA-256 `668f021fcd903ba5aff2e1d803ee97919e53eec746b2b154166b7aec5f369454`, po scaleniu `kasiadent-zrodla` #7 i `kasiadent` #101.
   - (3) Publikację uruchamia właściciel. Po publikacji: kontrola zgodności plików i obu stron O mnie (komputer i telefon), bez pełnej regresji.
 - **Uzasadnienie:** Aktualizacja informacji o doświadczeniu zawodowym.
 - **Źródło:** polecenia właściciela z 29.12.2026
 - **Status:** Zatwierdzona
+
+### D-360 – Publikacja biogramu O mnie: wynik kontroli
+- **Data:** 2026-12-29
+- **Obszar:** treści / publikacja
+- **Opis:**
+  - (1) Właściciel opublikował wydanie z D-359 (manifest `668f021fcd903ba5aff2e1d803ee97919e53eec746b2b154166b7aec5f369454`; `kasiadent` b9bdc6d, `kasiadent-zrodla` 3cf4f69).
+  - (2) Kopia poprzedniego wydania: `prod-poprzednie-20261229-213747-2166747` w `~/wydania`. Autoryzacja publikacji usunięta.
+  - (3) Kontrole: pliki na serwerze zgodne z wydaniem; 135 plików zgodnych przez HTTPS; O mnie PL i EN przy 1440 i 390 px bez uwag (trzy akapity, sześć odnośników, galeria, obrazy, brak błędów).
+  - (4) W dzienniku tej publikacji autoryzacja korzystała z wpisu D-357, ponieważ nagłówek D-359 miał dopisek nierozpoznawany przez skrypt; nagłówek poprawiono bez zmiany treści decyzji.
+- **Uzasadnienie:** Udokumentowanie publikacji i zamknięcie zadania.
+- **Źródło:** dziennik sesja-publikacja-20261229-213734.txt; polecenie właściciela z 29.12.2026
+- **Status:** Zapis wyniku – zamknięcie zadania na polecenie właściciela
