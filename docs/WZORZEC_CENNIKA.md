@@ -4,7 +4,7 @@ Dokument uzupełnia decyzje D-183–D-188 w `docs/DECISIONS.md` (przy rozbieżno
 
 ## 1. Treść i struktura (D-183, D-184)
 - Jedno źródło: `content/cennik_pl.md` – metadane (front matter), H1 „Cennik”, wiersz nawigacji kategorii `[Nazwa](#kotwica) · …`, kategorie `## Nazwa` z tabelą `| Usługa | Cena |` (cena wyrównana do prawej), na końcu zatwierdzone zdania o leczeniu prywatnym i płatnościach (z Kontaktu) oraz uwaga o orientacyjnym charakterze cen z odnośnikiem „Umów konsultację” i telefonem.
-- Stan: 7 kategorii zgodnych z nazwami usług, 37 pozycji (aktualizacja z 29.12.2026). Zapis cen: kwota „2 400 zł”, przedział „250–350 zł”, „Wycena indywidualna” (z opcjonalnym nawiasem), cena z warunkiem „100 zł / …”, „ok. 2 200 zł” i „od 350 zł” (EN: „approx.”, „from”). Bez daty obowiązywania (chyba że wymaga jej weryfikacja prawna).
+- Stan: 7 kategorii zgodnych z nazwami usług, 37 pozycji (aktualizacja z 29.12.2026: usunięcie zęba mlecznego 270/300 zł bez dopłaty; dopiski i przypis o znieczuleniu z D-327 usunięte na polecenie właściciela; pozycja „Znieczulenie miejscowe” ukryta). Zapis cen: kwota „2 400 zł”, przedział „250–350 zł”, „Wycena indywidualna” (z opcjonalnym nawiasem), cena z warunkiem „100 zł / …”, „ok. 2 200 zł” i „od 350 zł” (EN: „approx.”, „from”). Bez daty obowiązywania (chyba że wymaga jej weryfikacja prawna).
 - Nazwa kategorii musi odpowiadać nazwie usługi w konfiguracji generatora (odnośnik do podstrony usługi); kotwice – małe litery ASCII.
 
 ## 2. Wygląd – projekt C2 (D-185)
