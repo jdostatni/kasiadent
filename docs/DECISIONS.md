@@ -3160,3 +3160,13 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Wizytówka została zsynchronizowana.
 - **Źródło:** rozmowa właściciela z 2026-12-29
 - **Status:** Zatwierdzona
+
+### D-357 – Hostido produkcja: publikacja
+- **Data:** 2026-12-29
+- **Obszar:** publikacja
+- **Opis:**
+  - (1) Właściciel zaakceptował rozwiązanie pakietu 2 i wyniki testów; wycofał wymaganie stale widocznych przycisków „+” i „−” z D-356 pkt 4 – zostają natywne kontrolki Google.
+  - (2) Zgoda na scalenie `kasiadent-zrodla` PR #6, potem `kasiadent` PR #99, budowę z `main` i publikację wydania w `public_html` domeny `kasiadent.pl`, z kopią poprzedniej zawartości. Publikację uruchamia właściciel. Manifest SHA-256 `8d8fe44e8d69889ee805148f5156d1d20b54ffabe91cb8b062809efe890664fb`.
+- **Uzasadnienie:** Publikacja pakietu 2.
+- **Źródło:** rozmowa właściciela z 2026-12-29
+- **Status:** Zatwierdzona
