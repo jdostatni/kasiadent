@@ -222,6 +222,9 @@ case "$POL" in
     esac
     S=$(printf '%s' "${3:-}" | tr 'A-F' 'a-f')
     [ "$S" = "$(sha256sum "$W/manifest.sha256" | cut -c1-64)" ] || { echo "STOP: brak albo niezgodna suma zatwierdzonego manifestu – to nie jest zatwierdzone wydanie"; exit 2; }
+    REJ=../../docs/DECISIONS.md   # w próbie lokalnej tylko wskazany rejestr atrapy
+    [ -z "${KD_PROD_LOKALNIE:-}" ] || REJ=${KD_PROD_REJESTR:-}
+    [ -z "$REJ" ] || zgoda_na_wydanie "$REJ" "$S" >/dev/null || { echo "STOP: najnowsza decyzja publikacji nie zatwierdza sumy tego wydania – nic nie zmieniono"; exit 3; }
     ODCISK=${4:-}
     [[ "$ODCISK" =~ ^[0-9a-f]{64}$ ]] || { echo "STOP: podaj odcisk bieżącego public_html (stan_public_html z polecenia rozpoznanie)"; exit 2; }
     B=$(bledy_o_mnie "$W/public_html")

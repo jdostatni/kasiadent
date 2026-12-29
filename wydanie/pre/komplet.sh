@@ -11,6 +11,17 @@ wpis_zatwierdzony() {   # $1 DECISIONS.md, $2 D-NNN, $3 tytuł: dokładnie jeden
     END { exit !(n == 1 && s == 1 && z == 1) }'
 }
 
+zgoda_na_wydanie() {   # $1 DECISIONS.md, $2 suma manifestu; wypisuje D-NNN albo odmawia (kod 1)
+  # Liczy się wyłącznie NAJNOWSZY wpis publikacji (bez cofania się do starszych): dokładny tytuł, zatwierdzony
+  # i jedyna zapisana w nim suma SHA-256 równa sumie publikowanego wydania.
+  local d s
+  d=$(sed -n 's/\r$//; s/^### \(D-[0-9]*\) – Hostido produkcja: publikacja.*/\1/p' "$1" 2>/dev/null | tail -n 1)
+  [ -n "$d" ] && wpis_zatwierdzony "$1" "$d" 'Hostido produkcja: publikacja' || return 1
+  s=$(sed 's/\r$//' "$1" | awk -v n="### $d " '/^##/ { w = index($0, n) == 1 } w' | grep -oiwE '[0-9a-f]{64}' | tr 'A-F' 'a-f' | sort -u)
+  [ -n "$s" ] && [ "$s" = "$(printf '%s' "$2" | tr 'A-F' 'a-f')" ] || return 1
+  echo "$d"
+}
+
 bledy_o_mnie() {   # $1 katalog strony; wypisuje powody blokady (nic = obie strony O mnie pełne i indeksowane)
   local d=$1 r u z
   for r in o-mnie.html:o-mnie en/about.html:en/about; do
