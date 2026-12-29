@@ -3205,4 +3205,4 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
   - (4) W dzienniku tej publikacji autoryzacja korzystała z wpisu D-357, ponieważ nagłówek D-359 miał dopisek nierozpoznawany przez skrypt; nagłówek poprawiono bez zmiany treści decyzji.
 - **Uzasadnienie:** Udokumentowanie publikacji i zamknięcie zadania.
 - **Źródło:** dziennik sesja-publikacja-20261229-213734.txt; polecenie właściciela z 29.12.2026
-- **Status:** Zapis wyniku – zamknięcie zadania na polecenie właściciela
+- **Status:** Zatwierdzona
