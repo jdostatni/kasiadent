@@ -1,10 +1,10 @@
 # Mapa Google na Kontakcie PL i EN – analiza i prototyp (2026-12-12)
 
-**D-353 (2026-12-28): zapisy D-350 są wstrzymane.** Strona i repozytorium używają mapy, trasy, odnośników i `hasMap` sprzed D-350 (D-304, D-305). Przywrócenie, po potwierdzeniu synchronizacji wizytówki i za zgodą właściciela: `git revert` commitów „revert: wstrzymanie pakietu 2 (D-353)” w `kasiadent` i `kasiadent-zrodla`, potem kontrolowana aktualizacja blokady Kontaktu (kopia wersji D-350: `kontakt-pl-z-mapa-d350.html`).
+**D-356 (2026-12-29): pakiet 2 (D-350) wznowiony** w repozytorium z nowym odnośnikiem wizytówki; do czasu publikacji produkcja ma mapę sprzed D-350 (D-304, D-305).
 
 **Status: wariant A (D-304) z kodem plus i natywną wizytówką (D-305) scalony do `main` (PR #62, #63); wdrożony na chronione `/pre/` 2026-12-13 (`pre-mapa-20261213-a`, pkt 10); obecne wydanie `/pre/` (`cennik-main-a0f008b`) zachowuje mapę. `/test/` i produkcja bez mapy; publicznej publikacji nie było.** Publiczne uruchomienie wymaga rozstrzygnięcia prawnego (D-177 pkt 2, D-217, D-220) i osobnej zgody właściciela. Punkty 2–5 opisują analizę i prototyp sprzed decyzji; stan po decyzjach – pkt 6–9.
 
-**Aktualny stan (D-350, 2026-12-28):** ramka, odnośniki „Google Maps”, „Wyznacz trasę” i `hasMap` prowadzą do oficjalnej wizytówki Google – opis w pkt 11. Punkty 1–10 są historyczne w zakresie punktu, kodu plus i adresów.
+**Aktualny stan repozytorium (D-350, D-356):** ramka, odnośniki „Google Maps”, „Wyznacz trasę” i `hasMap` prowadzą do oficjalnej wizytówki Google – pkt 11 i 12. Punkty 1–10 są historyczne w zakresie punktu, kodu plus i adresów.
 
 ## 1. Dlaczego na `/pre/` nie było mapy (stan sprzed 2026-12-13)
 
@@ -140,7 +140,7 @@ Jedno źródło: `wydanie/mapa.py` (`WIZYTOWKA`, `PUNKT`, `TRASA`, `RAMKA`).
 
 | Element | Wartość |
 |---|---|
-| Odnośniki „Google Maps” (`content/kontakt_*`, `pierwsza-wizyta_*`, 4 strony źródłowe) i `hasMap` | `https://maps.app.goo.gl/Csd8QziQhVbjAZY76` |
+| Odnośniki „Google Maps” (`content/kontakt_*`, `pierwsza-wizyta_*`, 4 strony źródłowe) i `hasMap` | `https://maps.app.goo.gl/8yiQ3aqN8kJ4ZjHu9` (od D-356) |
 | Przycisk trasy | `maps/dir/?api=1` z nazwą, adresem i `destination_place_id=ChIJ18oj5Jq7_UYRNTClejzzyik` |
 | Ramka | `maps/embed?pb=…` z identyfikatorem miejsca `0x46fdbb9ae423cad7:0x29caf33c7aa53035`; skala jak dotąd |
 | Pinezka | 54.595177, 18.360979 (ok. 3,6 m od wejścia do B33) |
@@ -149,3 +149,11 @@ Jedno źródło: `wydanie/mapa.py` (`WIZYTOWKA`, `PUNKT`, `TRASA`, `RAMKA`).
 - **Kontrola wydania** odrzuca dawny odnośnik i punkt na stronach oraz `hasMap` inny niż wizytówka.
 - **Nie zmieniono:** `/test/` (szkic i dawny odnośnik w `podstrony-test/`), prototyp mapy, wymiary, `loading="lazy"`, CSP, brak klucza API, brak współrzędnych w JSON-LD.
 - **Format adresu ramki** nie jest opisany w dokumentacji Google (tak jak poprzedni) – po publikacji sprawdzić wygląd mapy.
+
+## 12. Przybliżenie, język i sterowanie (D-356, 2026-12-29)
+
+- **Przybliżenie:** Google dobiera je z parametru `!1d` i wysokości ramki. `!1d1650` daje 17 przy 420 i 500 px (od 640 px szerokości) i 16 przy 360 px. Zachowanie nieudokumentowane; zapas na telefonie ok. 8%. Po zmianie liczby lub wysokości ramki sprawdzić oba progi. Telefon poziomo (od 640 px) dostaje 17.
+- **Język:** `!5m2!1s{pl|en}!2spl`; bez tego interfejs ramki ma język przeglądarki.
+- **Sterowanie:** ramka bez klucza pokazuje jeden natywny przycisk „Sterowanie kamerą”; „Powiększ” i „Pomniejsz” pojawiają się po jego naciśnięciu. Tak samo działa mapa sprzed D-350. Strona nie ma dostępu do wnętrza ramki (inna domena), więc nie może ich rozwinąć ani dodać własnych bez przeładowania mapy albo zmiany na Maps JavaScript API (klucz, rozliczenia, JavaScript). Stale widoczne „+” i „−” – do decyzji właściciela.
+- **Trasa (kontrola 29.12):** Google kończy trasę pieszą i samochodową na drodze po zachodniej stronie budynku; wejście jest od wschodu. Wynika to z danych Google.
+- **Testy w przeglądarce:** przy emulacji gęstości ekranu w Chrome wyłączyć izolację witryn, inaczej ramka podaje fałszywe wymiary i przybliżenie.

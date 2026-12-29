@@ -18,7 +18,7 @@ def ld(**pola):
 class Profile(unittest.TestCase):
     def test_zatwierdzone_adresy(self):
         self.assertEqual(profile.SAME_AS, ["https://www.facebook.com/drkasiadent", "https://www.instagram.com/drkasiadent/",
-                                            "https://maps.app.goo.gl/Csd8QziQhVbjAZY76"])
+                                            "https://maps.app.goo.gl/8yiQ3aqN8kJ4ZjHu9"])
 
     def test_wstaw_pl_i_en(self):
         for rel, etykieta, dopisek in (("uslugi/protetyka.html", "Profile gabinetu", "Wizytówka Google (otwiera się w&nbsp;nowej karcie)"), ("en/404.html", "Our profiles", "Google Business Profile (opens in a new tab)")):

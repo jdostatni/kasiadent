@@ -3072,7 +3072,7 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
   - (6) Bez scalania i publikacji produkcyjnej. Zakończenie D-303 (pakiet 3) jest osobnym zadaniem.
 - **Uzasadnienie:** Dotychczasowy cel trasy (same współrzędne) Google opisywał adresem „Osadnicza 5/L21”; wizytówka daje nazwę i właściwy adres.
 - **Źródło:** rozmowa właściciela z 2026-12-28
-- **Status:** Zatwierdzona; wykonanie wstrzymane przez D-353 do potwierdzenia synchronizacji wizytówki Google
+- **Status:** Zatwierdzona; wstrzymanie z D-353 zakończone przez D-356, która zastępuje adres odnośnika z pkt 1
 
 ### D-351 – Zakończenie trybu „Wykluczenie nazwiska”
 - **Data:** 2026-12-28
@@ -3145,4 +3145,18 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
   - (6) Pakiety 1 i 3 zamknięte. Otwarte: pakiet 2 wstrzymany do potwierdzenia synchronizacji wizytówki Google (D-353).
 - **Uzasadnienie:** Zamknięcie pakietów 1 i 3.
 - **Źródło:** rozmowa właściciela z 2026-12-28; dziennik sesja-publikacja-20261228-194213.txt
+- **Status:** Zatwierdzona
+
+### D-356 – Wznowienie pakietu 2: nowy odnośnik, przybliżenie i sterowanie mapą
+- **Data:** 2026-12-29
+- **Obszar:** funkcjonalność / mapa / dane strukturalne
+- **Opis:**
+  - (1) Właściciel potwierdził aktualizację wizytówki Google: 54.5951767, 18.3609789 (przy wschodniej ścianie budynku), Place ID `ChIJ18oj5Jq7_UYRNTClejzzyik`. Wznawia D-350 i kończy wstrzymanie pakietu 2 z D-353 pkt 2 i 5.
+  - (2) Odnośnik wizytówki: `https://maps.app.goo.gl/8yiQ3aqN8kJ4ZjHu9` – w odnośnikach „Google Maps” (Kontakt, Pierwsza wizyta, PL i EN), ikonie Google w stopce, `sameAs` i `hasMap`. Zastępuje `…Csd8QziQhVbjAZY76` z D-347 i D-350.
+  - (3) Przybliżenie: komputer i tablet 17, telefon w pionie 16; jedna ramka, bez dodatkowego JavaScriptu.
+  - (4) Właściciel chce widocznych przycisków „+” i „−”, preferując natywne przyciski Google; zmiana rozwiązania wymaga wcześniejszej informacji.
+  - (5) Rozmiary mapy, układ, sposób ładowania i zmiany pakietów 1 i 3 bez zmian.
+  - (6) Bez scalania i publikacji przed końcową akceptacją właściciela.
+- **Uzasadnienie:** Wizytówka została zsynchronizowana.
+- **Źródło:** rozmowa właściciela z 2026-12-29
 - **Status:** Zatwierdzona

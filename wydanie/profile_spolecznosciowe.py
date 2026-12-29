@@ -7,7 +7,7 @@ import json
 import re
 
 PROFILE = (("Facebook", "https://www.facebook.com/drkasiadent"), ("Instagram", "https://www.instagram.com/drkasiadent/"),
-           ("Google", "https://maps.app.goo.gl/Csd8QziQhVbjAZY76"))   # wizytówka „dr KASIA DENT”; hasMap (D-283) to osobny odnośnik
+           ("Google", "https://maps.app.goo.gl/8yiQ3aqN8kJ4ZjHu9"))   # wizytówka „dr KASIA DENT”; hasMap (D-283) to osobny odnośnik
 SAME_AS = [adres for _, adres in PROFILE]
 IKONY = {
     "Facebook": '<path fill="currentColor" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',

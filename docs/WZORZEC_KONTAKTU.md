@@ -1,6 +1,6 @@
 # Wzorzec zakładki Kontakt PL
 
-**D-353 (2026-12-28): zapisy D-350 są wstrzymane.** Strona i repozytorium używają mapy, trasy, odnośników i `hasMap` sprzed D-350 (D-304, D-305). Przywrócenie, po potwierdzeniu synchronizacji wizytówki i za zgodą właściciela: `git revert` commitów „revert: wstrzymanie pakietu 2 (D-353)” w `kasiadent` i `kasiadent-zrodla`, potem kontrolowana aktualizacja blokady Kontaktu (kopia wersji D-350: `kontakt-pl-z-mapa-d350.html`).
+**D-356 (2026-12-29): pakiet 2 (D-350) wznowiony** w repozytorium z nowym odnośnikiem wizytówki; do czasu publikacji produkcja ma mapę sprzed D-350 (D-304, D-305).
 
 Dokument uzupełnia decyzje D-173–D-182 w `docs/DECISIONS.md` (przy rozbieżności obowiązuje rejestr). Treść strony: `content/kontakt_pl.md`. Status (28.11.2026): **prototyp zaakceptowany i zintegrowany** (etapy K1–K5); strona **nie jest gotowa do publikacji** – obowiązkowe zadania w pkt 9. **Stan formularza od 2026-12-06 (P3.2): teksty i zachowanie wg D-213, D-260–D-267 – pkt 4, 9 i 10; dotychczasowe zapisy dotyczące obowiązkowego pola polityki, Turnstile i Formspree są historyczne.**
 
@@ -60,7 +60,7 @@ Działanie: pola obowiązkowe – imię, e-mail, telefon i wiadomość (D-050; p
 ## 5. Mapa Google (D-177)
 Uzupełnienie (D-304, D-305): wariant A zatwierdzony; punkt 54.595130, 18.361061; „Wyznacz trasę” – trasa do tego punktu; osadzona mapa z kodem plus i natywną wizytówką (pinezka ok. 1,2 m od punktu). Implementacja: `wydanie/mapa.py`, `docs/MAPA_GOOGLE.md` pkt 6.
 
-**Obowiązuje od D-350 (2026-12-28):** ramka, „Wyznacz trasę”, odnośniki i `hasMap` prowadzą do oficjalnej wizytówki Google (`docs/MAPA_GOOGLE.md` pkt 11); punkt i kod plus z D-304/D-305 są historyczne.
+**Obowiązuje od D-350 (2026-12-28), wznowione D-356:** ramka, „Wyznacz trasę”, odnośniki i `hasMap` prowadzą do oficjalnej wizytówki Google (`docs/MAPA_GOOGLE.md` pkt 11 i 12); punkt i kod plus z D-304/D-305 są historyczne.
 
 Docelowo rzeczywista interaktywna mapa Google (wariant A, inspiracja OWS Stomatologia): pełna szerokość strony, bezpośrednio nad stopką, wysokość 500/420/360 px, `loading="lazy"`, bez dodatkowego kliknięcia – pod warunkiem pozytywnej weryfikacji prawnej (D-105 obowiązuje). Element docelowy zastępuje reprezentację demonstracyjną w tym samym kontenerze. „Wyznacz trasę” – Google Maps w nowej karcie, gabinet jako cel (D-037, D-119). Przed publikacją: pinezka, dane Profilu Firmy, adres osadzenia, działanie „Wyznacz trasę”, zgodność sposobu ładowania z wymaganiami prawnymi i prywatności. Lazy loading nie rozstrzyga kwestii RODO; ewentualna zgoda przed załadowaniem mapy – rozwiązanie do odrębnej akceptacji.
 
