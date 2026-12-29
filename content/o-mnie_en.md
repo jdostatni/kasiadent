@@ -9,7 +9,11 @@ metaDescription: "Meet dentist Katarzyna Dostatnia. General dentistry, microscop
 
 ![Katarzyna Dostatnia, dentist – portrait at the dr KASIA DENT practice](Kasia_28.11.2026-48.jpg)
 
-I am a dentist, and at my dr KASIA DENT practice in Reda I treat both adults and children. I graduated in dentistry from the Medical Academy of Gdańsk (now the Medical University of Gdańsk) in 2007. Since the beginning of my professional career, I have continually developed my skills through numerous courses and training programmes to provide care of the highest possible standard.
+I am a dentist, and at my dr KASIA DENT practice in Reda I treat both adults and children.
+
+I graduated in dentistry from the Medical Academy of Gdańsk (now the Medical University of Gdańsk) in 2007. For nearly 20 years I have been working at the Dentysta na Polnej practice in Wejherowo, where I have gained extensive clinical experience and earned the trust of many patients.
+
+I continue to build on the knowledge and experience gained over many years of professional practice by attending numerous courses and training programmes, so that I can offer my patients care of the highest possible standard.
 
 ## What do I specialise in?
 
