@@ -3206,3 +3206,14 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Udokumentowanie publikacji i zamknięcie zadania.
 - **Źródło:** dziennik sesja-publikacja-20261229-213734.txt; polecenie właściciela z 29.12.2026
 - **Status:** Zatwierdzona
+
+### D-361 – Hostido produkcja: publikacja
+- **Data:** 2026-12-29
+- **Obszar:** cennik / publikacja
+- **Opis:**
+  - (1) Właściciel zaakceptował końcową wersję cennika PL i EN (37 pozycji, w tym usunięcie zęba mlecznego 270 i 300 zł bez dopisków i przypisu o znieczuleniu; pozycja „Znieczulenie miejscowe” ukryta).
+  - (2) Zgoda na publikację wydania z manifestem SHA-256 `6925edf947e7ff49ffce2e6a1d74a0b4903d0f6260a74fbde76d59fac781d744`, po scaleniu `kasiadent-zrodla` #8 i `kasiadent` #104.
+  - (3) Publikację uruchamia właściciel. Po publikacji: kontrola obu cenników i zgodności plików, bez pełnej regresji.
+- **Uzasadnienie:** Aktualizacja cen.
+- **Źródło:** polecenia właściciela z 29.12.2026
+- **Status:** Zatwierdzona
