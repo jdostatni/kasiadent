@@ -3217,3 +3217,15 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Aktualizacja cen.
 - **Źródło:** polecenia właściciela z 29.12.2026
 - **Status:** Zatwierdzona
+
+### D-362 – Publikacja cennika: wynik kontroli
+- **Data:** 2026-12-29
+- **Obszar:** cennik / publikacja
+- **Opis:**
+  - (1) Właściciel opublikował wydanie z D-361 (manifest `6925edf947e7ff49ffce2e6a1d74a0b4903d0f6260a74fbde76d59fac781d744`; `kasiadent` 5765be3, `kasiadent-zrodla` 3fab2dd).
+  - (2) Kopia poprzedniego wydania: `prod-poprzednie-20261229-221703-2321648` w `~/wydania`. Autoryzacja publikacji usunięta.
+  - (3) Kontrole: pliki na serwerze zgodne z wydaniem; 135 plików zgodnych przez HTTPS; Cennik i Pricing przy 1440 i 390 px: 37 pozycji zgodnych z zaakceptowanymi, bez przypisu o znieczuleniu, bez przewijania poziomego i błędów.
+  - (4) Zadanie aktualizacji cennika zamknięte. Otwarte jako osobne zadanie: nieaktualne generatory stron EN i O mnie.
+- **Uzasadnienie:** Udokumentowanie publikacji i zamknięcie zadania.
+- **Źródło:** dziennik sesja-publikacja-20261229-221647.txt; polecenie właściciela z 29.12.2026
+- **Status:** Zapis wyniku – zamknięcie zadania na polecenie właściciela
