@@ -3182,3 +3182,14 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Udokumentowanie publikacji.
 - **Źródło:** dziennik sesja-publikacja-20261229-205651.txt
 - **Status:** Zatwierdzona
+
+### D-359 – Hostido produkcja: publikacja biogramu O mnie PL i EN
+- **Data:** 2026-12-29
+- **Obszar:** treści / publikacja
+- **Opis:**
+  - (1) Właściciel zaakceptował treść polską, tłumaczenie angielskie, pozostawienie meta description bez zmian oraz wyniki testów. Zmienia się wyłącznie pierwsza część biogramu (trzy akapity) na stronach O mnie PL i EN.
+  - (2) Zgoda na publikację wydania z manifestem SHA-256 `668f021fcd903ba5aff2e1d803ee97919e53eec746b2b154166b7aec5f369454`, po scaleniu `kasiadent-zrodla` #7 i `kasiadent` #101.
+  - (3) Publikację uruchamia właściciel. Po publikacji: kontrola zgodności plików i obu stron O mnie (komputer i telefon), bez pełnej regresji.
+- **Uzasadnienie:** Aktualizacja informacji o doświadczeniu zawodowym.
+- **Źródło:** polecenia właściciela z 29.12.2026
+- **Status:** Zatwierdzona

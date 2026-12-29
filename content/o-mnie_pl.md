@@ -9,7 +9,11 @@ metaDescription: "Poznaj lek. dent. Katarzynę Dostatnią. Stomatologia zachowaw
 
 ![Lek. dent. Katarzyna Dostatnia – portret w gabinecie dr KASIA DENT](Kasia_28.11.2026-48.jpg)
 
-Jestem lekarzem dentystą i w swoim gabinecie stomatologicznym dr KASIA DENT w Redzie zajmuję się leczeniem zarówno dorosłych, jak i dzieci. W 2007 roku ukończyłam studia na kierunku lekarsko-dentystycznym na Akademii Medycznej w Gdańsku. Od początku swojej drogi zawodowej systematycznie rozwijam umiejętności, uczestnicząc w licznych szkoleniach i kursach, by oferować opiekę na możliwie najwyższym poziomie.
+Jestem lekarzem dentystą i w swoim gabinecie stomatologicznym dr KASIA DENT w Redzie zajmuję się leczeniem zarówno dorosłych, jak i dzieci.
+
+W 2007 roku ukończyłam studia na kierunku lekarsko-dentystycznym na Akademii Medycznej w Gdańsku. Od blisko 20 lat pracuję w gabinecie Dentysta na Polnej w Wejherowie, gdzie zdobyłam bogate doświadczenie kliniczne i zaufanie wielu pacjentów.
+
+Wiedzę i doświadczenie zdobyte przez lata praktyki zawodowej stale poszerzam, uczestnicząc w licznych szkoleniach i kursach, aby zapewniać pacjentom opiekę na możliwie najwyższym poziomie.
 
 ## Czym się zajmuję?
 
