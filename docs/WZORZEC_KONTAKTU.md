@@ -1,6 +1,6 @@
 # Wzorzec zakładki Kontakt PL
 
-**D-356 (2026-12-29): pakiet 2 (D-350) wznowiony** w repozytorium z nowym odnośnikiem wizytówki; do czasu publikacji produkcja ma mapę sprzed D-350 (D-304, D-305).
+**D-356 (2026-12-29): pakiet 2 (D-350) wznowiony** z nowym odnośnikiem wizytówki i opublikowany 29.12.2026 (D-357, D-358).
 
 Dokument uzupełnia decyzje D-173–D-182 w `docs/DECISIONS.md` (przy rozbieżności obowiązuje rejestr). Treść strony: `content/kontakt_pl.md`. Status (28.11.2026): **prototyp zaakceptowany i zintegrowany** (etapy K1–K5); strona **nie jest gotowa do publikacji** – obowiązkowe zadania w pkt 9. **Stan formularza od 2026-12-06 (P3.2): teksty i zachowanie wg D-213, D-260–D-267 – pkt 4, 9 i 10; dotychczasowe zapisy dotyczące obowiązkowego pola polityki, Turnstile i Formspree są historyczne.**
 
