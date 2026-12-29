@@ -69,6 +69,15 @@ Zasady wizualne, ruch i dostępność opisuje `DESIGN.md`. Poniżej tylko wymaga
 - Większe zmiany przygotowuj na **osobnej gałęzi**, nigdy bezpośrednio na `main`. Utworzenie i przełączenie na gałąź wymienioną w zatwierdzonym planie nie wymaga ponownej zgody.
 - Przed commitem sprawdź listę zmienionych plików, zakres diff, brak sekretów i brak plików niezwiązanych z zadaniem. Przy niezgodności zatrzymaj się. Push wykonuj tylko gałęzi zadania, bez `--force`.
 
+### Ochrona przed publikacją plików roboczych (obowiązkowe, repozytorium jest publiczne)
+- Pliki dodawaj **wyłącznie po nazwach**: `git add -- plik1 plik2`.
+- **Zakazane:** `git add .`, `git add -A`, `git add --all`, `git add -u`, `git commit -a` oraz dodawanie całych katalogów i wzorców (np. `git add docs`, `git add *.md`).
+- Przed commitem sprawdź `git diff --cached --name-status` **i zawartość zmian** (`git diff --cached`; obrazy i inne pliki binarne obejrzyj).
+- Przed pushem sprawdź ponownie zakres wysyłanych commitów: `git log --stat origin/main..HEAD`.
+- `git commit` i `git push` wykonuj **osobnymi poleceniami**; push dopiero po odczytaniu wyniku kontroli.
+- Materiały robocze (plany, analizy, makiety, zrzuty, notatki, atrapy) przechowuj **poza publicznym repozytorium**, np. w osobnym folderze w `C:\Kuguar\Strona`. Jeśli muszą leżeć w repozytorium, to tylko w `robocze/` (w `.gitignore`).
+- Hook `.githooks/pre-commit` włącza się raz na każdym komputerze: `git config core.hooksPath .githooks`. Nie omijaj go (`--no-verify`); przepuszczenie pliku przez `DOPUSC` wymaga zgody właściciela.
+
 ### Samodzielność techniczna (zadania z poleceniem „kontynuuj samodzielnie”)
 - Jeżeli właściciel zleca zadanie z wyraźnym poleceniem samodzielnej realizacji, Claude Code wykonuje bez pytań w trakcie: utworzenie gałęzi zadania (`feat/…`, `fix/…`, `docs/…`), zmiany plików kodu, testów i dokumentacji technicznej związanych z zadaniem, uruchamianie lokalnych testów, serwerów i przeglądarki na `127.0.0.1`, narzędzi już zainstalowanych w `kasiadent-narzedzia/`, `git add`, `git commit`, `git push` gałęzi zadania oraz otwarcie Pull Requesta (także stosu PR).
 - Drobne decyzje techniczne (nazwy, struktura testów, refaktoryzacja wewnątrz plików zadania, poprawki błędów w zakresie, sposób stabilizacji testów) Claude podejmuje sam i opisuje w raporcie końcowym.
