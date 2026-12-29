@@ -67,7 +67,7 @@ Bus stops are located nearby. Reda SKM railway station is approximately an 8-min
 
 A large free car park is directly in front of the practice. A larger paid car park is also available nearby.
 
-You can find our exact location on [Google Maps](https://maps.app.goo.gl/B5bpqWvXZUWoikfg8).
+You can find our exact location on [Google Maps](https://maps.app.goo.gl/8yiQ3aqN8kJ4ZjHu9).
 
 ## Questions before your first appointment?
 

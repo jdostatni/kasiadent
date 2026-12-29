@@ -38,4 +38,4 @@ The nearest bus stops are close by. Reda SKM railway station is approximately an
 
 ### By car
 
-A large free car park is available in front of the practice. There is also a larger paid car park nearby. [Find us on Google Maps](https://maps.app.goo.gl/B5bpqWvXZUWoikfg8).
+A large free car park is available in front of the practice. There is also a larger paid car park nearby. [Find us on Google Maps](https://maps.app.goo.gl/8yiQ3aqN8kJ4ZjHu9).
