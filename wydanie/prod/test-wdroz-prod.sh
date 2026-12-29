@@ -169,9 +169,14 @@ cp wdroz-prod.sh prod-serwer.sh sesja-publikacja.sh autoryzacja.txt "$R/sesja/pr
 cp "$R/sesja/prod/autoryzacja.txt" "$R/sesja-autoryzacja-przed"
 sesja() { KD_PROD_LOKALNIE="$H" KD_PROD_REJESTR="$1" KD_DZIENNIK_SESJI="$R/sesja-dzienniki" bash "$R/sesja/prod/sesja-publikacja.sh" "$WY" "$(suma "$WY")" > "$R/log.txt" 2>&1 < /dev/null; K=$?; }
 printf '%s\n' "### D-998 – Hostido produkcja: publikacja" "- **Status:** Propozycja" > "$R/rejestr-bez-zgody.md"
-printf '%s\n' "### D-998 – Hostido produkcja: publikacja" "- **Status:** Zatwierdzona" > "$R/rejestr-ze-zgoda.md"
+printf '%s\n' "### D-998 – Hostido produkcja: publikacja" "- manifest $(suma "$WY")" "- **Status:** Zatwierdzona" > "$R/rejestr-ze-zgoda.md"
+printf '%s\n' "### D-998 – Hostido produkcja: publikacja" "- manifest $(printf '0%.0s' {1..64})" "- **Status:** Zatwierdzona" > "$R/rejestr-inna-suma.md"
 S4=$(stan); sleep 1; sesja "$R/rejestr-bez-zgody.md"
 sprawdz "sesja publikacji bez zatwierdzonej decyzji: odmowa" '[ $K -eq 3 ] && [ "$(stan)" = "$S4" ]'
+sleep 1; sesja "$R/rejestr-inna-suma.md"
+sprawdz "sesja publikacji: zgoda na inną sumę – odmowa" '[ $K -eq 3 ] && [ "$(stan)" = "$S4" ]'
+KD_PROD_LOKALNIE="$H" KD_PROD_REJESTR="$R/rejestr-inna-suma.md" bash "$R/sesja/prod/wdroz-prod.sh" strona "$WY" "$(suma "$WY")" "$(printf '0%.0s' {1..64})" > "$R/log.txt" 2>&1 < /dev/null; K=$?
+sprawdz "wdroz-prod bez sesji: zgoda na inną sumę – odmowa" '[ $K -eq 3 ] && [ "$(stan)" = "$S4" ]'
 sleep 1; sesja "$R/rejestr-ze-zgoda.md"
 sprawdz "sesja publikacji: odcisk z serwera, publikacja, porównanie, autoryzacja usunięta" '[ $K -eq 0 ] && grep -q OPUBLIKOWANO "$R/log.txt" && grep -q ZGODNE "$R/log.txt" && cmp -s "$R/sesja/prod/autoryzacja.txt" "$R/sesja-autoryzacja-przed"'
 sleep 1; sesja "$R/rejestr-ze-zgoda.md"   # druga publikacja: poprzednią wersją jest pełne wydanie
