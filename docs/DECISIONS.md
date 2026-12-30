@@ -3229,3 +3229,16 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
 - **Uzasadnienie:** Udokumentowanie publikacji i zamknięcie zadania.
 - **Źródło:** dziennik sesja-publikacja-20261229-221647.txt; polecenie właściciela z 29.12.2026
 - **Status:** Zatwierdzona
+
+### D-363 – Generatory i blokady stron źródłowych: wdrożenie i zamknięcie zadania
+- **Data:** 2026-12-30
+- **Obszar:** generatory / źródła / budowa wydania
+- **Opis:**
+  - (1) Właściciel zaakceptował oba etapy naprawy. Etap 1: `kasiadent-zrodla` #9 i `kasiadent` #106; etap 2: `kasiadent-zrodla` #10 i `kasiadent` #107.
+  - (2) Generatory odtwarzają 33 strony źródłowe bajt w bajt. Strona główna PL i Kontakt PL są utrzymywane ręcznie; stary generator Kontaktu PL jest wycofany.
+  - (3) Wszystkie 35 stron źródłowych ma blokadę SHA-256; budowa odrzuca wydanie przy niezgodnej sumie lub braku blokady. Blokadę zmienia się po akceptacji właściciela narzędziem `aktualizuj-blokady.py` (`docs/SRODOWISKO_BUDOWY.md`).
+  - (4) Kontrola po scaleniu (`kasiadent` 0d562c0, `kasiadent-zrodla` 4f3f2fe): 33 z 33 stron zgodnych, 35 blokad aktywnych, wydanie z obu gałęzi `main` o sumie `6925edf947e7ff49ffce2e6a1d74a0b4903d0f6260a74fbde76d59fac781d744`, 135 plików zgodnych z produkcją przez HTTPS. Bez ponownej publikacji.
+  - (5) Poza zakresem blokad: strony 404, polityka prywatności PL tworzona przy budowie oraz część arkuszy, skryptów i obrazów. Zadanie zamknięte.
+- **Uzasadnienie:** Powtarzalna budowa witryny i ochrona zatwierdzonych stron przed przypadkową zmianą.
+- **Źródło:** polecenia właściciela z 30.12.2026
+- **Status:** Zatwierdzona
