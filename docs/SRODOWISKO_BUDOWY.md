@@ -69,3 +69,24 @@ Polityka prywatności PL i strony 404 powstają przy budowie wydania.
 
 Kontakt EN powstaje przez tłumaczenie Kontaktu PL: po zmianie tekstu w `kontakt.html` trzeba uzupełnić tabelę `KONTAKT` w `buduj-en.py`.
 Zatwierdzone strony PL mają przy przełączniku EN atrybut `data-proto-etap` (usuwany w wydaniu) – generatory go odtwarzają.
+
+## 5. Blokady sum i aktualizacje
+Każda z 35 stron w `podstrony/` ma w `uslugi.json` blokadę SHA-256. Budowa wydania odmawia, gdy strona różni się od blokady
+albo nie ma blokady. Blokadę zmienia się tylko po akceptacji właściciela (numer decyzji `D-nnn`).
+
+Kolejność po zaakceptowanej zmianie (w `narzedzia/`, przed commitem w repozytorium źródeł):
+1. Zmień **źródło**, nie wynik: Markdown w `kasiadent/content/` lub generator. Strony ręczne (strona główna PL, Kontakt PL) edytuje się wprost.
+2. Zbuduj stronę generatorem do nowego katalogu – kopii `podstrony-test/` o nazwie `podstrony-test-<nazwa>` (`--cel`) – i przenieś zatwierdzone pliki do `podstrony/`
+   (usługi EN i pozostałe EN: najpierw `generuj.py`, potem `buduj-en.py` z tym samym `--cel`). Po zmianie Kontaktu PL zaktualizuj tabelę `KONTAKT` i Kontakt EN.
+3. `python -I aktualizuj-blokady.py` – co różni się od blokad.
+4. `python -I aktualizuj-blokady.py --plik podstrony/…` – próba; potem to samo z `--wykonaj --opis "D-nnn …"`.
+5. `python -I kontrola-generatorow.py`, budowa kandydata, commit w obu repozytoriach.
+
+Cennik: `aktualizuj-cennik.py` (blokady odnawia sam). Polityka prywatności PL: po zmianie `content/` –
+`aktualizuj-blokady.py --plik podstrony-test/polityka-prywatnosci.html`.
+
+Narzędzie odmawia, gdy choć jeden zmieniony plik nie został wymieniony, strona z generatora różni się od jego wyniku
+albo brak zatwierdzonej poprzedniej wersji (ostatni commit źródeł lub `zaakceptowane-wersje/`) – dlatego uruchamiaj je przed commitem.
+Blokady nie obejmują stron 404 ani wszystkich arkuszy, skryptów i obrazów.
+
+Testy: `python -I test_blokady.py`, `python -I test_aktualizuj_cennik.py` (działają na kopii w `kasiadent-witryna/`).
