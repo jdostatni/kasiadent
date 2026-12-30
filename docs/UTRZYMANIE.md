@@ -94,7 +94,7 @@ Let's Encrypt z DirectAdmin (ACME, ECDSA P-384, bez wildcard, automatyczne odnaw
 
 ## 8. Aktualizacja strony
 1. Gałąź i PR; zmiany treści i wyglądu tylko za zgodą. Cennik: `docs/PROPOZYCJA_STRUKTURY.md`, „Zmiana cennika”. Zmiany w generatorze i źródłach zapisz w repozytorium źródeł.
-2. Budowa (Git Bash, nic nie wysyła): `bash wydanie/prod/buduj-kandydata.sh 2026-12-18` – wypisuje `KATALOG` i `SUMA`. Przy zmienionym artykule ustaw mu `dateModified`.
+2. Budowa (Git Bash, nic nie wysyła): `bash wydanie/prod/buduj-kandydata.sh 2026-12-18` – wypisuje `KATALOG` i `SUMA`. Przy zmienionym artykule ustaw mu `dateModified`. Narzędzia, odtworzenie środowiska i zgodność generatorów: `docs/SRODOWISKO_BUDOWY.md`.
 3. Próby na atrapie: `test-aplikacja-prod.sh`, `test-wdroz-prod.sh` (`wydanie/prod/`), `python -m unittest discover -s wydanie -p "test_*.py"`.
 4. Nowy wpis `### D-NNN – Hostido produkcja: publikacja` (Zatwierdzona). Skrypt przyjmie też stary wpis D-335 – o zgodzie na każdą aktualizację i tak decyduje właściciel.
 5. Właściciel w PowerShell: `& 'C:\Program Files\Git\bin\bash.exe' C:\Kuguar\Strona\kasiadent\wydanie\prod\sesja-publikacja.sh KATALOG SUMA` i `PUBLIKUJ`. Klucz SSH musi być w agencie Windows.
