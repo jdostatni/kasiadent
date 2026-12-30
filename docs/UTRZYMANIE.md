@@ -27,7 +27,7 @@ C:\Kuguar\Strona\
 
 ## 1. Stan produkcyjny
 - Adres kanoniczny: `https://www.kasiadent.pl` (PL), `/en/` (EN). Uruchomienie: **18.12.2026** (D-338).
-- Strony „O mnie” (D-351, D-352): tryb D-303 zakończony; budowa i publikacja odrzucają wydanie bez pełnych stron PL i EN. Produkcja (stan 2026-12-28, po publikacji D-354): pełne strony O mnie, sitemapa 34 adresy (monitoring sprawdza 34), pakiety 1 i 3 zamknięte (D-355), pakiet 2 opublikowany 29.12 (D-357, D-358): mapa i odnośniki do wizytówki Google. Biogram O mnie PL i EN zaktualizowany i opublikowany 29.12 (D-359, D-360).
+- Strony „O mnie” (D-351, D-352): tryb D-303 zakończony; budowa i publikacja odrzucają wydanie bez pełnych stron PL i EN. Produkcja (stan 2026-12-28, po publikacji D-354): pełne strony O mnie, sitemapa 34 adresy (monitoring sprawdza 34), pakiety 1 i 3 zamknięte (D-355), pakiet 2 opublikowany 29.12 (D-357, D-358): mapa i odnośniki do wizytówki Google. Cennik PL i EN zaktualizowany i opublikowany 29.12 (D-361, D-362). Biogram O mnie PL i EN zaktualizowany i opublikowany 29.12 (D-359, D-360).
 - **Opinie Google:** w odpowiedzi nie podawaj żadnych danych medycznych i nie potwierdzaj publicznie, że dana osoba była pacjentem lub była leczona. Sprawy indywidualne przenieś do kontaktu prywatnego.
 - Formularz kontaktowy PL i EN działa; próba ze strony 19.12: SPF, DKIM, DMARC = PASS.
 - Mapa Google na Kontakcie, GA4 wyłączone, brak banera cookies (D-217).
