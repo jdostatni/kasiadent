@@ -36,10 +36,12 @@ C:\Kuguar\Strona\
 ## 2. Wdrożone wydanie
 | Element | Wartość |
 |---|---|
-| Katalog wydania | `C:\Kuguar\Strona\kasiadent-witryna\kandydat-publikacja-2026-12-18-181032\wydanie` |
-| Plików | 115 |
-| SHA-256 `manifest.sha256` | `c6439ca1effc902700068f2c9fbfb744ed38ad586c3260052b043f3e4d646cea` |
-| Źródła treści i wyglądu | bez zmian od commita `eb266e8` (16.12); 19.12 odbudowane z `main` `f909b6c` – ta sama suma |
+| Katalog wydania | `C:\Kuguar\Strona\kasiadent-witryna\kandydat-publikacja-2026-12-18-221402\wydanie` |
+| Plików | 141 w `public_html` |
+| SHA-256 `manifest.sha256` | `6925edf947e7ff49ffce2e6a1d74a0b4903d0f6260a74fbde76d59fac781d744` |
+| Publikacja | 29.12.2026 (D-361, D-362); data w nazwie katalogu to `datePublished` artykułów, nie dzień publikacji |
+| Źródła | `kasiadent` 5765be3, `kasiadent-zrodla` 3fab2dd; 30.12 odbudowane z `main` 0d562c0 i 4f3f2fe – ta sama suma (D-363) |
+| Kopia poprzedniego wydania | na serwerze: `~/wydania/prod-poprzednie-20261229-221703-2321648` (stary cennik) |
 | Aplikacja formularza | wersja z limitem 8/24 h (D-329, D-330) |
 
 **Uwaga o datach:** w `content/blog-*.md` pole `datePublished` jest puste. Skrypt budowy wypełnia puste pola podaną datą, więc **przy każdej aktualizacji podawaj `2026-12-18`**, dopóki data nie zostanie wpisana do źródeł (wymaga zgody właściciela).
@@ -103,14 +105,14 @@ Let's Encrypt z DirectAdmin (ACME, ECDSA P-384, bez wildcard, automatyczne odnaw
 Sama aplikacja formularza: `wdroz-prod.sh aplikacja` (osobna zgoda, `autoryzacja.txt`). Połączenie z serwerem jest domyślnie zablokowane; aktywny wiersz w `autoryzacja.txt` usuwa się po sesji.
 
 ## 9. Wycofanie aktualizacji
-`sesja-publikacja.sh wycofaj prod-poprzednie-…` (nazwę podaje dziennik publikacji; uruchamia właściciel). Działa między pełnymi wydaniami; powrót do wydania sprzed D-351 przywraca strony zastępcze O mnie (skrypt ostrzega) i wymaga cofnięcia listy adresów w monitoringu. Strony zastępczej sprzed pierwszej publikacji nie przywraca. Gdy kopia zawiedzie: opublikuj ponownie katalog z punktu 2.
+`sesja-publikacja.sh wycofaj prod-poprzednie-…` (nazwę podaje dziennik publikacji; uruchamia właściciel). Działa między pełnymi wydaniami; powrót do wydania sprzed D-351 przywraca strony zastępcze O mnie (skrypt ostrzega) i wymaga cofnięcia listy adresów w monitoringu. Strony zastępczej sprzed pierwszej publikacji nie przywraca. Obecnie do wycofania służy `prod-poprzednie-20261229-221703-2321648` – przywraca stronę sprzed zmiany cennika, więc ze **starymi cenami**. Gdy kopia zawiedzie lub uszkodzone jest samo aktualne wydanie: opublikuj ponownie katalog i sumę z punktu 2 (punkt 8, krok 5). Po każdej publikacji zaktualizuj punkt 2 i nazwę kopii w tym punkcie.
 
 ## 10. Awaria
 1. Ustal, co nie działa: strona, formularz czy poczta. Sprawdź z innej sieci (telefon).
 2. Strona „One moment, please…” lub 429: zapora hostingu dla Twojego adresu – poczekaj, nie odświeżaj seryjnie.
 3. Domena nie działa: AfterMarket (opłata, rekordy z punktu 3).
 4. Ostrzeżenie o certyfikacie: punkt 4, DirectAdmin → Certyfikaty SSL.
-5. 5xx lub pusta strona: status Hostido; `porownaj`; potem punkt 9.
+5. 5xx lub pusta strona: status Hostido; `porownaj` z katalogiem z punktu 2; gdy pliki się różnią – ponowna publikacja tego katalogu, gdy winne jest nowe wydanie – wycofanie (punkt 9).
 6. Formularz odmawia: `wdroz-prod.sh status` (cron, błędy), `smtp-sprawdz`. Strona działa dalej – bez pośpiechu.
 7. Podejrzenie włamania lub wycieku: zmiana haseł (właściciel), zachowanie logów, ocena obowiązku zgłoszenia (RODO, 72 h) z prawnikiem.
 
