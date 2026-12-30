@@ -3228,4 +3228,4 @@ Data rejestracji: 2026-11-15. Zatwierdzone przez właściciela w rozmowie. Każd
   - (4) Zadanie aktualizacji cennika zamknięte. Otwarte jako osobne zadanie: nieaktualne generatory stron EN i O mnie.
 - **Uzasadnienie:** Udokumentowanie publikacji i zamknięcie zadania.
 - **Źródło:** dziennik sesja-publikacja-20261229-221647.txt; polecenie właściciela z 29.12.2026
-- **Status:** Zapis wyniku – zamknięcie zadania na polecenie właściciela
+- **Status:** Zatwierdzona
